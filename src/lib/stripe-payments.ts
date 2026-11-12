@@ -1,4 +1,5 @@
 import { CREDIT_PACKS, LEGACY_CREDIT_PACKS, DEFAULT_CREDIT_PACK_ID, creditPack } from '../../assets/credit-packs.mjs'
+import { formatDisplayCredits } from '../../app/credit-units.mjs'
 import { normalizeCreditReturn, creditReturnUrl } from '../../assets/credit-return.mjs'
 import type { StripeOrder, StripePaymentStore } from '../db/stripe-payments'
 import type { RefundRequestStore } from '../db/refund-requests'
@@ -134,7 +135,7 @@ export async function billingCheckout(request: Request, deps: AuthDependencies) 
     // Server-owned pricing; no client-supplied amount, quantity or credits are accepted.
     form.set('line_items[0][price_data][currency]', 'usd')
     form.set('line_items[0][price_data][unit_amount]', String(pack.amount))
-    form.set('line_items[0][price_data][product_data][name]', `${pack.name} · ${pack.credits} credits`)
+    form.set('line_items[0][price_data][product_data][name]', `${pack.name} · ${formatDisplayCredits(pack.credits)} credits`)
     form.set('expand[0]', 'line_items.data.price')
     const result = await stripe(config, 'checkout/sessions', fetcher, form, `credit-pack-${id}`)
     if (result.livemode !== config.live || typeof result.id !== 'string' || typeof result.url !== 'string') throw invalid()

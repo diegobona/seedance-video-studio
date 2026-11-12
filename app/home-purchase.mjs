@@ -25,11 +25,11 @@ export function createHomePurchaseController({locale='en',path='/',storage=null,
     } catch {clearCheckoutIntent(storage);onMessage('auth-error');}
     finally {authenticating=false;}
   }
-  async function buy() {
+  async function buy(options = {}) {
     if(busy || authenticating)return;
     if(openPurchase){
       clearCheckoutIntent(storage);changeBusy(true);onMessage('');
-      try{await openPurchase();}catch(error){onMessage(error?.code==='BILLING_HOLD'?'hold':error?.code==='BILLING_UNAVAILABLE'?'unavailable':error?.code==='POPUP_BLOCKED'?'popup':'checkout-error');}finally{changeBusy(false);}
+      try{await openPurchase(options);}catch(error){onMessage(error?.code==='BILLING_HOLD'?'hold':error?.code==='BILLING_UNAVAILABLE'?'unavailable':error?.code==='POPUP_BLOCKED'?'popup':'checkout-error');}finally{changeBusy(false);}
       return;
     }
     const current=epoch;changeBusy(true);onMessage('');clearCheckoutIntent(storage);
@@ -79,11 +79,11 @@ export function initializeHomePurchase({eventTarget=window,doc=document,fetchImp
   const oauthKey='seedance:home:oauth-return';
   const clearOAuth=()=>{try{eventTarget.sessionStorage.removeItem(oauthKey);}catch{}};
   const controller=createHomePurchaseController({locale,path,saveDraft,callbackURL:callback.href,
-    openPurchase:()=>openCreditPurchase({locale,eventTarget,requestCheckout:options=>requestCreditCheckout({...options,fetchImpl})}),
+    openPurchase:options=>openCreditPurchase({...options,locale,eventTarget,requestCheckout:options=>requestCreditCheckout({...options,fetchImpl})}),
     requestCheckout:options=>requestCreditCheckout({...options,fetchImpl}),
     openAuth:async options=>{
       const token=crypto.randomUUID(),url=new URL(options.callbackURL);url.searchParams.set('auth_nonce',token);
-      try{return await (await import(/* @vite-ignore */ '/assets/home-auth.js?v=20261024-google-only')).openHomeAuth({...options,callbackURL:url.href,errorCallbackURL:errorCallback.href,beforeRedirect:async()=>{
+      try{return await (await import(/* @vite-ignore */ '/assets/home-auth.js?v=20261111-sign-in')).openHomeAuth({...options,callbackURL:url.href,errorCallbackURL:errorCallback.href,beforeRedirect:async()=>{
         await options.beforeRedirect();
         eventTarget.sessionStorage.setItem(oauthKey,JSON.stringify({token,path,at:Date.now()}));
       }});}finally{clearOAuth();}
@@ -103,7 +103,7 @@ export function initializeHomePurchase({eventTarget=window,doc=document,fetchImp
     else if(auth){event.preventDefault();void controller.auth({mode:auth.dataset.homeAuth||'login'});}
   };
   doc.addEventListener('click',click);
-  const buy=()=>{void controller.buy();};
+  const buy=event=>{void controller.buy(event.detail || {});};
   const auth=event=>{void controller.auth({mode:event.detail?.mode||'register'});};
   eventTarget.addEventListener('seedance:home-buy',buy);eventTarget.addEventListener('seedance:home-auth',auth);
   let verifyEpoch=0, timer, request;

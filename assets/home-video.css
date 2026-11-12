@@ -91,3 +91,15 @@
 [data-creation-recovery]{display:inline-block;margin-top:16px;color:#78ded4;font-size:14px;font-weight:600;text-decoration:none}[data-creation-recovery][hidden]{display:none}
 
 .home-credit-line [data-home-balance].is-insufficient{color:#ff6b6b}
+
+.home-settings > .guest-duration-hint { grid-column:1/-1; margin:0; color:#a6b2ba; font-size:12px; line-height:1.5; }
+.video-prompt-error { margin:7px 0 0; color:#ff6b6b; font-size:12px; line-height:1.5; }
+.video-prompt-error[hidden] { display:none !important; }
+textarea[aria-invalid="true"] { border-color:#ff6b6b; }
+
+.home-credit-line{justify-content:center;flex-wrap:nowrap;gap:0;margin:13px 0 0;color:var(--text);font-size:14px;line-height:1.5}
+.home-credit-line>span:first-child,.home-credit-line [data-home-balance],.home-credit-line [data-home-balance].is-insufficient{color:var(--text);font-size:inherit;font-weight:500}
+.home-credit-line>span{white-space:nowrap}
+.home-credit-line>span+span:before{content:'|';margin:0 12px;color:var(--muted);font-weight:400}
+.home-credit-line strong{font-weight:800;font-size:16px}
+@media(max-width:420px){.home-credit-line{font-size:12px}.home-credit-line strong{font-size:14px}.home-credit-line>span+span:before{margin:0 8px}}

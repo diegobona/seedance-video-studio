@@ -1,3 +1,6 @@
+import { toDisplayCredits } from '../../app/credit-units.mjs'
+import { videoWorkflowCreditCost } from '../../app/video-credit-pricing.mjs'
+import { isVgenvWorkflow } from '../../scripts/vgenv-video.mjs'
 import { withCreditHeaders, type CreditReservationOptions } from './generation-credits'
 import { creditBudgetErrorResponse } from './credit-budget-response'
 import { GUEST_VIDEO_DURATION_SECONDS } from '../../app/guest-video.mjs'
@@ -95,7 +98,7 @@ export interface VideoGenerationTaskStore {
 }
 
 export type VideoProviderQueryResult =
-  | { status: 'queued' | 'running' | 'unknown'; terminal: false; retryAfterSeconds?: number }
+  | { status: 'queued' | 'running' | 'unknown'; terminal: false; retryAfterSeconds?: number; progress?: number }
   | { status: 'failed'; terminal: true; freeCostRefundable?: boolean }
   | { status: 'succeeded'; terminal: true; videoUrl: string }
 
@@ -161,9 +164,10 @@ async function protectVideoGenerationStartUnsafe({
     const error = guestVideoPayloadError(payload)
     if (error) return error
   }
-  const creditCost = payload.duration
   const workflowId = resolveWorkflow?.(payload)
     ?? (payload.referenceImageIds?.length ? REFERENCE_VIDEO_WORKFLOW_ID : VIDEO_WORKFLOW_ID)
+  const creditCost = videoWorkflowCreditCost(payload, workflowId)
+  if (creditCost === null) return Response.json({ success: false, code: 'INVALID_VIDEO_REQUEST', message: 'Unsupported video model, duration or resolution.' }, { status: 400 })
   let reservation
   try {
     reservation = await taskStore.reserveAndCreate(session.user.id, creditCost, {
@@ -174,6 +178,7 @@ async function protectVideoGenerationStartUnsafe({
     }, undefined, {
       unitCostMicros: 60_000,
       paidOnly: request.headers.get('x-seedance-credit-source') === 'paid',
+      videoBonus: !session.user.isGuest && request.headers.get('x-seedance-credit-source') === 'video',
     })
   } catch (error) {
     const response = creditBudgetErrorResponse(error)
@@ -187,7 +192,7 @@ async function protectVideoGenerationStartUnsafe({
       code: session.user.isGuest ? 'GUEST_TRIAL_INSUFFICIENT' : 'INSUFFICIENT_CREDITS',
       message: session.user.isGuest
         ? 'Not enough free video seconds for this duration. Choose 5 seconds or sign up to keep creating.'
-        : `You need ${creditCost} credits to generate this video.`,
+        : `You need ${toDisplayCredits(creditCost)} credits to generate this video.`,
       credits: { cost: creditCost, remaining: remainingCredits },
     }, { status: 402 }), creditCost, remainingCredits)
   }
@@ -270,12 +275,17 @@ function isTerminal(status: VideoGenerationTaskStatus) {
   return status === 'submission_unknown' || status === 'succeeded' || status === 'failed' || status === 'expired'
 }
 
+function taskCreditCost(task: VideoGenerationTask) {
+  // Historical jobs may use resolutions no longer available for new submissions.
+  return videoWorkflowCreditCost(task, task.workflowId) ?? task.duration
+}
+
 function terminalResponse(task: VideoGenerationTask, remainingCredits: number) {
   if (task.status === 'succeeded' && task.resultUrl) {
     return withCreditHeaders(Response.json({
       success: true,
       task: { id: task.id, status: task.status, resultUrl: task.resultUrl },
-    }), task.duration, remainingCredits)
+    }), taskCreditCost(task), remainingCredits)
   }
   const expired = task.status === 'expired'
   return withCreditHeaders(Response.json({
@@ -285,21 +295,21 @@ function terminalResponse(task: VideoGenerationTask, remainingCredits: number) {
       ? 'This video generation task expired. Your credits were refunded.'
       : 'Video generation failed. Your credits were refunded.',
     task: { id: task.id, status: task.status },
-  }, { status: expired ? 410 : 502 }), task.duration, remainingCredits)
+  }, { status: expired ? 410 : 502 }), taskCreditCost(task), remainingCredits)
 }
 
-function pendingResponse(task: VideoGenerationTask, remainingCredits: number, retriable = false) {
+function pendingResponse(task: VideoGenerationTask, remainingCredits: number, retriable = false, progress?: number) {
   return withCreditHeaders(Response.json({
     success: true,
     retriable,
-    task: { id: task.id, status: task.status },
-  }, { status: 202 }), task.duration, remainingCredits)
+    task: { id: task.id, status: task.status, ...(typeof progress === 'number' && Number.isFinite(progress) ? { progress: Math.max(0, Math.min(100, progress)) } : {}) },
+  }, { status: 202 }), taskCreditCost(task), remainingCredits)
 }
 
-function isUsableMp4Url(value: string) {
+function isUsableMp4Url(value: string, signedDownload = false) {
   try {
     const url = new URL(value)
-    return url.protocol === 'https:' && !url.username && !url.password && url.pathname.toLowerCase().endsWith('.mp4')
+    return url.protocol === 'https:' && !url.username && !url.password && (signedDownload || url.pathname.toLowerCase().endsWith('.mp4'))
   } catch {
     return false
   }
@@ -378,7 +388,7 @@ async function protectVideoGenerationPollUnsafe({
     if (isTerminal(scheduled.status)) {
       return terminalResponse(scheduled, await taskStore.getBalance(session.user.id))
     }
-    return pendingResponse(scheduled, balance, providerResult.status === 'unknown')
+    return pendingResponse(scheduled, balance, providerResult.status === 'unknown', providerResult.progress)
   }
 
   if (providerResult.status === 'failed') {
@@ -389,7 +399,7 @@ async function protectVideoGenerationPollUnsafe({
     return terminalResponse(finalized.task, finalized.remainingCredits)
   }
 
-  if (!isUsableMp4Url(providerResult.videoUrl)) {
+  if (!isUsableMp4Url(providerResult.videoUrl, isVgenvWorkflow(claimed.workflowId))) {
     const finalized = await taskStore.finalizeFailure(
       claimed.id,
       'Video provider returned an unusable result.',

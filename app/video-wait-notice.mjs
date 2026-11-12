@@ -18,8 +18,8 @@ export function createVideoWaitNotice({
   heading.textContent = zh ? '高峰期稍慢' : 'Taking a little longer during peak hours';
   const timing = documentImpl.createElement('p');
   timing.textContent = zh
-    ? '5秒视频约需1分钟多、10秒视频3分多、15秒视频5分多。'
-    : 'A 5-second video takes about 1+ minute, 10 seconds about 3+ minutes, and 15 seconds about 5+ minutes.';
+    ? '生成时间会随排队和视频内容变化，请留意进度更新。'
+    : 'Generation time varies with the queue and video content. Watch for progress updates.';
   const reassurance = documentImpl.createElement('p');
   reassurance.textContent = zh ? '可以切换到其他标签页，允许浏览器通知后，完成时会自动提醒您。' : 'You can use another tab. Once browser notifications are allowed, we’ll automatically notify you when your video is ready.';
   const hint = documentImpl.createElement('small');

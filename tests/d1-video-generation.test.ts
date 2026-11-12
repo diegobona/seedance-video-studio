@@ -9,6 +9,7 @@ import { reconcileVideoGenerationTasks } from '../src/lib/video-task-reconciler'
 import { protectVideoGenerationStart } from '../src/lib/protected-video-generation'
 
 const metadata = { workflowId: 'minimax_h3_lightx2v_no_pic', duration: 5, resolution: '480p', aspectRatio: '16:9' }
+const vgenvMetadata = { ...metadata, workflowId: 'vgenv_v3_base_standard_768p', resolution: '768p' }
 async function fixture(balance = 15) {
   const h = await createD1TestDatabase()
   const userId = crypto.randomUUID()
@@ -120,6 +121,45 @@ test('D1 video retry uses bounded delays and global claims include only due unle
     assert.equal(running.nextPollAt!.getTime(), now.getTime() + 20_000)
     assert.equal((await h.store.claimPending(6, now)).length, 0)
     assert.equal((await h.store.claimPending(6, new Date(now.getTime() + 21_000))).length, 1)
+  } finally { await h.dispose() }
+})
+
+for (const resolution of ['768p', '1080p']) test(`Vgenv ${resolution} keeps five-second progress polling, backs off errors and allows the provider queue window`, async () => {
+  const h = await fixture()
+  try {
+    const created = (await h.store.reserveAndCreate(h.userId, 5, { ...vgenvMetadata, resolution,
+      workflowId: resolution === '1080p' ? 'vgenv_v3_base_standard_768p_2x' : vgenvMetadata.workflowId }))!
+    await h.store.attachProviderTask(created.task.id, 'vgenv-test-task')
+    let now = new Date(Date.now() + 1000)
+    for (let i = 0; i < 5; i++) {
+      const claimed = (await h.store.claimForPoll(created.task.id, h.userId, now, 30_000))!
+      const running = await h.store.markRunning(claimed.id, now, 5, claimed.leaseUntil!)
+      assert.equal(running.nextPollAt!.getTime(), now.getTime() + 5000)
+      now = running.nextPollAt!
+    }
+    const claimed = (await h.store.claimForPoll(created.task.id, h.userId, now, 30_000))!
+    const retry = await h.store.markRunning(claimed.id, now, undefined, claimed.leaseUntil!)
+    assert.equal(retry.nextPollAt!.getTime(), now.getTime() + 60_000)
+    assert.equal((await h.store.expireOverdue(new Date(Date.now() + 3 * 3600_000))).length, 0)
+    assert.equal(await h.store.getBalance(h.userId), 10)
+    assert.equal((await h.store.expireOverdue(new Date(Date.now() + 27 * 3600_000))).length, 1)
+    assert.equal(await h.store.getBalance(h.userId), 15)
+  } finally { await h.dispose() }
+})
+
+for (const resolution of ['768p', '1080p']) test(`Vgenv ${resolution} background reconciliation settles signed download URLs without an mp4 suffix`, async () => {
+  const h = await fixture()
+  try {
+    const created = (await h.store.reserveAndCreate(h.userId, 5, { ...vgenvMetadata, resolution,
+      workflowId: resolution === '1080p' ? 'vgenv_v3_base_standard_768p_2x' : vgenvMetadata.workflowId }))!
+    await h.store.attachProviderTask(created.task.id, 'vgenv-test-task')
+    await reconcileVideoGenerationTasks({ DB: h.db, DATABASE_BACKEND: 'd1', VGENV_API_KEY: 'test-key', VIDEO_REFERENCES: activityBucket().bucket }, {
+      now: () => new Date(Date.now() + 1000),
+      query: async () => ({ terminal: true, status: 'succeeded', videoUrl: 'https://example.test/download/123?signature=test' }),
+      logger: () => {},
+    })
+    assert.equal((await h.store.getForUser(created.task.id, h.userId))!.status, 'succeeded')
+    assert.equal(await h.store.getBalance(h.userId), 10)
   } finally { await h.dispose() }
 })
 

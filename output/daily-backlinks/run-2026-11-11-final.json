@@ -1,0 +1,116 @@
+{
+  "id": "scheduled-2026-11-11",
+  "date": "2026-11-11",
+  "status": "stopped_by_user",
+  "targetNewSuccesses": 5,
+  "nextOrder": 39,
+  "records": [
+    {
+      "hostname": "f6s.com",
+      "status": "pending_user_login",
+      "submissionUrl": "https://www.f6s.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Free signup visible; requires login/registration and terms, privacy and cookies acceptance. No authenticated session or user-authorized protected login flow in current browser.",
+      "nextAction": "User login to F6S; resume product profile creation."
+    },
+    {
+      "hostname": "x.com",
+      "status": "existing_backlink",
+      "publishedUrl": "https://x.com/diegobona101",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Existing profile visibly links seedance3-pro.com via https://t.co/QSzpmvUZlg. Avoid duplicate new submission.",
+      "dofollow": false,
+      "linkRel": "noopener noreferrer nofollow"
+    },
+    {
+      "hostname": "getapp.com",
+      "status": "pending_shared_submission",
+      "submissionUrl": "https://www.g2.com/products/new",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "GetApp loaded after its automatic connection check. Its Get listed link points to the G2 product submission flow. Reuse that application; do not count a duplicate.",
+      "nextAction": "Resume shared G2 vendor submission when login is available."
+    },
+    {
+      "hostname": "futurepedia.io",
+      "status": "needs_submission_entry",
+      "submissionUrl": "https://www.futurepedia.io/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Current homepage opened; no product submission or contact entry found in rendered links. Free submission remains unverified."
+    },
+    {
+      "hostname": "aitoolsdirectory.com",
+      "status": "existing_submission",
+      "submissionUrl": "https://aitoolsdirectory.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Already submitted on 2026-11-08; awaiting review. Skipped to avoid duplicate."
+    },
+    {
+      "hostname": "tinylaunch.com",
+      "status": "pending_user_login",
+      "submissionUrl": "https://www.tinylaunch.com/login?returnTo=%2Fdashboard",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Standard Launch is explicitly free. Get Started Free -> Go to Dashboard opens login. No product submitted.",
+      "nextAction": "User completes login; then continue free standard launch."
+    },
+    {
+      "hostname": "toolpilot.ai",
+      "status": "blocked_free_requirements",
+      "submissionUrl": "https://www.toolpilot.ai/pages/submit-your-ai-tool",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Current submission page explicitly requires a link back for every free listing. No website changes or paid service selected."
+    },
+    {
+      "hostname": "quora.com",
+      "status": "pending_user_login",
+      "submissionUrl": "https://www.quora.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Login/signup wall observed; no logged-in posting channel. No content posted."
+    },
+    {
+      "hostname": "youtube.com",
+      "status": "pending_user_login",
+      "submissionUrl": "https://www.youtube.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Signed-out homepage observed. No content uploaded or channel changed."
+    },
+    {
+      "hostname": "linkedin.com",
+      "status": "pending_user_login",
+      "submissionUrl": "https://www.linkedin.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Signed-out homepage observed; no product introduction posted."
+    },
+    {
+      "hostname": "capterra.com",
+      "status": "pending_access_check",
+      "submissionUrl": "https://www.capterra.com/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Connection verification page observed. User paused today's work before any further access check or submission.",
+      "nextAction": "Recheck access on a later authorized day."
+    }
+  ],
+  "productVerification": {
+    "pricing": "One-time non-expiring credit packs, no subscription, starter 9.99 USD for 700 credits",
+    "urls": [
+      "https://seedance3-pro.com/",
+      "https://seedance3-pro.com/pricing"
+    ],
+    "checkedAt": "2026-11-11",
+    "freeTrial": "Two 5-second 768P guest videos; network-shared daily free credits",
+    "seedance3Available": false,
+    "videoModel": "Seedance 2.5"
+  },
+  "sourceRefresh": "SHA256 changed; all 696 rows have identical cell values, original queue order preserved.",
+  "stopReason": "User requested pause for today, 2026-11-11 Beijing time. Do not submit again today. Keep daily 20:00 schedule and five-success target for later days."
+}

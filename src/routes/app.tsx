@@ -1,5 +1,6 @@
+import { toDisplayCredits } from '../../app/credit-units.mjs'
 import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
-import { CREDIT_PACKS, creditPackValue, creditPackVideoExamples } from '../../assets/credit-packs.mjs'
+import { CREDIT_PACKS, creditPackValue } from '../../assets/credit-packs.mjs'
 import { BRAND_MARK } from '../../app/site-brand.mjs'
 import { localizeHead } from '../lib/site-i18n'
 import { SiteLanguageSwitch } from '../components/site-language-switch'
@@ -10,7 +11,6 @@ import { AuthDialog } from '../components/auth-dialog'
 import { authClient } from '../lib/auth-client'
 import { UserMenu } from '../components/user-menu'
 import { CreditPackPurchase } from '../components/credit-pack-purchase'
-import { CreditPackOffer } from '../components/credit-pack-offer'
 import { ModelLandingContent } from '../components/model-landing-content'
 import { Flux3LandingContent, Flux3LandingEntry } from '../components/flux-3-landing-content'
 import { flux3Content } from '../../app/flux-3-content.mjs'
@@ -55,9 +55,8 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
   const { t, path, locale } = useSiteI18n()
   const entryPack = CREDIT_PACKS[0]
   const entryValue = creditPackValue(entryPack)
-  const entryCredits = entryPack.credits.toLocaleString('en-US')
-  const entryVideoExamples = `${creditPackVideoExamples(entryPack, locale)}…`
-  const entryVideoCount = locale === 'zh' ? `${entryPack.videoCount} × 5 秒视频` : `${entryPack.videoCount} × 5s videos`
+  const entryCredits = toDisplayCredits(entryPack.credits).toLocaleString('en-US')
+  const entryVideoCount = locale === 'zh' ? `约 ${entryPack.videoCount} 条视频 · 5 秒 · 768P` : `Approx. ${entryPack.videoCount} videos · 5s · 768P`
   const fluxLanding = landingPage === 'flux-3'
   const initiallyPose = initialModel === 'pose-to-image'
   const initiallyH3 = initialModel === 'minimax-h3'
@@ -72,7 +71,7 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
   const trialNoticeTitle = t(session?.user || authPending ? REGISTERED_FREE_CREDITS_ENABLED ? 'Daily free credits' : 'Credits' : 'Free trial')
   const [dailyTrialBefore, dailyTrialAfter] = t(!session?.user
     ? 'Sign up to get {credits} free credits {daily}, shared across images and videos.'
-    : 'All signed-in accounts get {credits} credits {daily}, shared across images and videos.').replace('{credits}', String(DAILY_FREE_CREDIT_GRANT)).split('{daily}')
+    : 'All signed-in accounts get {credits} credits {daily}, shared across images and videos.').replace('{credits}', String(toDisplayCredits(DAILY_FREE_CREDIT_GRANT))).split('{daily}')
   const initialGuestImage = !session?.user && Boolean(getImageModel(initialModel))
   const initialGuestVideo = !session?.user && initiallyH3
   const openAuth = useCallback((mode: 'login' | 'register' = 'login') => {
@@ -124,7 +123,7 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
           <nav aria-label={t("Model navigation")}>
             <div className="nav-section">
               <div className="section-heading"><span>{t("AI VIDEO")}</span><span>02</span></div>
-              <button className={`model-button price-model${initiallyH3 ? ' is-active' : ''}`} type="button" data-model="minimax-h3"><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span><em className="price-badge"><b>$0.01</b>{t("/sec")}</em></button>
+              <button className={`model-button price-model${initiallyH3 ? ' is-active' : ''}`} type="button" data-model="minimax-h3"><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span></button>
               <a className="model-button release-model" href={path("/app/video/seedance-3")}><img src={BRAND_MARK} width="40" height="40" alt="" style={{ flexShrink: 0 }} /><span className="release-model-copy"><span className="release-title-row"><strong>{t("SEEDANCE 3.0")}</strong><em className="release-status">{t("Coming soon")}</em></span><small>{t("Workspace preview")}</small></span></a>
             </div>
             <div className="nav-section">
@@ -142,9 +141,9 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
             </div>
             <div className="nav-section showcase-nav-section">
               <div className="section-heading"><span>{t("PROMPT LIBRARIES")}</span><span>04</span></div>
-              <a className="showcase-nav-link" href={path("/ai-christmas-photo-prompt")}><span className="model-symbol orange">CP</span><span>{t("Christmas Photo Prompts")}<small>{t("Seasonal collection")}</small></span></a>
               <a className="showcase-nav-link" href={path("/seedance-2-5-prompts")} target="_blank" rel="noopener"><span className="model-symbol cyan">{t("S2.5")}</span><span>{t("Seedance 2.5 Prompt Library")}</span></a>
               <a className="showcase-nav-link" href={path("/gpt-image-2-5-prompts")} target="_blank" rel="noopener"><span className="model-symbol orange">{t("G2")}</span><span>{t("GPT Image 2 Prompt Library")}</span></a>
+              <a className="showcase-nav-link" href={path("/ai-christmas-photo-prompt")}><span className="model-symbol orange">CP</span><span>{t("Christmas Photo Prompts")}<small>{t("Seasonal collection")}</small></span></a>
               <a className="showcase-nav-link" href={path("/seedance-3-0-prompts")} target="_blank" rel="noopener"><img src={BRAND_MARK} width="34" height="34" alt="" /><span>{t("Seedance 3.0 Prompt Library")}<small>{t("Planned tests")}</small></span></a>
             </div>
           </nav>
@@ -169,20 +168,18 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
               <div className="studio-trial-copy">
                 <span className="studio-trial-icon" aria-hidden="true">✦</span>
                 <div>
-                <strong id="trial-notice-title">{trialNoticeTitle}</strong><span id="trial-guest-message" hidden={!(initialGuestImage || initialGuestVideo)}>{t('Try for free. No sign-up or login required.')}</span>
+                <strong id="trial-notice-title">{trialNoticeTitle}</strong><span id="trial-guest-message" hidden={!initialGuestImage}>{t('Try images for free. No sign-up or login required.')}</span>
                 <p id="trial-allowance-message" className="studio-daily-allowance" hidden={!REGISTERED_FREE_CREDITS_ENABLED}>{dailyTrialBefore}<strong className="studio-trial-daily">{t("daily")}</strong>{dailyTrialAfter}</p>
                 <p id="daily-credit-reset-notice" hidden={!REGISTERED_FREE_CREDITS_ENABLED}>{t('Credits reset daily and do not accumulate.')}</p>
-                <p id="trial-purchase-message" hidden={REGISTERED_FREE_CREDITS_ENABLED}>{t(session?.user ? 'Buy credits to keep creating. Purchased credits never expire.' : initiallyVideo ? 'Two free videos, 5 seconds each.' : 'Guests get a one-time free trial.')}</p>
+                <p id="trial-purchase-message" hidden={REGISTERED_FREE_CREDITS_ENABLED}>{t(initiallyVideo ? session?.user ? 'New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.' : 'Videos start at 40 credits · 768P' : session?.user ? 'Buy credits to keep creating. Purchased credits never expire.' : 'Guests get a one-time free image trial.')}</p>
                 </div>
               </div>
               <div className="studio-trial-actions">
                 <div className="studio-pack-summary">
-                  <CreditPackOffer />
-                  <p className="studio-pack-price">US${entryValue.price} <small>{entryCredits} {locale === 'zh' ? '积分' : 'credits'}</small> <strong id="studio-pack-rate" className="studio-pack-rate" hidden={!initiallyVideo}>US$0.01/second</strong></p>
+                  <p className="studio-pack-price">US${entryValue.price} <small>{entryCredits} {locale === 'zh' ? '积分' : 'credits'}</small></p>
                   <p id="studio-pack-output" className="studio-pack-output" data-video={initiallyVideo}>{initiallyVideo
                     ? entryVideoCount
-                    : locale === 'zh' ? `${entryCredits} 张图片，或 ${entryVideoExamples}` : `${entryCredits} images or ${entryVideoExamples}`}</p>
-                  <p id="studio-pack-durations" className="studio-pack-durations" hidden={!initiallyVideo}>5s · 10s · 15s</p>
+                    : locale === 'zh' ? '可用于图片和视频生成' : 'For image and video generation'}</p>
                   <small>{locale === 'zh' ? '永久有效 · 无订阅' : 'Never expires · No subscription'}</small>
                 </div>
                 <CreditPackPurchase className="studio-credit-pack-link" showAssurance={false} />
@@ -190,7 +187,6 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
             </aside>
             <div className="creation-grid" id="creation-grid" hidden={initiallyPose}>
               <section className="creation-panel">
-                <div className="model-select"><span className={`model-symbol ${initiallySeedance25 ? 'lime' : initiallyH3 ? 'cyan' : 'orange'}`} id="selected-symbol">{initiallySeedance25 ? t("S2") : initiallyH3 ? t("S2.5") : initiallyGpt25 ? 'G2.5' : t("G2")}</span><div><small>{t("Selected model")}</small><strong id="selected-name">{initiallySeedance25 ? t("SEEDANCE 2.5") : initiallyH3 ? t("Seedance 2.5") : initiallyGpt25 ? t("GPT Image 2.5") : t("GPT Image 2")}</strong></div></div>
                 <div className="field-group" id="mode-group" hidden={!initiallyH3}><label>{t("Create from")}</label><div className="segmented"><button className="is-selected" type="button" data-video-mode="text" aria-pressed="true">{t("Text to video")}</button><button type="button" data-video-mode="reference" aria-pressed="false">{t("Reference to video")}</button></div></div>
                 <div className="field-group" id="video-reference-group" hidden>
                   <div className="label-line"><label htmlFor="video-reference-input">{t("Reference images")}</label><span id="video-reference-count">0 / 9</span></div>
@@ -210,12 +206,14 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                 <div className="field-group">
                   <div className="label-line"><label htmlFor="studio-prompt">{t("Prompt")}</label><span><b id="prompt-count">0</b>/2500</span></div>
                   <textarea id="studio-prompt" maxLength={2500} placeholder={t(initiallyVideo ? 'Describe the subject, action, setting, camera movement, lighting, and final shot…' : 'Describe the subject, action, environment, composition, lighting, style, and details to preserve…')} />
+                  <p id="studio-prompt-error" className="video-prompt-error" role="status" hidden />
                   <div className="prompt-tools" hidden={initiallyVideo}><button id="prompt-structure-button" type="button">{t("✦ Prompt structure")}</button><button id="example-prompt-button" type="button">{t("View examples")}</button></div>
                 </div>
                 <div className="settings-grid" id="video-settings" hidden={!initiallyVideo}>
-                  <label>{t("Duration")}<select id="video-duration" defaultValue="5" aria-describedby="guest-video-duration-hint"><option value="5">{t("5 seconds")}</option>{session?.user && <><option value="10">{t("10 seconds")}</option><option value="15">{t("15 seconds")}</option></>}</select><small id="guest-video-duration-hint" className="guest-duration-hint" hidden={Boolean(session?.user)}>{t("Free trial: 5 seconds per video.")}</small></label>
-                  <label className="resolution-setting"><span className="resolution-heading"><span>{t("Resolution")}</span><small>{t("TRIAL · 768P")}</small></span><select id="video-resolution" value="768p" disabled><option value="768p">{t("768p")}</option></select></label>
+                  <label>{t("Duration")}{/* Options are owned by studio.js; React must not reconcile its replaced nodes after auth loads. */}<select id="video-duration" defaultValue="5" aria-describedby="guest-video-duration-hint" /></label>
+                  <label className="resolution-setting"><span className="resolution-heading"><span>{t("Resolution")}</span></span><select id="video-resolution" defaultValue="768p" aria-describedby="guest-video-duration-hint"><option value="768p">768P</option><option value="1080p">1080P</option></select></label>
                   <label>{t("Aspect ratio")}<select id="video-aspect-ratio" defaultValue="16:9"><option value="9:16">{t("9:16 portrait")}</option><option value="16:9">{t("16:9 landscape")}</option><option value="1:1">{t("1:1 square")}</option></select></label>
+                  <p id="guest-video-duration-hint" className="guest-duration-hint" hidden={Boolean(session?.user)}>{locale === 'zh' ? '视频生成 40 积分起 · 768P' : 'Videos start at 40 credits · 768P'}</p>
                 </div>
                 <div className="settings-grid image-settings" id="image-settings" hidden={initiallyVideo}>
                   <label>{t("Quantity")}<select id="image-quantity"><option value="1">{t("1 image")}</option><option value="2">{t("2 images")}</option><option value="3" disabled={!session?.user && Boolean(getImageModel(initialModel))}>{t("3 images")}</option></select></label>
@@ -229,9 +227,10 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                   </label>
                   <label>{t("Aspect ratio")}<select id="image-aspect-ratio">{Object.entries(imageSizes).map(([ratio, size]) => <option key={ratio} value={ratio}>{initiallyGpt25 ? `${ratio} · ${size}` : ratio === '3:2' ? t("3:2 landscape") : ratio === '2:3' ? t("2:3 portrait") : ratio}</option>)}</select></label>
                 </div>
+                <div className={`generation-action-group${initiallyVideo ? ' is-video' : ''}`}>
                 <section id="credit-summary" className="credit-summary" aria-label={t("Generation credit summary")} aria-live="polite">
-                  <div className="credit-summary-panel credit-summary-cost"><span>{t("THIS GENERATION")}</span><strong id="generation-credit-cost" className="credit-summary-value">{initialGuestImage ? t('1 free image') : initialGuestVideo ? t('5 free seconds') : initiallyVideo ? t("5 credits") : t("1 credit")}</strong></div>
-                  <div className="credit-summary-panel credit-summary-balance"><span id="credit-balance-label">{t('AFTER GENERATION')}</span><strong id="current-credit-balance" className="credit-summary-value">{initialGuestImage ? t('— images remaining') : initialGuestVideo ? t('— seconds remaining') : t("— credits")}</strong></div>
+                  <div className="credit-summary-panel credit-summary-cost"><span>{initiallyVideo ? locale === 'zh' ? '本次消耗' : 'Cost' : t("THIS GENERATION")}</span><strong id="generation-credit-cost" className="credit-summary-value">{initialGuestImage ? t('1 free image') : initiallyVideo ? t("50 credits") : t("10 credits")}</strong></div>
+                  <div className="credit-summary-panel credit-summary-balance"><span id="credit-balance-label">{initiallyVideo ? locale === 'zh' ? '可用' : 'Available' : t('AFTER GENERATION')}</span><strong id="current-credit-balance" className="credit-summary-value">{initialGuestImage ? t('— images remaining') : t("— credits")}</strong></div>
                 </section>
                 <div className="credit-split-details">
                   <p id="credit-balance-split" hidden />
@@ -240,9 +239,10 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                   <p id="free-budget-notice" hidden role="status" />
                   <p id="credit-purchase-notice" hidden role="status">{t("Not enough credits.")} <a href={path('/checkout')} target="_blank" rel="noopener noreferrer">{t("Buy Credits")} ↗</a></p>
                 </div>
-                <p className="launch-notice" id="launch-notice" role="note" hidden>{initiallyVideo ? t("Launching soon. Video generation at $0.01/second.") : initiallyGpt25 ? t("GPT Image 2.5 uses 1 credit per image.") : t("Launching soon. Image generation at $0.01/image.")}</p>
-                <button className="generate-button" id="generate-button" type="button" disabled><span id="generate-button-label">{initialGuestImage ? t('Generate 1 image · free') : initiallyVideo ? t("Generate video · 5 credits") : t("Generate image · 1 credit")}</span></button>
-                <p className="video-credit-assurance" id="video-credit-assurance" role="note" hidden={!initiallyVideo}><span className="video-speed-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z" /></svg>{t('Ultra-fast generation')}</span><span className="video-credit-assurance-item"><span className="video-credit-assurance-icon" aria-hidden="true">✓</span><span>{t('No credits charged if generation fails')}</span></span></p>
+                <p className="launch-notice" id="launch-notice" role="note" hidden>{initiallyVideo ? t("Credit usage is shown before generation.") : initiallyGpt25 ? t("GPT Image 2.5 uses 10 credits per image.") : t("Launching soon. Image generation at $0.01/image.")}</p>
+                <button className="generate-button" id="generate-button" type="button" aria-describedby="credit-summary" disabled><span id="generate-button-label">{initialGuestImage ? t('Generate 1 image · free') : initiallyVideo && !session?.user ? locale === 'zh' ? '生成 | 50 积分' : 'Generate | 50 Credits' : initiallyVideo ? locale === 'zh' ? '生成' : 'Generate' : t("Generate image · 10 credits")}</span></button>
+                </div>
+                <p className="video-credit-assurance" id="video-credit-assurance" role="note" hidden={!initiallyVideo}><span className="video-credit-assurance-item"><span className="video-credit-assurance-icon" aria-hidden="true">✓</span><span>{t('No credits charged if generation fails')}</span></span></p>
                 <div className="generation-status" id="generation-status" role="status" aria-live="polite" />
               </section>
 
@@ -296,7 +296,7 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                     <div><span>{t("POSE GUIDED")}</span><small>{t("Keep refining this pose or create another variation.")}</small></div>
                     <div className="pose-result-buttons">
                       <button id="edit-pose-button" type="button">{t("Edit pose")}</button>
-                      <button id="generate-again-button" type="button">{t("Generate again · 1 credit")}</button>
+                      <button id="generate-again-button" type="button">{t("Generate again · 10 credits")}</button>
                     </div>
                   </div>
                   <p id="result-note">{t("Provider image links may expire. Open or download each result when it is ready.")}</p>

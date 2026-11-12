@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loadSiteAccount } from '../assets/site-account.mjs';
+import { loadSiteAccount, initializeSiteAccount } from '../assets/site-account.mjs';
 
 const user = { id: 'account-1', name: 'Example', email: 'example@example.test' };
 
@@ -17,7 +17,7 @@ test('public account reads the cookie session and account balance without cachin
   assert.deepEqual(sessions, [user]);
   assert.deepEqual(calls, [
     { url: '/api/auth/get-session', credentials: 'same-origin', cache: 'no-store' },
-    { url: '/api/credits/balance', credentials: 'same-origin', cache: 'no-store' },
+    { url: '/api/credits/balance?account_summary=1', credentials: 'same-origin', cache: 'no-store' },
   ]);
 });
 
@@ -49,4 +49,91 @@ test('a temporary session failure is distinct from being logged out', async () =
   let changed = false;
   await assert.rejects(loadSiteAccount({ fetchImpl: async () => new Response(null, { status: 503 }), onSession: () => { changed = true; } }), /Account unavailable/);
   assert.equal(changed, false);
+});
+
+class Element extends EventTarget {
+  constructor(doc) { super(); this.ownerDocument = doc; this.children = []; this.dataset = {}; this.attributes = new Map(); }
+  set textContent(value) { this.value = String(value); this.children = []; }
+  get textContent() { return (this.value || '') + this.children.map(child => child.textContent).join(''); }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.value = ''; this.children = children; }
+  setAttribute(key, value) { this.attributes.set(key, value); }
+  getAttribute(key) { return this.attributes.get(key); }
+  removeAttribute(key) { this.attributes.delete(key); }
+  contains(node) { return node === this || this.children.some(child => child.contains(node)); }
+  focus() { this.ownerDocument.activeElement = this; }
+  querySelector(selector) {
+    for (const child of this.children) {
+      if (selector.startsWith('.') && child.className?.split(' ').includes(selector.slice(1))) return child;
+      const found = child.querySelector(selector); if (found) return found;
+    }
+    return null;
+  }
+}
+
+function headerFixture(t, fetchImpl, lang = 'en') {
+  const doc = new EventTarget(); doc.documentElement = { lang }; doc.querySelector = () => null;
+  doc.createElement = () => new Element(doc); doc.createTextNode = value => { const node = new Element(doc); node.textContent = value; return node; };
+  const root = new Element(doc), events = new EventTarget();
+  events.location = { origin: 'https://seedance.test', pathname: '/', search: '', reload() {} };
+  const cleanup = initializeSiteAccount(root, { eventTarget: events, fetchImpl }); t.after(cleanup);
+  return { root, events, value: () => root.querySelector('.site-account-credit-value')?.textContent };
+}
+const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setTimeout(resolve, 0)); };
+
+test('public header formats the combined account summary once, including video-only bonus', async t => {
+  for (const [remaining, paidRemaining, expected] of [[3, 0, '30'], [703, 700, '7,030']]) {
+    const calls = [];
+    const f = headerFixture(t, async url => {
+      calls.push(url);
+      return Response.json(url.includes('/auth/') ? { user } : { credits: {
+        remaining: url.includes('account_summary=1') ? remaining : paidRemaining,
+        paidRemaining, bonusRemaining: 3, guest: false,
+      } });
+    });
+    await flush();
+    assert.equal(f.value(), expected);
+    assert.deepEqual(calls, ['/api/auth/get-session', '/api/credits/balance?account_summary=1']);
+    assert.match(f.root.querySelector('.site-account-credits').title, /bonus credits.*only.*videos/i);
+  }
+});
+
+test('signed-in header shows an unknown balance while loading, not a false zero', async t => {
+  let finish;
+  const response = new Promise(resolve => { finish = resolve; });
+  const f = headerFixture(t, url => url.includes('/auth/') ? Response.json({ user }) : response);
+  await flush(); assert.equal(f.value(), '—');
+  finish(Response.json({ credits: { remaining: 3, bonusRemaining: 3 } }));
+  await flush(); assert.equal(f.value(), '30');
+});
+
+test('guest image events cannot replace the header; account, payment and focus events reload the authoritative summary', async t => {
+  let remaining = 3; const calls = [];
+  const f = headerFixture(t, async url => { calls.push(url); return Response.json(url.includes('/auth/') ? { user } : { credits: { remaining } }); });
+  await flush(); const initial = calls.length;
+  f.events.dispatchEvent(new CustomEvent('seedance:credits-updated', { detail: { context: 'guest-image', remaining: 999 } }));
+  await flush(); assert.equal(calls.length, initial); assert.equal(f.value(), '30');
+  for (const type of ['seedance:credits-updated', 'seedance:payment-verified', 'focus']) {
+    remaining += 1;
+    f.events.dispatchEvent(new CustomEvent(type, { detail: { context: 'account', remaining: 999 } }));
+    await flush(); assert.equal(f.value(), String(remaining * 10));
+    assert.equal(calls.at(-1), '/api/credits/balance?account_summary=1');
+  }
+});
+
+test('account switches and logout ignore an older pending credit response', async t => {
+  let currentUser = user, first = true, finish;
+  const oldResponse = new Promise(resolve => { finish = resolve; });
+  const f = headerFixture(t, async url => {
+    if (url.includes('/auth/')) return Response.json(currentUser ? { user: currentUser } : null);
+    if (first) { first = false; return oldResponse; }
+    return Response.json({ credits: { remaining: 3 } });
+  });
+  await flush(); assert.equal(f.value(), '—');
+  currentUser = { ...user, id: 'account-2' };
+  f.events.dispatchEvent(new Event('seedance:auth-changed')); await flush(); assert.equal(f.value(), '30');
+  currentUser = null;
+  f.events.dispatchEvent(new Event('seedance:auth-changed')); await flush(); assert.equal(f.value(), undefined);
+  finish(Response.json({ credits: { remaining: 700 } })); await flush();
+  assert.equal(f.value(), undefined); assert.ok(f.root.querySelector('.site-account-login'));
 });

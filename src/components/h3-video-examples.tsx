@@ -34,7 +34,7 @@ export function H3VideoExamples() {
 
   return (
     <section className="context-card h3-examples" aria-label={t("Seedance 2.5 video examples")}>
-      <div className="h3-examples-heading"><span>{t("VIDEO EXAMPLES")}</span><small>{t(selected.sourceType === 'user-provided' ? "Video reference" : "MADE WITH Seedance 2.5")}</small></div>
+      <div className="h3-examples-heading"><span>{t("VIDEO EXAMPLES")}</span></div>
       <video key={selected.id} className="h3-example-player" src={selected.src} poster={selected.poster} controls playsInline autoPlay muted preload="metadata" onEnded={() => setSelectedIndex(index => (index + 1) % examples.length)} aria-label={`${t(selected.title[0])} — ${t("Example video")}`} />
       <div className="h3-example-pagination" role="group" aria-label={t("Choose an example video")}>
         {examples.map((example, index) => (

@@ -1,4 +1,5 @@
 import { validGuestVideoInput } from '../app/guest-video-input.mjs';
+import { validPaidVideoInput } from './vgenv-video.mjs';
 const AUTODL_RESOLUTIONS = {
   "480p": {
     "9:16": "480p竖",
@@ -50,7 +51,8 @@ export function mapAutodlVideoResolution(resolution, aspectRatio) {
   return AUTODL_RESOLUTIONS[resolution]?.[aspectRatio];
 }
 
-export async function preflightVideoGenerationRequest(request) {
+// Shared request validation remains here for compatibility with historical callers.
+export async function preflightVideoGenerationRequest(request, { paid = false } = {}) {
   const contentType = String(request.headers.get("content-type") || "")
     .split(";", 1)[0]
     .trim()
@@ -100,11 +102,15 @@ export async function preflightVideoGenerationRequest(request) {
   if (prompt.length > MAX_PROMPT_LENGTH) {
     return invalidRequest("Prompt cannot exceed 10,000 characters.", 400);
   }
-  if (!ALLOWED_DURATIONS.has(payload.duration)) {
+  if (paid && [...prompt].length < 5) {
+    return invalidRequest('Use at least 5 prompt characters.', 400);
+  }
+  if (paid ? !Number.isInteger(payload.duration) || payload.duration < 4 || payload.duration > 15 : !ALLOWED_DURATIONS.has(payload.duration)) {
+    if (paid) return invalidRequest('Choose a whole-second duration from 4 to 15 seconds.', 400);
     return invalidRequest("Duration must be 5, 10, or 15 seconds.", 400);
   }
-  if (!ALLOWED_RESOLUTIONS.has(payload.resolution)) {
-    return invalidRequest("Resolution must be 480p or 768p.", 400);
+  if (paid ? !['768p', '1080p'].includes(payload.resolution) : !ALLOWED_RESOLUTIONS.has(payload.resolution)) {
+    return invalidRequest(paid ? 'Resolution must be 768p or 1080p.' : 'Resolution must be 480p or 768p.', 400);
   }
   if (!ALLOWED_ASPECT_RATIOS.has(payload.aspectRatio)) {
     return invalidRequest("Aspect ratio must be 9:16, 16:9, or 1:1.", 400);
@@ -119,8 +125,11 @@ export async function preflightVideoGenerationRequest(request) {
     return invalidRequest("Choose 1 to 9 valid reference images.", 400);
   }
 
-  if (payload.inputMode !== undefined && !validGuestVideoInput(payload.inputMode, ids?.length ?? 0)) {
+  if (payload.inputMode !== undefined && !(paid ? validPaidVideoInput : validGuestVideoInput)(payload.inputMode, ids?.length ?? 0)) {
     return invalidRequest('Choose up to 5 reference images, or a first frame with an optional last frame.', 400);
+  }
+  if (paid && payload.resolution === '1080p' && payload.inputMode === 'frames' && ids?.length > 1) {
+    return invalidRequest('1080P enhanced output supports a first frame only. Remove the last frame or choose 768P.', 400);
   }
   return {
     ok: true,

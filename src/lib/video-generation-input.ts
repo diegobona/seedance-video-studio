@@ -14,9 +14,10 @@ function invalid(message: string, status = 400): Input {
   }) }
 }
 
-export async function readVideoGenerationInput(request: Request): Promise<Input> {
+export async function readVideoGenerationInput(request: Request, { paid = false } = {}): Promise<Input> {
+  const imageLimit = paid ? 5 * 1024 * 1024 : MAX_IMAGE_BYTES
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'multipart/form-data') {
-    return await preflightVideoGenerationRequest(request) as VideoGenerationPreflight
+    return await preflightVideoGenerationRequest(request, { paid }) as VideoGenerationPreflight
   }
   const declared = request.headers.get('content-length')
   if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > MAX_BODY_BYTES)) {
@@ -41,15 +42,15 @@ export async function readVideoGenerationInput(request: Request): Promise<Input>
   try {
     const form = await new Response(new Blob(chunks), { headers: { 'content-type': request.headers.get('content-type')! } }).formData()
     if ([...form.keys()].some(key => !['payload', 'reference'].includes(key)) || form.getAll('payload').length !== 1
-      || form.getAll('reference').length < 1 || form.getAll('reference').length > 5) {
+      || form.getAll('reference').length < 1 || form.getAll('reference').length > (paid ? 9 : 5)) {
       return invalid('Provide one payload and up to five reference images.')
     }
     const raw = form.get('payload')
     const references = form.getAll('reference')
     if (typeof raw !== 'string' || new TextEncoder().encode(raw).byteLength > MAX_PAYLOAD_BYTES) return invalid('Invalid video payload.')
-    if (references.some(reference => typeof reference === 'string' || !reference.size || reference.size > MAX_IMAGE_BYTES
+    if (references.some(reference => typeof reference === 'string' || !reference.size || reference.size > imageLimit
       || !['image/png', 'image/jpeg', 'image/webp'].includes(reference.type))) {
-      return invalid('Choose a PNG, JPEG or WebP image, up to 10 MB.')
+      return invalid(`Choose a PNG, JPEG or WebP image, up to ${paid ? 5 : 10} MB.`)
     }
     const payload = JSON.parse(raw)
     if (!payload || Array.isArray(payload) || typeof payload !== 'object' || 'referenceImageIds' in payload) {
@@ -61,7 +62,7 @@ export async function readVideoGenerationInput(request: Request): Promise<Input>
     const validation = await preflightVideoGenerationRequest(new Request(request.url, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ ...payload, referenceImageIds: references.map(() => crypto.randomUUID()) }),
-    })) as VideoGenerationPreflight
+    }), { paid }) as VideoGenerationPreflight
     return validation.ok ? { ...validation, reference: references.length === 1 ? references[0] as File : undefined, references: references as File[] } : validation
   } catch { return invalid('Invalid reference upload.') }
 }

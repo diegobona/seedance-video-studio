@@ -19,7 +19,11 @@ test('studio renders only Google in English and Chinese login/register dialogs w
       const html = renderToString(createElement(RouterProvider, { router }))
       assert.match(html, /google-auth-button/)
       assert.doesNotMatch(html, /<form|<input|auth-mode-tabs|auth-divider|auth-submit/)
-      assert.match(html, locale === 'zh' ? /使用 Google 登录或创建账户/ : /Continue with Google to sign in or create your account/)
+      assert.match(html, locale === 'zh' ? /<h2[^>]*>登录<\/h2>/ : /<h2[^>]*>Sign In<\/h2>/)
+      assert.match(html, locale === 'zh' ? /<p[^>]*class="auth-credit-message"[^>]*>立即登录，领取免费积分！<\/p>/ : /<p[^>]*class="auth-credit-message"[^>]*>Sign in now and get free credits!<\/p>/)
+      assert.match(html, /auth-dialog-logo[^>]*seedance-mark\.svg/)
+      assert.match(html, locale === 'zh' ? /使用 Google 登录/ : /Sign in with Google/)
+      assert.doesNotMatch(html, /auth-eyebrow|Continue with Google to sign in/)
     }
   }
 })

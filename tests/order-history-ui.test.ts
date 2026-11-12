@@ -14,9 +14,9 @@ test('orders show identifiers, amounts, credits and distinct paid, incomplete an
   for(const locale of ['en','zh']){
     const html=renderToStaticMarkup(createElement(OrderHistory,{...props,locale}))
     for(const order of orders)assert.ok(html.includes(order.id))
-    assert.match(html,/4\.99/);assert.match(html,/500/);assert.match(html,/datetime="2026-10-31T04:43:00.000Z"/i)
+    assert.match(html,/4\.99/);assert.match(html,/5,000/);assert.match(html,/datetime="2026-10-31T04:43:00.000Z"/i)
     assert.match(html,locale==='zh'?/尚未到账/:/Not added yet/)
-    assert.match(html,locale==='zh'?/已扣回 500 积分/:/500 credits revoked/)
+    assert.match(html,locale==='zh'?/已扣回 5,000 积分/:/5,000 credits revoked/)
     assert.match(html,locale==='zh'?/加载更多订单/:/Load more orders/)
   }
 })

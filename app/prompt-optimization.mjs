@@ -18,9 +18,10 @@ export function createPromptOptimizationControl(prompt, { zh = false } = {}) {
   hint.dataset.promptOptimizationHint = '';
   hint.textContent = zh ? '较长提示词默认保留原文，可手动开启优化。' : 'Longer prompts use your original text by default. You can turn optimization on.';
   hint.style.cssText = 'display:none;margin-top:6px;font-size:12px;line-height:1.5;color:#a4b6c4;';
-  let manualChoice;
+  let manualChoice, guestMode = true;
+  const enabled = () => guestMode ? shouldOptimizeVideoPrompt(prompt.value, manualChoice) : manualChoice !== false;
   function syncDefault() {
-    checkbox.checked = shouldOptimizeVideoPrompt(prompt.value, manualChoice);
+    checkbox.checked = enabled();
     hint.hidden = typeof manualChoice === 'boolean' || checkbox.checked;
     hint.style.display = hint.hidden ? 'none' : 'block';
   }
@@ -69,21 +70,23 @@ export function createPromptOptimizationControl(prompt, { zh = false } = {}) {
   prompt.addEventListener('input', syncDefault);
   syncDefault();
   return {
-    get enabled() { return shouldOptimizeVideoPrompt(prompt.value, manualChoice); },
+    get enabled() { return enabled(); },
     // Persist only an explicit choice. Undefined keeps automatic defaults after a handoff.
     get choice() { return manualChoice; },
     set choice(value) { manualChoice = typeof value === 'boolean' ? value : undefined; syncDefault(); },
-    update({ guest, busy }) {
-      syncDefault(); root.hidden = !guest; checkbox.disabled = busy;
+    update({ guest, busy, visible = true }) {
+      guestMode = guest;
+      syncDefault(); root.hidden = !visible; checkbox.disabled = busy;
       if (!busy && waiting) clearNote();
     },
     start({ pending = true } = {}) {
       clearNote();
-      if (!pending || root.hidden || !shouldOptimizeVideoPrompt(prompt.value, manualChoice)) return;
+      if (!pending || root.hidden || !enabled()) return;
       waiting = true;
       note.hidden = false; note.style.display = 'block';
       note.textContent = zh ? '正在准备生成，优化完成后可在此查看提示词。'
         : 'Preparing your video. The optimized prompt will appear here when ready.';
+      if (!guestMode) note.textContent = zh ? '提示词优化已开启，正在准备视频。' : 'Prompt optimization enabled. Preparing your video.';
     },
     result(status, optimizedPrompt) {
       clearNote();

@@ -89,7 +89,7 @@ export async function serveVideoReference(request: Request, bucket?: R2Bucket, n
   })
 }
 
-export async function resolveVideoReferences(ids: string[], userId: string, bucket?: R2Bucket, now = Date.now(), additionalOwnerIds: string[] = [], { inline = false, publicOrigin = 'https://seedance3-pro.com' } = {}) {
+export async function resolveVideoReferences(ids: string[], userId: string, bucket?: R2Bucket, now = Date.now(), additionalOwnerIds: string[] = [], { inline = false, publicOrigin = 'https://seedance3-pro.com', maxBytes = MAX_BYTES } = {}) {
   if (!bucket) throw new Error('Reference uploads are unavailable.')
   const origin = new URL(publicOrigin)
   if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) throw new Error('A public HTTPS reference origin is required.')
@@ -97,7 +97,7 @@ export async function resolveVideoReferences(ids: string[], userId: string, buck
   for (const id of ids) {
     if (!ID_PATTERN.test(id)) throw new Error('Invalid reference image.')
     const object = await bucket.head(`references/${id}`)
-    if (!object || ![userId, ...additionalOwnerIds].includes(object.customMetadata?.userId ?? '') || !isFresh(object.customMetadata, now + 60 * 60 * 1000)) {
+    if (!object || object.size > maxBytes || ![userId, ...additionalOwnerIds].includes(object.customMetadata?.userId ?? '') || !isFresh(object.customMetadata, now + 60 * 60 * 1000)) {
       throw new Error('A reference image expired or is unavailable. Please upload it again.')
     }
     if (inline) {

@@ -15,6 +15,41 @@ function visibleState(elements) {
   return ['preview-idle', 'preview-pending', 'result-card', 'preview-error'].filter(id => !elements[id].hidden);
 }
 
+test('video progress is visible inside the preview from start and updates within the same stage', async () => {
+  const { controller, elements } = await setup();
+  controller.selectModel('video');
+  const handle = controller.begin({ modelId: 'video', kind: 'video' });
+  const slot = elements['preview-placeholders'].firstChild;
+  const progress = slot.firstChild;
+  assert.equal(progress.dataset.videoProgress, '');
+  assert.equal(progress.hidden, false);
+  assert.equal(slot.getAttribute('aria-hidden'), 'false');
+  assert.equal(elements['preview-placeholders'].getAttribute('aria-hidden'), 'false');
+  assert.equal(progress.textContent, ''); // No fabricated percentage before the provider responds.
+  controller.update(handle, { stage: 'running', progress: 27 });
+  assert.equal(progress.textContent, '27%');
+  controller.update(handle, { stage: 'running', progress: 49 });
+  assert.equal(slot.firstChild, progress);
+  assert.equal(progress.textContent, '49%');
+  controller.update(handle, { stage: 'running', message: 'Still generating' });
+  assert.equal(progress.textContent, '49%');
+  controller.destroy();
+});
+
+test('previous video results remain out of the generation page during the next job', async () => {
+  const { controller, elements, resultItem } = await setup();
+  controller.selectModel('video');
+  const first = resultItem();
+  controller.succeed(controller.begin({ modelId: 'video', kind: 'video' }), { items: [first.item] });
+  const second = controller.begin({ modelId: 'video', kind: 'video' });
+  assert.equal(elements['generation-history'].hidden, true);
+  assert.equal(elements['generation-history-list'].children.length, 0);
+  controller.succeed(second, { items: [resultItem().item] });
+  assert.equal(elements['generation-history'].hidden, true);
+  assert.equal(elements['generation-history-list'].children.length, 0);
+  controller.destroy();
+});
+
 test('idle groups stay in their React-owned hosts while pending changes into a result', async () => {
   const { controller, elements, resultItem } = await setup();
   const idleGroup = elements['idle-image-a'];
@@ -83,22 +118,22 @@ test('one real elapsed timer covers concurrent jobs and preserves placeholder no
   controller.destroy();
 });
 
-test('account video display steps back once at 125 seconds without changing task timing', async () => {
+test('account video display steps back once at 121 seconds without changing task timing', async () => {
   const { controller, fixture, elements } = await setup();
   controller.selectModel('video');
   controller.begin({ modelId: 'video', kind: 'video', adjustVideoWaitDisplay: true });
   const startedAt = controller.getState().job.startedAt;
-  fixture.advance(124_000);
-  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 2:04');
+  fixture.advance(120_000);
+  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 2:00');
   fixture.advance(1_000);
-  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 1:05');
+  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 1:01');
   fixture.advance(61_000);
-  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 2:06');
+  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 2:02');
   assert.equal(controller.getState().job.startedAt, startedAt);
   controller.begin({ modelId: 'video', kind: 'video', startedAt });
-  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 3:06');
+  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 3:02');
   controller.begin({ modelId: 'video', kind: 'image', startedAt, adjustVideoWaitDisplay: true });
-  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 3:06');
+  assert.equal(elements['preview-elapsed'].textContent, 'Waiting 3:02');
   controller.destroy();
 });
 
@@ -182,20 +217,16 @@ test('model selection restores jobs while background completions cannot replace 
   controller.destroy();
 });
 
-test('status updates leave visible history nodes attached so previous video playback can continue', async () => {
-  const { controller, resultItem } = await setup();
+test('video status updates do not bring previous video results back', async () => {
+  const { controller, resultItem, elements } = await setup();
   controller.selectModel('video');
   const { item } = resultItem();
   controller.succeed(controller.begin({ modelId: 'video', kind: 'video' }), { items: [item] });
   const next = controller.begin({ modelId: 'video', kind: 'video' });
-  const historyGallery = item.parentNode;
-  let replacements = 0;
-  const originalReplace = historyGallery.replaceChildren.bind(historyGallery);
-  historyGallery.replaceChildren = (...nodes) => { replacements++; originalReplace(...nodes); };
   controller.update(next, { stage: 'queued', message: 'Queued' });
-  controller.update(next, { stage: 'running', message: 'Rendering video' });
-  assert.equal(item.parentNode, historyGallery);
-  assert.equal(replacements, 0, 'unchanged history must not detach playing media on polling updates');
+  controller.update(next, { stage: 'running', message: 'Rendering video', progress: 42 });
+  assert.equal(item.parentNode, null);
+  assert.equal(elements['generation-history'].hidden, true);
   controller.destroy();
 });
 

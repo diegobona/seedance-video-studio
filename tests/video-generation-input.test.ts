@@ -3,6 +3,44 @@ import test from 'node:test'
 import { readVideoGenerationInput } from '../src/lib/video-generation-input'
 
 const payload = { prompt: 'Animate a sunset', duration: 5, resolution: '768p', aspectRatio: '16:9' }
+test('paid validation accepts integer 4–15 only, nine references, and validates resolution', async () => {
+  for (let duration = 4; duration <= 15; duration++) {
+    const body = new Request('https://example.com/api/videos/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, duration, inputMode: 'text' }) })
+    assert.equal((await readVideoGenerationInput(body, { paid: true })).ok, true)
+  }
+  for (const change of [{ duration: 3 }, { duration: 16 }, { duration: 4.5 }, { resolution: '480p' }, { prompt: 'Hi' }, { tier: 'quality' }, { referenceImageUrls: ['https://example.com/a.png'] }]) {
+    const body = new Request('https://example.com/api/videos/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, ...change }) })
+    assert.equal((await readVideoGenerationInput(body, { paid: true })).ok, false)
+  }
+  const images = () => {
+    const data = form(); data.set('payload', JSON.stringify({ ...payload, inputMode: 'reference' }))
+    for (let i = 1; i < 9; i++) data.append('reference', new Blob(['bytes'], { type: 'image/png' }))
+    return data
+  }
+  assert.equal((await readVideoGenerationInput(request(images()), { paid: true })).ok, true)
+  assert.equal((await readVideoGenerationInput(request(images()))).ok, false, 'guest still limited to five')
+  const large = form(); large.set('reference', new Blob([new Uint8Array(5 * 1024 * 1024 + 1)], { type: 'image/png' }))
+  assert.equal((await readVideoGenerationInput(request(large), { paid: true })).ok, false)
+})
+test('enhanced paid requests retain 1080p in JSON and uploads, while trials and forged fields reject it', async () => {
+  const validate = (change: Record<string, unknown>, paid = true) => readVideoGenerationInput(new Request('https://example.com/api/videos/generate', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, resolution: '1080p', ...change }),
+  }), { paid })
+  const result = await validate({})
+  assert.equal(result.ok, true)
+  if (result.ok) assert.equal(result.payload.resolution, '1080p')
+  assert.equal((await validate({}, false)).ok, false)
+  for (const change of [{ resolution: '4k' }, { resolution: null }, { upscale: '2x' }, { upscale: 'none' }, { workflowId: 'vgenv_v3_base_standard_768p_2x' }]) {
+    assert.equal((await validate(change)).ok, false)
+  }
+  for (const [mode, count, accepted] of [['reference', 9, true], ['frames', 1, true], ['frames', 2, false]] as const) {
+    const data = new FormData()
+    data.set('payload', JSON.stringify({ ...payload, resolution: '1080p', inputMode: mode }))
+    for (let i = 0; i < count; i++) data.append('reference', new Blob(['bytes'], { type: 'image/png' }))
+    assert.equal((await readVideoGenerationInput(request(data), { paid: true })).ok, accepted)
+    assert.equal((await validate({ inputMode: mode, referenceImageIds: Array.from({ length: count }, () => crypto.randomUUID()) })).ok, accepted)
+  }
+})
 function request(form: FormData) {
   return new Request('https://seedance3-pro.com/api/videos/generate', { method: 'POST', body: form })
 }

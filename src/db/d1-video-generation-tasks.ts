@@ -35,10 +35,12 @@ export function createD1VideoGenerationTaskStore(db: D1Database, networkKey?: st
     const retryMs = typeof retry === 'number' && Number.isFinite(retry) ? Math.max(0, Math.min(60_000, Math.floor(retry * 1000))) : 0
     const results = await db.batch<TaskRow>([
       db.prepare(`UPDATE video_generation_task SET status=?, poll_attempts=poll_attempts+1,
-        last_polled_at=?, next_poll_at=? + min(60000,max(5000,5000 * (1 << min(poll_attempts,16)),?)),
+        last_polled_at=?, next_poll_at=? + CASE
+          WHEN workflow_id IN ('vgenv_v3_base_standard_768p','vgenv_v3_base_standard_768p_2x') AND ?=5000 THEN 5000
+          ELSE min(60000,max(5000,5000 * (1 << min(poll_attempts,16)),?)) END,
         lease_until=NULL,updated_at=?
         WHERE id=? AND status IN ${POLLABLE} AND provider_task_id IS NOT NULL AND lease_until=?`)
-        .bind(status, now.getTime(), now.getTime(), retryMs, now.getTime(), id, lease?.getTime() ?? null),
+        .bind(status, now.getTime(), now.getTime(), retryMs, retryMs, now.getTime(), id, lease?.getTime() ?? null),
       current(id),
     ])
     return transition(results[1].results[0]).task
@@ -143,8 +145,10 @@ export function createD1VideoGenerationTaskStore(db: D1Database, networkKey?: st
     async expireOverdue(now = new Date()) {
       const result = await db.batch<TaskRow>([
         db.prepare(`UPDATE video_generation_task SET status='expired',result_url=NULL,next_poll_at=NULL,
-          lease_until=NULL,completed_at=?,updated_at=? WHERE status IN ${ACTIVE} AND created_at<? RETURNING *`)
-          .bind(now.getTime(), now.getTime(), now.getTime() - 2 * 60 * 60_000),
+          lease_until=NULL,completed_at=?,updated_at=? WHERE status IN ${ACTIVE}
+          AND created_at<CASE WHEN workflow_id IN ('vgenv_v3_base_standard_768p','vgenv_v3_base_standard_768p_2x') AND provider_task_id IS NOT NULL
+            THEN ? ELSE ? END RETURNING *`)
+          .bind(now.getTime(), now.getTime(), now.getTime() - 26 * 60 * 60_000, now.getTime() - 2 * 60 * 60_000),
         db.prepare(`UPDATE generation_credit_reservation SET status='refunded',updated_at=? WHERE status='reserved'
           AND EXISTS (SELECT 1 FROM video_generation_task AS task
             WHERE task.reservation_id=generation_credit_reservation.id AND task.status='expired' AND task.completed_at=?)`)
@@ -152,6 +156,6 @@ export function createD1VideoGenerationTaskStore(db: D1Database, networkKey?: st
       ])
       return result[0].results.map(mapTask).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
     },
-    getBalance(userId) { return getD1CurrentCreditBalance(db, userId) },
+    getBalance(userId) { return getD1CurrentCreditBalance(db, userId, true) },
   }
 }

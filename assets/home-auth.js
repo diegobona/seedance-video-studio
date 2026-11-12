@@ -222,21 +222,21 @@ var O = {
 	nan: NaN,
 	infinity: Infinity,
 	"-infinity": -Infinity
-}, j = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,7}))?(?:Z|([+-])(\d{2}):(\d{2}))$/;
-function ee(e) {
+}, ee = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,7}))?(?:Z|([+-])(\d{2}):(\d{2}))$/;
+function j(e) {
 	return e instanceof Date && !isNaN(e.getTime());
 }
-function M(e) {
-	let t = j.exec(e);
+function te(e) {
+	let t = ee.exec(e);
 	if (!t) return null;
 	let [, n, r, i, a, o, s, c, l, u, d] = t, f = new Date(Date.UTC(parseInt(n, 10), parseInt(r, 10) - 1, parseInt(i, 10), parseInt(a, 10), parseInt(o, 10), parseInt(s, 10), c ? parseInt(c.padEnd(3, "0"), 10) : 0));
 	if (l) {
 		let e = (parseInt(u, 10) * 60 + parseInt(d, 10)) * (l === "+" ? -1 : 1);
 		f.setUTCMinutes(f.getUTCMinutes() + e);
 	}
-	return ee(f) ? f : null;
+	return j(f) ? f : null;
 }
-function te(e, t = {}) {
+function M(e, t = {}) {
 	let { strict: n = !1, warnings: r = !1, reviver: i, parseDates: a = !0 } = t;
 	if (typeof e != "string") return e;
 	let o = e.trim(), s = o.toLowerCase();
@@ -256,7 +256,7 @@ function te(e, t = {}) {
 				return;
 			}
 			if (a && typeof t == "string") {
-				let e = M(t);
+				let e = te(t);
 				if (e) return e;
 			}
 			return i ? i(e, t) : t;
@@ -267,7 +267,7 @@ function te(e, t = {}) {
 	}
 }
 function N(e, t = { strict: !0 }) {
-	return te(e, t);
+	return M(e, t);
 }
 //#endregion
 //#region node_modules/better-auth/dist/client/session-refresh.mjs
@@ -1323,15 +1323,13 @@ function ut(e) {
 		$store: s
 	}, a, t, r, o);
 }
-//#endregion
-//#region app/home-auth.mjs
-var $ = null;
-function dt(e) {
+var dt = "/assets/seedance-mark.svg?v=20261028-checkout-ui", $ = null;
+function ft(e) {
 	if (e.querySelector("[data-home-auth-style]")) return;
 	let t = e.createElement("link");
-	t.rel = "stylesheet", t.href = "/assets/home-auth.css?v=20261024-blue-brand", t.dataset.homeAuthStyle = "", e.head.append(t);
+	t.rel = "stylesheet", t.href = "/assets/home-auth.css?v=20261111-sign-in", t.dataset.homeAuthStyle = "", e.head.append(t);
 }
-async function ft({ mode: e = "login", callbackURL: t = location.href, errorCallbackURL: n, beforeRedirect: r = async () => {} } = {}) {
+async function pt({ mode: e = "login", callbackURL: t = location.href, errorCallbackURL: n, beforeRedirect: r = async () => {} } = {}) {
 	if ($) return $.promise;
 	let i = document, a = window;
 	if (n === void 0) {
@@ -1344,7 +1342,7 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 		fetchOptions: { credentials: "same-origin" },
 		disableDefaultFetchPlugins: !0
 	});
-	dt(i);
+	ft(i);
 	let l = i.activeElement, u = i.body.style.overflow, d = [...i.body.children].map((e) => [e, e.inert]), f = !0, p = !1, m, h, g = new Promise((e) => {
 		h = e;
 	});
@@ -1357,13 +1355,13 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 		return n.type = "button", n;
 	}, y = _("div", "auth-dialog-backdrop");
 	y.dataset.homeAuth = "", y.style.setProperty("--lime", "#78ded4"), y.style.setProperty("--line", "rgba(255,255,255,.1)"), y.style.setProperty("--text", "#f5f3ed"), y.style.color = "#f5f3ed", y.style.fontFamily = "Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif", y.style.zIndex = "1000";
-	let b = _("section", "auth-dialog");
+	let b = _("section", "auth-dialog auth-dialog-google");
 	b.setAttribute("role", "dialog"), b.setAttribute("aria-modal", "true"), b.setAttribute("aria-labelledby", "home-auth-title"), b.setAttribute("aria-describedby", "home-auth-description");
 	let x = v("auth-dialog-close", "×");
 	x.setAttribute("aria-label", s("Close login dialog", "关闭登录窗口"));
 	let S = _("h2");
 	S.id = "home-auth-title";
-	let C = _("p", "", s("Sign in to keep creating and manage your credits.", "登录后继续创作，并管理你的积分。"));
+	let C = _("p", "auth-credit-message", s("Sign in now and get free credits!", "立即登录，领取免费积分！"));
 	C.id = "home-auth-description";
 	let w = _("div", "auth-mode-tabs");
 	w.setAttribute("role", "tablist"), w.setAttribute("aria-label", s("Authentication mode", "登录或注册"));
@@ -1378,25 +1376,25 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 	});
 	w.append(T, E);
 	let D = v("google-auth-button"), O = _("span", "", "G");
-	O.setAttribute("aria-hidden", "true"), D.append(O, _("span", "", s("Continue with Google", "使用 Google 继续")));
-	let k = _("div", "auth-divider");
-	k.append(_("span", "", s("or use email", "或使用邮箱")));
-	let A = _("form");
-	A.id = "home-auth-form", A.setAttribute("role", "tabpanel");
-	let j = (e, t, n, r) => {
+	O.setAttribute("aria-hidden", "true"), D.append(O, _("span", "", s("Sign in with Google", "使用 Google 登录"))), _("div", "auth-divider").append(_("span", "", s("or use email", "或使用邮箱")));
+	let k = _("form");
+	k.id = "home-auth-form", k.setAttribute("role", "tabpanel");
+	let A = (e, t, n, r) => {
 		let i = _("label", "", e), a = _("input");
 		return a.name = t, a.type = n, a.autocomplete = r, a.required = !0, n === "password" && (a.minLength = 8), i.append(a), [i, a];
-	}, [ee, M] = j(s("Email", "邮箱"), "email", "email", "email");
-	M.inputMode = "email", M.spellcheck = !1, M.autocapitalize = "none";
-	let [te, N] = j(s("Password", "密码"), "password", "password", "current-password"), [P, F] = j(s("Confirm password", "确认密码"), "confirmPassword", "password", "new-password"), I = _("div", "auth-error");
-	I.setAttribute("role", "alert"), I.hidden = !0;
-	let L = v("auth-submit");
-	L.type = "submit", A.append(ee, te, P, I, L), b.append(x, _("span", "auth-eyebrow", s("SEEDANCE ACCOUNT", "SEEDANCE 账户")), S, C), b.append(w, D, k, A), y.append(b);
+	}, [ee, j] = A(s("Email", "邮箱"), "email", "email", "email");
+	j.inputMode = "email", j.spellcheck = !1, j.autocapitalize = "none";
+	let [te, M] = A(s("Password", "密码"), "password", "password", "current-password"), [N, P] = A(s("Confirm password", "确认密码"), "confirmPassword", "password", "new-password"), F = _("div", "auth-error");
+	F.setAttribute("role", "alert"), F.hidden = !0;
+	let I = v("auth-submit");
+	I.type = "submit", k.append(ee, te, N, F, I);
+	let L = _("img", "auth-dialog-logo");
+	L.src = dt, L.alt = "", L.width = 64, L.height = 64, b.append(x, L, S, C), b.append(D, F), y.append(b);
 	function R() {
-		I.textContent = "", I.hidden = !0;
+		F.textContent = "", F.hidden = !0;
 	}
 	function z(e) {
-		f && (I.textContent = e, I.hidden = !1);
+		f && (F.textContent = e, F.hidden = !1);
 	}
 	function B(e, t = !1) {
 		return {
@@ -1411,20 +1409,20 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 		p = t, b.setAttribute("aria-busy", String(t));
 		for (let e of [
 			D,
-			L,
+			I,
 			T,
 			E,
+			j,
 			M,
-			N,
-			F
+			P
 		]) e.disabled = t;
-		L.textContent = t ? s("Please wait…", "请稍候…") : e === "login" ? s("Log in", "登录") : s("Create account", "创建账户");
+		I.textContent = t ? s("Please wait…", "请稍候…") : e === "login" ? s("Log in", "登录") : s("Create account", "创建账户");
 	}
 	function H(t) {
 		if (!p) {
-			e = t, F.value = "", R(), S.textContent = e === "login" ? s("Welcome back", "欢迎回来") : s("Create your account", "创建你的账户"), P.hidden = e !== "register", P.style.display = e === "register" ? "grid" : "none", F.required = e === "register", N.autocomplete = e === "login" ? "current-password" : "new-password";
+			e = t, P.value = "", R(), S.textContent = s("Sign In", "登录"), N.hidden = e !== "register", N.style.display = e === "register" ? "grid" : "none", P.required = e === "register", M.autocomplete = e === "login" ? "current-password" : "new-password";
 			for (let [t, n] of [[T, "login"], [E, "register"]]) t.classList.toggle("is-active", e === n), t.setAttribute("aria-selected", String(e === n)), t.setAttribute("tabindex", e === n ? "0" : "-1");
-			A.setAttribute("aria-labelledby", e === "login" ? T.id : E.id), V(!1);
+			k.setAttribute("aria-labelledby", e === "login" ? T.id : E.id), V(!1);
 		}
 	}
 	function U(e = !1) {
@@ -1449,38 +1447,8 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 	function G(e) {
 		f && !b.contains(e.target) && x.focus();
 	}
-	A.addEventListener("submit", async (n) => {
-		if (n.preventDefault(), !f || p) return;
-		if (R(), e === "register" && N.value !== F.value) {
-			z(s("Passwords do not match.", "两次输入的密码不一致。")), F.focus();
-			return;
-		}
-		V(!0), m = new AbortController();
-		let r = {
-			email: M.value.trim(),
-			password: N.value,
-			callbackURL: t
-		};
-		try {
-			let t = { signal: m.signal }, n = e === "login" ? await c.signIn.email(r, t) : await c.signUp.email({
-				...r,
-				name: r.email.split("@")[0]
-			}, t);
-			if (!f) return;
-			if (n.error) {
-				z(B(n.error));
-				return;
-			}
-			if (!n.data?.token || !n.data?.user?.id) {
-				z(s("Please verify your email, then sign in to continue.", "请验证邮箱，然后登录以继续。"));
-				return;
-			}
-			U(!0), a.dispatchEvent(new CustomEvent("seedance:auth-changed"));
-		} catch {
-			z(B());
-		} finally {
-			f && V(!1);
-		}
+	k.addEventListener("submit", async (e) => {
+		e.preventDefault();
 	}), D.addEventListener("click", async () => {
 		if (!f || p) return;
 		R(), V(!0);
@@ -1510,7 +1478,7 @@ async function ft({ mode: e = "login", callbackURL: t = location.href, errorCall
 		e.target === y && U();
 	}), H(e);
 	for (let [e] of d) e.inert = !0;
-	return i.body.style.overflow = "hidden", i.body.append(y), i.addEventListener("keydown", W, !0), i.addEventListener("focusin", G, !0), M.focus({ preventScroll: !0 }), g;
+	return i.body.style.overflow = "hidden", i.body.append(y), i.addEventListener("keydown", W, !0), i.addEventListener("focusin", G, !0), D.focus({ preventScroll: !0 }), g;
 }
 //#endregion
-export { ft as openHomeAuth };
+export { pt as openHomeAuth };

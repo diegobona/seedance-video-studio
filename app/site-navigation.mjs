@@ -49,9 +49,9 @@ export function withSiteNavigation(html, pathname = '/') {
   if (!output.includes('src="/assets/site-navigation.js"')) {
     output = output.replace('</head>', '  <script src="/assets/site-navigation.js" defer></script>\n</head>');
   }
-  output=output.replace(/src="\/assets\/site-account\.mjs(?:\?[^\"]*)?"/g,'src="/assets/site-account.mjs?v=20261031-orders"');
+  output=output.replace(/src="\/assets\/site-account\.mjs(?:\?[^\"]*)?"/g,'src="/assets/site-account.mjs?v=20261112-credit-balance"');
   if (!output.includes('src="/assets/site-account.mjs?')) {
-    output = output.replace('</head>', '  <script type="module" src="/assets/site-account.mjs?v=20261031-orders"></script>\n</head>');
+    output = output.replace('</head>', '  <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>\n</head>');
   }
   return withSitePromo(withSiteTypography(withSiteTrust(output, pathname)), pathname);
 }

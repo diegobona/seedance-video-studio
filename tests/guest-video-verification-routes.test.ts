@@ -10,8 +10,10 @@ import { generateImageWithGuestAccess } from '../src/lib/guest-image-generation'
 import { readVideoGenerationInput } from '../src/lib/video-generation-input'
 import { protectVideoGenerationStart, guestVideoPayloadError } from '../src/lib/protected-video-generation'
 import { uploadVideoReference, resolveVideoReferences } from '../src/lib/video-references'
+import { googleLoginRequired } from '../src/lib/registered-video-trial'
+import { isVgenvWorkflow } from '../scripts/vgenv-video.mjs'
 
-async function handler(route: string, siteverify: typeof fetch, signedIn = false, balance = 10, optimize = false) {
+async function handler(route: string, siteverify: typeof fetch, signedIn = false, balance = 10, optimize = false, trial = false) {
   const file = new URL(`../src/routes/api/${route}.ts`, import.meta.url)
   const fallback = createRequire(file)
   const touched: string[] = []
@@ -25,10 +27,13 @@ async function handler(route: string, siteverify: typeof fetch, signedIn = false
     '@tanstack/react-router':{createFileRoute:()=> (value:unknown)=>value}, '@tanstack/react-start':{}, 'cloudflare:workers':{env:environment},
     '../../../lib/auth':{createAuth:()=>({api:{getSession:async()=>signedIn ? {user:{id:'paid'}} : null}})},
     '../../../db':{createAppDatabase:()=>({}),databaseConfigured:()=>true,isD1Database:()=>false},
+    '../../../db/registered-video-trials': { isGoogleAccount: async () => signedIn,
+      createRegisteredVideoTrialStore: () => ({get:async()=>({walletUserId:'trial-wallet',remaining:balance,kind:'legacy_trial'})}) },
+    '../../../lib/registered-video-trial': { googleLoginRequired, claimRegisteredVideoTrial: async () => { touched.push('trial'); return { walletUserId: 'trial-wallet',remaining: balance,kind:'legacy_trial' } } },
     '../../../lib/guest-video-verification':{verifyGuestVideoRequest:(request:Request, env:typeof environment, action:Parameters<typeof verifyGuestVideoRequest>[2])=>verifyGuestVideoRequest(request,env,action,siteverify)},
     '../../../lib/video-generation-input':{readVideoGenerationInput:async(request:Request)=>request.headers.get('content-type')?.startsWith('multipart/')
       ? readVideoGenerationInput(request) : {ok:true,payload:{prompt:'test',duration:5,resolution:'768p',aspectRatio:'16:9'}}},
-    '../../../lib/video-providers':{selectVideoWorkflow:()=> 'test',assertVideoProviderConfigured:()=>{}, submitVideoTask:async(payload:{prompt:string})=>{touched.push('supplier');submittedPrompts.push(payload.prompt);return {providerTaskId:'mock'}}},
+    '../../../lib/video-providers':{isVgenvWorkflow,selectVideoWorkflow:()=> 'vgenv_v3_base_standard_768p',assertVideoProviderConfigured:()=>{}, submitVideoTask:async(payload:{prompt:string})=>{touched.push('supplier');submittedPrompts.push(payload.prompt);return {providerTaskId:'mock'}}},
     '../../../lib/video-task-activity':{createTrackedVideoTaskStore:(store:unknown)=>store,createVideoTaskActivity:()=>({})},
     '../../../db/video-generation-tasks':{createVideoGenerationTaskStore:()=>({
       reserveAndCreate:async()=>{touched.push('reservation');if(balance<5)return null;balance-=5;return {task,remainingCredits:balance}},
@@ -60,14 +65,14 @@ async function handler(route: string, siteverify: typeof fetch, signedIn = false
   const exports = {} as {Route:{server:{handlers:{POST:(input:{request:Request})=>Promise<Response>}}}}
   const compiled = ts.transpileModule(await readFile(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
   runInNewContext(compiled,{exports,require:(name:string)=>modules[name]??fallback(name),Request,Response,Headers,URL,crypto,console,Date})
-  return { run:(token='',body?:FormData)=>exports.Route.server.handlers.POST({request:new Request(`https://seedance3-pro.com/api/${route}`,{method:'POST',headers:{'x-seedance-verification':token,'cf-connecting-ip':'203.0.113.11'},body})}), touched, submittedPrompts }
+  return { run:(token='',body?:FormData)=>exports.Route.server.handlers.POST({request:new Request(`https://seedance3-pro.com/api/${route}`,{method:'POST',headers:{'x-seedance-verification':token,'cf-connecting-ip':'203.0.113.11','x-seedance-credit-source': trial ? 'trial' : 'paid'},body})}), touched, submittedPrompts }
 }
 
 for (const route of ['videos/generate','videos/references','images/animate','images/generate']) {
   test(`${route}: missing and forged verification cannot provision guests, write references, reserve credits or call a supplier`, async()=>{
     const h = await handler(route,async()=>Response.json({success:false}))
-    assert.equal((await h.run()).status,403)
-    assert.equal((await h.run('forged')).status,403)
+    assert.equal((await h.run()).status,route === 'images/generate' ? 403 : 401)
+    assert.equal((await h.run('forged')).status,route === 'images/generate' ? 403 : 401)
     assert.deepEqual(h.touched,[])
   })
 }
@@ -75,16 +80,16 @@ for (const route of ['videos/generate','videos/references','images/animate','ima
 test('generation accepts one fresh token but replay never provisions or submits again',async()=>{
   let calls=0
   const h=await handler('videos/generate',async()=>Response.json(++calls===1
-    ? {success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'} : {success:false}))
+    ? {success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'} : {success:false}),true,10,false,true)
   assert.equal((await h.run('one-use')).status,202)
   assert.equal((await h.run('one-use')).status,403)
-  assert.deepEqual(h.touched,['guest','reservation','supplier'])
+  assert.deepEqual(h.touched,['trial','reservation','supplier'])
 })
 
 test('authenticated generation retains the existing payment/credit flow without a guest challenge',async()=>{
   const h=await handler('videos/generate',async()=>assert.fail('paid user must not be challenged'),true)
   assert.equal((await h.run()).status,202)
-  assert.deepEqual(h.touched,['reservation','supplier'])
+  assert.deepEqual(h.touched,['trial','reservation','supplier'])
 })
 
 function imageRequest(duration=5,validImage=true) {
@@ -95,7 +100,7 @@ function imageRequest(duration=5,validImage=true) {
 }
 
 test('combined upload/generation rejects missing tokens before R2 or credit writes',async()=>{
-  const h=await handler('videos/generate',async()=>assert.fail('no token'))
+  const h=await handler('videos/generate',async()=>assert.fail('no token'),true,10,false,true)
   const response=await h.run('',imageRequest())
   assert.equal(response.status,403)
   assert.equal((await response.json() as {code:string}).code,'GUEST_VERIFICATION_REQUIRED')
@@ -105,14 +110,14 @@ test('combined upload/generation rejects missing tokens before R2 or credit writ
 test('one fresh token uploads and generates once; concurrent replay cannot write or generate twice',async()=>{
   let checks=0
   const h=await handler('videos/generate',async()=>Response.json(++checks===1
-    ? {success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'} : {success:false}))
+    ? {success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'} : {success:false}),true,10,false,true)
   const responses=await Promise.all([h.run('same-token',imageRequest()),h.run('same-token',imageRequest())])
   assert.deepEqual(responses.map(r=>r.status).sort(),[202,403])
-  assert.deepEqual(h.touched,['guest','upload','reservation','supplier'])
+  assert.deepEqual(h.touched,['trial','upload','reservation','supplier'])
 })
 
 test('combined requests preserve the two five-second allowance and forbid extra duration',async()=>{
-  const h=await handler('videos/generate',async()=>Response.json({success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'}))
+  const h=await handler('videos/generate',async()=>Response.json({success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'}),true,10,false,true)
   assert.equal((await h.run('token',imageRequest(10))).status,400)
   assert.deepEqual(h.touched,[])
   for (const status of [202,202,403]) assert.equal((await h.run(crypto.randomUUID(),imageRequest())).status,status)
@@ -121,9 +126,9 @@ test('combined requests preserve the two five-second allowance and forbid extra 
 })
 
 test('invalid image bytes are rejected before credit reservation or supplier submission',async()=>{
-  const h=await handler('videos/generate',async()=>Response.json({success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'}))
+  const h=await handler('videos/generate',async()=>Response.json({success:true,hostname:'seedance3-pro.com',action:'guest_video_generate'}),true,10,false,true)
   assert.equal((await h.run('fresh',imageRequest(5,false))).status,400)
-  assert.deepEqual(h.touched,['guest'])
+  assert.deepEqual(h.touched,['trial'])
 })
 
 
@@ -137,22 +142,22 @@ test('image route challenges guests and accepts the exact image action; signed-i
 })
 
 
-test('real generate handler optimizes only after verification and reservation, never for signed-in or exhausted users', async () => {
+test('real generate handler optimizes only the signed-in trial after verification and reservation', async () => {
   const verified: typeof fetch = async () => Response.json({ success: true, hostname: 'seedance3-pro.com', action: 'guest_video_generate' })
-  for (const [signedIn, balance] of [[false, 10], [false, 0], [true, 10]] as const) {
-    const h = await handler('videos/generate', verified, signedIn, balance, true)
+  for (const [trial, balance] of [[true, 10], [true, 0], [false, 10]] as const) {
+    const h = await handler('videos/generate', verified, true, balance, true,trial)
     const response = await h.run('fresh')
-    assert.equal(response.status, balance ? 202 : 402)
-    assert.deepEqual(h.touched, signedIn ? ['reservation', 'supplier'] : balance ? ['guest', 'reservation', 'optimize', 'supplier'] : ['guest', 'reservation'])
-    assert.equal(response.headers.get('x-seedance-prompt-optimization'), !signedIn && balance ? 'optimized' : 'off')
+    assert.equal(response.status, balance ? 202 : 403)
+    assert.deepEqual(h.touched, !trial ? ['trial','reservation', 'supplier'] : balance ? ['trial', 'reservation', 'optimize', 'supplier'] : ['trial'])
+    assert.equal(response.headers.get('x-seedance-prompt-optimization'), trial && balance ? 'optimized' : balance ? 'off' : null)
     const body = await response.json() as { promptOptimization?: { status: string; prompt: string } }
-    if (!signedIn && balance) {
+    if (trial && balance) {
       assert.deepEqual(body.promptOptimization, { status: 'optimized', prompt: h.submittedPrompts[0] })
       assert.equal(response.headers.get('cache-control'), 'no-store')
       assert.ok(!JSON.stringify(body).includes('test-only'))
     } else assert.equal(body.promptOptimization, undefined)
   }
-  const blocked = await handler('videos/generate', async () => Response.json({success:false}), false, 10, true)
+  const blocked = await handler('videos/generate', async () => Response.json({success:false}), true, 10, true,true)
   assert.equal((await blocked.run('forged')).status, 403)
   assert.deepEqual(blocked.touched, [])
 })

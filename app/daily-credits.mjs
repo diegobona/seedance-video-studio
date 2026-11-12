@@ -2,12 +2,16 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 export function creditDebitPreview(credits, cost, paidOnly = false) {
-  if (!credits || !Number.isSafeInteger(credits.dailyRemaining) || credits.dailyRemaining < 0
+  const hasBonus = Number.isSafeInteger(credits?.bonusRemaining) && credits.bonusRemaining >= 0;
+  const dailyRemaining = credits?.dailyRemaining ?? (hasBonus ? 0 : undefined);
+  if (!credits || !Number.isSafeInteger(dailyRemaining) || dailyRemaining < 0
     || !Number.isSafeInteger(credits.paidRemaining) || credits.paidRemaining < 0
     || !Number.isSafeInteger(cost) || cost < 0) return null;
-  const daily = paidOnly ? 0 : Math.min(credits.dailyRemaining, cost);
-  const paid = cost - daily;
-  return { daily, paid, dailyAfter: credits.dailyRemaining - daily,
+  const daily = paidOnly ? 0 : Math.min(dailyRemaining, cost);
+  const bonus = paidOnly || !hasBonus ? 0 : Math.min(credits.bonusRemaining, cost - daily);
+  const paid = cost - daily - bonus;
+  return { daily, paid, dailyAfter: dailyRemaining - daily,
+    ...(hasBonus ? { bonus, bonusAfter: credits.bonusRemaining - bonus } : {}),
     paidAfter: Math.max(0, credits.paidRemaining - paid), insufficient: paid > credits.paidRemaining };
 }
 

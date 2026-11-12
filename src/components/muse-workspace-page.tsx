@@ -56,7 +56,7 @@ export function MuseWorkspacePage({ model }: { model: MuseModel }) {
           <nav aria-label={t('Model navigation')}>
             <div className="nav-section">
               <div className="section-heading"><span>{t('AI VIDEO')}</span><span>02</span></div>
-              <a className="model-button price-model" href={path('/app/video/seedance-2-5')}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t('Seedance 2.5')}</strong><small>{t('Text-to-video, image-to-video')}</small></span><em className="price-badge"><b>$0.01</b>{t("/sec")}</em></a>
+              <a className="model-button price-model" href={path('/app/video/seedance-2-5')}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t('Seedance 2.5')}</strong><small>{t('Text-to-video, image-to-video')}</small></span></a>
               <a className="model-button release-model" href={path('/app/video/seedance-3')}><img src={BRAND_MARK} width="40" height="40" alt="" style={{ flexShrink: 0 }} /><span className="release-model-copy"><span className="release-title-row"><strong>{t('SEEDANCE 3.0')}</strong><em className="release-status">{t('Coming soon')}</em></span><small>{t('Workspace preview')}</small></span></a>
             </div>
             <div className="nav-section">
@@ -67,9 +67,9 @@ export function MuseWorkspacePage({ model }: { model: MuseModel }) {
             </div>
             <div className="nav-section showcase-nav-section">
               <div className="section-heading"><span>{t('PROMPT LIBRARIES')}</span><span>04</span></div>
-              <a className="showcase-nav-link" href={path('/ai-christmas-photo-prompt')}><span className="model-symbol orange">CP</span><span>{t('Christmas Photo Prompts')}<small>{t('Seasonal collection')}</small></span></a>
               <a className="showcase-nav-link" href={path('/seedance-2-5-prompts')} target="_blank" rel="noopener noreferrer"><span className="model-symbol cyan">{t("S2.5")}</span><span>{t('Seedance 2.5 Prompt Library')}</span></a>
               <a className="showcase-nav-link" href={path('/gpt-image-2-5-prompts')} target="_blank" rel="noopener noreferrer"><span className="model-symbol orange">{t('G2')}</span><span>{t('GPT Image 2 Prompt Library')}</span></a>
+              <a className="showcase-nav-link" href={path('/ai-christmas-photo-prompt')}><span className="model-symbol orange">CP</span><span>{t('Christmas Photo Prompts')}<small>{t('Seasonal collection')}</small></span></a>
               <a className="showcase-nav-link" href={path('/seedance-3-0-prompts')} target="_blank" rel="noopener noreferrer"><img src={BRAND_MARK} width="34" height="34" alt="" /><span>{t('Seedance 3.0 Prompt Library')}<small>{t('Planned tests')}</small></span></a>
             </div>
           </nav>

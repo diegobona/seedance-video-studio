@@ -16,9 +16,9 @@ test('initial callback is synchronous and sleeping tabs catch up; cleanup stops 
  assert.equal(seen[0].seconds,'01');now=PROMO_ENDS_AT;tick();assert.equal(seen.at(-1).active,false);stop();assert.equal(cleared,1);
  const count=seen.length;events.dispatchEvent(new Event('focus'));assert.equal(seen.length,count);
 });
-test('expiry only hides promotional elements and preserves sale prices and actionable links',()=>{
+test('credit cards keep the same prices and actionable links across the former promotion deadline',()=>{
  for(const pack of CREDIT_PACKS){const before=renderCreditPackCard(pack,'en',{now:PROMO_ENDS_AT-1}),after=renderCreditPackCard(pack,'en',{now:PROMO_ENDS_AT});
- assert.ok(before.includes('data-promo-only>'));assert.ok(after.includes('data-promo-only hidden'));
- assert.ok(after.includes(`US$${(pack.amount/100).toFixed(2)}`));assert.ok(after.includes(`/checkout?pack=${pack.id}`));assert.doesNotMatch(after,/disabled|Prices return|will increase|--</);
+ assert.equal(before,after);
+ assert.ok(after.includes(`US$${(pack.amount/100).toFixed(2)}`));assert.ok(after.includes(`/checkout?pack=${pack.id}`));assert.doesNotMatch(after,/disabled|Prices return|will increase|data-promo-only|data-promo-countdown|50% OFF|<del/);
  }
 });

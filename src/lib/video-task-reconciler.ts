@@ -1,4 +1,4 @@
-import { assertVideoProviderConfigured, queryVideoTask, videoProviderToken, type VideoProviderEnvironment } from './video-providers'
+import { assertVideoProviderConfigured, queryVideoTask, videoProviderToken, isVgenvWorkflow, type VideoProviderEnvironment } from './video-providers'
 import { createAppDatabase, databaseConfigured } from '../db'
 import { createVideoGenerationTaskStore } from '../db/video-generation-tasks'
 import { createTrackedVideoTaskStore, createVideoTaskActivity, type VideoTaskActivity, type VideoActivitySnapshot } from './video-task-activity'
@@ -72,13 +72,13 @@ function retryAfterSeconds(error: unknown) {
     : undefined
 }
 
-function isUsableMp4Url(value: string) {
+function isUsableMp4Url(value: string, signedDownload = false) {
   try {
     const url = new URL(value)
     return url.protocol === 'https:'
       && !url.username
       && !url.password
-      && url.pathname.toLowerCase().endsWith('.mp4')
+      && (signedDownload || url.pathname.toLowerCase().endsWith('.mp4'))
   } catch {
     return false
   }
@@ -153,7 +153,7 @@ async function reconcileClaimedTask(
     return
   }
 
-  if (!isUsableMp4Url(providerResult.videoUrl)) {
+  if (!isUsableMp4Url(providerResult.videoUrl, isVgenvWorkflow(task.workflowId))) {
     await store.finalizeFailure(
       task.id,
       'Video provider returned an unusable result.',

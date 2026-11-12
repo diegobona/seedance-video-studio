@@ -3,7 +3,7 @@ import '@tanstack/react-start'
 import { env } from 'cloudflare:workers'
 import { optimizeGuestVideoPrompt, type PromptOptimizationStatus } from '../../../lib/guest-prompt-optimization'
 import { readVideoGenerationInput } from '../../../lib/video-generation-input'
-import { selectVideoWorkflow, assertVideoProviderConfigured, submitVideoTask, COMPSHARE_FIRST_FRAME_WORKFLOW_ID, YIR_IMAGE_WORKFLOW_ID, SEEAPI_IMAGE_WORKFLOW_ID } from '../../../lib/video-providers'
+import { selectVideoWorkflow, assertVideoProviderConfigured, submitVideoTask, isVgenvWorkflow, COMPSHARE_FIRST_FRAME_WORKFLOW_ID, YIR_IMAGE_WORKFLOW_ID, SEEAPI_IMAGE_WORKFLOW_ID } from '../../../lib/video-providers'
 import { createAppDatabase, databaseConfigured, isD1Database } from '../../../db'
 import { recordVideoCreation } from '../../../lib/creation-library'
 import { createVideoGenerationTaskStore } from '../../../db/video-generation-tasks'
@@ -12,7 +12,9 @@ import { createAuth } from '../../../lib/auth'
 import { verifyGuestVideoRequest } from '../../../lib/guest-video-verification'
 import { reconcileGuestCredits } from '../../../lib/guest-credit-reconciliation'
 import { createGuestVideoTrialStore } from '../../../db/guest-video-trials'
-import { resolveGuestVideoTrial, withGuestVideoCookie, guestVideoTrialErrorResponse, guestVideoNetworkHash } from '../../../lib/guest-video-trial'
+import { withGuestVideoCookie, guestVideoTrialErrorResponse, guestVideoNetworkHash } from '../../../lib/guest-video-trial'
+import { claimRegisteredVideoTrial, googleLoginRequired } from '../../../lib/registered-video-trial'
+import { isGoogleAccount, createRegisteredVideoTrialStore } from '../../../db/registered-video-trials'
 import { readGuestVideoResourceOwner } from '../../../lib/guest-resource-ownership'
 import { resolveVideoReferences, uploadVideoReference } from '../../../lib/video-references'
 import { areSeeApiReferencesReachable } from '../../../../scripts/seeapi-video.mjs'
@@ -83,12 +85,20 @@ export const Route = createFileRoute('/api/videos/generate')({
         }
 
         try {
-          // Validate before provisioning a guest or assigning their lifetime allowance.
-          const validation = await readVideoGenerationInput(request)
-          if (!validation.ok) return validation.response
-          const db = createAppDatabase(env)
+          // Anonymous provisioning is disabled. Old guest cookies cannot authorize new jobs.
           const session = await createAuth(request, env).api.getSession({ headers: request.headers })
-          if (!session?.user?.id) {
+          if (!session?.user?.id) return googleLoginRequired()
+          const db = createAppDatabase(env)
+          if (!await isGoogleAccount(db,session.user.id)) return googleLoginRequired()
+          const creditSource = request.headers.get('x-seedance-credit-source') ?? 'video'
+          if (!['video','paid','trial'].includes(creditSource)) return jsonError(400,'INVALID_CREDIT_SOURCE','Invalid video credit selection.')
+          const useTrial = creditSource === 'trial'
+          if (useTrial && (await createRegisteredVideoTrialStore(db).get(session.user.id))?.kind !== 'legacy_trial') {
+            return jsonError(403,'TRIAL_UNAVAILABLE','Welcome credits require additional credits to generate a video.')
+          }
+          const validation = await readVideoGenerationInput(request, { paid: !useTrial })
+          if (!validation.ok) return validation.response
+          if (useTrial) {
             const error = guestVideoPayloadError(validation.payload)
             if (error) return error
             const verification = await verifyGuestVideoRequest(request, env, 'guest_video_generate')
@@ -96,7 +106,7 @@ export const Route = createFileRoute('/api/videos/generate')({
           }
           let workflowId: string
           try {
-            workflowId = selectVideoWorkflow(validation.payload, env, { guest: !session?.user?.id })
+            workflowId = selectVideoWorkflow(validation.payload, env, { guest: useTrial })
             assertVideoProviderConfigured(workflowId, env)
           } catch (error) {
             logVideoEvent('video_generate_unavailable', safeProviderLogDetails(error))
@@ -110,23 +120,23 @@ export const Route = createFileRoute('/api/videos/generate')({
           }
           const networkKey = await guestVideoNetworkHash(request, env.BETTER_AUTH_SECRET, 'daily-free-network')
           const taskStore = createTrackedVideoTaskStore(createVideoGenerationTaskStore(db, networkKey), createVideoTaskActivity(env.VIDEO_REFERENCES))
-          if (session?.user?.id) await reconcileGuestCredits(request, session.user.id, env.BETTER_AUTH_SECRET, db)
+          if (!useTrial) await reconcileGuestCredits(request, session.user.id, env.BETTER_AUTH_SECRET, db)
           const guestStore = createGuestVideoTrialStore(db)
-          const guest = session?.user?.id ? null : await resolveGuestVideoTrial(request, {
-            secret: env.BETTER_AUTH_SECRET, store: guestStore, create: true,
-          })
-          const guestResourceOwner = session?.user?.id
-            ? await readGuestVideoResourceOwner(request, session.user.id, { secret: env.BETTER_AUTH_SECRET, store: guestStore })
-            : guest?.session.user.id
+          const entitlement = await claimRegisteredVideoTrial(request,session.user.id,env.BETTER_AUTH_SECRET,db)
+          const trial = useTrial && entitlement?.kind === 'legacy_trial' ? entitlement : null
+          if (useTrial && (!trial || trial.remaining < 5)) return jsonError(403,'TRIAL_EXHAUSTED','Your free trial is used up. Buy credits to keep creating.')
+          const guest = trial ? { session: { user: { id: trial.walletUserId, isGuest: true as const } } } : null
+          const guestResourceOwner = await readGuestVideoResourceOwner(request, session.user.id, { secret: env.BETTER_AUTH_SECRET, store: guestStore })
           let promptOptimization: PromptOptimizationStatus = 'off'
           let optimizedPrompt: string | undefined
           let response = await protectVideoGenerationStart({
-            request,
-            getSession: async () => session?.user?.id ? { user: { id: session.user.id } } : guest?.session ?? null,
+            request: creditSource === 'video' && request.headers.get('x-seedance-credit-source') !== 'video'
+              ? new Request(request.url, { method: request.method, headers: (() => { const headers = new Headers(request.headers); headers.set('x-seedance-credit-source','video'); return headers })() }) : request,
+            getSession: async () => guest?.session ?? { user: { id: session.user.id } },
             taskStore,
             resolveWorkflow: () => workflowId,
             preflight: async (protectedRequest, userId) => {
-              if (validation.payload.resolution !== '768p') {
+              if (useTrial && validation.payload.resolution !== '768p') {
                 return {
                   ok: false as const,
                   response: jsonError(
@@ -185,9 +195,10 @@ export const Route = createFileRoute('/api/videos/generate')({
                   }
                   validation.payload.referenceImageUrls = await resolveVideoReferences(
                     validation.payload.referenceImageIds, userId, env.VIDEO_REFERENCES,
-                    Date.now(), guestResourceOwner ? [guestResourceOwner] : [],
+                    Date.now(), [session.user.id, ...(guestResourceOwner ? [guestResourceOwner] : [])],
                     { ...(localSeeApi ? { publicOrigin: referenceOrigin!.trim() } : {}),
-                      inline: workflowId === COMPSHARE_FIRST_FRAME_WORKFLOW_ID
+                      maxBytes: isVgenvWorkflow(workflowId) ? 5 * 1024 * 1024 : 10 * 1024 * 1024,
+                      inline: (isVgenvWorkflow(workflowId) || workflowId === COMPSHARE_FIRST_FRAME_WORKFLOW_ID)
                       && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(request.url).hostname) },
                   )
                   if (localSeeApi && !await areSeeApiReferencesReachable(validation.payload.referenceImageUrls)) {
@@ -202,7 +213,7 @@ export const Route = createFileRoute('/api/videos/generate')({
               return validation
             },
             submit: async (payload, context) => {
-              // Called only after the protected flow has atomically reserved trial seconds.
+              // Called only after the protected flow has atomically reserved the required credits.
               const optimized = await optimizeGuestVideoPrompt(payload, { guest: Boolean(guest), environment: env,
                 onDiagnostic: details => logVideoEvent('video_prompt_optimization_fallback', details) })
               promptOptimization = optimized.status

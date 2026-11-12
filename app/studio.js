@@ -1,12 +1,15 @@
 import { createVideoFrameInputs } from './video-frame-inputs.mjs';
+import { createVideoPromptFeedback } from './video-form-feedback.mjs';
 import { createReferenceMentions } from './reference-mentions.mjs';
 import { REGISTERED_FREE_CREDITS_ENABLED } from './credit-policy.mjs'
-import { CREDIT_PACKS, creditPackVideoExamples } from '../assets/credit-packs.mjs';
+import { CREDIT_PACKS } from '../assets/credit-packs.mjs';
 import { t, localizedErrorMessage, currentLocale } from './i18n.mjs';
-import { bindCreditPurchaseLink } from '../assets/credit-checkout.mjs';
+import { bindCreditPurchaseLink, openCreditPurchase } from '../assets/credit-checkout.mjs';
 import { formatCreditResetTime } from './daily-credits.mjs';
+import { toDisplayCredits } from './credit-units.mjs';
 import { createPromptOptimizationControl } from './prompt-optimization.mjs';
 import { guestVideoDurationState, syncVideoDurationOptions } from './guest-video.mjs';
+import { preloadGuestVideoVerification } from './guest-video-verification.mjs';
 import { adaptVideoExamplePrompt } from './video-example-prompt.mjs';
 import { guestImageQuantityState } from './guest-image.mjs';
 import { renderGuestTrialNotice } from './guest-trial-notice.mjs';
@@ -112,7 +115,6 @@ const studioModels = {
   }
 };
 
-const defaultImageGenerationLabel = "Generate image · 1 credit";
 const activeVideoTaskStorageKey = "seedance:minimax-h3:active-task";
 
 export function clipboardReferenceImages(clipboardData) {
@@ -133,7 +135,7 @@ export function handleReferenceImagePaste(event, addImages) {
   return true;
 }
 
-export function initializeStudio() {
+export function initializeStudio({ openPurchase = openCreditPurchase } = {}) {
   const cleanups = [];
   let destroyed = false;
   let imageTransferInFlight = false;
@@ -155,8 +157,6 @@ export function initializeStudio() {
   const modelName = document.getElementById("model-name");
   const modelCategory = document.getElementById("model-category");
   const packOutput = document.getElementById('studio-pack-output');
-  const packDurations = document.getElementById('studio-pack-durations');
-  const packRate = document.getElementById('studio-pack-rate');
   const modelStatus = document.getElementById("model-status");
   const selectedName = document.getElementById("selected-name");
   const selectedSymbol = document.getElementById("selected-symbol");
@@ -193,6 +193,7 @@ export function initializeStudio() {
   const exampleCarouselPrevious = document.getElementById("example-carousel-previous");
   const exampleCarouselNext = document.getElementById("example-carousel-next");
   const prompt = document.getElementById("studio-prompt");
+  const promptFeedback = createVideoPromptFeedback(prompt, document.getElementById('studio-prompt-error'), { zh: currentLocale() === 'zh' });
   const promptOptimization = createPromptOptimizationControl(prompt, { zh: currentLocale() === "zh" });
   const promptCount = document.getElementById("prompt-count");
   const promptStructureButton = document.getElementById("prompt-structure-button");
@@ -201,8 +202,6 @@ export function initializeStudio() {
   const videoDuration = document.getElementById("video-duration");
   const videoResolution = document.getElementById("video-resolution");
   const defaultVideoResolutionLabels = [...videoResolution.options].map(option => option.textContent);
-  const videoResolutionNote = videoResolution.closest('.resolution-setting')?.querySelector('small');
-  const defaultVideoResolutionNote = videoResolutionNote?.textContent;
   const videoAspectRatio = document.getElementById("video-aspect-ratio");
   const videoReferenceGroup = document.getElementById("video-reference-group");
   const videoReferenceInput = document.getElementById("video-reference-input");
@@ -274,6 +273,7 @@ export function initializeStudio() {
   let poseReferenceActive = false;
   let imageGenerationInFlight = false;
   let videoPolling = false;
+  let videoSubmissionStatus = '';
   let videoAbortController = null;
   let activeVideoTaskId = readActiveVideoTask();
   let activeVideoModelId = readActiveVideoModel();
@@ -325,11 +325,11 @@ export function initializeStudio() {
   function captureGenerationDraft(kind) {
     return {
       kind, modelId: activeModelId, prompt: prompt.value,
-      optimizePrompt: isGuestVideoSelected() ? promptOptimization.choice : undefined,
+      optimizePrompt: promptOptimization.choice,
       quantity: normalizeImageQuantity(imageQuantity.value), resolution: imageQuality.value,
       aspectRatio: kind === 'video' ? videoAspectRatio.value : imageAspectRatio.value,
-      duration: creditCostForDuration(videoDuration.value), videoResolution: videoResolution.value || '768p',
-      inputMode: isGuestVideoSelected() && guestVideoMaxReferences === 5 ? videoMode : undefined,
+      duration: Number(videoDuration.value) || 5, videoResolution: videoResolution.value || '768p',
+      inputMode: !isGuestVideoSelected() || guestVideoMaxReferences === 5 ? videoMode : undefined,
       videoMode, isPose: kind === 'image' && poseReferenceActive,
       references: kind === 'video' ? (videoMode === 'frames' ? frames.files.map(file => ({ file })) : isReferenceVideo() ? videoReferences.map(item => ({ file: item.file })) : [])
         : imageReferences.map(item => ({ file: item.file, source: item.source })),
@@ -352,7 +352,7 @@ export function initializeStudio() {
       videoReferences = draft.videoMode === 'frames' ? [] : draft.references.map(item => ({ ...item, url: URL.createObjectURL(item.file) }));
       if (draft.videoMode === 'frames') frames.setFiles(draft.references.map(item => item.file));
       videoDuration.value = String(draft.duration);
-      videoResolution.value = draft.videoResolution;
+      videoResolution.value = draft.videoResolution === '1080p' ? '1080p' : '768p';
       videoAspectRatio.value = draft.aspectRatio;
       videoMode = draft.videoMode;
       updateVideoMode();
@@ -451,18 +451,20 @@ export function initializeStudio() {
     const quantity = normalizeImageQuantity(imageQuantity?.value);
     if (isGuestImageSelected()) return guestRemaining === 0 ? t(REGISTERED_FREE_CREDITS_ENABLED ? 'Sign up to keep creating' : 'Sign up or log in, then buy credits to continue')
       : quantity === 1 ? t('Generate 1 image · free') : t('Generate {count} images · free', { count: quantity });
-    if (quantity === 1) return t(defaultImageGenerationLabel);
-    return t('Generate {count} images · {cost} credits', { count: quantity, cost: creditCostForQuantity(quantity, activeModelId) });
+    if (quantity === 1) return t('Generate image · {cost} credits', { cost:toDisplayCredits(creditCostForQuantity(quantity,activeModelId)) });
+    return t('Generate {count} images · {cost} credits', { count: quantity, cost: toDisplayCredits(creditCostForQuantity(quantity, activeModelId)) });
   }
 
   function videoGenerationLabel() {
-    if (isGuestVideoSelected()) return guestRemaining === 0
-      ? t(REGISTERED_FREE_CREDITS_ENABLED ? 'Sign up to keep creating' : 'Sign up or log in, then buy credits to continue') : t('Generate video · {seconds}s free', { seconds: videoDuration.value });
-    return t('Generate video · {cost} credits', { cost: creditCostForDuration(videoDuration?.value) });
+    if (studioShell.dataset.authenticated !== 'true') {
+      const displayedCost = toDisplayCredits(creditCostForDuration(videoDuration?.value, videoResolution.value));
+      return currentLocale() === 'zh' ? `生成 | ${displayedCost} 积分` : `Generate | ${displayedCost} Credits`;
+    }
+    return currentLocale() === 'zh' ? '生成' : 'Generate';
   }
 
   function isGuestVideoSelected() {
-    return activeModelId === 'minimax-h3' && guestVideo;
+    return activeModelId === 'minimax-h3' && guestVideo && studioShell.dataset.authenticated === 'true';
   }
 
   function videoReferenceLimit() {
@@ -479,19 +481,14 @@ export function initializeStudio() {
 
   function updateGuestVideoPresentation() {
     if (activeModelId !== 'minimax-h3') return;
-    const name = isGuestVideoSelected() && guestVideoModelName ? t(guestVideoModelName) : '';
-    modelName.textContent = name || defaultVideoModelTitle;
-    selectedName.textContent = name || defaultVideoSelectedName;
+    const name = isGuestVideoSelected() && guestVideoModelName ? guestVideoModelName : '';
+    modelName.textContent = isGuestVideoSelected() ? name || defaultVideoModelTitle : 'Seedance 2.5';
+    if (selectedName) selectedName.textContent = isGuestVideoSelected() ? name || defaultVideoSelectedName : 'Seedance 2.5';
     videoReferenceInput.multiple = videoReferenceLimit() > 1;
-    [...videoResolution.options].forEach((option, index) => {
-      option.textContent = isGuestVideoSelected() && guestVideoResolutionLabel ? t(guestVideoResolutionLabel) : defaultVideoResolutionLabels[index];
-    });
-    if (videoResolutionNote) videoResolutionNote.textContent = isGuestVideoSelected() && guestVideoResolutionLabel
-      ? t('TRIAL · ' + guestVideoResolutionLabel) : defaultVideoResolutionNote;
     const hint = videoReferenceAdd.querySelector('small');
     if (hint) hint.textContent = videoReferenceLimit() === 1
       ? currentLocale() === 'zh' ? '1 张首帧参考图 · PNG、JPEG 或 WebP · 最大 10 MB' : '1 first-frame image · PNG, JPEG or WebP · max 10 MB'
-      : isGuestVideoSelected() ? currentLocale() === 'zh' ? '1–5 张参考图 · PNG、JPEG 或 WebP · 每张最大 10 MB' : '1–5 images · PNG, JPEG or WebP · max 10 MB each' : t('1–9 images · PNG, JPEG or WebP · max 10 MB each');
+      : isGuestVideoSelected() ? currentLocale() === 'zh' ? '1–5 张参考图 · PNG、JPEG 或 WebP · 每张最大 10 MB' : '1–5 images · PNG, JPEG or WebP · max 10 MB each' : t('1–9 images · PNG, JPEG or WebP · max 5 MB each');
     updateVideoMode();
     renderVideoReferences();
     if (isReferenceVideo() && videoReferences.length > videoReferenceLimit() && !videoPolling && !activeVideoTaskId) {
@@ -529,8 +526,11 @@ export function initializeStudio() {
     const durationHint = document.getElementById('guest-video-duration-hint');
     if (durationHint) durationHint.hidden = !isGuestVideoSelected();
     videoDuration.disabled = videoPolling || Boolean(activeVideoTaskId);
+    videoResolution.disabled = isGuestVideoSelected() || videoPolling || Boolean(activeVideoTaskId);
+    for (const option of videoResolution.options) option.disabled = isGuestVideoSelected() && option.value !== '768p';
+    if (isGuestVideoSelected() && !videoPolling && !activeVideoTaskId) videoResolution.value = '768p';
     if (videoDuration.disabled) return;
-    const state = guestVideoDurationState({ guest: isGuestVideoSelected(), remaining: isGuestVideoSelected() ? guestRemaining : accountRemaining, value: videoDuration.value });
+    const state = guestVideoDurationState({ guest: isGuestVideoSelected(), remaining: isGuestVideoSelected() ? guestRemaining : null, value: videoDuration.value });
     for (const option of videoDuration.options) option.disabled = state.disabled.includes(Number(option.value));
     videoDuration.value = state.value;
     syncExamplePromptDuration();
@@ -550,11 +550,10 @@ export function initializeStudio() {
   }
 
   function updateVideoMode() {
-    const guestModes = isGuestVideoSelected() && guestVideoMaxReferences === 5;
+    const guestModes = !isGuestVideoSelected() || guestVideoMaxReferences === 5;
     framesTab.hidden = !guestModes;
     referenceVideoTab.textContent = guestModes ? currentLocale() === 'zh' ? '多图参考' : 'Multi-image reference' : originalReferenceVideoTabLabel;
-    if (!isGuestVideoSelected() && videoMode === 'frames') videoMode = 'text';
-    frames.update({ visible: guestModes && videoMode === 'frames', disabled: videoPolling || Boolean(activeVideoTaskId) });
+    frames.update({ visible: guestModes && videoMode === 'frames', maxBytes: (isGuestVideoSelected() ? 10 : 5) * 1024 * 1024, disabled: videoPolling || Boolean(activeVideoTaskId) });
     const enabled = activeModelId === "minimax-h3" && videoModeButtons.length > 0;
     modeGroup.hidden = !enabled;
     if (videoReferenceGroup) videoReferenceGroup.hidden = !isReferenceVideo();
@@ -611,7 +610,7 @@ export function initializeStudio() {
       generationStatus.className = 'generation-status is-error';
       return false;
     }
-    try { validateVideoReferenceFiles(files, { existingCount: videoReferences.length }); }
+    try { validateVideoReferenceFiles(files, { existingCount: videoReferences.length, maxBytes: (isGuestVideoSelected() ? 10 : 5) * 1024 * 1024 }); }
     catch (error) {
       generationStatus.textContent = error.message;
       generationStatus.className = "generation-status is-error";
@@ -631,7 +630,7 @@ export function initializeStudio() {
       generateButtonLabel.textContent = t("Generation coming soon");
     } else if (isVideoGenerationSelected()) {
       generateButtonLabel.textContent = activeVideoTaskId || videoPolling
-        ? t("Video generation in progress…")
+        ? videoSubmissionStatus || t("Video generation in progress…")
         : videoGenerationLabel();
     } else {
       generateButtonLabel.textContent = imageGenerationInFlight ? t("Generating…") : imageGenerationLabel();
@@ -648,14 +647,15 @@ export function initializeStudio() {
     const generationBlocked = isVideoGenerationSelected()
       ? videoPolling || Boolean(activeVideoTaskId)
       : imageGenerationInFlight;
-    promptOptimization.update({ guest: isGuestVideoSelected(), busy: generationBlocked });
-    mentions.update({ enabled: isGuestVideoSelected() && guestVideoMaxReferences === 5 && videoMode === 'reference' && !generationBlocked, references: videoReferences });
-    frames.update({ visible: isGuestVideoSelected() && videoMode === 'frames', disabled: generationBlocked });
-    generateButton.disabled = !canGenerate || !prompt.value.trim() || generationBlocked || creditInsufficient
-      || (freeBudgetBlocked && studioShell.dataset.authenticated === 'true' && !paidOnlyCheckbox?.checked)
-      || (isReferenceVideo() && (videoReferences.length === 0 || videoReferences.length > videoReferenceLimit()))
-      || (isGuestVideoSelected() && videoMode === 'frames' && !frames.valid);
+    promptOptimization.update({ guest: isGuestVideoSelected(), busy: generationBlocked, visible: isVideoGenerationSelected() });
+    mentions.update({ enabled: (!isGuestVideoSelected() || guestVideoMaxReferences === 5) && videoMode === 'reference' && !generationBlocked, references: videoReferences });
+    frames.update({ visible: isVideoGenerationSelected() && videoMode === 'frames', maxBytes: (isGuestVideoSelected() ? 10 : 5) * 1024 * 1024, disabled: generationBlocked });
+    generateButton.disabled = !canGenerate || (!isVideoGenerationSelected() && !prompt.value.trim()) || generationBlocked || creditInsufficient
+      || (freeBudgetBlocked && studioShell.dataset.authenticated === 'true' && !paidOnlyCheckbox?.checked);
+    generateButton.setAttribute('aria-busy', String(generationBlocked));
     if ((isGuestVideoSelected() || isGuestImageSelected()) && guestRemaining === 0 && !generationBlocked) generateButton.disabled = false;
+    if (canGenerate && isVideoGenerationSelected() && studioShell.dataset.authenticated !== 'true' && !generationBlocked) generateButton.disabled = false;
+    if (canGenerate && isVideoGenerationSelected() && creditInsufficient && !generationBlocked) generateButton.disabled = false;
     const disabled = generateButton.disabled;
     poseResultActionsController?.setGenerateState({
       disabled: disabled || !poseReferenceActive || !getImageModel(activeModelId),
@@ -664,6 +664,7 @@ export function initializeStudio() {
   }
 
   function selectModel(modelId, { syncUrl = false } = {}) {
+    promptFeedback.clear();
     const normalizedModelId = normalizeModelId(modelId, availableModelIds);
     const model = studioModels[normalizedModelId];
     activeModelId = normalizedModelId;
@@ -678,26 +679,21 @@ export function initializeStudio() {
     modelCategory.textContent = t(model.category);
     modelStatus.textContent = t(model.status);
     modelStatus.hidden = model.type === "pose" || model.type === "video" && model.canGenerate;
-    selectedName.textContent = t(model.name);
+    if (selectedName) selectedName.textContent = t(model.name);
     defaultVideoModelTitle = modelName.textContent;
-    defaultVideoSelectedName = selectedName.textContent;
-    selectedSymbol.textContent = model.symbol;
-    selectedSymbol.className = `model-symbol ${model.tone}`;
+    defaultVideoSelectedName = t(model.name);
+    if (selectedSymbol) selectedSymbol.textContent = model.symbol;
+    if (selectedSymbol) selectedSymbol.className = `model-symbol ${model.tone}`;
     exampleTitle.textContent = t(model.exampleTitle);
     examplePrompt.textContent = t(model.examplePrompt);
     const videoModel = model.type === "video";
     const videoCreditAssurance = document.getElementById('video-credit-assurance');
     if (videoCreditAssurance) videoCreditAssurance.hidden = !videoModel || !model.canGenerate;
     if (packOutput) {
-      const videoExamples = `${creditPackVideoExamples(CREDIT_PACKS[0], currentLocale())}…`;
-      const videoCount = currentLocale() === 'zh' ? `${CREDIT_PACKS[0].videoCount} × 5 秒视频` : `${CREDIT_PACKS[0].videoCount} × 5s videos`;
+      const videoCount = currentLocale() === 'zh' ? `约 ${CREDIT_PACKS[0].videoCount} 条视频 · 5 秒 · 768P` : `Approx. ${CREDIT_PACKS[0].videoCount} videos · 5s · 768P`;
       packOutput.dataset.video = String(videoModel);
-      packOutput.textContent = videoModel ? videoCount : t('{credits} images or {videoExamples}', {
-        credits: CREDIT_PACKS[0].credits.toLocaleString('en-US'), videoExamples,
-      });
+      packOutput.textContent = videoModel ? videoCount : t('For image and video generation');
     }
-    if (packDurations) packDurations.hidden = !videoModel;
-    if (packRate) packRate.hidden = !videoModel;
     const availabilityNotice = document.getElementById('video-model-availability');
     if (availabilityNotice) availabilityNotice.hidden = !['minimax-h3', 'seedance-2-5'].includes(normalizedModelId);
     const poseModel = model.type === "pose";
@@ -747,6 +743,7 @@ export function initializeStudio() {
 
   function setPromptValue(value) {
     prompt.value = String(value || "").slice(0, 2500);
+    promptFeedback.clear();
     promptCount.textContent = String(prompt.value.length);
     updateGenerateButton();
     prompt.focus();
@@ -846,17 +843,16 @@ export function initializeStudio() {
   }
 
   function updateVideoStatus(update, context, job) {
-    if (activeModelId === job.modelId && (update?.credits?.context ?? context) === (isGuestVideoSelected() ? 'guest-video' : 'account')
-      && [5, 10, 15].includes(update?.credits?.cost)) {
-      videoDuration.value = String(update.credits.cost);
-    }
     announceCredits(update?.credits, context);
     const phase = update?.status;
-    const message = phase === 'submitting' ? t('Submitting your request…')
+    const message = phase === 'verifying' ? currentLocale() === 'zh' ? '正在安全验证…' : 'Verifying security…'
+      : phase === 'submitting' ? t('Submitting your request…')
       : phase === 'queued' ? t('Queued for generation…')
       : phase === 'running' ? t('Generating your video…')
       : t('Video service is busy. Retrying safely…');
-    previewController.update(job, { stage: phase || 'checking', message });
+    videoSubmissionStatus = message;
+    updateGenerateButtonLabel();
+    previewController.update(job, { stage: phase || 'checking', message, progress: update?.progress });
     setJobStatus(job, message);
   }
 
@@ -870,8 +866,9 @@ export function initializeStudio() {
     promptOptimization.start({ pending: !resumeTaskId });
     const generationModelId = resumeTaskId ? activeVideoModelId : draft.modelId;
     activeVideoModelId = generationModelId;
-    const creditContext = generationModelId === 'minimax-h3' && studioShell.dataset.authenticated !== 'true' ? 'guest-video' : 'account';
+    const creditContext = isGuestVideoSelected() ? 'guest-video' : 'account';
     videoPolling = true;
+    videoSubmissionStatus = resumeTaskId ? t('Checking generation progress…') : t('Submitting your request…');
     videoWaitNotice.start(resumeTaskId);
     const previousJob = videoPreviewJob && previewController.getState(generationModelId);
     const job = resumeTaskId && previousJob?.phase === 'pending' && previousJob.job?.handle === videoPreviewJob
@@ -879,7 +876,7 @@ export function initializeStudio() {
       : previewController.begin({
           modelId: generationModelId, kind: 'video', modelName: studioModels[generationModelId].name,
           aspectRatio: draft?.aspectRatio || videoAspectRatio.value,
-          adjustVideoWaitDisplay: studioShell.dataset.authenticated === 'true',
+          adjustVideoWaitDisplay: true,
         });
     videoPreviewJob = job;
     if (draft) retryDrafts.set(job, draft);
@@ -903,7 +900,8 @@ export function initializeStudio() {
         ? await pollVideoGenerationTask({ ...common, taskId: resumeTaskId })
         : await requestVideoGeneration({
             ...common,
-            paidOnly: studioShell.dataset.authenticated === 'true' && (!REGISTERED_FREE_CREDITS_ENABLED || paidOnlyCheckbox?.checked === true),
+            paidOnly: paidOnlyCheckbox?.checked === true,
+            guest: isGuestVideoSelected(),
             optimizePrompt: draft.optimizePrompt,
             inputMode: draft.inputMode,
             onPromptOptimization: (status, text) => promptOptimization.result(status, text),
@@ -932,7 +930,7 @@ export function initializeStudio() {
       });
       const message = (result.credits?.context ?? creditContext) === 'guest-video' && result.credits
         ? t('Video generated · {seconds} free seconds remaining.', { seconds: result.credits.remaining }) : result.credits
-        ? t('Video generated · {remaining} credits remaining.', { remaining: result.credits.remaining })
+        ? t('Video generated · {remaining} credits remaining.', { remaining: toDisplayCredits(result.credits.remaining) })
         : t('Video generated.');
       setJobStatus(job, message, 'is-success');
     } catch (error) {
@@ -942,7 +940,7 @@ export function initializeStudio() {
       offerPaidOnly(error);
       if (requiresAuthentication(error)) window.dispatchEvent(new CustomEvent('seedance:auth-required'));
       if (error?.terminal || error?.status === 404 || error?.code === 'VIDEO_TASK_NOT_FOUND' || error?.code === 'INVALID_VIDEO_TASK') clearActiveVideoTask();
-      const requiredCredits = error?.credits?.cost || draft?.duration || creditCostForDuration(videoDuration.value);
+      const requiredCredits = error?.credits?.cost || creditCostForDuration(draft?.duration ?? videoDuration.value, draft?.videoResolution ?? videoResolution.value);
       if (error?.code === 'GUEST_TRIAL_USED') {
         if (activeModelId === generationModelId) guestRemaining = 0;
         window.dispatchEvent(new CustomEvent('seedance:auth-required', { detail: { mode: 'register' } }));
@@ -951,7 +949,7 @@ export function initializeStudio() {
         ? t(REGISTERED_FREE_CREDITS_ENABLED ? 'Not enough free video seconds for this duration. Choose 5 seconds or sign up to keep creating.' : 'Not enough free video seconds for this duration. Choose 5 seconds, or log in and buy credits to continue.')
         : error?.code === 'INSUFFICIENT_CREDITS'
           ? error?.credits?.remaining === 0 ? dailyCreditsUsedMessage()
-            : (t('You need {cost} credits to generate.', { cost: requiredCredits }) + ' ' + (error.credits ? t('Current balance: {remaining}.', { remaining: error.credits.remaining }) : '')).trim()
+            : (t('You need {cost} credits to generate.', { cost: toDisplayCredits(requiredCredits) }) + ' ' + (error.credits ? t('Current balance: {remaining}.', { remaining: toDisplayCredits(error.credits.remaining) }) : '')).trim()
           : localizedErrorMessage(error?.message, error?.code, 'Video generation failed.');
       if (activeVideoTaskId) {
         const pausedMessage = message + ' ' + t('The video is still processing. Continue checking its progress.');
@@ -964,6 +962,7 @@ export function initializeStudio() {
       }
     } finally {
       videoPolling = false;
+      videoSubmissionStatus = '';
       videoAbortController = null;
       if (!destroyed) {
         updateVideoMode();
@@ -1106,7 +1105,7 @@ export function initializeStudio() {
     const guest = isGuestVideoSelected() || isGuestImageSelected();
     const used = guest && guestRemaining === 0 && !isCurrentGenerationPending();
     const account = studioShell.dataset.authenticated === 'true' || !guestVideo || studioShell.dataset.authPending === 'true';
-    const title = t(account ? REGISTERED_FREE_CREDITS_ENABLED ? 'Daily free credits' : 'Credits' : used ? 'Free trial used up' : 'Free trial');
+    const title = t(isVideoGenerationSelected() ? 'Credits' : guest ? 'Free trial' : account ? 'Credits' : 'Free trial');
     const notice = document.querySelector('.studio-trial-notice');
     if (notice) {
       notice.dataset.trialState = guest ? used ? 'guest-used' : 'guest-available' : 'account';
@@ -1121,10 +1120,14 @@ export function initializeStudio() {
     const purchaseMessage = document.getElementById('trial-purchase-message');
     if (purchaseMessage) {
       purchaseMessage.hidden = REGISTERED_FREE_CREDITS_ENABLED;
-      purchaseMessage.textContent = t(account ? 'Buy credits to keep creating. Purchased credits never expire.' : isGuestVideoSelected() ? 'Two free videos, 5 seconds each.' : 'Guests get a one-time free trial.');
+      purchaseMessage.textContent = t(isVideoGenerationSelected()
+        ? studioShell.dataset.authenticated !== 'true' ? 'Videos start at 40 credits · 768P'
+          : isGuestVideoSelected() ? 'Your existing video trial is available. 5s per video · 768P.'
+          : 'New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.'
+        : account ? 'Buy credits to keep creating. Purchased credits never expire.' : 'Guests get a one-time free image trial.');
     }
     const guestMessage = document.getElementById('trial-guest-message');
-    if (guestMessage) guestMessage.hidden = !guest || used;
+    if (guestMessage) { guestMessage.hidden = !isGuestImageSelected() || used; guestMessage.textContent = t('Try images for free. No sign-up or login required.'); }
     if (dailyCreditResetNotice) {
       dailyCreditResetNotice.hidden = !REGISTERED_FREE_CREDITS_ENABLED;
       dailyCreditResetNotice.textContent = REGISTERED_FREE_CREDITS_ENABLED ? t('Credits reset daily and do not accumulate.') + ' ' + t('Each network shares a daily limit of 10 free credits across guest and registered image/video generation.') : '';
@@ -1142,13 +1145,15 @@ export function initializeStudio() {
     debitElement: document.getElementById('credit-debit-preview'),
     splitBalanceElement: document.getElementById('credit-balance-split'),
     purchaseNoticeElement: document.getElementById('credit-purchase-notice'),
-    getPaidOnly: () => studioShell.dataset.authenticated === 'true' && (!REGISTERED_FREE_CREDITS_ENABLED || paidOnlyCheckbox?.checked === true),
+    getPaidOnly: () => !isGuestVideoSelected() && studioShell.dataset.authenticated === 'true' && (isVideoGenerationSelected() ? paidOnlyCheckbox?.checked === true : !REGISTERED_FREE_CREDITS_ENABLED || paidOnlyCheckbox?.checked === true),
+    getVideoCredits: () => isVideoGenerationSelected() && !isGuestVideoSelected(),
+    getVideoLayout: () => isVideoGenerationSelected(),
     quantityControl: imageQuantity,
-    additionalCostControls: [videoDuration],
+    additionalCostControls: [videoDuration, videoResolution],
     getCost: () => isVideoGenerationSelected()
-      ? creditCostForDuration(videoDuration.value)
+      ? creditCostForDuration(videoDuration.value, videoResolution.value)
       : creditCostForQuantity(imageQuantity.value, activeModelId),
-    getBalanceUrl: () => activeModelId === 'minimax-h3' ? '/api/credits/balance?guest_video=1'
+    getBalanceUrl: () => isVideoGenerationSelected() ? '/api/credits/balance?guest_video=1'
       : getImageModel(activeModelId) ? '/api/credits/balance?guest_image=1' : '/api/credits/balance',
     getContext: () => isGuestVideoSelected() ? 'guest-video' : isGuestImageSelected() ? 'guest-image' : 'account',
     isGenerationPending: isCurrentGenerationPending,
@@ -1159,6 +1164,7 @@ export function initializeStudio() {
       updateGuestImageControls();
     },
     onBalanceLoaded: (remaining, credits) => {
+      if (isVideoGenerationSelected() && typeof credits?.authenticated === 'boolean') studioShell.dataset.authenticated = String(credits.authenticated);
       guestVideo = credits ? credits.guest === true : studioShell.dataset.authenticated !== 'true';
       guestVideoModelName = isGuestVideoSelected() && typeof credits?.videoModelName === 'string' ? credits.videoModelName : '';
       guestVideoMaxReferences = isGuestVideoSelected() ? credits?.maxReferences === 1 ? 1 : 5 : 9;
@@ -1184,6 +1190,7 @@ export function initializeStudio() {
       }
     },
     onChange: (summary) => {
+      creditSummary.closest('.generation-action-group')?.classList.toggle('is-video', isVideoGenerationSelected());
       if (isGuestVideoSelected() || isGuestImageSelected()) {
         guestRemaining = summary.currentBalance;
       }
@@ -1192,21 +1199,27 @@ export function initializeStudio() {
         : isGuestImageSelected() ? guestRemaining !== null && guestRemaining < creditCostForQuantity(imageQuantity.value, activeModelId)
         : summary.insufficient;
       if (launchNotice) {
-        launchNotice.hidden = summary.currentBalance !== 0 || isCurrentGenerationPending() || !(isGuestImageSelected() || isGuestVideoSelected());
+        launchNotice.hidden = summary.currentBalance !== 0 || isCurrentGenerationPending() || !isGuestImageSelected();
         if (isGuestImageSelected() || isGuestVideoSelected()) {
           renderGuestTrialNotice(launchNotice, isGuestImageSelected() ? 'image' : 'video', {
             href: window.location.href,
             onSignup: () => window.dispatchEvent(new CustomEvent('seedance:auth-required', { detail: { mode: 'register' } })),
           });
         } else launchNotice.textContent = dailyCreditsUsedMessage() + " " + (isVideoGenerationSelected()
-          ? t("Launching soon. Video generation at $0.01/second.")
+          ? t("Credit usage is shown before generation.")
           : activeModelId === 'gpt-image-2-5-1k'
-            ? t('GPT Image 2.5 uses 1 credit per image.')
+            ? t('GPT Image 2.5 uses 10 credits per image.')
             : t("Launching soon. Image generation at $0.01/image."));
       }
       updateGenerateButton();
     }
   });
+  const warmVideoVerification = () => { if (isGuestVideoSelected() && studioShell.dataset.authenticated === 'true') void preloadGuestVideoVerification(); };
+  const creationPanel = studioShell.querySelector('.creation-panel');
+  if (creationPanel) {
+    listen(creationPanel, 'focusin', warmVideoVerification);
+    listen(creationPanel, 'pointerdown', warmVideoVerification);
+  }
   if (paidOnlyCheckbox) listen(paidOnlyCheckbox, 'change', () => creditSummaryController.refresh());
   listen(window, 'seedance:auth-changed', () => {
     freeBudgetBlocked = false;
@@ -1273,7 +1286,7 @@ export function initializeStudio() {
       if (destroyed) return;
       if (draft) {
         restoreGenerationDraft({ kind: 'video', modelId: 'minimax-h3', prompt: draft.prompt, optimizePrompt: draft.optimizePrompt,
-          duration: draft.duration, videoResolution: '768p', aspectRatio: draft.aspectRatio,
+          duration: draft.duration, videoResolution: draft.resolution, aspectRatio: draft.aspectRatio,
           videoMode: draft.mode, references: (draft.files ?? (draft.file ? [draft.file] : [])).map(file => ({ file })),
         });
         if (draft.taskId) {
@@ -1281,6 +1294,7 @@ export function initializeStudio() {
           storeActiveVideoTask(draft.taskId);
         }
         generationStatus.textContent = t('Your homepage draft is ready.');
+        creditSummaryController.refresh();
         updateGenerateButton();
       }
       if (activeVideoTaskId) void resumeStoredVideoTask();
@@ -1347,7 +1361,7 @@ export function initializeStudio() {
     if (editable && editable !== prompt) return;
     if (getImageModel(activeModelId) && !uploadGroup.hidden && !referenceInput.disabled && !imageGenerationInFlight) {
       handleReferenceImagePaste(event, setReferenceImage);
-    } else if (isGuestVideoSelected() && videoMode === 'frames' && !videoPolling && !activeVideoTaskId) {
+    } else if (isVideoGenerationSelected() && videoMode === 'frames' && !videoPolling && !activeVideoTaskId) {
       handleReferenceImagePaste(event, incoming => frames.paste(incoming));
     } else if (isReferenceVideo() && videoReferenceGroup && !videoReferenceGroup.hidden && !videoReferenceInput.disabled && !videoPolling && !activeVideoTaskId) {
       handleReferenceImagePaste(event, addVideoReferenceImages);
@@ -1397,7 +1411,7 @@ export function initializeStudio() {
       const generatedCount = result.images.length;
       const message = (result.credits?.context ?? creditContext) === 'guest-image' && result.credits
         ? t('Image generated · {count} free images remaining.', { count: result.credits.remaining }) : result.credits
-        ? t('{count} image{plural} generated · {remaining} credits remaining.', { count: generatedCount, plural: generatedCount === 1 ? '' : 's', remaining: result.credits.remaining })
+        ? t('{count} image{plural} generated · {remaining} credits remaining.', { count: generatedCount, plural: generatedCount === 1 ? '' : 's', remaining: toDisplayCredits(result.credits.remaining) })
         : t('{count} image{plural} generated.', { count: generatedCount, plural: generatedCount === 1 ? '' : 's' });
       setJobStatus(job, message, 'is-success');
     } catch (error) {
@@ -1414,7 +1428,7 @@ export function initializeStudio() {
         ? error?.credits?.remaining > 0 ? t(REGISTERED_FREE_CREDITS_ENABLED ? 'Choose fewer images or sign up to keep creating.' : 'Choose fewer images, or log in and buy credits to continue.') : t(REGISTERED_FREE_CREDITS_ENABLED ? 'Your free images are used up. Sign up for 5 free credits every day.' : 'Your free images are used up. Sign up or log in, then buy credits to keep creating.')
         : error?.code === 'INSUFFICIENT_CREDITS'
         ? error?.credits?.remaining === 0 ? dailyCreditsUsedMessage()
-          : (t('You need {cost} credits to generate.', { cost: requiredCredits }) + ' ' + (error.credits ? t('Current balance: {remaining}.', { remaining: error.credits.remaining }) : '')).trim()
+          : (t('You need {cost} credits to generate.', { cost: toDisplayCredits(requiredCredits) }) + ' ' + (error.credits ? t('Current balance: {remaining}.', { remaining: toDisplayCredits(error.credits.remaining) }) : '')).trim()
         : localizedErrorMessage(error?.message, error?.code, 'Image generation failed.');
       previewController.fail(job, { message });
       setJobStatus(job, message, 'is-error');
@@ -1432,11 +1446,34 @@ export function initializeStudio() {
 
   listen(generateButton, "click", async () => {
     if (generateButton.disabled) return;
+    if (isVideoGenerationSelected() && studioShell.dataset.authenticated !== 'true') {
+      window.dispatchEvent(new CustomEvent('seedance:auth-required', { detail: { mode: 'login' } }));
+      return;
+    }
+    if (isVideoGenerationSelected() && videoMode === 'frames' && frames.files.length > 1 && videoResolution.value === '1080p') {
+      generationStatus.textContent = currentLocale() === 'zh' ? '1080P 增强输出仅支持首帧。请移除尾帧或选择 768P。' : '1080P enhanced output supports a first frame only. Remove the last frame or choose 768P.';
+      generationStatus.className = 'generation-status is-error';
+      videoResolution.focus(); return;
+    }
     if ((isGuestVideoSelected() || isGuestImageSelected()) && guestRemaining === 0) {
-      window.dispatchEvent(new CustomEvent('seedance:auth-required', { detail: { mode: 'register' } }));
+      if (studioShell.dataset.authenticated !== 'true') window.dispatchEvent(new CustomEvent('seedance:auth-required', { detail: { mode: 'login' } }));
+      else await openPurchase({ locale: currentLocale(), ...(isGuestVideoSelected() ? { requiredCredits: creditCostForDuration(videoDuration.value, videoResolution.value), availableCredits: 0 } : {}) });
       return;
     }
     if (isVideoGenerationSelected()) {
+      if (creditInsufficient) { await openPurchase({ locale: currentLocale(), requiredCredits: creditCostForDuration(videoDuration.value, videoResolution.value), availableCredits: isGuestVideoSelected() ? 0 : accountRemaining }); return; }
+      if (!promptFeedback.validate()) return;
+      if (isReferenceVideo() && (!videoReferences.length || videoReferences.length > videoReferenceLimit())) {
+        generationStatus.textContent = videoReferences.length ? videoReferenceLimitMessage()
+          : currentLocale() === 'zh' ? '请先添加参考图片。' : 'Please add a reference image.';
+        generationStatus.className = 'generation-status is-error';
+        (videoReferences.length ? videoReferenceGrid.querySelector('button') : videoReferenceAdd)?.focus(); return;
+      }
+      if (videoMode === 'frames' && !frames.valid) {
+        generationStatus.textContent = currentLocale() === 'zh' ? '请先添加首帧图片。' : 'Please add a first-frame image.';
+        generationStatus.className = 'generation-status is-error';
+        frames.root.querySelector('[data-frame-choose="first"]').focus(); return;
+      }
       videoWaitNotice.prepareNotifications();
       await runVideoTask();
       return;
@@ -1457,7 +1494,7 @@ export function initializeStudio() {
     if (destroyed) return;
     destroyed = true;
     promptOptimization.destroy();
-    mentions.destroy(); frames.destroy(); framesTab.remove(); referenceVideoTab.textContent = originalReferenceVideoTabLabel;
+    mentions.destroy(); promptFeedback.destroy(); frames.destroy(); framesTab.remove(); referenceVideoTab.textContent = originalReferenceVideoTabLabel;
     imageTransferAbortController.abort();
     imageAnimateButtons.clear();
     videoAbortController?.abort();

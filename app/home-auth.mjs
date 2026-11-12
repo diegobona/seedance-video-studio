@@ -1,5 +1,6 @@
 import { createAuthClient } from 'better-auth/client';
 import { EMAIL_PASSWORD_AUTH_ENABLED } from './auth-methods.mjs';
+import { BRAND_MARK } from './site-brand.mjs';
 import '../src/styles/auth.css';
 
 let currentDialog = null;
@@ -8,7 +9,7 @@ function ensureStyles(doc) {
   if (doc.querySelector('[data-home-auth-style]')) return;
   const link = doc.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/assets/home-auth.css?v=20261024-blue-brand';
+  link.href = '/assets/home-auth.css?v=20261111-sign-in';
   link.dataset.homeAuthStyle = '';
   doc.head.append(link);
 }
@@ -60,16 +61,16 @@ export async function openHomeAuth({ mode = 'login', callbackURL = location.href
   backdrop.style.color = '#f5f3ed';
   backdrop.style.fontFamily = 'Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
   backdrop.style.zIndex = '1000';
-  const dialog = element('section', 'auth-dialog');
+  const dialog = element('section', EMAIL_PASSWORD_AUTH_ENABLED ? 'auth-dialog' : 'auth-dialog auth-dialog-google');
   dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true');
   dialog.setAttribute('aria-labelledby', 'home-auth-title');
   dialog.setAttribute('aria-describedby', 'home-auth-description');
   const closeButton = button('auth-dialog-close', '×');
   closeButton.setAttribute('aria-label', text('Close login dialog', '关闭登录窗口'));
   const title = element('h2'); title.id = 'home-auth-title';
-  const description = element('p', '', EMAIL_PASSWORD_AUTH_ENABLED
+  const description = element('p', EMAIL_PASSWORD_AUTH_ENABLED ? '' : 'auth-credit-message', EMAIL_PASSWORD_AUTH_ENABLED
     ? text('Sign in to keep creating and manage your credits.', '登录后继续创作，并管理你的积分。')
-    : text('Continue with Google to sign in or create your account.', '使用 Google 登录或创建账户。'));
+    : text('Sign in now and get free credits!', '立即登录，领取免费积分！'));
   description.id = 'home-auth-description';
   const tabs = element('div', 'auth-mode-tabs');
   tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', text('Authentication mode', '登录或注册'));
@@ -88,7 +89,7 @@ export async function openHomeAuth({ mode = 'login', callbackURL = location.href
   tabs.append(loginTab, registerTab);
   const googleButton = button('google-auth-button');
   const googleIcon = element('span', '', 'G'); googleIcon.setAttribute('aria-hidden', 'true');
-  googleButton.append(googleIcon, element('span', '', text('Continue with Google', '使用 Google 继续')));
+  googleButton.append(googleIcon, element('span', '', text('Sign in with Google', '使用 Google 登录')));
   const divider = element('div', 'auth-divider'); divider.append(element('span', '', text('or use email', '或使用邮箱')));
   const form = element('form'); form.id = 'home-auth-form'; form.setAttribute('role', 'tabpanel');
   const field = (label, name, type, autocomplete) => {
@@ -104,7 +105,9 @@ export async function openHomeAuth({ mode = 'login', callbackURL = location.href
   const error = element('div', 'auth-error'); error.setAttribute('role', 'alert'); error.hidden = true;
   const submit = button('auth-submit'); submit.type = 'submit';
   form.append(emailLabel, passwordLabel, confirmLabel, error, submit);
-  dialog.append(closeButton, element('span', 'auth-eyebrow', text('SEEDANCE ACCOUNT', 'SEEDANCE 账户')), title, description);
+  const logo = element('img', 'auth-dialog-logo');
+  logo.src = BRAND_MARK; logo.alt = ''; logo.width = 64; logo.height = 64;
+  dialog.append(closeButton, EMAIL_PASSWORD_AUTH_ENABLED ? element('span', 'auth-eyebrow', text('SEEDANCE ACCOUNT', 'SEEDANCE 账户')) : logo, title, description);
   if (EMAIL_PASSWORD_AUTH_ENABLED) dialog.append(tabs, googleButton, divider, form);
   else dialog.append(googleButton, error);
   backdrop.append(dialog);
@@ -131,7 +134,7 @@ export async function openHomeAuth({ mode = 'login', callbackURL = location.href
   function setMode(value) {
     if (pending) return;
     mode = value; confirmPassword.value = ''; clearError();
-    title.textContent = mode === 'login' ? text('Welcome back', '欢迎回来') : text('Create your account', '创建你的账户');
+    title.textContent = !EMAIL_PASSWORD_AUTH_ENABLED ? text('Sign In', '登录') : mode === 'login' ? text('Welcome back', '欢迎回来') : text('Create your account', '创建你的账户');
     confirmLabel.hidden = mode !== 'register'; confirmLabel.style.display = mode === 'register' ? 'grid' : 'none';
     confirmPassword.required = mode === 'register';
     password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';

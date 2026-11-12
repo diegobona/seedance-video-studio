@@ -11,8 +11,8 @@ export interface CreditReservation {
   remainingCredits: number
 }
 
-export interface CreditReservationOptions { unitCostMicros?: number; paidOnly?: boolean; networkKey?: string }
-export interface CreditBreakdown { remaining: number; dailyRemaining: number; paidRemaining: number; freeBudgetRemainingMicros: number }
+export interface CreditReservationOptions { unitCostMicros?: number; videoBonus?: boolean; paidOnly?: boolean; networkKey?: string }
+export interface CreditBreakdown { remaining: number; dailyRemaining: number; paidRemaining: number; freeBudgetRemainingMicros: number; bonusRemaining?: number }
 export class CreditPolicyError extends Error {
   constructor(public code: 'FREE_BUDGET_EXCEEDED' | 'NETWORK_FREE_BUDGET_EXCEEDED' | 'BILLING_HOLD' | 'CREDIT_BACKEND_UNSUPPORTED') { super(code) }
 }

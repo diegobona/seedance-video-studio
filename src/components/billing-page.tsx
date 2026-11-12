@@ -1,3 +1,4 @@
+import { toDisplayCredits } from '../../app/credit-units.mjs'
 import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { authClient } from '../lib/auth-client'
@@ -21,6 +22,14 @@ interface CreditEntry {
   status: 'reserved' | 'settled' | 'refunded'
   credits: number; dailyCredits: number; paidCredits: number
 }
+interface BillingBalance { remaining: number; bonusRemaining: number }
+export function BillingCreditBalances({ locale, remaining, bonusRemaining }: BillingBalance & { locale: string }) {
+  const zh = locale === 'zh'
+  return <section className="billing-credit-balances" aria-label={zh ? '可用积分' : 'Available credits'}>
+    <p>{zh ? '购买积分：' : 'Purchased credits: '}{toDisplayCredits(remaining)}</p>
+    <p>{zh ? '视频赠送积分：' : 'Video bonus credits: '}{toDisplayCredits(bonusRemaining)} <small>{zh ? '仅限视频，可与购买积分合并使用。' : 'Video generation only; combine with purchased credits.'}</small></p>
+  </section>
+}
 export function BillingPage() {
   const { locale, path } = useSiteI18n()
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en
@@ -28,8 +37,11 @@ export function BillingPage() {
   const [authOpen, setAuthOpen] = useState(false)
   const [historyState, setHistory] = useState<{ userId: string; data: BillingHistory } | null>(null)
   const [usageState, setUsage] = useState<{ userId: string; entries: CreditEntry[] } | null>(null)
+  const [balanceState, setBalance] = useState<{ userId: string; data: BillingBalance } | null>(null)
+  const [balanceError, setBalanceError] = useState(false)
   const history = historyState?.userId === session?.user.id ? historyState?.data ?? null : null
   const usage = usageState?.userId === session?.user.id ? usageState?.entries ?? null : null
+  const balance = balanceState?.userId === session?.user.id ? balanceState?.data ?? null : null
   const requestVersion = useRef(0)
   const [loadingMore, setLoadingMore] = useState(false)
   const [usageError, setUsageError] = useState(false)
@@ -49,6 +61,14 @@ export function BillingPage() {
         const result = await response.json() as { entries: CreditEntry[] }
         if (active()) { setUsage({ userId, entries: result.entries }); setUsageError(false) }
       }).catch(() => { if (active()) setUsageError(true) })
+    const balanceRequest = fetch('/api/credits/balance', { credentials: 'same-origin', cache: 'no-store', signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('balance')
+        const result = await response.json() as { credits: { remaining: number; bonusRemaining?: number } }
+        const data = { remaining: result.credits.remaining, bonusRemaining: result.credits.bonusRemaining ?? 0 }
+        toDisplayCredits(data.remaining); toDisplayCredits(data.bonusRemaining)
+        if (active()) { setBalance({ userId, data }); setBalanceError(false) }
+      }).catch(() => { if (active()) setBalanceError(true) })
     try {
       const response = await fetch('/api/billing/history', { credentials: 'same-origin', cache: 'no-store', signal })
       if (!response.ok) throw new Error('history')
@@ -57,7 +77,7 @@ export function BillingPage() {
     } catch {
       if (active()) setError('history')
     }
-    await usageRequest
+    await Promise.all([usageRequest, balanceRequest])
   }, [session?.user.id])
 
   const loadMore = async () => {
@@ -86,6 +106,8 @@ export function BillingPage() {
   useEffect(() => {
     setHistory(null)
     setUsage(null)
+    setBalance(null)
+    setBalanceError(false)
     setUsageError(false)
     setError('')
     setLoadingMore(false)
@@ -129,6 +151,7 @@ export function BillingPage() {
     <main>
       <a href={path('/app')}>{text('← Back to studio', '← 返回工作室')}</a>
       <h1>{text('Orders & billing', '订单与账单')}</h1>
+      {session?.user && (balance ? <BillingCreditBalances locale={locale} {...balance} /> : <p role="status">{balanceError ? text('Could not load credits. Refresh to retry.', '无法加载积分，请刷新重试。') : text('Loading credits…', '正在加载积分…')}</p>)}
       <nav className="billing-section-nav" aria-label={text('Billing sections', '账单栏目')}><a href="#orders">{text('Order history', '订单记录')}</a><a href="#credit-history">{text('Credit activity', '积分明细')}</a></nav>
       {history?.canReviewRefunds&&<p><a href={path('/refund-review')}>{text('Review refund requests →','管理退款申请 →')}</a></p>}
       {refundSubmitted===session?.user.id&&<p className="refund-submitted" role="status">{text('Request received. You can track the review under this order.','申请已提交，请在对应订单查看审核进度。')}</p>}
@@ -136,14 +159,14 @@ export function BillingPage() {
         error={error === 'history' ? text('Could not load orders. Please refresh to retry.', '无法加载订单，请点击刷新重试。') : error === 'more' ? text('Could not load more orders. Please try again.', '无法加载更多订单，请重试。') : ''}
         hasMore={Boolean(history?.nextCursor)} loadingMore={loadingMore} onRefresh={() => void load()} onLoadMore={() => void loadMore()} onLogin={() => setAuthOpen(true)} onRequestRefund={order=>{if(session?.user.id)setRefundOrder({owner:session.user.id,order})}} />
       {REGISTERED_FREE_CREDITS_ENABLED && <>
-      <p>{text('5 daily credits for every signed-in account, including purchasers. Daily credits reset at 00:00 Asia/Shanghai and do not accumulate. Purchased credits never expire.', '所有登录账户（包括付费用户）每天获得 5 积分。每日积分在北京时间 00:00 重置，不累积；购买积分永久有效。')}</p>
-      <p>{text('1 credit per video second at 1080P. Daily credits are used first; the studio shows the exact split before generation.', '1080P 视频每秒 1 积分。优先扣除每日积分，生成前可查看具体扣费组成。')}</p>
-      <p>{text('The daily 5 credits cover one 5-second video.', '每日 5 积分可生成 1 条 5 秒视频。')}</p>
-      <p>{text('Each network shares a daily limit of 10 free credits across guest and registered generation. This limit resets at 00:00 Asia/Shanghai. Purchased credits are excluded.', '同一网络每天共享 10 积分免费额度，游客和注册用户的生成用量均计入；北京时间 00:00 重置，购买积分不受此上限影响。')}</p>
+      <p>{text('50 daily credits for every signed-in account, including purchasers. Daily credits reset at 00:00 Asia/Shanghai and do not accumulate. Purchased credits never expire.', '所有登录账户（包括付费用户）每天获得 50 积分。每日积分在北京时间 00:00 重置，不累积；购买积分永久有效。')}</p>
+      <p>{text('A 5-second video costs 50 credits at 768P or 90 credits at 1080P. Daily credits are used first; the studio shows the exact split before generation.', '5 秒视频：768P 消耗 50 积分，1080P 消耗 90 积分。优先扣除每日积分，生成前可查看具体扣费组成。')}</p>
+      <p>{text('The daily 50 credits cover one 5-second video.', '每日 50 积分可生成 1 条 5 秒视频。')}</p>
+      <p>{text('Each network shares a daily limit of 100 free credits across guest and registered generation. This limit resets at 00:00 Asia/Shanghai. Purchased credits are excluded.', '同一网络每天共享 100 积分免费额度，游客和注册用户的生成用量均计入；北京时间 00:00 重置，购买积分不受此上限影响。')}</p>
       </>}
       {!REGISTERED_FREE_CREDITS_ENABLED && <>
         <p>{text('Buy credits to generate videos. Purchased credits never expire.', '购买积分即可生成视频，购买积分永久有效。')}</p>
-        <p>{text('1 credit per video second at 1080P. The studio shows the cost before generation.', '1080P 视频每秒 1 积分。工作室会在生成前显示费用。')}</p>
+        <p>{text('A 5-second video costs 50 credits at 768P or 90 credits at 1080P. The studio shows the cost before generation.', '5 秒视频：768P 消耗 50 积分，1080P 消耗 90 积分。工作室会在生成前显示费用。')}</p>
       </>}
       {status && <div className="billing-status" role="status">{status === 'paid'
         ? text('Payment verified. Your purchased credits have been added.', '支付已核实，购买积分已到账。')
@@ -159,10 +182,10 @@ export function BillingPage() {
           : !usage ? <p>{text('Loading credit history…', '正在加载积分记录…')}</p>
           : !usage.length ? <p>{text('No generation records yet.', '暂无生成记录。')}</p>
           : <div className="billing-table-scroll"><table><thead><tr><th>{text('Date', '日期')}</th><th>{text('Type', '类型')}</th><th>{text('Credits', '积分')}</th>{REGISTERED_FREE_CREDITS_ENABLED && <th>{text('Daily / purchased', '每日 / 购买')}</th>}<th>{text('Status', '状态')}</th></tr></thead><tbody>
-            {usage.map(entry => <tr key={entry.id}><td>{new Date(entry.createdAt).toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}</td><td>{entry.kind === 'image' ? text('Image', '图片') : text('Video', '视频')}</td><td>{entry.credits}</td>{REGISTERED_FREE_CREDITS_ENABLED && <td>{entry.dailyCredits} / {entry.paidCredits}</td>}<td>{entry.status === 'reserved' ? text('Reserved · pending', '预扣 · 进行中') : entry.status === 'refunded' ? text('Refunded', '已退还') : text('Settled', '已结算')}</td></tr>)}
+            {usage.map(entry => <tr key={entry.id}><td>{new Date(entry.createdAt).toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}</td><td>{entry.kind === 'image' ? text('Image', '图片') : text('Video', '视频')}</td><td>{toDisplayCredits(entry.credits)}</td>{REGISTERED_FREE_CREDITS_ENABLED && <td>{toDisplayCredits(entry.dailyCredits)} / {toDisplayCredits(entry.paidCredits)}</td>}<td>{entry.status === 'reserved' ? text('Reserved · pending', '预扣 · 进行中') : entry.status === 'refunded' ? text('Refunded', '已退还') : text('Settled', '已结算')}</td></tr>)}
           </tbody></table></div>}
       </section>}
-      <p>{REGISTERED_FREE_CREDITS_ENABLED ? text('Guests can try 2 videos, 5 seconds each. On sign-up, today’s guest usage counts toward the daily 5 credits.', '游客可免费体验 2 条视频，每条 5 秒。注册时，当日游客用量计入当天 5 积分额度。') : text('Guests can try 2 videos, 5 seconds each, once. After the trial, log in and buy a credit pack to continue.', '游客可一次性免费体验 2 条视频，每条 5 秒。体验额度用完后，请登录并购买积分包继续。')}</p>
+      <p>{text('Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.', 'Google 新用户登录后一次性获赠 30 个视频积分。768P 视频生成 40 积分起，赠送积分可与购买积分合并使用。')}</p>
     </main>
     <SiteTrustFooter />
     <AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} />

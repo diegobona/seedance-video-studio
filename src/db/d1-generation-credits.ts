@@ -58,15 +58,17 @@ export function prepareD1CreditReservation(db: D1Database, userId: string, credi
   const network = options.networkKey
   if (network !== undefined && !/^[a-f0-9]{64}$/.test(network)) throw new Error('Invalid free network key.')
   const networkDebit = options.paidOnly ? '0' : `CASE WHEN account.plan='guest' THEN ? ELSE ${dailyDebit} END`
+  const bonusDebit = options.videoBonus && !options.paidOnly ? `min(${credits},account.video_bonus_credits)` : '0'
+  const available = options.videoBonus && !options.paidOnly ? d1EffectiveCreditBalance() : `(${d1EffectiveCreditBalance()}-account.video_bonus_credits)`
   return [
     prepareD1StaleCreditRefund(db, userId),
     prepareD1CreditRefresh(db, userId),
     db.prepare(`INSERT INTO generation_credit_reservation
-      (id, user_id, credits, daily_free_credits, daily_credit_date, status, created_at, updated_at, free_cost_micros${network ? ',free_network_hash,network_free_credits' : ''})
+      (id, user_id, credits, daily_free_credits, daily_credit_date, status, created_at, updated_at, free_cost_micros,video_bonus_credits${network ? ',free_network_hash,network_free_credits' : ''})
       SELECT ?, account.id, ?, ${dailyDebit}, ${D1_CREDIT_DAY_SQL}, 'reserved', ${D1_NOW_SQL}, ${D1_NOW_SQL},
-        (CASE WHEN account.plan = 'guest' THEN ? ELSE ${dailyDebit} END) * ?
-        ${network ? `,?,${networkDebit}` : ''}
-      FROM "user" AS account WHERE account.id = ? AND ${d1EffectiveCreditBalance()} ${options.paidOnly ? `- ${d1AvailableDailyCredits()}` : ''} >= ?
+        (CASE WHEN account.plan = 'guest' THEN ? ELSE ${dailyDebit}+${bonusDebit} END) * ?,${bonusDebit}
+        ${network ? `,?,${networkDebit}+${bonusDebit}` : ''}
+      FROM "user" AS account WHERE account.id = ? AND ${available} ${options.paidOnly ? `- ${d1AvailableDailyCredits()}` : ''} >= ?
         AND NOT EXISTS (SELECT 1 FROM guest_credit_claim WHERE guest_user_id = account.id)
         ${options.paidOnly ? "AND account.plan <> 'guest'" : ''}`)
       .bind(...[reservationId, credits, ...(options.paidOnly ? [] : [credits]), credits,
@@ -83,8 +85,13 @@ function numericBalance(value: unknown) {
   return balance
 }
 
-export async function getD1CurrentCreditBalance(db: D1Database, userId: string) {
-  const row = await prepareD1CreditRefresh(db, userId).first<BalanceRow>()
+export async function getD1CurrentCreditBalance(db: D1Database, userId: string, includeVideoBonus = false) {
+  const results = await db.batch<BalanceRow>([
+    prepareD1CreditRefresh(db,userId),
+    db.prepare(`SELECT ${d1EffectiveCreditBalance()}${includeVideoBonus ? '' : '-account.video_bonus_credits'} AS remaining_credits
+      FROM "user" AS account WHERE id=?`).bind(userId),
+  ])
+  const row = results[1].results[0]
   return row ? numericBalance(row.remaining_credits) : 0
 }
 
@@ -94,7 +101,7 @@ export function createD1GenerationCreditStore(db: D1Database, networkKey?: strin
       const reservationId = crypto.randomUUID()
       const results = await creditBatch<BalanceRow>(db, [
         ...prepareD1CreditReservation(db, userId, credits, reservationId, { ...options, ...(networkKey ? { networkKey } : {}) }),
-        db.prepare(`SELECT account.credit_balance AS remaining_credits
+        db.prepare(`SELECT account.credit_balance-account.video_bonus_credits AS remaining_credits
           FROM generation_credit_reservation AS reservation JOIN "user" AS account ON account.id = reservation.user_id
           WHERE reservation.id = ?`).bind(reservationId),
       ])
@@ -113,7 +120,7 @@ export function createD1GenerationCreditStore(db: D1Database, networkKey?: strin
       const results = await creditBatch<BalanceRow>(db, [
         db.prepare(`UPDATE generation_credit_reservation SET status = 'refunded', updated_at = ${D1_NOW_SQL}
           WHERE id = ? AND status = 'reserved'`).bind(reservationId),
-        db.prepare(`SELECT ${d1EffectiveCreditBalance()} AS remaining_credits
+        db.prepare(`SELECT ${d1EffectiveCreditBalance()}-account.video_bonus_credits AS remaining_credits
           FROM generation_credit_reservation AS reservation JOIN "user" AS account ON account.id = reservation.user_id
           WHERE reservation.id = ?`).bind(reservationId),
       ])
@@ -148,8 +155,8 @@ export function d1FreeCostUsed(userIdSql: string) {
 export async function getD1CreditBreakdown(db: D1Database,userId: string): Promise<CreditBreakdown> {
   const results = await db.batch([
     prepareD1CreditRefresh(db,userId),
-    db.prepare(`SELECT ${d1EffectiveCreditBalance()} AS remaining, ${d1AvailableDailyCredits()} AS dailyRemaining,
-      ${d1EffectiveCreditBalance()}-${d1AvailableDailyCredits()} AS paidRemaining,
+    db.prepare(`SELECT ${d1EffectiveCreditBalance()} -account.video_bonus_credits AS remaining, ${d1AvailableDailyCredits()} AS dailyRemaining,
+      ${d1EffectiveCreditBalance()}-${d1AvailableDailyCredits()}-account.video_bonus_credits AS paidRemaining, account.video_bonus_credits AS bonusRemaining,
       max(0,1000000-${d1FreeCostUsed('account.id')}) AS freeBudgetRemainingMicros FROM "user" AS account WHERE account.id=?`).bind(userId),
   ])
   return (results[1].results[0] as unknown as CreditBreakdown) ?? {remaining:0,dailyRemaining:0,paidRemaining:0,freeBudgetRemainingMicros:0}

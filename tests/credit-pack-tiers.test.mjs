@@ -12,7 +12,17 @@ test('new packs have exact prices, output and default selection', () => {
  assert.deepEqual(CREDIT_PACKS.map(p=>creditPackValue(p).minutes),['11.7','26.7','75.0']);
  assert.deepEqual(CREDIT_PACKS.map(p=>creditPackValue(p).videoPrice),['0.0714','0.0625','0.0555']);
  assert.deepEqual(CREDIT_PACKS.map(p=>creditPackValue(p).unitPrice),['0.014','0.012','0.011']);
- for(const locale of ['en','zh'])for(const pack of CREDIT_PACKS){const html=renderCreditPackCard(pack,locale);assert.ok(html.includes(`<h2>${pack.name}</h2>`));assert.ok(html.includes(`pack=${pack.id}`));assert.ok(html.indexOf('credit-tier-output')<html.indexOf('credit-tier-credits'));assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));}
+ for(const locale of ['en','zh'])for(const pack of CREDIT_PACKS){
+  const html=renderCreditPackCard(pack,locale);
+  assert.ok(html.includes(`<h2>${pack.name}</h2>`));assert.ok(html.includes(`pack=${pack.id}`));
+  assert.ok(html.indexOf('credit-tier-credits')<html.indexOf('credit-tier-output'));
+  assert.match(html,locale==='zh'?/购买积分<\/a>/:/Buy credits<\/a>/);
+  assert.ok(html.includes('aria-label="'));
+  assert.ok(html.includes('768P'));
+  assert.equal(html.includes(locale==='zh'?'推荐':'Recommended'),pack.id==='creator');
+  assert.doesNotMatch(html,/50% OFF|data-promo-countdown|<del|per second|\/ 秒|credit-tier-savings|4S-15S/);
+  assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
+ }
 });
 
 test('new pack migration preserves old payments and refunds and enforces amount/credit pairs', () => {
@@ -31,7 +41,12 @@ test('new pack migration preserves old payments and refunds and enforces amount/
     db.exec('BEGIN');
     for (const file of files.filter(f => f >= '0016')) db.exec(readFileSync('migrations/d1/' + file, 'utf8'));
     db.exec('COMMIT');
-    tables.forEach((t, i) => assert.deepEqual(db.prepare(`SELECT * FROM "${t}"`).all(), before[i]));
+    tables.forEach((t, i) => {
+      const originalColumns=Object.keys(before[i][0] ?? {});
+      const after=db.prepare(`SELECT * FROM "${t}"`).all();
+      assert.deepEqual(after.map(row=>Object.fromEntries(originalColumns.map(key=>[key,row[key]]))),before[i].map(row=>({...row})));
+      if(t==='user')assert.ok(after.every(row=>row.video_bonus_credits===0));
+    });
     assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
     for (const [amount, credits] of [[1190,1100],[2490,3000],[4990,6500]]) {
       db.prepare('INSERT INTO stripe_order(id,user_id,price_id,live_mode,amount,credits) VALUES(?,?,?,?,?,?)').run(`new-${amount}`, 'tier-user', 'price_new', 0, amount, credits);

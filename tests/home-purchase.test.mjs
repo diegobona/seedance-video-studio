@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 const { createHomePurchaseController, homeGenerationAction } = await import('../app/home-purchase.mjs').catch(() => ({}));
 const storage = () => { const map = new Map(); return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}; };
 
+test('homepage purchase passes the raw selected cost and available balance to the pack picker', async () => {
+ const calls=[];
+ const controller=createHomePurchaseController({openPurchase:async options=>calls.push(options)});
+ await controller.buy({requiredCredits:10,availableCredits:3});
+ assert.deepEqual(calls,[{requiredCredits:10,availableCredits:3}]);
+});
+
 test('new-tab purchase retains the specific billing restriction and service errors', async () => {
  for (const [code, message] of [['BILLING_HOLD','hold'],['BILLING_UNAVAILABLE','unavailable'],['POPUP_BLOCKED','popup']]) {
   const messages=[];

@@ -1,9 +1,9 @@
 import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
-import { useSiteI18n } from '../lib/site-i18n'
+import { translate, useSiteI18n, type SiteLocale } from '../lib/site-i18n'
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../lib/auth-client'
 import { millisecondsUntilCreditReset } from '../../app/daily-credits.mjs'
-import { DAILY_FREE_CREDIT_GRANT } from '../lib/generation-credits'
+import { formatDisplayCredits } from '../../app/credit-units.mjs'
 import { guestDeviceHeaders } from '../../assets/guest-device.mjs'
 import { creditPurchaseUrl, openCreditPurchase } from '../../assets/credit-checkout.mjs'
 import { initializeCheckoutReturnStatus } from '../../assets/checkout-return-status.mjs'
@@ -18,10 +18,91 @@ interface CreditSummary {
   dailyGrant: number
   dailyRemaining: number | null
   paidRemaining: number | null
+  bonusRemaining: number | null
 }
 
 interface CreditState extends CreditSummary {
   userId: string
+}
+
+export function subscribeUserMenuCredits({ userId, onChange, eventTarget = window, fetchImpl = fetch }: {
+  userId: string
+  onChange: (credits: CreditState | null) => void
+  eventTarget?: EventTarget
+  fetchImpl?: typeof fetch
+}) {
+  let active = true
+  let creditVersion = 0
+  let controller: AbortController | null = null
+  let dailyResetTimer: ReturnType<typeof setTimeout> | undefined
+  const loadCredits = async () => {
+    const requestVersion = ++creditVersion
+    controller?.abort()
+    const requestController = new AbortController()
+    controller = requestController
+    try {
+      const headers = { accept: 'application/json', ...(await guestDeviceHeaders()) }
+      if (!active || requestVersion !== creditVersion) return
+      const response = await fetchImpl('/api/credits/balance?account_summary=1', {
+        headers, credentials: 'same-origin', cache: 'no-store', signal: requestController.signal,
+      })
+      if (!response.ok) return
+      const payload = await response.json() as { credits?: Partial<CreditSummary> }
+      const summary = payload.credits
+      if (!active || requestVersion !== creditVersion || !summary
+        || !Number.isSafeInteger(summary.remaining) || (summary.remaining ?? -1) < 0
+        || typeof summary.generationCost !== 'number' || typeof summary.dailyGrant !== 'number') return
+      const balance = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null
+      onChange({
+        userId, remaining: summary.remaining as number,
+        generationCost: summary.generationCost, dailyGrant: summary.dailyGrant,
+        dailyRemaining: balance(summary.dailyRemaining), paidRemaining: balance(summary.paidRemaining),
+        bonusRemaining: balance(summary.bonusRemaining),
+      })
+      clearTimeout(dailyResetTimer)
+      if (REGISTERED_FREE_CREDITS_ENABLED) dailyResetTimer = setTimeout(() => { void loadCredits() }, millisecondsUntilCreditReset())
+    } catch { /* Keep the last confirmed account total during a temporary failure. */ }
+  }
+  const refreshCredits = () => { void loadCredits() }
+  const updateCredits = (event: Event) => {
+    const detail = (event as CustomEvent<{ context?: string }>).detail
+    if (detail?.context === 'guest-video' || detail?.context === 'guest-image') return
+    // Image and video events have different spendable balances. Only the
+    // account summary endpoint can supply the combined header balance.
+    refreshCredits()
+  }
+  onChange(null)
+  void loadCredits()
+  eventTarget.addEventListener('focus', refreshCredits)
+  eventTarget.addEventListener('seedance:payment-verified', refreshCredits)
+  eventTarget.addEventListener('seedance:credits-updated', updateCredits)
+  return () => {
+    active = false
+    controller?.abort()
+    clearTimeout(dailyResetTimer)
+    eventTarget.removeEventListener('focus', refreshCredits)
+    eventTarget.removeEventListener('seedance:payment-verified', refreshCredits)
+    eventTarget.removeEventListener('seedance:credits-updated', updateCredits)
+  }
+}
+
+const displayedCredits = (value: number | null | undefined, locale: SiteLocale) => value == null ? '—' : formatDisplayCredits(value, locale)
+
+export function UserMenuCreditPill({ credits, locale }: { credits: CreditSummary | null; locale: SiteLocale }) {
+  const total = displayedCredits(credits?.remaining, locale)
+  return <span className="credit-pill" aria-label={`${credits ? total : translate(locale, 'Unknown')} ${translate(locale, 'credits remaining')}`}>
+    <b>{total}</b>{translate(locale, 'credits')}</span>
+}
+
+export function UserMenuCreditRows({ credits, locale }: { credits: CreditSummary | null; locale: SiteLocale }) {
+  const t = (value: string) => translate(locale, value)
+  return <>
+    <div className="user-menu-credit-row"><span>{t('Credits')}</span><strong>{displayedCredits(credits?.remaining, locale)}</strong></div>
+    {REGISTERED_FREE_CREDITS_ENABLED && <div className="user-menu-credit-row"><span>{t('Daily credits')}</span><strong>{displayedCredits(credits?.dailyRemaining, locale)}</strong></div>}
+    <div className="user-menu-credit-row"><span>{t('Purchased credits')}</span><strong>{displayedCredits(credits?.paidRemaining, locale)}</strong></div>
+    <div className="user-menu-credit-row"><span>{t('Video bonus credits (video only)')}</span><strong>{displayedCredits(credits?.bonusRemaining, locale)}</strong></div>
+    <small>{t(REGISTERED_FREE_CREDITS_ENABLED ? 'Daily: resets at 00:00 Asia/Shanghai. Purchased: never expires.' : 'Purchased credits never expire.')}</small>
+  </>
 }
 
 export function UserMenu({ onLogin }: UserMenuProps) {
@@ -32,7 +113,6 @@ export function UserMenu({ onLogin }: UserMenuProps) {
   const [purchaseError, setPurchaseError] = useState(false)
   const [credits, setCredits] = useState<CreditState | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const announcedRemainingRef = useRef<number | null>(null)
 
   useEffect(() => {
     const closeOutside = (event: MouseEvent) => {
@@ -44,82 +124,11 @@ export function UserMenu({ onLogin }: UserMenuProps) {
 
   useEffect(() => {
     if (!session?.user) {
-      announcedRemainingRef.current = null
       setCredits(null)
       return
     }
 
-    const userId = session.user.id
-    announcedRemainingRef.current = null
-    setCredits(null)
-    let active = true
-    let creditVersion = 0
-    let dailyResetTimer: number | undefined
-    const controller = new AbortController()
-    const loadCredits = async () => {
-      const requestVersion = creditVersion
-      try {
-        const response = await fetch('/api/credits/balance', {
-          headers: { accept: 'application/json', ...(await guestDeviceHeaders()) },
-          credentials: 'same-origin',
-          signal: controller.signal,
-        })
-        if (!response.ok) return
-        const payload = await response.json() as { credits?: Partial<CreditSummary> }
-        const summary = payload.credits
-        if (
-          active
-          && typeof summary?.remaining === 'number'
-          && Number.isSafeInteger(summary.remaining)
-          && summary.remaining >= 0
-          && typeof summary.generationCost === 'number'
-          && typeof summary.dailyGrant === 'number'
-        ) {
-          setCredits({
-            userId,
-            remaining: creditVersion === requestVersion ? summary.remaining : announcedRemainingRef.current ?? summary.remaining,
-            generationCost: summary.generationCost,
-            dailyGrant: summary.dailyGrant,
-            dailyRemaining: typeof summary.dailyRemaining === 'number' && creditVersion === requestVersion ? summary.dailyRemaining : null,
-            paidRemaining: typeof summary.paidRemaining === 'number' && creditVersion === requestVersion ? summary.paidRemaining : null,
-          })
-          window.clearTimeout(dailyResetTimer)
-          if (REGISTERED_FREE_CREDITS_ENABLED) dailyResetTimer = window.setTimeout(() => { void loadCredits() }, millisecondsUntilCreditReset())
-        }
-      } catch (fetchError) {
-        if (fetchError instanceof DOMException && fetchError.name === 'AbortError') return
-      }
-    }
-    const updateCredits = (event: Event) => {
-      const detail = (event as CustomEvent<{ remaining?: unknown; context?: string }>).detail
-      if (detail?.context === 'guest-video' || detail?.context === 'guest-image') return
-      if (typeof detail?.remaining !== 'number' || !Number.isSafeInteger(detail.remaining) || detail.remaining < 0) return
-      announcedRemainingRef.current = detail.remaining
-      creditVersion += 1
-      setCredits((current) => ({
-        userId,
-        remaining: detail.remaining as number,
-        generationCost: current?.generationCost ?? 1,
-        dailyGrant: current?.dailyGrant ?? DAILY_FREE_CREDIT_GRANT,
-        dailyRemaining: null,
-        paidRemaining: null,
-      }))
-      void loadCredits()
-    }
-
-    void loadCredits()
-    const refreshCredits = () => { void loadCredits() }
-    window.addEventListener('focus', refreshCredits)
-    window.addEventListener('seedance:payment-verified', refreshCredits)
-    window.addEventListener('seedance:credits-updated', updateCredits)
-    return () => {
-      active = false
-      controller.abort()
-      window.clearTimeout(dailyResetTimer)
-      window.removeEventListener('focus', refreshCredits)
-      window.removeEventListener('seedance:payment-verified', refreshCredits)
-      window.removeEventListener('seedance:credits-updated', updateCredits)
-    }
+    return subscribeUserMenuCredits({ userId: session.user.id, onChange: setCredits })
   }, [session?.user?.id])
 
   useEffect(() => {
@@ -140,8 +149,7 @@ export function UserMenu({ onLogin }: UserMenuProps) {
 
   return (
     <div className="auth-user-menu" ref={containerRef}>
-      <span className="credit-pill" aria-label={`${currentCredits?.remaining ?? t("Unknown")} ${t("credits remaining")}`}>
-        <b>{currentCredits?.remaining ?? '—'}</b>{t("credits")}</span>
+      <UserMenuCreditPill credits={currentCredits} locale={locale} />
       <button className="user-avatar-button" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={t("Open account menu")}>
         {session.user.image ? <img src={session.user.image} alt="" referrerPolicy="no-referrer" /> : <span>{initial}</span>}
       </button>
@@ -151,10 +159,7 @@ export function UserMenu({ onLogin }: UserMenuProps) {
           <small>{session.user.email}</small>
           <a className="user-menu-billing" href={locale==='zh'?'/zh/creations':'/creations'}>{locale==='zh'?'我的作品':'My creations'}</a>
           <a className="user-menu-billing" href={(locale==='zh'?'/zh':'')+'/billing#orders'}>{locale==='zh'?'订单记录':'Order history'}</a>
-          <div className="user-menu-credit-row"><span>{t("Credits")}</span><strong>{currentCredits?.remaining ?? '—'}</strong></div>
-          {REGISTERED_FREE_CREDITS_ENABLED && <div className="user-menu-credit-row"><span>{t("Daily credits")}</span><strong>{currentCredits?.dailyRemaining ?? '—'}</strong></div>}
-          <div className="user-menu-credit-row"><span>{t("Purchased credits")}</span><strong>{currentCredits?.paidRemaining ?? '—'}</strong></div>
-          <small>{t(REGISTERED_FREE_CREDITS_ENABLED ? "Daily: resets at 00:00 Asia/Shanghai. Purchased: never expires." : "Purchased credits never expire.")}</small>
+          <UserMenuCreditRows credits={currentCredits} locale={locale} />
           <a className="user-menu-billing" href={creditPurchaseUrl(locale)} target="_blank" rel="noopener noreferrer" aria-busy={purchasing}
             onPointerDown={event => { event.currentTarget.href = creditPurchaseUrl(locale) }}
             onContextMenu={event => { event.currentTarget.href = creditPurchaseUrl(locale) }}

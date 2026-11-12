@@ -1,5 +1,6 @@
 import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
 import { GPT_IMAGE_2_CREDIT_COST, type GenerationCreditStore, withCreditHeaders } from './generation-credits'
+import { toDisplayCredits } from '../../app/credit-units.mjs'
 import { creditBudgetErrorResponse } from './credit-budget-response'
 
 const DAILY_CREDITS_USED_MESSAGE = REGISTERED_FREE_CREDITS_ENABLED
@@ -119,7 +120,7 @@ export async function protectImageGeneration({ request, getSession, creditStore,
       code: guest ? 'GUEST_IMAGE_INSUFFICIENT' : 'INSUFFICIENT_CREDITS',
       message: guest ? 'Your free image allowance is insufficient. Choose fewer images or sign up to keep creating.' : remainingCredits === 0
         ? DAILY_CREDITS_USED_MESSAGE
-        : `You need ${creditCost} credits to generate this image.`,
+        : `You need ${toDisplayCredits(creditCost)} credits to generate this image.`,
       credits: { cost: creditCost, remaining: remainingCredits },
     }, {
       status: 402,

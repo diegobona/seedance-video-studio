@@ -281,3 +281,21 @@ textarea { width:100%; min-height:154px; resize:vertical; padding:15px; border:1
 .credit-summary.is-insufficient .credit-summary-balance .credit-summary-value{color:#ff6b6b}
 
 .studio-trial-actions .studio-pack-output[data-video="true"]{font-size:17px;font-weight:700}.studio-trial-actions .studio-pack-durations{margin:0 0 6px;color:#c5cec2;font-size:13px;line-height:1.5}.studio-trial-actions .studio-pack-rate{font-size:13px;font-weight:700;color:var(--cyan,#78ded4)}
+
+.settings-grid > .guest-duration-hint { grid-column:1/-1; margin:0; color:#a6b2ba; font-size:12px; line-height:1.5; }
+.video-prompt-error { margin:7px 0 0; color:#ff6b6b; font-size:12px; line-height:1.5; }
+.video-prompt-error[hidden] { display:none !important; }
+textarea[aria-invalid="true"] { border-color:#ff6b6b; }
+
+/* Keep the video quote beside the current balance directly below Generate. */
+.generation-action-group.is-video{display:flex;flex-direction:column}
+.generation-action-group.is-video>.generate-button{order:0}
+.generation-action-group.is-video>.credit-summary{order:1;display:flex;align-items:center;justify-content:center;gap:0;margin:13px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text,#eef1ff)}
+.generation-action-group.is-video .credit-summary-panel{display:flex;align-items:baseline;gap:6px;padding:0;border:0;border-radius:0;background:none;white-space:nowrap}
+.generation-action-group.is-video .credit-summary-balance:before{content:'|';margin:0 12px;color:var(--muted,#9ca3af);font-weight:400}
+.generation-action-group.is-video .credit-summary-panel>span{display:inline;color:var(--text,#eef1ff);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+.generation-action-group.is-video .credit-summary-value{display:inline;margin:0;color:var(--text,#eef1ff);font-size:16px;font-weight:800;line-height:1.5;letter-spacing:0}
+.generation-action-group.is-video .credit-summary.is-insufficient .credit-summary-value{color:var(--text,#eef1ff)}
+.generation-action-group.is-video>.credit-split-details{order:2}
+.generation-action-group.is-video>.launch-notice{order:3}
+@media(max-width:420px){.generation-action-group.is-video .credit-summary-panel>span{font-size:12px}.generation-action-group.is-video .credit-summary-value{font-size:14px}.generation-action-group.is-video .credit-summary-balance:before{margin:0 8px}}

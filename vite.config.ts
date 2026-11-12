@@ -8,6 +8,9 @@ import { readFile } from 'node:fs/promises'
 export default defineConfig(({ command }) => ({
   appType: 'custom',
   base: '/',
+  // Private QA artifacts are not application entries; scanning them stalls local startup.
+  optimizeDeps: { entries: ['src/router.tsx'] },
+  server: { watch: { ignored: ['**/.private/**', '**/output/**', '**/dist/**'] } },
   build: { assetsDir: 'app-assets' },
   resolve: {
     tsconfigPaths: true,

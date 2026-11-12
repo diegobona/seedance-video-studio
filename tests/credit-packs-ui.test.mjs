@@ -37,14 +37,14 @@ for (const [name, request] of [['image', requestImageGeneration], ['video', requ
         headers = new Headers(init.headers);
         return Response.json({ code: 'FREE_BUDGET_EXCEEDED', message: 'Daily free budget reached.' }, { status: 402 });
       } }), error => error.code === 'FREE_BUDGET_EXCEEDED');
-      assert.equal(headers.get('x-seedance-credit-source'), paidOnly ? 'paid' : null);
+      assert.equal(headers.get('x-seedance-credit-source'), paidOnly ? 'paid' : name === 'video' ? 'trial' : null);
     }
   });
 }
 
 test('studio hides balance details and shows a purchase prompt only for insufficient credits', async () => {
   const quantity = Object.assign(new EventTarget(), { value: '1' });
-  const debit = {}, split = {}, current = {}, cost = {}, notice = {};
+  const debit = {}, split = {}, current = {}, cost = {}, notice = {childNodes:[],querySelector:()=>null,replaceChildren(){}};
   let paidOnly = false, summary;
   const controller = createCreditSummaryController({
     container: { classList: { toggle() {} } }, quantityControl: quantity,
@@ -57,11 +57,11 @@ test('studio hides balance details and shows a purchase prompt only for insuffic
   assert.equal(split.hidden, true);
   assert.equal(debit.hidden, true);
   assert.equal(notice.hidden, true);
-  assert.equal(split.textContent, 'Balance: 15 daily · 2 purchased');
-  assert.equal(debit.textContent, 'Next generation: 5 daily + 0 purchased credits.');
+  assert.equal(split.textContent, 'Balance: 20 purchased credits');
+  assert.equal(debit.textContent, 'Next generation: 0 purchased credits.');
   paidOnly = true;
   controller.refresh();
-  assert.equal(debit.textContent, 'Next generation: 0 daily + 5 purchased credits.');
+  assert.equal(debit.textContent, 'Next generation: 50 purchased credits.');
   assert.equal(summary.insufficient, true);
   assert.equal(notice.hidden, false);
   paidOnly = false;
@@ -71,7 +71,7 @@ test('studio hides balance details and shows a purchase prompt only for insuffic
 });
 
 test('purchase warning stays hidden during loading and generation, and clears after replenishment', async () => {
-  const notice = {}, quantity = Object.assign(new EventTarget(), { value: '1' });
+  const notice = {childNodes:[],querySelector:()=>null,replaceChildren(){}}, quantity = Object.assign(new EventTarget(), { value: '1' });
   let remaining = 0, pending = false;
   const controller = createCreditSummaryController({
     container: { classList: { toggle() {} } }, quantityControl: quantity,

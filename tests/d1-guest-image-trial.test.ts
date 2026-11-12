@@ -129,7 +129,8 @@ test('a two-image batch consumes both trial images and signed-in generation uses
     assert.equal(batch.status, 200)
     assert.equal(batch.headers.get('x-seedance-credit-remaining'), '0')
     const id = 'signed-in-test-user'
-    await db.prepare('INSERT INTO "user" (id,name,email) VALUES (?,?,?)').bind(id, 'Account', `${id}@example.invalid`).run()
+    // Registered daily gifts remain disabled; explicitly fund the purchased pool.
+    await db.prepare('INSERT INTO "user" (id,name,email,credit_balance,daily_credit_date) VALUES (?,?,?,100,date(\'now\',\'+8 hours\'))').bind(id, 'Account', `${id}@example.invalid`).run()
     account = { user: { id } }
     const signedIn = await generate(request('gpt-image-2', 3, batch.headers.get('set-cookie')!.split(';')[0]))
     assert.equal(signedIn.status, 200)

@@ -1,6 +1,6 @@
 import { CREDIT_PACKS } from './credit-packs.mjs';
 import { renderPricingPack, creditPackFootnote, creditPackTerms } from './credit-pack-cards.mjs';
-import { startPromotionClock, promoSnapshot, PROMO_ENDS_AT } from './credit-pack-offer.mjs';
+import { formatDisplayCredits } from './credit-units.mjs';
 
 const activePickers = new WeakMap();
 const styleLoads = new WeakMap();
@@ -26,7 +26,7 @@ function loadPickerStyles(doc) {
       css.addEventListener('load', loaded);
       css.addEventListener('error', failed);
       if (!existing) {
-        css.rel = 'stylesheet'; css.href = `/assets/${name}.css?v=20261107-unified-purchase`;
+        css.rel = 'stylesheet'; css.href = `/assets/${name}.css?v=20261113-simple`;
         css.dataset.creditStyle = name; doc.head.append(css);
       }
     });
@@ -39,24 +39,35 @@ function loadPickerStyles(doc) {
 // Fetch the shared styles before a purchase click; never display an unstyled picker.
 if (typeof document !== 'undefined') loadPickerStyles(document).catch(() => {});
 
-/** @param {{locale?: string, eventTarget?: Window, onPurchase: (packId: string) => Promise<unknown>, errorMessage: (error: unknown, locale: string) => string}} options */
-export function showCreditPackPicker({ locale = 'en', eventTarget = window, onPurchase, errorMessage }) {
+function creditShortfallMessage(requiredCredits, availableCredits, locale) {
+  // Both amounts are internal credit units. Unknown balances cannot establish a shortfall.
+  if (!Number.isSafeInteger(requiredCredits) || !Number.isSafeInteger(availableCredits)
+    || requiredCredits < 0 || availableCredits < 0 || requiredCredits <= availableCredits) return null;
+  try {
+    const amount = formatDisplayCredits(requiredCredits - availableCredits, locale === 'zh' ? 'zh-CN' : 'en-US');
+    return locale === 'zh' ? `还需至少 ${amount} 积分。` : `You need at least ${amount} more credits.`;
+  } catch { return null; }
+}
+
+/** @param {{locale?: string, eventTarget?: Window, requiredCredits?: number | null, availableCredits?: number | null, onPurchase: (packId: string) => Promise<unknown>, errorMessage: (error: unknown, locale: string) => string}} options */
+export function showCreditPackPicker({ locale = 'en', eventTarget = window, onPurchase, errorMessage, requiredCredits, availableCredits }) {
   const doc = eventTarget.document;
   if (activePickers.has(doc)) return activePickers.get(doc);
   const text = (en, zh) => locale === 'zh' ? zh : en;
+  const shortfall = creditShortfallMessage(requiredCredits, availableCredits, locale);
   const stylesReady = loadPickerStyles(doc);
   const previous = doc.activeElement;
   const dialog = doc.createElement('dialog');
   dialog.className = 'credit-picker'; dialog.setAttribute('aria-labelledby', 'credit-picker-title');
   dialog.innerHTML = `<button type="button" class="credit-picker-close" aria-label="${text('Close', '关闭')}">×</button>
-    <header><h2 id="credit-picker-title">${text('Credit packs', '积分包')}</h2>
+    <header>${shortfall ? `<h2 id="credit-picker-title" class="credit-picker-shortfall">${shortfall}</h2><p class="credit-picker-pack-label">${text('Credit packs', '积分包')}</p>`
+      : `<h2 id="credit-picker-title">${text('Credit packs', '积分包')}</h2>`}
       <p class="credit-pack-terms-summary">${creditPackTerms(locale)}</p></header>
     <div class="credit-picker-options" role="group" aria-label="${text('Credit packs', '积分包')}">
       ${CREDIT_PACKS.map(pack => renderPricingPack(pack, locale, { purchaseButton: true })).join('')}</div>
     <p class="credit-picker-note">${creditPackFootnote(locale)}</p>
     <p class="credit-picker-error" role="alert" hidden></p>`;
   doc.body.append(dialog);
-  const stopPromo = startPromotionClock(dialog, PROMO_ENDS_AT, promoSnapshot);
   const buttons = [...dialog.querySelectorAll('button[data-credit-pack-buy]')];
   const error = dialog.querySelector('.credit-picker-error');
   let busy = false, settled = false;
@@ -65,7 +76,7 @@ export function showCreditPackPicker({ locale = 'en', eventTarget = window, onPu
   activePickers.set(doc, promise);
   const finish = (value, failure = null) => {
     if (settled) return; settled = true;
-    stopPromo(); if (dialog.open) dialog.close(); dialog.remove(); activePickers.delete(doc);
+    if (dialog.open) dialog.close(); dialog.remove(); activePickers.delete(doc);
     if (oldOverflow !== undefined) doc.documentElement.style.overflow = oldOverflow;
     previous?.focus?.(); if (failure) reject(failure); else resolve(value);
   };

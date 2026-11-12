@@ -3,6 +3,7 @@ import { initializeHeaderTrialEntry } from './header-trial-entry.mjs';
 import { guestDeviceHeaders } from './guest-device.mjs';
 import { bindCreditPurchaseLink, requestCreditCheckout } from './credit-checkout.mjs';
 import { initializeCheckoutReturnStatus } from './checkout-return-status.mjs';
+import { formatDisplayCredits } from './credit-units.mjs';
 export async function loadSiteAccount({ fetchImpl = fetch, signal, onSession = () => {} } = {}) {
   const options = { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' }, signal };
   const response = await fetchImpl('/api/auth/get-session', options);
@@ -13,7 +14,7 @@ export async function loadSiteAccount({ fetchImpl = fetch, signal, onSession = (
   if (!user) return { user: null, credits: null };
   let credits = null;
   try {
-    const balanceResponse = await fetchImpl('/api/credits/balance', {
+    const balanceResponse = await fetchImpl('/api/credits/balance?account_summary=1', {
       ...options, headers: { ...options.headers, ...(await guestDeviceHeaders()) },
     });
     if (balanceResponse.ok) {
@@ -66,6 +67,7 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
     const pill = element('a', 'site-account-credits'); pill.href = path('/billing');
     pill.target = '_blank'; pill.rel = 'noopener noreferrer';
     pill.setAttribute('aria-label', text('Credits & billing', '积分与账单'));
+    pill.title = text('Total account credits. Video bonus credits can only be used for videos.', '账户总积分。赠送的视频积分仅可用于视频生成。');
     creditValue = element('b', 'site-account-credit-value', '—');
     pill.append(creditValue, doc.createTextNode(text(' credits', ' 积分')));
     toggle = element('button', 'site-account-toggle'); toggle.type = 'button';
@@ -109,7 +111,7 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
     const current = ++version; controller?.abort(); controller = new AbortController();
     try {
       const account = await loadSiteAccount({ fetchImpl, signal: controller.signal, onSession: user => { if (active && current === version) render(user); } });
-      if (active && current === version && creditValue) creditValue.textContent = account.credits ?? '—';
+      if (active && current === version && creditValue) creditValue.textContent = account.credits === null ? '—' : formatDisplayCredits(account.credits, zh ? 'zh-CN' : 'en-US');
     } catch { /* Keep the last known account and the working login link on transient failures. */ }
   }
   const outside = event => { if (!root.contains(event.target)) closeMenu(); };

@@ -9,6 +9,7 @@ import { createAuth } from '../../../lib/auth'
 import { createGuestVideoTrialStore } from '../../../db/guest-video-trials'
 import { readGuestVideoResourceOwner } from '../../../lib/guest-resource-ownership'
 import { resolveGuestVideoTrial } from '../../../lib/guest-video-trial'
+import { createRegisteredVideoTrialStore } from '../../../db/registered-video-trials'
 import {
   protectVideoGenerationPoll,
 } from '../../../lib/protected-video-generation'
@@ -96,6 +97,8 @@ export const Route = createFileRoute('/api/videos/status')({
             }
             // Logging in while a guest task runs must not strand that result.
             if (session?.user?.id) {
+              const trial = await createRegisteredVideoTrialStore(db).get(session.user.id)
+              if (trial && await taskStore.getForUser(localTaskId,trial.walletUserId)) return { user: { id: trial.walletUserId,isGuest: true } }
               const guestOwner = await readGuestVideoResourceOwner(sessionRequest, session.user.id, {
                 secret: env.BETTER_AUTH_SECRET, store: createGuestVideoTrialStore(db),
               })

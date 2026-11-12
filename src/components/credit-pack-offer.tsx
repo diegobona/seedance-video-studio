@@ -12,6 +12,7 @@ export function CreditPackOffer() {
 
   return <div className="credit-pack-offer">
     <span className="credit-offer-badge"><span aria-hidden="true">✦</span><span>50% OFF</span></span>
-    <span className="credit-offer-timer" role="timer" aria-label={zh ? '优惠剩余时间' : 'Offer time remaining'}>{offer.days}{zh ? ' 天 ' : ' days '}{offer.hours}:{offer.minutes}:{offer.seconds}</span>
+    {/* Seconds can tick between server render and hydration; the subscription updates this text. */}
+    <span className="credit-offer-timer" role="timer" suppressHydrationWarning aria-label={zh ? '优惠剩余时间' : 'Offer time remaining'}>{offer.days}{zh ? ' 天 ' : ' days '}{offer.hours}:{offer.minutes}:{offer.seconds}</span>
   </div>
 }

@@ -15,6 +15,7 @@ interface __BaseEnv_WorkerBindings {
 	REFUND_ADMIN_USER_IDS: "fQjNf64QD19mP3V70J8yvYD1Lbx7WtdE";
 	TUZI_API_KEY: string;
 	AUTODL_TOKEN: string;
+	VGENV_API_KEY: string;
 	DATABASE_URL: string;
 	BETTER_AUTH_SECRET: string;
 	GOOGLE_CLIENT_ID: string;

@@ -44,7 +44,7 @@ const english = {
     'Choose the output settings, review BFL’s credit cost, and submit through its dashboard or API.',
     'To try this site instead, use the Seedance 2.5 form on this page or open GPT Image 2.5 for images; each uses its own displayed limits.',
   ],
-  trial: 'Here, guests can try 10 video seconds with Seedance 2.5 and 2 images with GPT Image 2.5.',
+  trial: 'New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate. Guests can still try 2 images without signing in.',
   questions: [
     ['Is FLUX 3 available now?', 'Yes. FLUX 3 Video is offered through BFL’s dashboard and API, while Image Klein is available through the API and downloadable weights. This website provides alternatives using Seedance 2.5 and GPT Image 2.5.'],
     ['Is FLUX 3 open source?', 'Only specific releases have downloadable weights; the whole family is not established as open source. Image Klein uses the FLUX Kommunity License, so check its terms before deploying it.'],
@@ -90,7 +90,7 @@ const chinese = {
     '选择输出设置，查看 BFL 显示的费用，再通过控制台或 API 提交。',
     '若要使用本站试用，可在本页使用 Seedance 2.5，或前往 GPT Image 2.5 生成图像；以各表单显示的实际限制为准。',
   ],
-  trial: '本站游客可免费使用 Seedance 2.5 生成共 10 秒视频，并使用 GPT Image 2.5 生成共 2 张图像。',
+  trial: 'Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。游客仍可免登录试用 2 张图像。',
   questions: [
     ['FLUX 3 现在可以使用吗？', '可以。BFL 提供 FLUX 3 Video 的控制台和 API，Image Klein 提供 API 和可下载权重。本站使用 Seedance 2.5 和 GPT Image 2.5 提供替代创作入口。'],
     ['FLUX 3 开源吗？', '部分版本提供可下载权重，不能把整个系列统称为开源。Image Klein 采用 FLUX Kommunity License，部署前应查看对应条款。'],

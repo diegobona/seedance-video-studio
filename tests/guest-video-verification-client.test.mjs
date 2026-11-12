@@ -3,6 +3,28 @@ import test from 'node:test';
 import { fetchWithGuestVideoVerification } from '../app/guest-video-verification.mjs';
 
 const challenge = () => Response.json({ code:'GUEST_VERIFICATION_REQUIRED', verification:{siteKey:'public-key',action:'guest_video_generate'} },{status:403});
+
+test('security status surrounds verification and ends before the single retry', async () => {
+  const events = [];
+  let calls = 0;
+  await fetchWithGuestVideoVerification('/api/videos/generate', {}, async () => {
+    events.push(++calls === 1 ? 'challenge' : 'retry');
+    return calls === 1 ? challenge() : Response.json({ success: true });
+  }, async () => {
+    events.push('verify');
+    return 'token';
+  }, status => events.push(status));
+  assert.deepEqual(events, ['challenge', 'verifying', 'verify', 'submitting', 'retry']);
+});
+
+test('cancelled security check does not announce submission or send another request', async () => {
+  const events = [];
+  await assert.rejects(fetchWithGuestVideoVerification('/api/videos/generate', {}, async () => {
+    events.push('request');
+    return challenge();
+  }, async () => { throw new Error('cancelled'); }, status => events.push(status)), /cancelled/);
+  assert.deepEqual(events, ['request', 'verifying']);
+});
 test('only a pre-generation challenge triggers a single verified retry, preserving request content', async () => {
   let calls = 0, verifications = 0;
   const response = await fetchWithGuestVideoVerification('/api/videos/generate', {

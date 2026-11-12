@@ -204,7 +204,7 @@ test('missing and unrecognized pack IDs choose Creator and use its server price 
         fetcher: async (_input, init) => {
           const form = new URLSearchParams(String(init?.body))
           assert.equal(form.get('line_items[0][price_data][unit_amount]'), '1999')
-          assert.equal(form.get('line_items[0][price_data][product_data][name]'), 'Creator · 1600 credits')
+          assert.equal(form.get('line_items[0][price_data][product_data][name]'), 'Creator · 16,000 credits')
           assert.equal(form.has('line_items[0][price]'), false)
           orderId = form.get('metadata[order_id]')!
           return Response.json({ id: `cs_${crypto.randomUUID()}`, url: 'https://checkout.stripe.com/c/pay/example', livemode: false, line_items: session().line_items })
@@ -444,7 +444,7 @@ for (const pack of [
       const form=new URLSearchParams(String(init?.body))
       assert.equal(form.get('line_items[0][price_data][unit_amount]'),String(pack.amount))
       assert.equal(form.get('line_items[0][price_data][currency]'),'usd')
-      assert.equal(form.get('line_items[0][price_data][product_data][name]'),`${pack.name} · ${pack.credits} credits`)
+      assert.equal(form.get('line_items[0][price_data][product_data][name]'),`${pack.name} · ${(pack.credits*10).toLocaleString('en-US')} credits`)
       assert.equal(form.get('line_items[0][quantity]'),'1')
       orderId=form.get('metadata[order_id]')!
       return Response.json({id:'cs_test_1',url:'https://checkout.stripe.com/c/pay/creator',livemode:false,line_items:{has_more:false,data:[{quantity:1,price:{id:'price_creator',unit_amount:pack.amount,currency:'usd',livemode:false}}]}})

@@ -1,3 +1,4 @@
+import { formatDisplayCredits } from '../../app/credit-units.mjs'
 import type { RefundRequestView } from '../db/refund-requests'
 import { RefundStatus } from './refund-request-ui'
 export interface PurchaseOrder {
@@ -35,7 +36,7 @@ export function OrderHistory({ locale, signedIn, orders, error, hasMore, loading
           </tr></thead><tbody>{orders.map(order => <tr key={order.id}>
             <td className="billing-order-identity"><strong>{text('Credit pack', '积分包')}</strong><time dateTime={order.createdAt}>{new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(order.createdAt))}</time><code title={text('Order number', '订单编号')}>{order.id}</code></td>
             <td data-label={text('Amount', '金额')} className="billing-order-amount">{new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : 'en-US', { style: 'currency', currency: order.currency }).format(order.amount / 100)}</td>
-            <td data-label={text('Credits', '积分')}><span>{order.credits} {text('credits', '积分')}</span><small className="billing-order-credit-state">{order.status === 'paid' ? text('Added to your balance', '已到账') : order.status === 'pending' ? text('Not added yet', '尚未到账') : text(`${order.revokedCredits} credits revoked`, `已扣回 ${order.revokedCredits} 积分`)}</small></td>
+            <td data-label={text('Credits', '积分')}><span>{formatDisplayCredits(order.credits)} {text('credits', '积分')}</span><small className="billing-order-credit-state">{order.status === 'paid' ? text('Added to your balance', '已到账') : order.status === 'pending' ? text('Not added yet', '尚未到账') : text(`${formatDisplayCredits(order.revokedCredits)} credits revoked`, `已扣回 ${formatDisplayCredits(order.revokedCredits)} 积分`)}</small></td>
             <td data-label={text('Status', '状态')}>{(!order.refundRequest||order.status!=='reversed')&&<span className={`billing-order-state is-${order.status}`}>{status(order.status)}</span>}
               {order.refundRequest?<RefundStatus request={order.refundRequest} locale={locale} currency={order.currency}/>:order.status==='paid'&&onRequestRefund&&<button type="button" className="refund-request-button" onClick={()=>onRequestRefund(order)}>{text('Request refund','申请退款')}</button>}
             </td>

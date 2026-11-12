@@ -173,23 +173,23 @@ test("available model detection follows the rendered enabled buttons", () => {
   assert.match(script, /normalizeModelId\(modelId,\s*availableModelIds\)/i);
 });
 
-test("H3 trial controls expose text and reference modes, 5\/10\/15 seconds, 768p, and safe aspect ratios", () => {
+test("video controls expose text and reference modes, dynamic durations, and both quality tiers with 768P as default", () => {
   const route = readFileSync(resolve(root, "src", "routes", "app.tsx"), "utf8");
   const videoSettings = route.match(/<div[^>]+id="video-settings"[\s\S]*?<\/div>/i)?.[0] || "";
 
   assert.match(videoSettings, /id="video-duration"/i);
-  for (const duration of ["5", "10", "15"]) {
-    assert.match(videoSettings, new RegExp(`value=["']${duration}["']`));
-  }
-  assert.match(videoSettings, /id="video-resolution"[^>]*disabled/i);
-  assert.match(videoSettings, /value="768p"/i);
+  assert.match(videoSettings, /id="video-duration"[^>]*defaultValue="5"/);
+  assert.match(videoSettings, /id="video-resolution"[^>]*defaultValue="768p"/);
+  assert.doesNotMatch(videoSettings, /id="video-resolution"[^>]*disabled/i);
+  assert.match(videoSettings, /value="768p">768P<\/option>/);
+  assert.match(videoSettings, /value="1080p">1080P<\/option>/);
   assert.doesNotMatch(videoSettings, /480p/i);
   assert.match(videoSettings, /id="video-aspect-ratio"/i);
   for (const ratio of ["9:16", "16:9", "1:1"]) assert.match(videoSettings, new RegExp(`value=["']${ratio}["']`));
 
   const script = readFileSync(resolve(root, "app", "studio.js"), "utf8");
   assert.match(script, /uploadGroup\.hidden\s*=\s*[^;]*type\s*===\s*["']video["']/i);
-  assert.match(script, /const enabled\s*=\s*activeModelId\s*===\s*["']minimax-h3["']\s*&&\s*videoModeButtons\.length\s*>\s*0;\s*modeGroup\.hidden\s*=\s*!enabled/i);
+  assert.match(script, /syncVideoDurationOptions\(videoDuration, isGuestVideoSelected\(\)/);
   assert.match(route, /data-video-mode=["']text["']/i);
   assert.match(route, /data-video-mode=["']reference["']/i);
 });

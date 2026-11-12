@@ -24,13 +24,13 @@
   <script src="/assets/site-language.js" defer></script>
   <link rel="stylesheet" href="/assets/site-navigation.css?v=20261031-creations">
   <script src="/assets/site-navigation.js" defer></script>
-  <script type="module" src="/assets/site-account.mjs?v=20261031-orders"></script>
+  <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261106-video-rate">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261106-video-rate"></script>
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
 </head>
 <body class="trust-page">
 <!-- SITE_PROMO_START -->
@@ -39,12 +39,12 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>无需登录即可免费使用</strong><span> — 立即创建您的第一段视频</span></p>
-        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">免费开始<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>新用户赠送 30 积分</strong></p>
+        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">查看视频<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>AI 视频</strong><span> — US$0.01/秒</span></p>
-        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">立即尝试<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>积分包</strong><span> — US$9.99 起</span></p>
+        <a class="site-promo-action" href="/zh/pricing">查看价格<span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="site-promo-dots" role="group" aria-label="选择横幅"><button type="button" data-promo-dot="0" aria-label="显示第 1 条" aria-pressed="true"><span></span></button><button type="button" data-promo-dot="1" aria-label="显示第 2 条" aria-pressed="false"><span></span></button></div>
@@ -77,7 +77,7 @@
       </section>
       <section aria-labelledby="information">
         <h2 id="information">2. 我们处理的信息</h2>
-        <p><strong>注册前的游客试用：</strong>为管理免费额度和防范滥用，我们会记录游客标识、试用用量，以及由 IP 地址生成的非直接识别网络标识。我们也会根据浏览器提供的系统、显卡、屏幕、处理器、时区和字体特征，生成用于辅助判断的设备指纹。特征在浏览器内经过哈希处理，服务端保存再次加密处理后的标识，用于防范跨浏览器或更换网络后重复领取。我们不会接收原始特征，也不会通过设备指纹授予账户或生成内容的访问权限。配置相近的设备可能被识别为相同设备，隐私设置也可能使识别失效。带签名的游客试用 Cookie 最长可保留 <strong>1 年</strong>。注册或登录时，游客用量可能与账户关联，以核对免费额度。</p><ul><li><strong>账户与登录信息：</strong>姓名、邮箱、头像、登录服务方标识与令牌，以及登录会话。Google 登录为可选方式。会话记录可能包括 IP 地址和浏览器或设备的 User-Agent 信息。</li><li><strong>生成信息：</strong>提示词、上传的参考图、所选模型与生成参数、任务编号与状态、结果链接，以及相关用量或错误信息。其中部分信息会发送给生成服务商，并非全部作为完整提示词历史保存在我们的任务数据库中。</li><li><strong>积分与购买信息：</strong>积分余额与变动、订单与支付编号、金额、币种、支付状态，以及退款或争议记录。</li><li><strong>访问与来源信息：</strong>随机访客标识、访问标识、入口页面路径、访问来源与时间，用于来源归因和了解用户如何访问服务。</li></ul>
+        <p><strong>游客生图试用与视频赠送积分：</strong>为管理免费额度和防范滥用，我们会记录游客标识、试用用量，以及由 IP 地址生成的非直接识别网络标识。我们也会根据浏览器提供的系统、显卡、屏幕、处理器、时区和字体特征，生成用于辅助判断的设备指纹。特征在浏览器内经过哈希处理，服务端保存再次加密处理后的标识，用于防范跨浏览器或更换网络后重复领取。我们不会接收原始特征，也不会通过设备指纹授予账户或生成内容的访问权限。配置相近的设备可能被识别为相同设备，隐私设置也可能使识别失效。带签名的游客试用 Cookie 最长可保留 <strong>1 年</strong>。注册或登录时，游客用量可能与账户关联，以核对免费额度。</p><ul><li><strong>账户与登录信息：</strong>姓名、邮箱、头像、登录服务方标识与令牌，以及登录会话。当前仅支持 Google 登录。会话记录可能包括 IP 地址和浏览器或设备的 User-Agent 信息。</li><li><strong>生成信息：</strong>提示词、上传的参考图、所选模型与生成参数、任务编号与状态、结果链接，以及相关用量或错误信息。其中部分信息会发送给生成服务商，并非全部作为完整提示词历史保存在我们的任务数据库中。</li><li><strong>积分与购买信息：</strong>积分余额与变动、订单与支付编号、金额、币种、支付状态，以及退款或争议记录。</li><li><strong>访问与来源信息：</strong>随机访客标识、访问标识、入口页面路径、访问来源与时间，用于来源归因和了解用户如何访问服务。</li></ul>
       </section>
       <section aria-labelledby="purposes">
         <h2 id="purposes">3. 信息用途</h2>

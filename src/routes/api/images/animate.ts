@@ -7,11 +7,14 @@ import { createAppDatabase } from '../../../db'
 import { createGuestImageTrialStore } from '../../../db/guest-image-trials'
 import { createGuestVideoTrialStore } from '../../../db/guest-video-trials'
 import { transferImageWithGuestAccess } from '../../../lib/guest-image-animation'
+import { googleLoginRequired } from '../../../lib/registered-video-trial'
+import { isGoogleAccount } from '../../../db/registered-video-trials'
 
 export const Route = createFileRoute('/api/images/animate')({
   server: { handlers: { POST: async ({ request }) => {
     try {
       const session = await createAuth(request, env).api.getSession({ headers: request.headers })
+      if (!session?.user?.id || !await isGoogleAccount(createAppDatabase(env),session.user.id)) return googleLoginRequired()
       if (!session?.user?.id) {
         const verification = await verifyGuestVideoRequest(request, env, 'guest_video_reference')
         if (verification) return verification

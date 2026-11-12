@@ -37,6 +37,36 @@ class StudioElement extends TestElement {
     };
   }
   get parentElement() { return this.parentNode?.nodeType === 1 ? this.parentNode : null; }
+  get nextElementSibling() {
+    const siblings = this.parentElement?.children.filter(node => node.nodeType === 1) || [];
+    return siblings[siblings.indexOf(this) + 1] || null;
+  }
+  insertBefore(node, before) {
+    if (!before) { this.append(node); return node; }
+    node.remove();
+    const index = this.children.indexOf(before);
+    if (index < 0) throw new Error('Reference node is not a child');
+    node.parentNode = this;
+    this.children.splice(index, 0, node);
+    return node;
+  }
+  before(...nodes) {
+    for (const node of nodes) this.parentElement?.insertBefore(node, this);
+  }
+  after(...nodes) {
+    const parent = this.parentElement;
+    if (!parent) return;
+    const next = parent.children[parent.children.indexOf(this) + 1];
+    for (const node of nodes) parent.insertBefore(node, next);
+  }
+  cloneNode(deep = false) {
+    const clone = this.ownerDocument.createElement(this.tagName);
+    for (const [name, value] of this.attributes) clone.setAttribute(name, value);
+    clone.className = this.className;
+    clone.dataset = { ...this.dataset };
+    if (deep) { clone._text = this._text; clone.append(...this.children.map(node => node.cloneNode(true))); }
+    return clone;
+  }
   get options() { return this.children.filter(child => child.tagName === 'OPTION'); }
   get value() {
     if (this._value !== undefined) return this._value;
@@ -85,6 +115,7 @@ class StudioElement extends TestElement {
 
 class StudioDocument extends TestDocument {
   constructor() { super(); this.events = new EventTarget(); }
+  get head() { return this.querySelector('head'); }
   createElement(tag) { return new StudioElement(tag, this); }
   createTextNode(value) {
     const text = new StudioElement('#text', this);
@@ -103,7 +134,11 @@ class StudioDocument extends TestDocument {
 }
 
 function parseLegacyHtml() {
-  const source = readFileSync(new URL('../../app/legacy-preview.html', import.meta.url), 'utf8')
+  return parseTestHtml(readFileSync(new URL('../../app/legacy-preview.html', import.meta.url), 'utf8'));
+}
+
+export function parseTestHtml(html) {
+  const source = html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
   const document = new StudioDocument();
@@ -170,6 +205,9 @@ export function createStudioEnvironment({ fetchImpl, modelId = 'gpt-image-2' }) 
   }
   document.getElementById('mode-group').append(referenceGroup);
   document.getElementById('video-resolution').disabled = false;
+  document.getElementById('video-resolution').replaceChildren(...['768p', '1080p'].map(value => {
+    const option = document.createElement('option'); option.value = value; option.textContent = value.toUpperCase(); return option;
+  }));
   document.getElementById('video-aspect-ratio').disabled = false;
   const window = new EventTarget();
   const navigations = [];

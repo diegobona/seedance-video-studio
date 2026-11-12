@@ -3,12 +3,8 @@
   "notes": "Exact English source and reviewed Simplified Chinese translation. Original model names, prices, code and example prompts are preserved.",
   "entries": [
     {
-      "source": "Ultra-fast generation",
-      "translation": "超快生成速度"
-    },
-    {
-      "source": "FREE VIDEOS · 5 SECONDS EACH",
-      "translation": "条免费视频 · 每条 5 秒"
+      "source": "VIDEO BONUS CREDITS",
+      "translation": "视频赠送积分"
     },
     {
       "source": "Open video generator",
@@ -27,8 +23,8 @@
       "translation": "生成失败不扣积分"
     },
     {
-      "source": "No login. No sign-up.",
-      "translation": "无需登录 · 无需注册"
+      "source": "New Google users get 30 video bonus credits once.",
+      "translation": "Google 新用户一次性获赠 30 个视频积分"
     },
     {
       "source": "Free video trial",
@@ -47,8 +43,8 @@
       "translation": "免注册、免登录。"
     },
     {
-      "source": "2 free videos, 5 seconds each",
-      "translation": "免费体验 2 条视频，每条 5 秒"
+      "source": "30 video bonus credits for new Google users",
+      "translation": "Google 新用户赠送 30 个视频积分"
     },
     {
       "source": "Credits never expire. No subscription.",
@@ -63,12 +59,12 @@
       "translation": "查看价格 →"
     },
     {
-      "source": "Try 10 seconds free ↗",
-      "translation": "免费体验 10 秒 ↗"
+      "source": "Get video bonus credits ↗",
+      "translation": "领取视频赠送积分 ↗"
     },
     {
-      "source": "Try 10 seconds free. No sign-up or login required.",
-      "translation": "先免费体验 10 秒，无需注册或登录。"
+      "source": "New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.",
+      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "A 10-second video ≈ US$0.10",
@@ -79,32 +75,32 @@
       "translation": "/秒"
     },
     {
-      "source": "Seedance 2.5 pricing and free video trial",
-      "translation": "Seedance 2.5 价格与视频免费体验"
+      "source": "Seedance 2.5 pricing and video bonus credits",
+      "translation": "Seedance 2.5 价格与视频赠送积分"
     },
     {
-      "source": "Try Seedance 2.5 for free",
-      "translation": "免费试用 Seedance 2.5"
+      "source": "Create with Seedance 2.5",
+      "translation": "使用 Seedance 2.5 创作"
     },
     {
-      "source": "Free Seedance 2.5 video trial",
-      "translation": "Seedance 2.5 视频免费试用"
+      "source": "Seedance 2.5 video bonus credits",
+      "translation": "Seedance 2.5 视频赠送积分"
     },
     {
-      "source": "2 free videos, 5 seconds each. No sign-up or login required.",
-      "translation": "免注册、免登录，免费体验 2 条视频，每条 5 秒"
+      "source": "New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.",
+      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "Start free trial ↗",
       "translation": "立即免费试用 ↗"
     },
     {
-      "source": "Try Seedance 2.5 video & AI images free — no sign-up or login ↗",
-      "translation": "免注册、免登录，免费试用 Seedance 2.5 视频与 AI 图像生成 ↗"
+      "source": "Sign in for a video trial, or try images without signing in ↗",
+      "translation": "登录试用视频，或免登录试用生图 ↗"
     },
     {
-      "source": "10 FREE SECONDS",
-      "translation": "首次共 10 秒免费额度"
+      "source": "30 VIDEO BONUS CREDITS",
+      "translation": "一次性 30 个视频赠送积分"
     },
     {
       "source": "No sign-up or login required",
@@ -2447,10 +2443,6 @@
       "translation": "AI 视频生成器"
     },
     {
-      "source": "Explore Seedance 3.0 and bring your next idea to life. Create MiniMax H3 videos at $0.01 per second, generate images, or build a 3D pose scene to guide your composition.",
-      "translation": "探索 Seedance 3.0，让下一个创意成为现实。MiniMax H3 视频每秒 $0.01，还可生成图像，或搭建 3D 姿势场景来引导构图。"
-    },
-    {
       "source": "Generate Your First AI Video",
       "translation": "生成你的第一个 AI 视频"
     },
@@ -2529,10 +2521,6 @@
     {
       "source": "Try it",
       "translation": "试一试"
-    },
-    {
-      "source": "$0.01/sec",
-      "translation": "$0.01/秒"
     },
     {
       "source": "Play showcase video 2",
@@ -8243,8 +8231,8 @@
       "translation": "使用兔子（Tuzi）路由别名生成或编辑图像。使用文字提示词或参考图开始创作。"
     },
     {
-      "source": "1 credit/image",
-      "translation": "1 积分/张"
+      "source": "10 credits/image",
+      "translation": "10 积分/张"
     },
     {
       "source": "Open GPT Image 2.5 generator",
@@ -9039,8 +9027,8 @@
       "translation": "— 积分包 US$9.99 起"
     },
     {
-      "source": "700 credits · US$9.99",
-      "translation": "700 积分 · US$9.99"
+      "source": "7,000 credits · US$9.99",
+      "translation": "7,000 积分 · US$9.99"
     },
     {
       "source": "US$9.99",
@@ -9107,8 +9095,8 @@
       "translation": "视频创作优惠"
     },
     {
-      "source": "No login needed",
-      "translation": "无需登录即可免费使用"
+      "source": "Sign in with Google",
+      "translation": "Google 登录领取试用"
     },
     {
       "source": "— Create your first video for free",
@@ -9171,8 +9159,8 @@
       "translation": "入门积分包"
     },
     {
-      "source": "Get 700 credits",
-      "translation": "购买 700 积分"
+      "source": "Get 7,000 credits",
+      "translation": "购买 7,000 积分"
     },
     {
       "source": "Creator Pack",
@@ -9187,20 +9175,12 @@
       "translation": "50% OFF"
     },
     {
-      "source": "— US$0.01/second",
-      "translation": "— US$0.01/秒"
-    },
-    {
-      "source": "US$0.01/second",
-      "translation": "US$0.01/秒"
-    },
-    {
       "source": "The price per credit is the pack’s price divided by the number of credits it contains. The refund is calculated using the price you paid for that pack and will not exceed that amount.",
       "translation": "每积分单价为该积分包价格除以其包含的积分数量。退款按该积分包的实付价格计算，金额不会超过你的实付金额。"
     },
     {
-      "source": "1 credit = 1 second of 1080p video. Video totals assume all credits are used for video, across multiple generations. All prices are in USD.",
-      "translation": "1 积分 = 1 秒 1080p 视频。以上为全部积分用于视频时的累计生成额度。所有价格均为美元。"
+      "source": "10 credits = 1 second of 768p video. Video totals assume all credits are used for video, across multiple generations. All prices are in USD.",
+      "translation": "10 积分 = 1 秒 768p 视频。以上为全部积分用于视频时的累计生成额度。所有价格均为美元。"
     },
     {
       "source": "Launch offer: 50% off all credit packs. Ends Nov 20, 2026, 11:59 PM UTC.",
@@ -9212,7 +9192,7 @@
     },
     {
       "source": "Free: 10 seconds at 1080p, no login = 2 videos. Starter gives you 70× that.",
-      "translation": "免费：10 秒 1080p 视频，无需登录 = 2 条视频。Starter 提供其 70 倍额度。"
+      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "Never expires. No subscription. One-time purchase.",
@@ -9227,28 +9207,28 @@
       "translation": "最划算"
     },
     {
-      "source": "700 credits · $0.014 per second",
-      "translation": "700 积分 · $0.014 / 秒"
+      "source": "7,000 credits · $0.014 per second",
+      "translation": "7,000 积分 · $0.014 / 秒"
     },
     {
-      "source": "1600 credits · $0.012 per second",
-      "translation": "1600 积分 · $0.012 / 秒"
+      "source": "16,000 credits · $0.012 per second",
+      "translation": "16,000 积分 · $0.012 / 秒"
     },
     {
-      "source": "4500 credits · $0.011 per second",
-      "translation": "4500 积分 · $0.011 / 秒"
+      "source": "45,000 credits · $0.011 per second",
+      "translation": "45,000 积分 · $0.011 / 秒"
     },
     {
-      "source": "Buy 700 credits · US$9.99",
-      "translation": "购买 700 积分 · US$9.99"
+      "source": "Buy 7,000 credits · US$9.99",
+      "translation": "购买 7,000 积分 · US$9.99"
     },
     {
-      "source": "Buy 1600 credits · US$19.99",
-      "translation": "购买 1600 积分 · US$19.99"
+      "source": "Buy 16,000 credits · US$19.99",
+      "translation": "购买 16,000 积分 · US$19.99"
     },
     {
-      "source": "Buy 4500 credits · US$49.99",
-      "translation": "购买 4500 积分 · US$49.99"
+      "source": "Buy 45,000 credits · US$49.99",
+      "translation": "购买 45,000 积分 · US$49.99"
     },
     {
       "source": "140 × 5-second videos",
@@ -9275,8 +9255,8 @@
       "translation": "75.0 分钟"
     },
     {
-      "source": "Credit packs from US$9.99 (700 credits). 1 credit = 1 second of 1080p video. Credits never expire, no subscription.",
-      "translation": "积分包 US$9.99 起（700 积分）。1 积分 = 1 秒 1080p 视频。积分永久有效，无需订阅。"
+      "source": "Credit packs from US$9.99 (7,000 credits). 10 credits = 1 second of 768p video. Credits never expire, no subscription.",
+      "translation": "积分包 US$9.99 起（7,000 积分）。10 积分 = 1 秒 768p 视频。积分永久有效，无需订阅。"
     },
     {
       "source": "Starter",
@@ -9327,16 +9307,16 @@
       "translation": "一次性购买"
     },
     {
-      "source": "700 credits · 1 credit per second",
-      "translation": "700 积分 · 每秒 1 积分"
+      "source": "7,000 credits · 10 credits per second",
+      "translation": "7,000 积分 · 每秒 10 积分"
     },
     {
-      "source": "Credit packs from US$9.99 for 140 videos at 1080p, 5 seconds each (700 credits). Credits never expire, no subscription.",
-      "translation": "US$9.99 起，可生成 140 条 1080p 视频，每条 5 秒（700 积分）。积分永久有效，无需订阅。"
+      "source": "Credit packs from US$9.99 for 140 videos at 1080p, 5 seconds each (7,000 credits). Credits never expire, no subscription.",
+      "translation": "US$9.99 起，可生成 140 条 1080p 视频，每条 5 秒（7,000 积分）。积分永久有效，无需订阅。"
     },
     {
-      "source": "Credit packs from US$9.99 (700 credits): 140 videos at 5s or 70 videos at 10s at 1080p. Credits never expire, no subscription.",
-      "translation": "US$9.99 起，700 积分可生成 140 条 5 秒视频，或 70 条 10 秒视频。1080p，积分永久有效，无需订阅。"
+      "source": "Credit packs from US$9.99 (7,000 credits): 140 videos at 5s or 70 videos at 10s at 1080p. Credits never expire, no subscription.",
+      "translation": "US$9.99 起，7,000 积分可生成 140 条 5 秒视频，或 70 条 10 秒视频。1080p，积分永久有效，无需订阅。"
     },
     {
       "source": "or 70 videos at 10s",

@@ -29,8 +29,9 @@ export function legacyCreditCheckoutUrl(search, locale = 'en') {
 }
 
 // Generic purchase entries show the packs; each card button purchases directly.
-export function openCreditPurchase({ locale = 'en', eventTarget = window, requestCheckout = requestCreditCheckout, returnTo = currentCreditReturn(eventTarget.location) } = {}) {
-  return showCreditPackPicker({locale, eventTarget, errorMessage: creditCheckoutErrorMessage,
+export function openCreditPurchase({ locale = 'en', eventTarget = window, requestCheckout = requestCreditCheckout, returnTo = currentCreditReturn(eventTarget.location), requiredCredits, availableCredits } = {}) {
+  // Quotes and balances use internal units; the picker formats their display value once.
+  return showCreditPackPicker({locale, eventTarget, requiredCredits, availableCredits, errorMessage: creditCheckoutErrorMessage,
     onPurchase: packId => openSelectedCreditPurchase({locale,eventTarget,requestCheckout,returnTo,packId})});
 }
 

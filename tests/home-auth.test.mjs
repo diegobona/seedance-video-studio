@@ -235,7 +235,15 @@ for (const lang of ['en', 'zh-CN']) {
       assert.equal(f.query('.auth-mode-tabs'), null);
       assert.equal(f.query('.auth-divider'), null);
       assert.equal(f.doc.activeElement, f.query('.google-auth-button'));
-      assert.match(f.query('.auth-dialog').textContent, /Google/);
+      assert.equal(f.query('h2').textContent, lang === 'en' ? 'Sign In' : '登录');
+      assert.equal(f.query('.auth-credit-message')?.textContent, lang === 'en' ? 'Sign in now and get free credits!' : '立即登录，领取免费积分！');
+      assert.equal(f.query('.auth-credit-message')?.tagName, 'P');
+      assert.equal(f.query('.google-auth-button').textContent, lang === 'en' ? 'GSign in with Google' : 'G使用 Google 登录');
+      assert.match(f.query('.auth-dialog-logo')?.src ?? '', /seedance-mark\.svg/);
+      const content = f.query('.auth-dialog').children;
+      assert.ok(content.indexOf(f.query('.auth-dialog-logo')) < content.indexOf(f.query('h2')));
+      assert.ok(content.indexOf(f.query('h2')) < content.indexOf(f.query('.auth-credit-message')));
+      assert.ok(content.indexOf(f.query('.auth-credit-message')) < content.indexOf(f.query('.google-auth-button')));
       f.close(); assert.equal(await result, false);
       assert.equal(f.doc.activeElement, f.opener);
     }

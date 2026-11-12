@@ -204,14 +204,14 @@
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/assets/site-navigation.css?v=20261031-creations">
   <script src="/assets/site-navigation.js" defer></script>
-  <script type="module" src="/assets/site-account.mjs?v=20261031-orders"></script>
+  <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link rel="stylesheet" href="/assets/site-trust.css?v=20261101-credit-packs">
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261106-video-rate">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261106-video-rate"></script>
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
 </head>
 <body>
 <!-- SITE_PROMO_START -->
@@ -220,12 +220,12 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>无需登录即可免费使用</strong><span> — 立即创建您的第一段视频</span></p>
-        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">免费开始<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>新用户赠送 30 积分</strong></p>
+        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">查看视频<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>AI 视频</strong><span> — US$0.01/秒</span></p>
-        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">立即尝试<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>积分包</strong><span> — US$9.99 起</span></p>
+        <a class="site-promo-action" href="/zh/pricing">查看价格<span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="site-promo-dots" role="group" aria-label="选择横幅"><button type="button" data-promo-dot="0" aria-label="显示第 1 条" aria-pressed="true"><span></span></button><button type="button" data-promo-dot="1" aria-label="显示第 2 条" aria-pressed="false"><span></span></button></div>
@@ -272,7 +272,7 @@
             <p class="release-tools-transition">Seedance 3.0 暂未开放，先用 2.5 开始创作。</p>
             <h2 id="available-tools"><span class="release-model-name">Seedance 2.5</span></h2>
           </hgroup>
-          <div class="release-tools-offer" aria-label="Seedance 2.5 价格与视频免费体验">
+          <div class="release-tools-offer" aria-label="Seedance 2.5 价格与视频赠送积分">
             <div class="release-offer-copy">
               <div class="credit-pack-offer" data-credit-pack-offer data-promo-only>
                 <span class="credit-offer-badge"><span class="credit-offer-flame" aria-hidden="true">🔥</span><span>50% OFF</span></span>
@@ -280,15 +280,14 @@
               </div>
               <div class="release-purchase-block" aria-label="视频积分包">
                 <p class="release-pack-value"><strong>US$9.99</strong><span>一次性购买</span></p>
-                <p class="release-tools-title"><strong>140 × 5 秒视频</strong></p>
-                <p class="release-pack-duration">5s · 10s · 15s</p>
-                <p class="release-pack-rate">700 积分 · <strong>US$0.01/second</strong></p>
+                <p class="release-tools-title"><strong>约 140 条视频 · 5 秒 · 768P</strong></p>
+                <p class="release-pack-rate">7,000 积分</p>
                 <p class="release-paid-detail">积分永久有效，无订阅。</p>
-                <p class="release-buy-action"><a class="button primary" data-credit-pack-buy data-pack-id="starter" href="/zh/checkout?pack=starter" target="_blank" rel="noopener noreferrer">购买 140 条视频 ↗</a></p>
+                <p class="release-buy-action"><a class="button primary" data-credit-pack-buy data-pack-id="starter" href="/zh/checkout?pack=starter" target="_blank" rel="noopener noreferrer">购买积分 ↗</a></p>
               </div>
-              <div class="release-trial-block" aria-label="视频免费体验">
-                <p class="release-trial-detail"><strong>无需登录 · 无需注册</strong><span><b>2</b> 条免费视频<small>每条 5 秒</small></span></p>
-                <a class="button secondary" href="/zh/app/video/seedance-2-5">免费试用 ↗</a>
+              <div class="release-trial-block" aria-label="视频赠送积分">
+                <p class="release-trial-detail"><strong>Google 新用户视频赠送积分</strong><span><b>30</b> 赠送积分<small>视频生成 40 积分起 · 需购买积分 · 768P</small></span></p>
+                <a class="button secondary" href="/zh/app/video/seedance-2-5">创作视频 ↗</a>
               </div>
             </div>
             <div class="release-offer-examples">

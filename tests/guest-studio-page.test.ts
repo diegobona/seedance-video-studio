@@ -58,25 +58,27 @@ test('initial guest HTML contains no prefilled network failure before a trial re
   }
 })
 
-test('guest video landing shows only five seconds and explains both free attempts in both languages', async () => {
+test('anonymous video landing shows the default generation price before Google sign-in', async () => {
   for (const prefix of ['', '/zh']) {
     const html = await render(`${prefix}/app/video/minimax-h3`)
     const notice = html.match(/<aside\b[^>]*class="studio-trial-notice"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? ''
-    assert.match(notice, prefix ? /无需注册和登录/ : /No sign-up or login required/)
+    assert.match(notice, prefix ? /视频生成 40 积分起 · 768P/ : /Videos start at 40 credits · 768P/)
+    assert.doesNotMatch(notice,/30 video bonus credits|30 个视频积分/)
+    assert.doesNotMatch(notice, /10s video trial|10 秒视频试用/)
     assert.match(notice, /id="trial-allowance-message"/)
     assert.doesNotMatch(notice, /studio-trial-register|480p/)
     const duration = html.match(/<select\b[^>]*id="video-duration"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? ''
-    assert.match(duration, /<option\b[^>]*value="5"[^>]*selected/)
-    assert.equal((duration.match(/<option\b/g) || []).length, 1)
-    assert.doesNotMatch(duration, /value="(?:10|15)"/)
-    assert.match(html, prefix ? /免费生成 2 条视频，每条 5 秒/ : /Two free videos, 5 seconds each/)
+    assert.match(html, /<select\b[^>]*id="video-duration"/)
+    assert.equal(duration,'','duration options are managed by studio.js after the account balance loads')
+    assert.match(html, prefix ? /id="generate-button-label">生成 \| 50 积分/ : /id="generate-button-label">Generate \| 50 Credits/)
     assert.match(html, /data-authenticated="false"/)
-    assert.match(html, prefix ? /生成后预计剩余/ : /AFTER GENERATION/)
-    assert.match(html, prefix ? /剩余 — 秒/ : /— seconds remaining/)
+    assert.match(html, /class="generation-action-group is-video"/)
+    assert.match(html, prefix ? /id="credit-balance-label">可用/ : /id="credit-balance-label">Available/)
+    assert.match(html, prefix ? /— 积分/ : /— credits/)
   }
 })
 
-test('video form retains its provider resolution value and displays 1080P in both languages', async () => {
+test('video form shows the actual 768P resolution and minimum credit cost in both languages', async () => {
   for (const prefix of ['', '/zh']) {
     const html = await render(`${prefix}/app/video/minimax-h3`)
     const fileInput = html.match(/<input\b[^>]*id="video-reference-input"[^>]*>/)?.[0] ?? ''
@@ -85,7 +87,8 @@ test('video form retains its provider resolution value and displays 1080P in bot
     assert.match(html, /id="video-reference-count">0 \/ 9</)
     assert.match(html, prefix ? /1–9 张图 · PNG、JPEG 或 WebP · 每张最大 10 MB/ : /1–9 images · PNG, JPEG or WebP · max 10 MB each/)
     assert.match(html, /value="768p"/)
-    assert.match(html, /value="768p"[^>]*>1080P<\/option>/)
+    assert.match(html, /value="768p"[^>]*>768P<\/option>/)
+    assert.match(html, prefix ? /视频生成 40 积分起 · 768P/ : /Videos start at 40 credits · 768P/)
     assert.doesNotMatch(html, /Describe how the subjects in Image 1, Image 2|描述图 1、图 2 等图像中的主体应如何互动/)
     assert.match(html, prefix ? /说明每张参考图的用途/ : /Describe the role of each reference image/)
   }

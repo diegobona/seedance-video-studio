@@ -7,6 +7,8 @@ import { createAppDatabase } from '../../../db'
 import { createGuestVideoTrialStore } from '../../../db/guest-video-trials'
 import { resolveGuestVideoTrial, withGuestVideoCookie, guestVideoTrialErrorResponse, GuestVideoTrialError, type GuestVideoAccess } from '../../../lib/guest-video-trial'
 import { serveVideoReference, uploadVideoReference } from '../../../lib/video-references'
+import { googleLoginRequired } from '../../../lib/registered-video-trial'
+import { isGoogleAccount } from '../../../db/registered-video-trials'
 
 export const Route = createFileRoute('/api/videos/references')({
   server: {
@@ -17,6 +19,8 @@ export const Route = createFileRoute('/api/videos/references')({
           const origin = request.headers.get('origin')
           if (origin && origin !== new URL(request.url).origin) return Response.json({ success: false, message: 'Cross-site upload is not allowed.' }, { status: 403 })
           const session = await createAuth(request, env).api.getSession({ headers: request.headers })
+          // Anonymous uploads/provisioning are paused; retain the legacy helpers for old results.
+          if (!session?.user?.id || !await isGoogleAccount(createAppDatabase(env),session.user.id)) return googleLoginRequired()
           if (!session?.user?.id) {
             const verification = await verifyGuestVideoRequest(request, env, 'guest_video_reference')
             if (verification) return verification

@@ -24,6 +24,12 @@ function loadTurnstile() {
   return scriptPromise;
 }
 
+/** Download while the visitor edits; challenges and single-use tokens still start on submission. */
+export async function preloadGuestVideoVerification() {
+  try { await loadTurnstile(); return true; }
+  catch { return false; } // A speculative failure must not interrupt editing; submission can retry.
+}
+
 export async function requestGuestVideoVerification({ siteKey, action, signal }) {
   signal?.throwIfAborted();
   if (verifying) throw new Error(t('Please complete the security check to continue.'));
@@ -110,13 +116,15 @@ export async function requestGuestVideoVerification({ siteKey, action, signal })
 }
 
 /** Retry only the explicit pre-generation challenge, never a failed/ambiguous generation request. */
-export async function fetchWithGuestVideoVerification(url, options, fetchImpl = fetch, verifyImpl = requestGuestVideoVerification) {
+export async function fetchWithGuestVideoVerification(url, options, fetchImpl = fetch, verifyImpl = requestGuestVideoVerification, onVerificationStatus = () => {}) {
   const response = await fetchImpl(url, options);
   if (response.status !== 403) return response;
   const payload = await response.clone().json().catch(() => null);
   if (payload?.code !== 'GUEST_VERIFICATION_REQUIRED' || !payload.verification?.siteKey) return response;
+  onVerificationStatus('verifying');
   const token = await verifyImpl({ ...payload.verification, signal:options.signal });
   options.signal?.throwIfAborted();
+  onVerificationStatus('submitting');
   const headers = new Headers(options.headers);
   headers.set('x-seedance-verification', token);
   return fetchImpl(url, { ...options, headers });

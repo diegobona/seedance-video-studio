@@ -1,8 +1,10 @@
 import { REGISTERED_FREE_CREDITS_ENABLED } from './credit-policy.mjs'
-import { t } from './i18n.mjs';
+import { t, currentLocale } from './i18n.mjs';
 import { guestDeviceHeaders } from '../assets/guest-device.mjs';
 import { DEFAULT_IMAGE_MODEL, getImageModel, imageSizeForAspectRatio } from './image-models.mjs';
 import { millisecondsUntilCreditReset, creditDebitPreview } from './daily-credits.mjs';
+import { videoCreditCost } from './video-credit-pricing.mjs';
+import { toDisplayCredits } from './credit-units.mjs';
 export const IMAGE_EXAMPLE_PROMPTS = [
   "A cinematic portrait of a fashion designer in a sunlit studio, natural pose, editorial composition, warm rim light, premium magazine photography.",
   "A premium product photograph of a translucent citrus perfume bottle on pale stone, soft morning shadows, clean luxury campaign styling, 3:2 landscape composition.",
@@ -114,9 +116,9 @@ export function creditCostForQuantity(value, modelId = DEFAULT_IMAGE_MODEL) {
   return normalizeImageQuantity(value) * (getImageModel(modelId)?.creditCost ?? 1);
 }
 
-export function creditCostForDuration(value) {
+export function creditCostForDuration(value, resolution = '768p') {
   const duration = Number(value);
-  return [5, 10, 15].includes(duration) ? duration : 5;
+  return videoCreditCost({ duration, resolution }) ?? 5;
 }
 
 function normalizeCreditBalance(value) {
@@ -154,6 +156,8 @@ export function createCreditSummaryController({
   splitBalanceElement,
   purchaseNoticeElement,
   getPaidOnly = () => false,
+  getVideoCredits = () => false,
+  getVideoLayout = getVideoCredits,
   quantityControl,
   additionalCostControls = [],
   getCost,
@@ -176,6 +180,8 @@ export function createCreditSummaryController({
   let loadAbortController = null;
   let dailyResetTimer = null;
   let preview = true;
+  const originalPurchaseChildren = purchaseNoticeElement ? [...purchaseNoticeElement.childNodes] : [];
+  const purchaseLink = purchaseNoticeElement?.querySelector('a');
 
   function scheduleDailyReset() {
     if (dailyResetTimer !== null) clearTimeoutImpl(dailyResetTimer);
@@ -193,27 +199,36 @@ export function createCreditSummaryController({
   function render() {
     // Guest controls may fall back to an affordable quantity/duration. Compute
     // the cost only after that adjustment, using the real balance for limits.
-    prepareControls(balance);
+    const videoCredits = getVideoCredits();
+    const videoLayout = getVideoLayout();
+    const spendableBalance = videoCredits && getPaidOnly() && Number.isSafeInteger(creditBreakdown?.paidRemaining) ? creditBreakdown.paidRemaining : balance;
+    prepareControls(spendableBalance);
     const base = typeof getCost === "function"
-      ? creditSummaryForCost(balance, getCost())
-      : creditSummaryFor(balance, quantityControl?.value);
-    const debit = creditDebitPreview(creditBreakdown, base.cost, getPaidOnly());
+      ? creditSummaryForCost(spendableBalance, getCost())
+      : creditSummaryFor(spendableBalance, quantityControl?.value);
+    const spendingBreakdown = creditBreakdown && !videoCredits ? { ...creditBreakdown, bonusRemaining: undefined } : creditBreakdown;
+    const debit = creditDebitPreview(spendingBreakdown, base.cost, getPaidOnly());
     const summary = { ...base, insufficient: debit?.insufficient ?? base.insufficient,
-      displayBalance: preview ? base.projectedBalance : base.currentBalance, isPreview: preview };
+      displayBalance: preview && !videoLayout ? base.projectedBalance : base.currentBalance, isPreview: preview && !videoLayout };
     const context = getContext();
     if (debitElement) {
-      debitElement.hidden = true;
+      debitElement.hidden = videoLayout || !videoCredits || !debit || !Number.isSafeInteger(creditBreakdown?.bonusRemaining) || summary.insufficient;
       debitElement.textContent = debit
-        ? REGISTERED_FREE_CREDITS_ENABLED ? t('Next generation: {daily} daily + {paid} purchased credits.', debit) : t('Next generation: {paid} purchased credits.', debit)
+        ? videoCredits && Number.isSafeInteger(creditBreakdown?.bonusRemaining) ? t('Next generation: {bonus} video bonus + {paid} purchased credits.', { bonus:toDisplayCredits(debit.bonus), paid:toDisplayCredits(debit.paid) })
+          : REGISTERED_FREE_CREDITS_ENABLED ? t('Next generation: {daily} daily + {paid} purchased credits.', {daily:toDisplayCredits(debit.daily),paid:toDisplayCredits(debit.paid)}) : t('Next generation: {paid} purchased credits.', {paid:toDisplayCredits(debit.paid)})
         : t('Loading credit breakdown…');
     }
     if (splitBalanceElement) {
-      splitBalanceElement.hidden = true;
+      splitBalanceElement.hidden = videoLayout || !videoCredits || !Number.isSafeInteger(creditBreakdown?.bonusRemaining);
       splitBalanceElement.textContent = debit
-        ? REGISTERED_FREE_CREDITS_ENABLED ? t('Balance: {daily} daily · {paid} purchased', { daily: creditBreakdown.dailyRemaining, paid: creditBreakdown.paidRemaining }) : t('Balance: {paid} purchased credits', { paid: creditBreakdown.paidRemaining })
+        ? videoCredits && Number.isSafeInteger(creditBreakdown?.bonusRemaining) ? t('Balance: {bonus} video bonus · {paid} purchased credits', { bonus:toDisplayCredits(creditBreakdown.bonusRemaining),paid:toDisplayCredits(creditBreakdown.paidRemaining) })
+          : REGISTERED_FREE_CREDITS_ENABLED ? t('Balance: {daily} daily · {paid} purchased', { daily:toDisplayCredits(creditBreakdown.dailyRemaining), paid:toDisplayCredits(creditBreakdown.paidRemaining) }) : t('Balance: {paid} purchased credits', { paid:toDisplayCredits(creditBreakdown.paidRemaining) })
         : t('Loading credit breakdown…');
     }
-    if (balanceLabelElement) balanceLabelElement.textContent = t(preview ? 'AFTER GENERATION' : 'REMAINING');
+    const zh = currentLocale() === 'zh';
+    const costLabel = container.querySelector?.('.credit-summary-cost > span');
+    if (costLabel) costLabel.textContent = videoLayout ? zh ? '本次消耗' : 'Cost' : t('THIS GENERATION');
+    if (balanceLabelElement) balanceLabelElement.textContent = videoLayout ? zh ? '可用' : 'Available' : t(summary.isPreview ? 'AFTER GENERATION' : 'REMAINING');
     if (context === 'guest-image') {
       const count = summary.cost;
       costElement.textContent = count === 1 ? t('1 free image') : t('{count} free images', { count });
@@ -225,14 +240,23 @@ export function createCreditSummaryController({
       currentBalanceElement.textContent = summary.displayBalance === null ? t('— seconds remaining')
         : t('{seconds} seconds remaining', { seconds: summary.displayBalance });
     } else {
-      costElement.textContent = summary.cost === 1 ? t('1 credit') : t('{cost} credits', { cost: summary.cost });
+      costElement.textContent = t('{cost} credits', { cost: toDisplayCredits(summary.cost) });
       currentBalanceElement.textContent = summary.displayBalance === null ? t('— credits')
-        : summary.displayBalance === 1 ? t('1 credit') : t('{cost} credits', { cost: summary.displayBalance });
+        : t('{cost} credits', { cost: toDisplayCredits(summary.displayBalance) });
     }
     // A running generation has already reserved its cost. That reservation is
     // not a failure; show warnings only once its result is available.
     const pending = isGenerationPending();
-    if (purchaseNoticeElement) purchaseNoticeElement.hidden = !summary.insufficient || pending;
+    if (purchaseNoticeElement) {
+      purchaseNoticeElement.hidden = videoLayout || !summary.insufficient || pending;
+      if (videoCredits && summary.insufficient) {
+        const detail = purchaseNoticeElement.ownerDocument.createElement('span');
+        detail.textContent = t('This video needs {cost} credits. Balance: {remaining}. Add {missing} credits to continue.', {
+          cost:toDisplayCredits(summary.cost),remaining:toDisplayCredits(summary.currentBalance),missing:toDisplayCredits(summary.cost-summary.currentBalance),
+        })+' ';
+        purchaseNoticeElement.replaceChildren(detail,...(purchaseLink?[purchaseLink]:[]));
+      } else purchaseNoticeElement.replaceChildren(...originalPurchaseChildren);
+    }
     container.classList.toggle("is-insufficient", summary.insufficient && !pending);
     container.classList.toggle("is-exhausted", summary.currentBalance === 0 && !pending);
     onChange(summary);

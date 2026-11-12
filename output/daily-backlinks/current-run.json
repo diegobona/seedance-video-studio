@@ -1,0 +1,18 @@
+{
+  "id": "scheduled-2026-11-12",
+  "date": "2026-11-12",
+  "status": "in_progress",
+  "targetNewSuccesses": 5,
+  "nextOrder": 39,
+  "records": [],
+  "productVerification": {
+    "checkedAt": "2026-11-12",
+    "pricing": "Paid video generation from 40 credits; new Google user bonus 30 credits. One-time non-expiring packs: 7000/9.99 USD,16000/19.99 USD,45000/49.99 USD. No subscription.",
+    "urls": [
+      "https://seedance3-pro.com/",
+      "https://seedance3-pro.com/pricing"
+    ],
+    "seedance3Available": false,
+    "videoModel": "Seedance 2.5"
+  }
+}

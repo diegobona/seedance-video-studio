@@ -128,14 +128,14 @@ async function updatePollState(
         "poll_attempts" = "poll_attempts" + 1,
         "last_polled_at" = ${now},
         "next_poll_at" = ${now}::timestamptz + (
-          LEAST(
+          (CASE WHEN "workflow_id" IN ('vgenv_v3_base_standard_768p', 'vgenv_v3_base_standard_768p_2x') AND ${retryAfterMs} = 5000 THEN 5000 ELSE LEAST(
             ${MAX_POLL_DELAY_MS},
             GREATEST(
               ${MIN_POLL_DELAY_MS},
               ${MIN_POLL_DELAY_MS} * POWER(2, LEAST("poll_attempts", 16)),
               ${retryAfterMs}
             )
-          ) * interval '1 millisecond'
+          ) END) * interval '1 millisecond'
         ),
         "lease_until" = NULL,
         "updated_at" = ${now}
@@ -438,7 +438,10 @@ export function createVideoGenerationTaskStore(db: AppDatabase, networkKey?: str
               "next_poll_at" = NULL, "lease_until" = NULL,
               "completed_at" = ${now}, "updated_at" = ${now}
           WHERE "status" IN ('submitting', 'queued', 'running')
-            AND "created_at" < ${cutoff}
+            AND "created_at" < CASE
+              WHEN "workflow_id" IN ('vgenv_v3_base_standard_768p', 'vgenv_v3_base_standard_768p_2x') AND "provider_task_id" IS NOT NULL
+                THEN ${new Date(now.getTime() - 26 * 60 * 60_000)}::timestamptz
+              ELSE ${cutoff}::timestamptz END
           RETURNING *
         ), refunded AS (
           UPDATE "generation_credit_reservation" AS reservation

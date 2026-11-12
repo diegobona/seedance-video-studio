@@ -120,18 +120,18 @@
     #faq .faq-article-link { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; font-weight: 700; line-height: 1.5; }
     #faq .faq-article-link::after { content: "→"; flex: 0 0 auto; }
   </style>
-  <link rel="stylesheet" href="/assets/home-video.css?v=26babc6c2a3b">
+  <link rel="stylesheet" href="/assets/home-video.css?v=0b2a1cdce4bb">
   <link rel="stylesheet" href="/assets/video-credit-assurance.css?v=20261030-speed">
   <link rel="stylesheet" href="/assets/site-navigation.css?v=20261031-creations">
   <script src="/assets/site-navigation.js" defer></script>
-  <script type="module" src="/assets/site-account.mjs?v=20261031-orders"></script>
+  <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link rel="stylesheet" href="/assets/site-trust.css?v=20261101-credit-packs">
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261106-video-rate">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261106-video-rate"></script>
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
 </head>
 <body class="home-page">
 <!-- SITE_PROMO_START -->
@@ -140,12 +140,12 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>No login needed</strong><span> — Create your first video for free</span></p>
-        <a class="site-promo-action" href="/app/video/seedance-2-5">Start for free<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>30 bonus credits for new users</strong></p>
+        <a class="site-promo-action" href="/app/video/seedance-2-5">Explore videos<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>AI video</strong><span> — US$0.01/second</span></p>
-        <a class="site-promo-action" href="/app/video/seedance-2-5">Try now<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>Credit packs</strong><span> — From US$9.99</span></p>
+        <a class="site-promo-action" href="/pricing">View pricing<span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="site-promo-dots" role="group" aria-label="Choose an offer"><button type="button" data-promo-dot="0" aria-label="Show offer 1" aria-pressed="true"><span></span></button><button type="button" data-promo-dot="1" aria-label="Show offer 2" aria-pressed="false"><span></span></button></div>
@@ -153,6 +153,10 @@
   <button class="site-promo-close" type="button" data-promo-close aria-label="Dismiss banner">×</button>
 </aside>
 <!-- SITE_PROMO_END -->
+
+
+
+
 
 
 
@@ -177,21 +181,20 @@
       <div><h1 class="display">SEEDANCE 3.0 <span class="outline">AI Video Generator</span></h1></div>
       <div class="home-intro-copy">
         <div class="home-trial-offer">
-          <span class="home-trial-number" data-home-offer-value>2</span>
-          <div class="home-trial-details"><span class="home-free-badge">FREE VIDEOS · 5 SECONDS EACH</span><p class="home-guest-benefit"><strong>No sign-up or login required</strong></p></div>
+          <span class="home-trial-number" data-home-offer-value>30</span>
+          <div class="home-trial-details"><span class="home-free-badge">VIDEO BONUS CREDITS</span><p class="home-guest-benefit"><strong>New Google users · Videos start at 40 credits</strong></p></div>
           <a class="home-trial-start" href="#create" data-home-focus aria-label="Open video generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z" /></svg></a>
         </div>
         <div class="home-account-offer" data-home-account-offer hidden>
           <div class="home-account-copy">
-            <span class="home-account-discount" data-promo-only>50% OFF</span>
-            <p class="home-account-rate"><strong>US$0.01</strong><span>/ second</span></p>
+            <p class="home-account-rate"><strong>US$9.99</strong><span>packs from</span></p>
             <p class="home-account-expiry">Credits never expire</p>
           </div>
-          <a class="home-account-buy" data-home-buy href="/checkout">Packs from <span data-home-pack-price></span><span aria-hidden="true">→</span></a>
+          <a class="home-account-buy" data-home-buy href="/checkout">Buy credits · <span data-home-pack-price></span><span aria-hidden="true">→</span></a>
         </div>
         <div class="home-member-offer" hidden>
           <span class="home-offer-label">AFTER SIGN-UP</span>
-          <a class="home-daily-benefit" data-home-auth="register" href="/app/video/seedance-2-5?auth=register">Get free credits every day <span aria-hidden="true">↗</span></a>
+          <a class="home-daily-benefit" data-home-auth="register" href="/app/video/seedance-2-5?auth=register">Get one-time video bonus credits <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -205,18 +208,19 @@
         <div class="home-reference" data-home-reference hidden><div class="home-reference-heading"><span>Reference images</span><span data-home-reference-count>0 / 9</span></div><input data-home-file type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><button type="button" class="home-upload" data-home-choose><span>＋</span><span data-home-filename>Choose or paste images</span><small>1–9 images · PNG / JPEG / WebP · 10 MB each</small></button><div class="home-reference-grid" data-home-reference-grid></div></div>
         <label class="home-prompt-label" for="home-video-prompt">Describe your video</label>
         <textarea id="home-video-prompt" data-home-prompt rows="3" maxlength="2500" placeholder="A tiny paper fox leaps between glowing lanterns…"></textarea>
-        <div class="home-settings"><label>Duration<select data-home-duration><option value="5">5 seconds</option></select><small class="guest-duration-hint" data-home-duration-hint>Free trial: 5 seconds per video.</small></label><label>Aspect ratio<select data-home-ratio><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select></label><div class="home-resolution"><span>Resolution</span><strong>1080P</strong></div></div>
-        <div class="home-credit-line"><span data-home-cost>This video: 5s free</span><span data-home-balance>10 free seconds · no sign-up or login</span></div>
+        <p id="home-video-prompt-error" class="video-prompt-error" data-home-prompt-error role="status" hidden></p>
+        <div class="home-settings"><label>Duration<select data-home-duration aria-describedby="home-video-trial-hint"><option value="5">5 seconds</option></select></label><label>Aspect ratio<select data-home-ratio><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select></label><label class="home-resolution">Resolution<select data-home-resolution><option value="768p">768P</option><option value="1080p">1080P</option></select></label><p id="home-video-trial-hint" class="guest-duration-hint" data-home-duration-hint>Videos start at 40 credits · 768P</p></div>
         <p class="home-exhausted-notice" data-home-exhausted role="status" hidden>Your free trial is used up. <a data-home-signup data-home-auth="register" href="/app/video/seedance-2-5?auth=register">Register / log in</a> and buy a credit pack to keep creating.</p>
         <p class="home-account-notice" data-home-account-notice role="status" hidden></p>
         <p class="home-payment-status" data-home-payment-status role="status" hidden></p>
-        <button class="button primary home-generate" type="submit" data-home-generate>Generate for free ↗</button>
-        <p class="video-credit-assurance" role="note"><span class="video-speed-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z" /></svg>Ultra-fast generation</span><span class="video-credit-assurance-item"><span class="video-credit-assurance-icon" aria-hidden="true">✓</span><span>No credits charged if generation fails</span></span></p>
+        <button class="button primary home-generate" type="submit" data-home-generate aria-describedby="home-credit-summary">Generate | 50 Credits</button>
+        <div class="home-credit-line" id="home-credit-summary" aria-live="polite"><span data-home-cost>Cost <strong>50</strong> credits</span><span data-home-balance>Balance shown after sign-in</span></div>
+        <p class="video-credit-assurance" role="note"><span class="video-credit-assurance-item"><span class="video-credit-assurance-icon" aria-hidden="true">✓</span><span>No credits charged if generation fails</span></span></p>
 <p class="purchase-assurance" data-purchase-assurance>Before buying credits, review <a href="/pricing">pricing</a> · <a href="/refund-policy" target="_blank" rel="noopener noreferrer">refund policy</a> · <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy</a> · <button type="button" class="support-email-trigger" popovertarget="purchase-support-email">Contact support</button><span id="purchase-support-email" class="support-email-popover" popover="auto" role="dialog" aria-label="Support email"><strong>Support email</strong><span class="support-email-address">zw83716@gmail.com</span><button type="button" class="support-email-close" popovertarget="purchase-support-email" popovertargetaction="hide" aria-label="Close email window" autofocus>×</button></span></p>
         <p class="home-status" role="status" aria-live="polite" data-home-status></p>
       </form>
       <div class="home-preview" data-home-preview>
-        <div class="home-panel-heading"><div><p class="eyebrow" data-home-example-label>VIDEO REFERENCE</p><h3 data-home-example-title>Front-row confidence</h3></div><span class="home-live-dot" hidden></span></div>
+        <div class="home-panel-heading"><div><h3 data-home-example-title>Front-row confidence</h3></div><span class="home-live-dot" hidden></span></div>
         <div class="home-video-stage"><video data-home-player src="/assets/seedance25-samples/front-row-confidence.mp4" poster="/assets/seedance25-samples/front-row-confidence.webp" controls autoplay muted playsinline preload="metadata" aria-label="Example or generated video"></video><div class="home-pending" data-home-pending role="status" hidden><span class="home-spinner"></span><strong data-home-pending-text>Generating your video…</strong><small>Your result will appear right here.</small></div></div>
         <div class="home-example-pagination" data-home-example-pagination role="group" aria-label="Choose a video example"><button type="button" data-home-example-dot="0" aria-label="Show example 1：Front-row confidence" aria-pressed="true"></button><button type="button" data-home-example-dot="1" aria-label="Show example 2：Fire and shadow" aria-pressed="false"></button><button type="button" data-home-example-dot="2" aria-label="Show example 3：Behind the curtain" aria-pressed="false"></button></div>
         <div data-home-examples class="home-example-controls"><span class="home-carousel-caption"><span data-home-example-count>01 / 03</span></span><div class="home-prompt-action"><button class="home-use-prompt" type="button" data-home-try>Use this prompt ↗</button><p class="video-example-note">AI results vary and won’t exactly match the example.</p></div></div>
@@ -304,7 +308,7 @@
           <article class="card card-pad model-card featured"><div class="card-top"><div class="model-icon">S2.5</div><span class="tag lime">Video tool</span></div><h3>Seedance 2.5</h3><p>Turn text or reference images into a video with your choice of scene, action and camera movement.</p><div class="meta"><span class="tag">Video</span><span class="tag">Text + images</span></div><a class="card-link" href="./app/video/seedance-2-5">Open Seedance 2.5 video generator</a><a class="card-link" href="./seedance-2-5-prompts" target="_blank" rel="noopener noreferrer">Seedance 2.5 Prompt Library</a></article>
           <article class="card card-pad model-card"><div class="card-top"><div class="model-icon" style="color:#ff9e80">S3</div><span class="tag orange">Prompt guide</span></div><h3>SEEDANCE 3.0</h3><p>Explore reference-led prompting, cinematic shot structure, creative workflows, and practical production ideas.</p><div class="meta"><span class="tag">Video</span><span class="tag">Creative guide</span></div><a class="card-link" href="./blog">Explore SEEDANCE guides</a></article>
           <article class="card card-pad model-card" data-pose-entry><div class="card-top"><div class="model-icon" style="color:#bcb3ff">3D</div><span class="tag violet">Pose tool</span></div><h3>Pose Studio</h3><p>Arrange people, animals and props. Adjust their poses and camera view, then use the scene as an image reference.</p><a class="card-link" href="./pose-to-image">Explore the 3D pose editor</a><a class="card-link" href="./pose-reference-camera-angle-examples">See pose reference examples</a></article>
-          <article class="card card-pad model-card"><div class="card-top"><div class="model-icon" style="color:#72d8e8">G2.5</div><span class="tag">Image tool</span></div><h3>GPT Image 2.5</h3><p>Generate or edit images through the Tuzi routing alias. Choose a text prompt or reference images.</p><div class="meta"><span class="tag">1 credit/image</span></div><a class="card-link" href="./app/image/gpt-image-2-5-1k">Open GPT Image 2.5 generator</a></article>
+          <article class="card card-pad model-card"><div class="card-top"><div class="model-icon" style="color:#72d8e8">G2.5</div><span class="tag">Image tool</span></div><h3>GPT Image 2.5</h3><p>Generate or edit images through the Tuzi routing alias. Choose a text prompt or reference images.</p><div class="meta"><span class="tag">10 credits/image</span></div><a class="card-link" href="./app/image/gpt-image-2-5-1k">Open GPT Image 2.5 generator</a></article>
         </div>
       </div>
     </section>
@@ -382,9 +386,13 @@
 
 
 
+
+
+
+
 </footer>
   <script src="./main.js"></script>
-  <script type="module" src="/assets/home-video.js?v=1d6d2a2e2a6e"></script>
+  <script type="module" src="/assets/home-video.js?v=6f40d383430f"></script>
 <script src="/assets/site-contact.js?v=20261101-contact" defer></script>
   <script type="module" src="/assets/credit-pack-offer-ui.mjs?v=20261106-fixed"></script>
 </body>

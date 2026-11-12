@@ -3,6 +3,67 @@ import test from 'node:test';
 
 const checkout = await import('../assets/credit-checkout.mjs').catch(() => ({}));
 
+function packPickerBrowser() {
+  const close = new EventTarget(), error = {}, cards = ['starter', 'creator', 'studio'].map(packId => Object.assign(new EventTarget(), {
+    dataset: { packId }, textContent: 'Buy credits', focus() {},
+  }));
+  const dialog = Object.assign(new EventTarget(), {
+    innerHTML: '', setAttribute() {}, remove() {}, showModal() { this.open = true; }, close() { this.open = false; },
+    querySelector: selector => selector === '.credit-picker-close' ? close : error,
+    querySelectorAll: selector => selector === 'button[data-credit-pack-buy]' ? cards : [],
+  });
+  const document = { activeElement: { focus() {} }, documentElement: { style: {} },
+    querySelector: () => ({ sheet: {} }), createElement: () => dialog, body: { append() {} },
+  };
+  return { document, dialog, cards, close, location: { pathname: '/app/video/seedance-2-5', search: '' } };
+}
+
+test('insufficient-video purchase picker shows the selected credit shortfall before all three packs', async () => {
+  for (const [locale, requiredCredits, availableCredits, headline] of [
+    ['en', 5, 3, 'You need at least 20 more credits.'],
+    ['en', 10, 3, 'You need at least 70 more credits.'],
+    ['zh', 5, 3, '还需至少 20 积分。'],
+    ['en', 5, 0, 'You need at least 50 more credits.'],
+  ]) {
+    const browser = packPickerBrowser();
+    const result = checkout.openCreditPurchase({ locale, requiredCredits, availableCredits, eventTarget: browser });
+    try {
+      assert.ok(browser.dialog.innerHTML.includes(headline));
+      assert.ok(browser.dialog.innerHTML.indexOf(headline) < browser.dialog.innerHTML.indexOf('credit-picker-options'));
+      assert.equal((browser.dialog.innerHTML.match(/data-credit-pack-buy/g) || []).length, 3);
+    } finally { browser.close.dispatchEvent(new Event('click')); await result; }
+  }
+});
+
+test('generic purchases and unknown, invalid or sufficient balances do not claim a shortfall', async () => {
+  for (const values of [{}, { requiredCredits: 5 }, { requiredCredits: 5, availableCredits: null },
+    { requiredCredits: null, availableCredits: 0 }, { requiredCredits: 5, availableCredits: -1 },
+    { requiredCredits: 5, availableCredits: '3' }, { requiredCredits: 5.5, availableCredits: 3 },
+    { requiredCredits: Infinity, availableCredits: 3 }, { requiredCredits: 5, availableCredits: 5 },
+    { requiredCredits: 5, availableCredits: 10 }, { requiredCredits: Number.MAX_SAFE_INTEGER, availableCredits: 0 }]) {
+    const browser = packPickerBrowser();
+    const result = checkout.openCreditPurchase({ ...values, eventTarget: browser });
+    try {
+      assert.doesNotMatch(browser.dialog.innerHTML, /You need at least|credit-picker-shortfall/);
+      assert.match(browser.dialog.innerHTML, /<h2 id="credit-picker-title">Credit packs<\/h2>/);
+    } finally { browser.close.dispatchEvent(new Event('click')); await result; }
+  }
+});
+
+test('picking a pack from the shortfall dialog retains the selected pack and source return URL', async () => {
+  const browser = packPickerBrowser(), destinations = [];
+  browser.open = () => ({ location: { replace: url => destinations.push(url) } });
+  const result = checkout.openCreditPurchase({ requiredCredits: 5, availableCredits: 3, eventTarget: browser,
+    requestCheckout: async options => {
+      assert.deepEqual(options, { locale: 'en', packId: 'studio', returnTo: '/app/video/seedance-2-5' });
+      return 'https://checkout.stripe.com/c/pay/test';
+    },
+  });
+  browser.cards[2].dispatchEvent(new Event('click'));
+  assert.equal(await result, true);
+  assert.deepEqual(destinations, ['https://checkout.stripe.com/c/pay/test']);
+});
+
 test('checkout failures explain account restrictions separately from payment service and popup errors', () => {
   assert.equal(typeof checkout.creditCheckoutErrorMessage, 'function');
   assert.match(checkout.creditCheckoutErrorMessage({ code: 'BILLING_HOLD' }, 'zh'), /购买权限.*受限/);

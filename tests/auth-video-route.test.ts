@@ -8,6 +8,7 @@ import {
 import { preflightVideoGenerationRequest } from '../scripts/autodl-video.mjs'
 import { areSeeApiReferencesReachable } from '../scripts/seeapi-video.mjs'
 import { COMPSHARE_FIRST_FRAME_WORKFLOW_ID as compshare, selectVideoWorkflow, assertVideoProviderConfigured, queryVideoTask } from '../src/lib/video-providers'
+import { VGENV_WORKFLOW_ID as vgenv } from '../scripts/vgenv-video.mjs'
 
 const validPayload = {
   prompt: 'A paper boat crossing a moonlit lake',
@@ -15,6 +16,22 @@ const validPayload = {
   resolution: '768p',
   aspectRatio: '16:9',
 }
+
+test('unpriced trusted workflows are rejected before any reservation or provider work', async () => {
+  const harness = startHarness({resolveWorkflow:()=> 'future-unpriced-expensive-model'})
+  const response=await protectVideoGenerationStart(harness.options as never)
+  assert.equal(response.status,400)
+  assert.equal(harness.calls.reserve.length,0)
+  assert.equal(harness.calls.submit,0)
+})
+
+test('legacy trial provider pricing rejects longer durations even for an account session', async () => {
+  const harness=startHarness({resolveWorkflow:()=> 'yir:minimax-h3:metaso:text-to-video'})
+  const response=await protectVideoGenerationStart(harness.options as never)
+  assert.equal(response.status,400)
+  assert.equal(harness.calls.reserve.length,0)
+  assert.equal(harness.calls.submit,0)
+})
 
 test('a disconnected local image tunnel is rejected before credits or provider submission', async () => {
   const harness = startHarness({ getSession: async () => ({ user: { id: 'guest-1', isGuest: true } }),
@@ -75,11 +92,11 @@ test('reference generation records the correct workflow while keeping duration-b
   assert.equal(response.status, 202)
   assert.deepEqual(harness.calls.reserve[0], ['user-1', 10, {
     workflowId: 'minimax_h3_image_audio_to_video_v2_15s', duration: 10, resolution: '768p', aspectRatio: '16:9',
-  }, undefined, { unitCostMicros: 60_000, paidOnly: false }])
+  }, undefined, { unitCostMicros: 60_000, paidOnly: false, videoBonus: false }])
 })
 
-test('trusted selection persists CompShare and submits the actual reservation ID and workflow', async () => {
-  const image = { ...validPayload, resolution: '480p', referenceImageIds: [crypto.randomUUID()], referenceImageUrls: ['https://example.test/reference.png'] }
+test('trusted selection persists V3 and submits the actual reservation ID and workflow', async () => {
+  const image = { ...validPayload, resolution: '768p', model:'untrusted-client-label', referenceImageIds: [crypto.randomUUID()], referenceImageUrls: ['https://example.test/reference.png'] }
   const environment = { H3_REFERENCE_PROVIDER: 'compshare', COMPSHARE_API_KEY: 'test-key' }
   const contexts: unknown[] = []
   const harness = startHarness({ preflight: async () => ({ ok: true, payload: image }),
@@ -92,8 +109,8 @@ test('trusted selection persists CompShare and submits the actual reservation ID
   }
   const response = await protectVideoGenerationStart(harness.options as never)
   assert.equal(response.status, 202)
-  assert.equal((harness.calls.reserve[0][2] as { workflowId: string }).workflowId, compshare)
-  assert.deepEqual(contexts, [{ localTaskId: 'reservation-issued-id', workflowId: compshare }])
+  assert.equal((harness.calls.reserve[0][2] as { workflowId: string }).workflowId, vgenv)
+  assert.deepEqual(contexts, [{ localTaskId: 'reservation-issued-id', workflowId: vgenv }])
   assert.deepEqual(harness.calls.attach, [['reservation-issued-id', 'comp-1']])
 })
 
@@ -229,7 +246,7 @@ test('start reserves one credit per second without persisting the prompt, then s
       aspectRatio: '16:9',
     },
     undefined,
-    { unitCostMicros: 60_000, paidOnly: false },
+    { unitCostMicros: 60_000, paidOnly: false, videoBonus: false },
   ]])
   assert.equal(harness.calls.submit, 1)
   assert.deepEqual(harness.calls.attach, [['local-task-1', 'provider-1']])
@@ -651,4 +668,42 @@ test('expired tasks never expose a late provider result', async () => {
   assert.equal(response.status, 410)
   assert.equal(harness.calls.query, 0)
   assert.equal((await response.text()).includes('resultUrl'), false)
+})
+
+
+test('V3 progress passes through authenticated polling without inventing an ETA', async () => {
+  const harness = pollHarness({ workflowId: vgenv })
+  const response = await protectVideoGenerationPoll({ ...harness.options,
+    query: async () => ({ status: 'running', terminal: false, progress: 47, retryAfterSeconds: 5 }),
+  } as never)
+  const body = await response.json() as any
+  assert.equal(body.task.progress, 47)
+  assert.equal(body.task.status, 'running')
+  assert.equal(body.task.remainingSeconds, undefined)
+})
+
+for (const workflowId of [vgenv, 'vgenv_v3_base_standard_768p_2x']) test(`V3 ${workflowId} signed downloads need not end with mp4; credits stay charged on success`, async () => {
+  const harness = pollHarness({ workflowId })
+  const response = await protectVideoGenerationPoll({ ...harness.options,
+    query: async () => ({ status: 'succeeded', terminal: true, videoUrl: 'https://example.test/download?signature=opaque' }),
+  } as never)
+  assert.equal(response.status, 200)
+  assert.equal(harness.calls.success.length, 1)
+  assert.equal(harness.calls.failure.length, 0)
+})
+
+test('enhanced pending and terminal polling report the trusted enhanced credit cost', async () => {
+  for (const status of ['queued', 'succeeded', 'failed', 'expired'] as const) {
+    const harness = pollHarness({ workflowId: 'vgenv_v3_base_standard_768p_2x', resolution: '1080p', duration: 5,
+      status, ...(status === 'succeeded' ? { resultUrl: 'https://example.test/download?signature=opaque' } : {}) })
+    const response = await protectVideoGenerationPoll(harness.options as never)
+    assert.equal(response.headers.get('x-seedance-credit-cost'), '9', status)
+  }
+})
+
+for (const duration of [4, 6, 7, 8, 9, 11, 12, 13, 14]) test(`paid ${duration}s reserves exactly ${duration} credits`, async () => {
+  const harness = startHarness({ preflight: async () => ({ ok: true, payload: { ...validPayload, duration } }), resolveWorkflow: () => vgenv })
+  const response = await protectVideoGenerationStart(harness.options as never)
+  assert.equal(response.status, 202)
+  assert.equal(harness.calls.reserve[0][1], duration)
 })

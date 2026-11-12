@@ -1,4 +1,5 @@
 import { currentLocale, t } from './i18n.mjs';
+import { createVideoProgress } from './video-progress.mjs';
 
 function previewRatio(value) {
   const parts = /^\s*(\d+(?:\.\d+)?)\s*[:/]\s*(\d+(?:\.\d+)?)\s*$/.exec(String(value));
@@ -12,7 +13,7 @@ function previewRatio(value) {
 export function elapsedTime(startedAt, now, adjustVideoWaitDisplay = false) {
   const actualSeconds = Math.max(0, Math.floor((now - startedAt) / 1000));
   // Presentation only: keep the task start time and polling deadlines unchanged.
-  const seconds = actualSeconds - (adjustVideoWaitDisplay && actualSeconds >= 125 ? 60 : 0);
+  const seconds = actualSeconds - (adjustVideoWaitDisplay && actualSeconds >= 121 ? 60 : 0);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
@@ -46,6 +47,7 @@ export function createGenerationPreviewController({
   const idle = find('preview-idle');
   const fallback = find('preview-placeholder');
   const pending = find('preview-pending');
+  const videoProgress = createVideoProgress(pending);
   const status = find('preview-status');
   const elapsed = find('preview-elapsed');
   const placeholders = find('preview-placeholders');
@@ -179,20 +181,26 @@ export function createGenerationPreviewController({
       status.textContent = job.message;
       resume.hidden = !job.paused;
       if (renderedPendingHandle !== job.handle) {
+        videoProgress.reset({ visible: job.kind === 'video' });
+        placeholders.setAttribute('aria-hidden', String(job.kind !== 'video'));
         placeholders.style.setProperty('--preview-ratio', job.ratio);
         placeholders.setAttribute('data-count', String(job.count));
         placeholders.replaceChildren(...Array.from({ length: job.count }, () => {
           const slot = document.createElement('div');
           slot.className = 'preview-loading-slot';
           slot.style.setProperty('--preview-ratio', job.ratio);
-          slot.setAttribute('aria-hidden', 'true');
-          const spinner = document.createElement('span');
-          spinner.className = 'preview-spinner';
-          slot.append(spinner);
+          slot.setAttribute('aria-hidden', String(job.kind !== 'video'));
+          if (job.kind === 'video') videoProgress.mount(slot);
+          else {
+            const spinner = document.createElement('span');
+            spinner.className = 'preview-spinner';
+            slot.append(spinner);
+          }
           return slot;
         }));
         renderedPendingHandle = job.handle;
       }
+      if (job.kind === 'video') videoProgress.update(job.progress);
       updateElapsed();
     } else {
       renderedPendingHandle = null;
@@ -213,7 +221,7 @@ export function createGenerationPreviewController({
       resultNote.textContent = latest.note;
       resultNote.hidden = !latest.note;
     }
-    const older = latest ? state.batches.slice(1) : state.batches;
+    const older = (latest ? state.batches.slice(1) : state.batches).filter(batch => batch.kind !== 'video');
     retainChildren(historyList, older.map(historyBatch));
     history.hidden = older.length === 0;
     renderNotification();
@@ -262,13 +270,15 @@ export function createGenerationPreviewController({
     return handle;
   }
 
-  function update(handle, { stage: nextStage, message } = {}) {
+  function update(handle, { stage: nextStage, message, progress } = {}) {
     const state = currentJob(handle);
     if (!state) return;
     const job = state.job;
     const stageChanged = nextStage !== undefined && nextStage !== job.stage;
     const messageChanged = message !== undefined && String(message) !== job.message;
-    if (!stageChanged && !messageChanged && !job.paused) return;
+    const progressChanged = typeof progress === 'number' && Number.isFinite(progress) && progress !== job.progress;
+    if (!stageChanged && !messageChanged && !progressChanged && !job.paused) return;
+    if (progressChanged) job.progress = progress;
     if (nextStage !== undefined) job.stage = String(nextStage);
     if (message !== undefined) job.message = String(message);
     job.paused = false;

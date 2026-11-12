@@ -13,7 +13,7 @@ export function createVideoFrameInputs({ before, zh = false, onChange = () => {}
   const grid = document.createElement('div'); grid.className = 'guest-video-frame-grid'; root.append(grid);
   const hint = document.createElement('p'); hint.textContent = text('First frame required. Last frame optional. PNG, JPEG or WebP · max 10 MB each.', '首帧必选，尾帧可选。PNG、JPEG 或 WebP · 每张最大 10 MB。'); root.append(hint);
   before.before(root);
-  let busy = false, active = 0;
+  let busy = false, active = 0, maxBytes = 10 * 1024 * 1024;
   const files = [null, null], urls = [null, null];
   const controls = [0,1].map(index => {
     const slot = document.createElement('div'); slot.className = 'guest-video-frame-slot';
@@ -40,7 +40,7 @@ export function createVideoFrameInputs({ before, zh = false, onChange = () => {}
   }
   function set(index,file) {
     if(busy)return false;
-    try { if(file) validateVideoReferenceFiles([file]); } catch(error) { onError(error.message); return false; }
+    try { if(file) validateVideoReferenceFiles([file], { maxBytes }); } catch(error) { onError(error.message); return false; }
     if(urls[index]) URL.revokeObjectURL(urls[index]);
     files[index] = file; urls[index] = file ? URL.createObjectURL(file) : null;
     render(); onChange(); return true;
@@ -50,7 +50,7 @@ export function createVideoFrameInputs({ before, zh = false, onChange = () => {}
     root,
     get valid() { return Boolean(files[0]); },
     get files() { return files[0] ? files.filter(Boolean) : []; },
-    update({visible,disabled=false}) { root.hidden = !visible; busy = disabled; controls.forEach(({button,input,remove}) => { button.disabled = input.disabled = remove.disabled = busy; }); },
+    update({visible,disabled=false,maxBytes: limit = maxBytes}) { maxBytes = limit; hint.textContent = text(`First frame required. Last frame optional. PNG, JPEG or WebP · max ${limit / 1024 / 1024} MB each.`, `首帧必选，尾帧可选。PNG、JPEG 或 WebP · 每张最大 ${limit / 1024 / 1024} MB。`); root.hidden = !visible; busy = disabled; controls.forEach(({button,input,remove}) => { button.disabled = input.disabled = remove.disabled = busy; }); },
     setFiles(incoming) { set(0,incoming[0] || null); set(1,incoming[1] || null); },
     paste(incoming) { if(!incoming.length || busy)return false; return set(!files[0] ? 0 : !files[1] ? 1 : active,incoming[0]); },
     destroy() { urls.forEach(url => { if(url)URL.revokeObjectURL(url); }); root.remove(); },

@@ -1,4 +1,3 @@
-import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
 import { useSiteI18n } from '../lib/site-i18n'
 type ModelId = 'seedance-2-5' | 'minimax-h3' | 'gpt-image-2' | 'gpt-image-2-5-1k'
 
@@ -35,12 +34,10 @@ const content = {
       'Choose Text to video, or select Reference to video and upload your images.',
       'Describe one main action and the camera movement. With multiple images, identify each subject or setting by its image number.',
       'Choose your duration and aspect ratio, and review the available resolution in the form.',
-      REGISTERED_FREE_CREDITS_ENABLED
-        ? 'Try two 5-second videos at 768p without signing in (10 free seconds in total); sign up for daily free credits.'
-        : 'Try two 5-second videos at 768p without signing in (10 free seconds in total, once). After the trial, log in and buy credits to continue.',
+      'Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.',
     ],
     questions: [
-      ['Can I try Seedance 2.5 without an account?', 'Yes. Guests can generate two 5-second videos at 768p, for 10 free seconds in total. Each successful generation uses 5 seconds; failed generations refund the reserved seconds.'],
+      ['Do I need to sign in to generate videos?', 'Yes. Video generation requires Google sign-in. Eligible new users receive 30 video bonus credits once; videos start at 40 credits, so purchase credits to generate. Failed generations refund the reserved credits.'],
       ['Can Seedance 2.5 generate a video from a single image?', 'Yes. Select Reference to video, upload one image, and describe the action and camera movement you want. You can also add more reference images to guide the scene.'],
       ['How do I use multiple reference images?', 'Select Reference to video and add your images within the limits shown in the upload area. Images are numbered in upload order. For example: use Image 1 as the setting and animate the character from Image 2 walking through it.'],
       ['What video lengths and formats are available here?', 'The form shows the available duration, resolution and aspect ratio for your selected mode. Check these controls when setting up your video.'],
@@ -74,12 +71,12 @@ const content = {
   },
   'gpt-image-2-5-1k': {
     title: 'GPT Image 2.5 image generation and reference editing',
-    description: "This workspace uses Tuzi's gpt-image-2.5-1k routing alias for text-to-image and reference editing. Choose a fixed 1K output size and review the one-credit cost per image before submitting.",
+    description: "This workspace uses Tuzi's gpt-image-2.5-1k routing alias for text-to-image and reference editing. Choose a fixed 1K output size and review the 10-credit cost per image before submitting.",
     capabilities: [
       ['Text to image', 'Describe the subject, composition, lighting, style and details you need in the final image.'],
       ['Reference editing', 'Use up to 16 reference images. Explain the role of each numbered image and describe what to change or preserve.'],
       ['Fixed 1K sizes', 'Choose from eleven aspect ratios. Each ratio maps to a fixed pixel size; square output is 1254x1254.'],
-      ['One credit per image', 'The trial costs one credit per image. Review the total for your selected image count and sign in to generate.'],
+      ['10 credits per image', 'The trial costs 10 credits per image. Review the total for your selected image count and sign in to generate.'],
     ],
     steps: [
       'Start with a text prompt, or upload the images you want to use as references.',
@@ -92,7 +89,7 @@ const content = {
       ['Can I generate an image without uploading a reference?', 'Yes. Enter a text prompt describing the subject, composition, lighting and style, then choose your output settings. Reference images are optional.'],
       ['How many reference images can I add?', 'Add up to 16 PNG, JPEG or WebP images, up to 10 MB each and 24 MB combined. Identify each reference by its image number in the prompt.'],
       ['What image sizes can I use?', 'This route uses fixed 1K sizes across eleven aspect ratios, including square, portrait, landscape and wide formats. The aspect ratio menu shows each exact pixel size.'],
-      ['How many credits does an image cost?', 'Each generated image uses one credit. Select the image count and review the total cost and available balance before generating.'],
+      ['How many credits does an image cost?', 'Each generated image uses 10 credits. Select the image count and review the total cost and available balance before generating.'],
       ['Where can I find prompts to try?', 'Use the GPT Image 2 Prompt Library or Christmas Photo Prompts for writing ideas. Adapt a template in this workspace to create your own image.'],
     ],
   },

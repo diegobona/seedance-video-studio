@@ -1,4 +1,4 @@
-.model-landing-intro { max-width: 760px; margin: -12px 0 28px; color: #a8aba5; font-size: 15px; line-height: 1.7; }
+.model-landing-intro { max-width: none; margin: -12px 0 28px; color: #a8aba5; font-size: 15px; line-height: 1.7; }
 .model-landing-intro a { white-space: nowrap; color: #78ded4; text-decoration: underline; text-underline-offset: 3px; }
 .model-availability-notice { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 20px; padding: 14px 18px; border: 1px solid #ffffff12; border-radius: 10px; background: linear-gradient(110deg,#3a8dde09,#ffffff02 70%); color: #b8c1cc; }
 .model-availability-notice[hidden] { display: none; }
@@ -43,3 +43,5 @@
 .model-landing-table th { font-weight: 650; }
 @media (max-width: 720px) { .model-landing-intents { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .model-landing-inner { width: min(100% - 28px, 1080px); padding: 55px 0 68px; } .model-landing-grid { grid-template-columns: 1fr; } }
+
+.creation-panel > .field-group:nth-child(1 of .field-group:not([hidden])) { margin-top: 0; }

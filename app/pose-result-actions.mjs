@@ -17,7 +17,7 @@ export function createPoseResultActionsController({
     },
     setGenerateState({ disabled, cost }) {
       generateAgainButton.disabled = Boolean(disabled);
-      generateAgainButton.textContent = t('Generate again · {cost} credits', { cost });
+      generateAgainButton.textContent = t('Generate again · {cost} credits', { cost: toDisplayCredits(cost) });
     },
     destroy() {
       editButton.removeEventListener("click", handleEdit);
@@ -25,3 +25,4 @@ export function createPoseResultActionsController({
     },
   };
 }
+import { toDisplayCredits } from './credit-units.mjs';

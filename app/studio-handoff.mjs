@@ -44,7 +44,8 @@ export async function saveVideoHandoff(draft, { storage = sessionStorage,
   const metadata = {
     ...(typeof draft.optimizePrompt === 'boolean' ? { optimizePrompt: draft.optimizePrompt } : {}),
     createdAt: Date.now(), prompt: String(draft.prompt || '').slice(0, 2500),
-    duration: [5, 10, 15].includes(Number(draft.duration)) ? Number(draft.duration) : 5,
+    duration: Number.isInteger(Number(draft.duration)) && Number(draft.duration) >= 4 && Number(draft.duration) <= 15 ? Number(draft.duration) : 5,
+    resolution: draft.resolution === '1080p' ? '1080p' : '768p',
     aspectRatio: ['16:9', '9:16', '1:1'].includes(draft.aspectRatio) ? draft.aspectRatio : '16:9',
     mode: ['reference', 'frames'].includes(draft.mode) ? draft.mode : 'text', referenceKey, referenceKeys,
     taskId: UUID.test(draft.taskId || '') ? draft.taskId : '',
@@ -62,8 +63,9 @@ export async function readVideoHandoff({ storage = sessionStorage, consume = tru
   try { draft = JSON.parse(storage.getItem(KEY) || 'null'); } catch { storage.removeItem(KEY); return null; }
   const keys = Array.isArray(draft?.referenceKeys) ? draft.referenceKeys : draft?.referenceKey ? [draft.referenceKey] : [];
   if (!draft || !Number.isFinite(draft.createdAt) || Date.now() - draft.createdAt > Math.min(24*60*60*1000,Math.max(0,maxAgeMs))
-    || !['16:9', '9:16', '1:1'].includes(draft.aspectRatio) || ![5, 10, 15].includes(draft.duration)
+    || !['16:9', '9:16', '1:1'].includes(draft.aspectRatio) || !(Number.isInteger(draft.duration) && draft.duration >= 4 && draft.duration <= 15)
     || typeof draft.prompt !== 'string' || draft.prompt.length > 2500
+    || (draft.resolution !== undefined && !['768p', '1080p'].includes(draft.resolution))
     || (draft.taskId && !UUID.test(draft.taskId)) || (draft.referenceKeys !== undefined && !Array.isArray(draft.referenceKeys))
     || keys.length > 9 || new Set(keys).size !== keys.length || keys.some(key => !UUID.test(key))) {
     storage.removeItem(KEY); return null;
@@ -80,5 +82,5 @@ export async function readVideoHandoff({ storage = sessionStorage, consume = tru
     storage.removeItem(KEY);
     await Promise.allSettled(keys.map(key => deleteFile(key)));
   }
-  return { ...draft, files, file: files[0] ?? null };
+  return { ...draft, resolution: draft.resolution ?? '768p', files, file: files[0] ?? null };
 }

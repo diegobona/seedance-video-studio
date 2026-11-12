@@ -2,6 +2,7 @@ import { useSiteI18n } from '../lib/site-i18n'
 import { useEffect, useState, type FormEvent } from 'react'
 import { authClient } from '../lib/auth-client'
 import { EMAIL_PASSWORD_AUTH_ENABLED } from '../../app/auth-methods.mjs'
+import { BRAND_MARK } from '../../app/site-brand.mjs'
 
 type AuthMode = 'login' | 'register'
 
@@ -95,13 +96,14 @@ export function AuthDialog({ open, initialMode = 'login', onClose, onAuthenticat
     <div className="auth-dialog-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
     }}>
-      <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title">
+      <section className={EMAIL_PASSWORD_AUTH_ENABLED ? 'auth-dialog' : 'auth-dialog auth-dialog-google'} role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title" aria-describedby="auth-dialog-description">
         <button className="auth-dialog-close" type="button" onClick={onClose} aria-label={t("Close login dialog")}>×</button>
-        <span className="auth-eyebrow">{t("SEEDANCE ACCOUNT")}</span>
-        <h2 id="auth-dialog-title">{mode === 'login' ? t("Welcome back") : t("Create your account")}</h2>
-        <p>{EMAIL_PASSWORD_AUTH_ENABLED
+        {EMAIL_PASSWORD_AUTH_ENABLED ? <span className="auth-eyebrow">{t("SEEDANCE ACCOUNT")}</span>
+          : <img className="auth-dialog-logo" src={BRAND_MARK} width="64" height="64" alt="" />}
+        <h2 id="auth-dialog-title">{!EMAIL_PASSWORD_AUTH_ENABLED ? t("Sign In") : mode === 'login' ? t("Welcome back") : t("Create your account")}</h2>
+        <p id="auth-dialog-description" className={EMAIL_PASSWORD_AUTH_ENABLED ? undefined : 'auth-credit-message'}>{EMAIL_PASSWORD_AUTH_ENABLED
           ? t("Sign in to generate and edit images. Your account will also hold future credits and plan limits.")
-          : t("Continue with Google to sign in or create your account.")}</p>
+          : t("Sign in now and get free credits!")}</p>
 
         {EMAIL_PASSWORD_AUTH_ENABLED && (
         <div className="auth-mode-tabs" role="tablist" aria-label={t("Authentication mode")}>
@@ -111,7 +113,7 @@ export function AuthDialog({ open, initialMode = 'login', onClose, onAuthenticat
         )}
 
         <button className="google-auth-button" type="button" onClick={signInWithGoogle} disabled={pending}>
-          <span aria-hidden="true">{t("G")}</span>{t("Continue with Google")}</button>
+          <span aria-hidden="true">{t("G")}</span>{t("Sign in with Google")}</button>
         {!EMAIL_PASSWORD_AUTH_ENABLED && error && <div className="auth-error" role="alert">{t(error)}</div>}
         {EMAIL_PASSWORD_AUTH_ENABLED && (
         <>

@@ -1,5 +1,6 @@
 import { t, localizedErrorMessage } from './i18n.mjs';
 import { validGuestVideoInput } from './guest-video-input.mjs';
+import { validPaidVideoInput } from './paid-video-input.mjs';
 import { normalizeReferenceMentions } from './reference-mentions.mjs';
 import { prepareVideoReferenceFrame } from './video-reference-frame.mjs';
 import { guestDeviceHeaders } from '../assets/guest-device.mjs';
@@ -12,11 +13,11 @@ function videoError(message, details = {}) {
   return Object.assign(new Error(t(message)), details);
 }
 
-export function validateVideoReferenceFiles(files, { existingCount = 0 } = {}) {
+export function validateVideoReferenceFiles(files, { existingCount = 0, maxBytes = 10 * 1024 * 1024 } = {}) {
   if (!Array.isArray(files) || files.length + existingCount > 9) throw videoError(t('Seedance 2.5 supports up to 9 reference images.'));
   if (files.some(file => !['image/png', 'image/jpeg', 'image/webp'].includes(file?.type)
-    || !file.size || file.size > 10 * 1024 * 1024)) {
-    throw videoError(t('Choose PNG, JPEG or WebP images, up to 10 MB each.'));
+    || !file.size || file.size > maxBytes)) {
+    throw videoError(`Choose PNG, JPEG or WebP images, up to ${maxBytes / 1024 / 1024} MB each.`);
   }
 }
 
@@ -237,6 +238,7 @@ export async function pollVideoGenerationTask({
       status: retriable ? "retrying" : status,
       taskStatus: status,
       taskId: localTaskId,
+      ...(typeof payload.task.progress === 'number' && Number.isFinite(payload.task.progress) ? { progress: payload.task.progress } : {}),
       credits: latestCredits
     });
     await waitBeforeRetry(response, retriable);
@@ -246,10 +248,12 @@ export async function pollVideoGenerationTask({
 export async function requestVideoGeneration({
   prompt,
   paidOnly = false,
+  guest = true,
   optimizePrompt,
   inputMode,
   onPromptOptimization = () => {},
   duration = 5,
+  resolution = '768p',
   aspectRatio = "16:9",
   referenceFiles = [],
   prepareReferenceImpl = prepareVideoReferenceFrame,
@@ -264,12 +268,13 @@ export async function requestVideoGeneration({
   const referenceImageIds = [];
   const combinedReferences = [];
   // Validate the whole selection before uploading any reference.
-  validateVideoReferenceFiles(referenceFiles);
-  if (inputMode !== undefined && !validGuestVideoInput(inputMode, referenceFiles.length)) {
+  const maxBytes = (guest ? 10 : 5) * 1024 * 1024;
+  validateVideoReferenceFiles(referenceFiles, { maxBytes });
+  if (inputMode !== undefined && !(guest ? validGuestVideoInput : validPaidVideoInput)(inputMode, referenceFiles.length)) {
     throw videoError('Choose up to 5 reference images, or a first frame with an optional last frame.');
   }
-  // Explicit inputMode is used by the guest Yir flow only.
-  const submittedPrompt = inputMode === 'reference' ? normalizeReferenceMentions(prompt, referenceFiles.length) : prompt;
+  const mentions = inputMode === 'reference' ? normalizeReferenceMentions(prompt, referenceFiles.length) : prompt;
+  const submittedPrompt = guest ? mentions : mentions.replace(/<Picture (\d+)>/g, 'Image $1');
   for (const [index, file] of referenceFiles.entries()) {
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || !file.size || file.size > 10 * 1024 * 1024) {
       throw videoError(t("Choose PNG, JPEG or WebP images, up to 10 MB each."));
@@ -277,6 +282,7 @@ export async function requestVideoGeneration({
     onUpload({ index: index + 1, total: referenceFiles.length });
     const prepared = await prepareReferenceImpl(file, { aspectRatio, signal });
     throwIfAborted(signal);
+    if (prepared.size > maxBytes) throw videoError(`Prepared image exceeds ${maxBytes / 1024 / 1024} MB. Please use a smaller image.`);
     if (inputMode !== undefined || referenceFiles.length === 1) {
       combinedReferences.push(prepared);
       continue;
@@ -285,7 +291,7 @@ export async function requestVideoGeneration({
       method: "POST", credentials: "same-origin",
       headers: { ...(await guestDeviceHeaders()), "content-type": prepared.type, accept: "application/json" },
       body: prepared, signal,
-    }, fetchImpl);
+    }, fetchImpl, undefined, status => onStatus({ status }));
     const result = await responsePayload(upload);
     if (!upload.ok || !result?.success) throw errorFromResponse(upload, result);
     if (!LOCAL_TASK_UUID_PATTERN.test(result.id)) throw videoError(t("Reference upload returned an invalid response."));
@@ -294,7 +300,7 @@ export async function requestVideoGeneration({
   const requestPayload = JSON.stringify({
     prompt: String(submittedPrompt || "").trim(),
     duration: Number(duration),
-    resolution: "768p",
+    resolution,
     aspectRatio: String(aspectRatio || "16:9"),
     ...(typeof optimizePrompt === "boolean" ? { optimizePrompt } : {}),
     ...(inputMode !== undefined ? { inputMode } : {}),
@@ -312,12 +318,12 @@ export async function requestVideoGeneration({
     headers: {
       ...(await guestDeviceHeaders()),
       accept: "application/json",
-      ...(paidOnly === true ? { 'x-seedance-credit-source': 'paid' } : {}),
+      'x-seedance-credit-source': paidOnly ? 'paid' : guest ? 'trial' : 'video',
       ...(combinedReferences.length ? {} : { "content-type": "application/json" })
     },
     body,
     signal
-  }, fetchImpl);
+  }, fetchImpl, undefined, status => onStatus({ status }));
   const credits = parseCredits(response);
   const payload = await responsePayload(response);
   if (!response.ok || !payload?.success) throw errorFromResponse(response, payload, credits);
