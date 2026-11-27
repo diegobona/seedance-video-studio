@@ -11,8 +11,9 @@ import poseEntryVisibility from '../assets/pose-entry-visibility.js?raw'
 import { collectSeedanceNews, NEWS_CRON, readNewsState } from './lib/seedance-news'
 import { newsDocument, newsPageRequest, rewriteNewsResponse } from './lib/seedance-news-page'
 import { databaseMaintenanceResponse } from './lib/database-maintenance'
-import { withPlausibleAnalytics } from './lib/plausible'
+import { withSiteAnalytics } from './lib/site-analytics'
 import { processRefundNotifications } from './lib/refund-notifications'
+import { creditPromotionResponse } from './lib/credit-promotion-response'
 
 interface WorkerContext {
   waitUntil(promise: Promise<unknown>): void
@@ -43,6 +44,8 @@ function isLegacyApiRequest(request: Request) {
 
 export default {
   async fetch(request, env, ctx) {
+    const promotion = creditPromotionResponse(request)
+    if (promotion) return promotion
     const maintenance = databaseMaintenanceResponse(request, env.DATABASE_MIGRATION_PAUSED)
     if (maintenance) return maintenance
     const url = new URL(request.url)
@@ -66,6 +69,12 @@ export default {
       })
     }
     if (request.method === 'GET' || request.method === 'HEAD') {
+      // This renamed tool has one permanent address, regardless of locale preference.
+      // Preserve its current language and request state before any locale negotiation.
+      if (/^\/app\/video\/seedance-2-5\/?$/.test(basePath)) {
+        const destination = legacyModelRedirect(url)
+        if (destination) return Response.redirect(`https://seedance3-pro.com${destination}`, 308)
+      }
       const redirect = localeRedirect(request, request.cf?.country)
       if (redirect) return redirect
       const destination = legacyModelRedirect(url)
@@ -93,9 +102,9 @@ export default {
           return null
         }),
       ])
-      return withPlausibleAnalytics(request, rewriteNewsResponse(request, response, state))
+      return withSiteAnalytics(request, rewriteNewsResponse(request, response, state))
     }
-    return withPlausibleAnalytics(request, await fetchPublicPage(request))
+    return withSiteAnalytics(request, await fetchPublicPage(request))
   },
   scheduled(controller, env, ctx) {
     if (env.DATABASE_MIGRATION_PAUSED === '1') return

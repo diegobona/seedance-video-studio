@@ -34,10 +34,10 @@ const content = {
       'Choose Text to video, or select Reference to video and upload your images.',
       'Describe one main action and the camera movement. With multiple images, identify each subject or setting by its image number.',
       'Choose your duration and aspect ratio, and review the available resolution in the form.',
-      'Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.',
+      'Sign up to get 50 video bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.',
     ],
     questions: [
-      ['Do I need to sign in to generate videos?', 'Yes. Video generation requires Google sign-in. Eligible new users receive 30 video bonus credits once; videos start at 40 credits, so purchase credits to generate. Failed generations refund the reserved credits.'],
+      ['Do I need to sign in to generate videos?', 'Yes. Sign in to generate videos. Eligible new users receive 50 bonus credits for one 5-second 720P video, valid for 7 days after signup. Purchased credits are required for other durations and 1080P.'],
       ['Can Seedance 2.5 generate a video from a single image?', 'Yes. Select Reference to video, upload one image, and describe the action and camera movement you want. You can also add more reference images to guide the scene.'],
       ['How do I use multiple reference images?', 'Select Reference to video and add your images within the limits shown in the upload area. Images are numbered in upload order. For example: use Image 1 as the setting and animate the character from Image 2 walking through it.'],
       ['What video lengths and formats are available here?', 'The form shows the available duration, resolution and aspect ratio for your selected mode. Check these controls when setting up your video.'],
@@ -100,7 +100,7 @@ export function ModelLandingContent({ modelId }: { modelId: string }) {
   if (!(modelId in content)) return null
   const page = content[modelId as ModelId]
   return (
-    <section className="model-landing-content" id="model-details" aria-label={`${modelId === 'minimax-h3' ? 'Seedance 2.5' : modelId} — ${t("About this tool")}`}>
+    <section className="model-landing-content" id="model-details" aria-label={`${modelId === 'minimax-h3' || modelId === 'seedance-2-5' ? 'Seedance 2.0' : modelId} — ${t("About this tool")}`}>
       <div className="model-landing-inner">
         <p className="model-landing-eyebrow">{t("About this tool")}</p>
         <h2>{t(page.title)}</h2>
@@ -116,7 +116,7 @@ export function ModelLandingContent({ modelId }: { modelId: string }) {
         <div className="model-landing-faq">{page.questions.map(([question, answer]) => <details key={question}><summary>{t(question)}</summary><p>{t(answer)}</p></details>)}</div>
         <nav className="model-landing-links" aria-label={t("Explore related tools")}>
           <a href={path("/")}>{t("Seedance home")}</a>
-          <a href={path("/app/video/seedance-2-5")}>{t("Seedance 2.5 video")}</a>
+          <a href={path("/app/video/seedance-2-0")}>{t("Seedance 2.5 video")}</a>
           <a href={path("/app/image/gpt-image-2-5-1k")}>{t("GPT Image 2.5")}</a>
           <a href={path("/pose-to-image")}>{t("Pose Control")}</a>
           <a href={path("/showcase")}>{t("Showcase")}</a>

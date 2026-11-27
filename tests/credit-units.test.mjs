@@ -24,6 +24,6 @@ test('public package quotes use the new denomination without changing Stripe ful
     assert.match(card,/140/);
     assert.match(pricingDescription(locale),/7,000/);
     assert.match(creditPackFootnote(locale),/5/);
-    assert.match(creditPackFootnote(locale),/768P/);
+    assert.match(creditPackFootnote(locale),/720P/);
   }
 });

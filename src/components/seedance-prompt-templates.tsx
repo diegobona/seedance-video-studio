@@ -5,7 +5,7 @@ import '../styles/seedance-prompt-templates.css'
 
 const categories = [ ['all', 'All scenes', '全部'], ['product', 'Product', '产品广告'], ['food', 'Food & drink', '美食饮品'], ['portrait', 'Portraits', '人物写真'], ['landscape', 'Landscapes', '自然风景'], ['pets', 'Pets', '宠物'], ['animation', 'Animation', '创意动画'] ]
 export function SeedancePromptTemplates() {
-  const { locale, path } = useSiteI18n()
+  const { locale, path, t } = useSiteI18n()
   const zh = locale === 'zh'
   const [category, setCategory] = useState('all')
   const [copied, setCopied] = useState('')
@@ -25,6 +25,6 @@ export function SeedancePromptTemplates() {
       <details><summary>{zh ? '查看提示词' : 'View prompt'}</summary><p lang="en">{item.prompt}</p></details>
       <div className="prompt-template-actions"><button type="button" onClick={() => void copy(item.id, item.prompt)}>{copied === item.id ? (zh ? '已复制' : 'Copied') : (zh ? '复制提示词' : 'Copy prompt')}</button><a href={path(templateTryUrl(item))}>{zh ? '立即试用 ↗' : 'Try it ↗'}</a></div>
     </article>)}</div>
-    <details className="prompt-template-references"><summary>{zh ? '编写参考' : 'Writing references'}</summary><p>{zh ? '模板为本站编写，并非下列示例视频的原始提示词。' : 'Templates were written for this site and are not the original prompts of the linked demonstration videos.'}</p>{promptReferences.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}</details>
+    <details className="prompt-template-references"><summary>{zh ? '编写参考' : 'Writing references'}</summary><p>{zh ? '模板为本站编写，并非下列示例视频的原始提示词。' : 'Templates were written for this site and are not the original prompts of the linked demonstration videos.'}</p>{promptReferences.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{t(source.label)} ↗</a>)}</details>
   </section>
 }

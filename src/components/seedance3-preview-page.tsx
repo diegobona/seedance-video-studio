@@ -48,7 +48,7 @@ export function Seedance3PreviewPage() {
           <nav aria-label={t("Model navigation")}>
             <div className="nav-section">
               <div className="section-heading"><span>{t("AI VIDEO")}</span><span>02</span></div>
-              <a className="model-button price-model" href={path("/app/video/seedance-2-5")}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span></a>
+              <a className="model-button price-model" href={path("/app/video/seedance-2-0")}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span></a>
               <a className="model-button release-model is-active" href={path("/app/video/seedance-3")} aria-current="page"><img src={BRAND_MARK} width="40" height="40" alt="" style={{ flexShrink: 0 }} /><span className="release-model-copy"><span className="release-title-row"><strong>{t("SEEDANCE 3.0")}</strong><em className="release-status">{t("Coming soon")}</em></span><small>{t("Workspace preview")}</small></span></a>
             </div>
             <div className="nav-section">
@@ -69,7 +69,7 @@ export function Seedance3PreviewPage() {
         </aside>
 
         <main className="workspace">
-          <header className="workspace-header"><div><button className="sidebar-open" type="button" aria-label={t("Open model navigation")} onClick={() => setSidebarOpen(true)}>☰</button><a href={path("/")}>{t("Home")}</a><a href={path('/pricing')} target="_blank" rel="noopener noreferrer">{t('Pricing')}</a></div><div className="workspace-header-account"><SiteLanguageSwitch /><UserMenu onLogin={() => setAuthOpen(true)} /></div></header>
+          <header className="workspace-header"><div><button className="sidebar-open" type="button" aria-label={t("Open model navigation")} onClick={() => setSidebarOpen(true)}>☰</button><a href={path("/")}>{t("Home")}</a><a href={path('/pricing')}>{t('Pricing')}</a></div><div className="workspace-header-account"><SiteLanguageSwitch /><UserMenu onLogin={() => setAuthOpen(true)} /></div></header>
           <div className="workspace-body">
             <div className="workspace-title"><div><p>{t("AI VIDEO / WORKSPACE PREVIEW")}</p><h1>{t("Seedance 3.0 Video Generator")}</h1></div><span className="model-status">{t("Coming soon")}</span></div>
             <p className="model-landing-intro">{t("Draft your video idea here or explore the ")}<a href={path("/seedance-3-0-prompts")} target="_blank" rel="noopener noreferrer">{t("Seedance 3.0 Prompt Library")}</a>{t(". Generation and output settings will be available when this model launches.")}</p>

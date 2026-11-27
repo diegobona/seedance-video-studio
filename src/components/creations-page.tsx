@@ -5,18 +5,37 @@ import { AuthDialog } from './auth-dialog'
 import { UserMenu } from './user-menu'
 import { SiteLanguageSwitch } from './site-language-switch'
 import { BRAND_MARK } from '../../app/site-brand.mjs'
+import { creditPurchaseUrl } from '../../assets/credit-checkout.mjs'
+import { bindVideoDownload } from '../../assets/video-download.mjs'
 import '../styles/auth.css'
 import '../styles/creations.css'
 
 type Creation = {
   id:string; kind:'image'|'video'; status:string; prompt:string; model:string; createdAt:string; expiresAt:string
   duration:number|null; aspectRatio:string|null; mediaState:string; mediaUrl:string|null; downloadUrl:string|null
+  bonusVideo:boolean; downloadLocked:boolean
 }
+type DownloadState = Pick<Creation,'downloadLocked'|'downloadUrl'|'bonusVideo'> & Partial<Pick<Creation,'mediaUrl'>>
 type Library = {items:Creation[];nextCursor:string|null;guest:boolean}
 const pending=(item:Creation)=>['submitting','queued','running'].includes(item.status)
 function Icon({name}:{name:'grid'|'video'|'image'|'download'|'trash'|'play'|'refresh'|'close'|'arrow'}) {
   const paths={grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',video:'M3 5h13v14H3z M16 9l5-3v12l-5-3',image:'M3 3h18v18H3z M3 16l5-5 5 5 3-3 5 5 M15 7h.01',download:'M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5',trash:'M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7',play:'m9 5 11 7-11 7z',refresh:'M20 7a9 9 0 1 0 1 7 M20 2v6h-6',close:'m6 6 12 12 M6 18 18 6',arrow:'M5 12h14m-6-6 6 6-6 6'}
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
+}
+
+export function CreationDownload({item,locale,compact=false,onState}:{item:Creation;locale:string;compact?:boolean;onState:(id:string,state:DownloadState)=>void}) {
+  const link=useRef<HTMLAnchorElement>(null)
+  const locked=item.kind==='video' && item.downloadLocked
+  const available=Boolean(item.downloadUrl || (locked && item.mediaUrl))
+  useEffect(()=>{
+    if(item.kind!=='video' || !available || !link.current)return
+    return bindVideoDownload(link.current,{taskId:item.id,downloadUrl:item.downloadUrl,downloadLocked:locked,bonusVideo:item.bonusVideo,locale,updateLabel:false,
+      onState:(state:DownloadState)=>onState(item.id,state)})
+  },[item.id,item.kind,item.downloadUrl,item.bonusVideo,locked,available,locale,onState])
+  if(!available)return null
+  const label=locked?(locale==='zh'?'解锁下载':'Unlock download'):(locale==='zh'?'下载作品':'Download')
+  return <a ref={link} className={compact?'creation-icon-button':'creations-primary'} href={locked?creditPurchaseUrl(locale):item.downloadUrl!}
+    aria-label={label} title={label} aria-haspopup={locked?'dialog':undefined}><Icon name="download"/>{!compact && label}</a>
 }
 
 export function CreationsPage() {
@@ -30,6 +49,13 @@ export function CreationsPage() {
   const [deleteBusy,setDeleteBusy]=useState(false),[copied,setCopied]=useState(false),[failedMedia,setFailedMedia]=useState<Set<string>>(new Set())
   const [now,setNow]=useState(Date.now)
   const preview=useRef<HTMLDialogElement>(null),confirmation=useRef<HTMLDialogElement>(null),request=useRef<AbortController|null>(null),generation=useRef(0)
+  const updateDownload=useCallback((id:string,state:DownloadState)=>{
+    setLibrary(old=>{
+      const item=old.items.find(item=>item.id===id)
+      if(!item || Object.entries(state).every(([key,value])=>item[key as keyof Creation]===value))return old
+      return {...old,items:old.items.map(item=>item.id===id?{...item,...state}:item)}
+    })
+  },[])
   const load=useCallback(async(cursor='',quiet=false)=>{
     if(quiet && request.current)return
     if(!quiet && !cursor)setFailedMedia(new Set())
@@ -89,22 +115,22 @@ export function CreationsPage() {
   return <div className="creations-page">
     <header className="creations-header">
       <a className="creations-brand" href={path('/')}><img src={BRAND_MARK} width="38" height="38" alt=""/><span>SEEDANCE 3.0</span></a>
-      <nav aria-label={text('Workspace navigation','工作台导航')}><a href={path('/app/video/seedance-2-5')}>{text('AI Video','视频生成')}</a><a href={path('/app/image/gpt-image-2-5-1k')}>{text('AI Image','图片生成')}</a><a href={path('/creations')} aria-current="page">{text('My creations','我的作品')}</a></nav>
+      <nav aria-label={text('Workspace navigation','工作台导航')}><a href={path('/app/video/seedance-2-0')}>{text('AI Video','视频生成')}</a><a href={path('/app/image/gpt-image-2-5-1k')}>{text('AI Image','图片生成')}</a><a href={path('/creations')} aria-current="page">{text('My creations','我的作品')}</a></nav>
       <div className="creations-account"><SiteLanguageSwitch/><UserMenu onLogin={()=>setAuthOpen(true)}/></div>
     </header>
     <main className="creations-main">
-      <div className="creations-heading"><div><p className="creations-eyebrow">{text('YOUR CREATIVE SPACE','你的创作空间')}</p><h1>{text('My creations','我的作品')}</h1><p>{text('Your videos and images, ready when you are.','生成中的任务与完成的作品，都在这里。')}</p></div><a className="creations-primary" href={path('/app/video/seedance-2-5')}>{text('Create something new','开始新创作')}<Icon name="arrow"/></a></div>
+      <div className="creations-heading"><div><p className="creations-eyebrow">{text('YOUR CREATIVE SPACE','你的创作空间')}</p><h1>{text('My creations','我的作品')}</h1><p>{text('Your videos and images, ready when you are.','生成中的任务与完成的作品，都在这里。')}</p></div><a className="creations-primary" href={path('/app/video/seedance-2-0')}>{text('Create something new','开始新创作')}<Icon name="arrow"/></a></div>
       <div className="creations-toolbar"><div className="creations-filters" aria-label={text('Filter creations','筛选作品')}>
         {(['all','video','image'] as const).map((value,i)=><button key={value} type="button" aria-pressed={kind===value} onClick={()=>setKind(value)}><Icon name={(['grid','video','image'] as const)[i]}/>{value==='all'?text('All creations','全部作品'):value==='video'?text('Videos','视频'):text('Images','图片')}</button>)}
       </div><button type="button" className="creations-refresh" onClick={()=>void load()} disabled={loading}><Icon name="refresh"/>{text('Refresh','刷新')}</button></div>
       {error && <div className="creations-error" role="alert">{error}<button type="button" onClick={()=>void load()}>{text('Retry','重试')}</button></div>}
       {loading && !library.items.length ? <div className="creations-grid" aria-busy="true" aria-label={text('Loading creations','正在加载作品')}>{[0,1,2].map(i=><div key={i} className="creation-skeleton"/>)}</div>
         :!library.items.length && error?null
-        :!library.items.length?<div className="creations-empty"><div className="creations-empty-icon"><Icon name="grid"/></div><h2>{library.guest?text('Your creations, in one place','登录，查看你的作品'):kind!=='all'?text('No creations in this category yet','这里还没有作品'):text('Your next idea starts here','从一个灵感，开始你的第一件作品')}</h2><p>{library.guest?text('Sign in to view the videos and images created with your account.','查看登录后生成的视频和图片，跨设备继续创作。'):text('Create a video or image. Find the result here, even after leaving the page.','生成视频或图片后，可以随时回到这里查看结果。')}</p>{library.guest?<button type="button" className="creations-primary" onClick={()=>setAuthOpen(true)}>{text('Sign in','登录 / 注册')}<Icon name="arrow"/></button>:<a className="creations-primary" href={path(kind==='image'?'/app/image/gpt-image-2-5-1k':'/app/video/seedance-2-5')}>{text('Start creating','开始创作')}<Icon name="arrow"/></a>}</div>
+        :!library.items.length?<div className="creations-empty"><div className="creations-empty-icon"><Icon name="grid"/></div><h2>{library.guest?text('Your creations, in one place','登录，查看你的作品'):kind!=='all'?text('No creations in this category yet','这里还没有作品'):text('Your next idea starts here','从一个灵感，开始你的第一件作品')}</h2><p>{library.guest?text('Sign in to view the videos and images created with your account.','查看登录后生成的视频和图片，跨设备继续创作。'):text('Create a video or image. Find the result here, even after leaving the page.','生成视频或图片后，可以随时回到这里查看结果。')}</p>{library.guest?<button type="button" className="creations-primary" onClick={()=>setAuthOpen(true)}>{text('Sign in','登录 / 注册')}<Icon name="arrow"/></button>:<a className="creations-primary" href={path(kind==='image'?'/app/image/gpt-image-2-5-1k':'/app/video/seedance-2-0')}>{text('Start creating','开始创作')}<Icon name="arrow"/></a>}</div>
         :<div className="creations-grid">{library.items.map(item=><article className="creation-card" key={item.id}>
           <button type="button" className={'creation-thumbnail'+(pending(item)?' is-pending':'')} onClick={()=>openPreview(item)} aria-label={`${text('View','查看')} ${title(item)}`}>
             {item.mediaUrl && !failedMedia.has(item.id) ? item.kind==='video'
-              ?<><video src={item.mediaUrl+'#t=0.1'} preload="metadata" muted playsInline onError={()=>mediaFailed(item.id)}/><span className="creation-play"><Icon name="play"/></span></>
+              ?<><video src={item.mediaUrl+'#t=0.1'} preload="metadata" muted playsInline onContextMenu={event=>{if(item.downloadLocked)event.preventDefault()}} onError={()=>mediaFailed(item.id)}/><span className="creation-play"><Icon name="play"/></span></>
               :<img src={item.mediaUrl} alt={item.prompt || text('Generated image','生成的图片')} loading="lazy" onError={()=>mediaFailed(item.id)}/>
               :<div className="creation-placeholder">{pending(item)?<><span className="creation-spinner"/><strong>{status(item)}</strong><span>{text('Elapsed','已等待')} {elapsed(item)}</span></>:<><Icon name={item.kind}/><span>{failedMedia.has(item.id)?text('Preview unavailable','暂时无法预览'):status(item)}</span></>}</div>}
             {!pending(item) && <span className={'creation-badge'+(item.status==='succeeded' && item.mediaState!=='expired'?' is-ready':'')}>{status(item)}</span>}
@@ -112,7 +138,7 @@ export function CreationsPage() {
           </button>
           <div className="creation-card-body"><h2 title={title(item)}>{title(item)}</h2><div className="creation-card-bottom"><time dateTime={item.createdAt}>{date(item.createdAt)}</time><div>
             <button type="button" className="creation-icon-button" onClick={()=>openPreview(item)} aria-label={text('View details','查看详情')}><Icon name="grid"/></button>
-            {item.downloadUrl && <a className="creation-icon-button" href={item.downloadUrl} aria-label={text('Download','下载')} title={text('Download','下载')}><Icon name="download"/></a>}
+            <CreationDownload item={item} locale={locale} compact onState={updateDownload}/>
             {!pending(item) && <button type="button" className="creation-icon-button" onClick={()=>setDeleting(item)} aria-label={text('Delete creation','删除作品')}><Icon name="trash"/></button>}
           </div></div></div>
         </article>)}</div>}
@@ -121,12 +147,13 @@ export function CreationsPage() {
     </main>
     <dialog ref={preview} className="creation-dialog" aria-label={text('Creation details','作品详情')} onCancel={()=>setSelected(null)} onClick={event=>{if(event.target===preview.current)setSelected(null)}}>
       {selected && <><button className="creation-dialog-close" type="button" onClick={()=>setSelected(null)} aria-label={text('Close preview','关闭预览')}><Icon name="close"/></button><div className="creation-dialog-media">
-        {selected.mediaUrl && !failedMedia.has(selected.id)?selected.kind==='video'?<video src={selected.mediaUrl} controls autoPlay playsInline onError={()=>mediaFailed(selected.id)}/>:<img src={selected.mediaUrl} alt={title(selected)} onError={()=>mediaFailed(selected.id)}/>
+        {selected.mediaUrl && !failedMedia.has(selected.id)?selected.kind==='video'?<video src={selected.mediaUrl} controls controlsList={selected.downloadLocked?'nodownload':undefined} autoPlay playsInline onContextMenu={event=>{if(selected.downloadLocked)event.preventDefault()}} onError={()=>mediaFailed(selected.id)}/>:<img src={selected.mediaUrl} alt={title(selected)} onError={()=>mediaFailed(selected.id)}/>
           :<div className="creation-placeholder"><Icon name={selected.kind}/><strong>{failedMedia.has(selected.id)?text('This file is currently unavailable.','当前文件无法读取。'):status(selected)}</strong>{pending(selected)&&<p>{text('Generation continues in the background. You can return to this page later.','任务正在后台处理，可以稍后回到本页查看。')}</p>}</div>}
       </div><div className="creation-dialog-details"><div className="creation-dialog-top"><h2>{text('Creation details','作品详情')}</h2><time>{date(selected.createdAt)}</time></div>
         {selected.prompt && <><p className="creation-prompt">{selected.prompt}</p><button className="creation-copy" type="button" onClick={()=>{void navigator.clipboard.writeText(selected.prompt).then(()=>setCopied(true)).catch(()=>setCopied(false))}}>{copied?text('Copied','已复制'):text('Copy prompt','复制提示词')}</button></>}
-        <div className="creation-dialog-footer"><span>{text('Available until','文件保留至')} {new Date(selected.expiresAt).toLocaleDateString(zh?'zh-CN':'en-US')}</span>{selected.downloadUrl && <a className="creations-primary" href={selected.downloadUrl}><Icon name="download"/>{text('Download','下载作品')}</a>}</div>
-        {selected.mediaState==='unavailable' && <p className="creations-error">{text('We could not save a copy. Download from the original link while it is available.','暂未能保存文件副本，请尽快从原始结果下载。')}</p>}
+        <div className="creation-dialog-footer"><span>{text('Available until','文件保留至')} {new Date(selected.expiresAt).toLocaleDateString(zh?'zh-CN':'en-US')}</span><CreationDownload item={selected} locale={locale} onState={updateDownload}/></div>
+        {selected.downloadLocked && <p className="creations-retention">{text('Buy any credit pack to unlock this video’s download. No extra credits are deducted.','购买任意积分包即可解锁此视频下载，不额外扣除积分。')}</p>}
+        {selected.mediaState==='unavailable' && <p className="creations-error">{text('This file is temporarily unavailable. Please try again later.','文件暂时无法读取，请稍后重试。')}</p>}
       </div></>}
     </dialog>
     <dialog ref={confirmation} className="creation-confirm" aria-label={text('Delete creation','删除作品')} onCancel={event=>{if(deleteBusy)event.preventDefault();else setDeleting(null)}}><h2>{text('Delete this creation?','删除这件作品？')}</h2><p>{text('It will be removed from your library. Download a copy first if you want to keep it.','删除后将无法在作品库中找回。如需保留，请先下载。')}</p><div><button type="button" disabled={deleteBusy} onClick={()=>setDeleting(null)}>{text('Keep it','保留')}</button><button type="button" className="creation-delete" disabled={deleteBusy} onClick={()=>void remove()}>{deleteBusy?text('Deleting…','删除中…'):text('Delete','确认删除')}</button></div></dialog>

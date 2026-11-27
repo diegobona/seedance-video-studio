@@ -1,0 +1,124 @@
+{
+  "id": "scheduled-2026-11-19",
+  "date": "2026-11-19",
+  "status": "partial_interrupted",
+  "trigger": "User approved four pending submissions",
+  "target": 5,
+  "nextOrder": 137,
+  "resumePendingFromOrder": 109,
+  "records": [
+    {
+      "hostname": "startupranking.com",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://www.startupranking.com/startup/create?url=https://seedance3-pro.com/",
+      "reason": "免费表单提交后产品页明确Your startup has been registered and the approval team will review it。已使用用户确认China/Anhui/2025-10-01。",
+      "nextAction": "等待审核；可选Claim须HTML文件/X帖子/域名邮箱，尚未认领，禁止重投。",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/startupranking-success-2026-11-19.jpg",
+      "publicUrl": "https://www.startupranking.com/seedance3-pro",
+      "evidence": "Your startup has been registered and the approval team will review it.",
+      "dofollow": "尚未形成可点击官网链接；Website目前为文本",
+      "robots": "未见meta robots；未验证X-Robots-Tag",
+      "claimUrl": "https://www.startupranking.com/startup/claim/seedance3-pro"
+    },
+    {
+      "hostname": "submitaitools.org",
+      "status": "blocked_required_backlink",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://submitaitools.org/submit-your-ai-tool/",
+      "reason": "已按用户授权完成颜色验证码；验证后实际免费方案明确要求在官网添加并验证永久回链，listing只在回链有效时保留。当前官网无此回链，不擅自修改官网，也不选择$19/$99收费套餐。",
+      "nextAction": "保留要求；只有用户明确决定添加该回链后才恢复。"
+    },
+    {
+      "hostname": "peerpush.com",
+      "status": "submitted_free_queue",
+      "countAsNewSuccess": true,
+      "fee": 0,
+      "submitUrl": "https://peerpush.com/submit",
+      "publicUrl": "https://peerpush.com/p/seedance3-pro-dgro",
+      "evidence": "Free queue confirmed #13159; estimated wait ~4 months and 12 days. Product explicitly not discoverable by community, AI assistants, or crawlers while in queue.",
+      "screenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/peerpush-queued-2026-11-19.jpg",
+      "dofollow": "Link rel=noopener, no nofollow; page robots=noindex, follow. NOT an effective indexed backlink while queued.",
+      "followUp": "Wait for free queue launch; do not buy promotion or resubmit.",
+      "notes": "Google login and terms explicitly approved. Corrected AI-generated name/model; no paid upgrades selected."
+    },
+    {
+      "hostname": "launchingnext.com",
+      "status": "submitted_pending_review",
+      "countAsNewSuccess": true,
+      "fee": 0,
+      "submitUrl": "https://www.launchingnext.com/submit/",
+      "receiptUrl": "https://www.launchingnext.com/thanks/?i=183248",
+      "evidence": "Receipt shows Step 1 completed: Submitted; Status In Queue, Estimated Wait 4 Months; Seedance3 Pro. Optional $99 Fast-Track not selected.",
+      "screenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/launchingnext-queued-2026-11-19.jpg",
+      "dofollow": "Not verified; no public listing yet. Paid page marketing claim not treated as proof.",
+      "followUp": "Wait for review/publication notification. Do not purchase acceleration or resubmit.",
+      "notes": "Newsletter unchecked; optional unknown funding/marketing budget blank; approved 2+3 verification answered 5."
+    },
+    {
+      "hostname": "trustpilot.com",
+      "status": "pending_business_details",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://signup.business.trustpilot.com/create-account?locale=en-us&cta=free-signup_header_home",
+      "reason": "国家已选中国，名称网址已填写；下一步明确强制职位、年营收、员工数三项，未知且不可留空。",
+      "nextAction": "用户提供职位、年营收档位及员工数量后恢复；当前不计成功。"
+    }
+  ],
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "actionApprovals": [
+    {
+      "hostname": "startupranking.com",
+      "step": "Google login, terms, privacy, site emails, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "submitaitools.org",
+      "step": "Color human verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "peerpush.com",
+      "step": "Google login, terms, privacy, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "launchingnext.com",
+      "step": "Arithmetic verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    }
+  ],
+  "productVerification": {
+    "date": "2026-11-19",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "resumeReason": "Trustpilot order 40 recorded country/region missing; user-provided China/Anhui now available. Recheck fit and free terms before resuming. nextOrder remains 137.",
+  "browserCleanup": {
+    "browser": "Microsoft Edge",
+    "taskTabsRemaining": 0,
+    "verified": true,
+    "date": "2026-11-19"
+  },
+  "lastTrigger": "2026-11-19 23:00 scheduled continuation",
+  "completionReason": "Nov19 evening continuation interrupted before further confirmed submissions; 3 successes preserved."
+}

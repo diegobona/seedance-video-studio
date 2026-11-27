@@ -129,7 +129,7 @@ test('remaining Coming Soon resources are real noindex routes with bilingual Wor
 
   const component = read('src/components/coming-soon-page.tsx')
   assert.match(component, /Coming soon/i)
-  assert.match(component, /href=\{path\("\/app\/video\/seedance-2-5"\)\}/)
+  assert.match(component, /href=\{path\("\/app\/video\/seedance-2-0"\)\}/)
   assert.match(component, /href=\{path\("\/app\/image\/gpt-image-2-5-1k"\)\}/)
 })
 

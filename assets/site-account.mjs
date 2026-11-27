@@ -4,7 +4,8 @@ import { guestDeviceHeaders } from './guest-device.mjs';
 import { bindCreditPurchaseLink, requestCreditCheckout } from './credit-checkout.mjs';
 import { initializeCheckoutReturnStatus } from './checkout-return-status.mjs';
 import { formatDisplayCredits } from './credit-units.mjs';
-export async function loadSiteAccount({ fetchImpl = fetch, signal, onSession = () => {} } = {}) {
+import { createBonusCreditNotice } from './bonus-credit-notice.mjs';
+export async function loadSiteAccount({ fetchImpl = fetch, signal, onSession = () => {}, onCredits = () => {} } = {}) {
   const options = { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' }, signal };
   const response = await fetchImpl('/api/auth/get-session', options);
   if (!response.ok && response.status !== 401) throw new Error('Account unavailable');
@@ -20,6 +21,7 @@ export async function loadSiteAccount({ fetchImpl = fetch, signal, onSession = (
     if (balanceResponse.ok) {
       const balance = (await balanceResponse.json()).credits;
       if (!balance?.guest && Number.isSafeInteger(balance?.remaining) && balance.remaining >= 0) credits = balance.remaining;
+      if (credits !== null) onCredits(balance);
     }
   } catch { /* The account remains visible if its balance is temporarily unavailable. */ }
   return { user, credits };
@@ -32,8 +34,8 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
   const zh = doc.documentElement.lang.startsWith('zh');
   const text = (en, cn) => zh ? cn : en;
   const path = value => (zh ? '/zh' : '') + value;
-  let active = true, version = 0, controller, userKey = '', toggle, panel, creditValue;
-  let checkoutUserId = '', cleanupCheckoutReturn;
+  let active = true, version = 0, controller, userKey = '', toggle, panel, creditValue, bonusExpiryTimer;
+  let checkoutUserId = '', cleanupCheckoutReturn, bonusNotice;
   // The homepage's purchase controller already verifies its own payment return.
   const hasOwnPaymentStatus = ['/', '/index.html', '/zh', '/zh/', '/zh/index.html'].includes(eventTarget.location.pathname);
   const element = (tag, className, value) => {
@@ -53,6 +55,7 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
     }
     const key = user ? JSON.stringify([user.id, user.name, user.email, user.image]) : 'guest';
     if (key === userKey) return;
+    bonusNotice?.destroy(); bonusNotice = null;
     userKey = key; toggle = panel = creditValue = null;
     eventTarget.dispatchEvent(new CustomEvent('seedance:account-changed'));
     root.replaceChildren();
@@ -67,7 +70,7 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
     const pill = element('a', 'site-account-credits'); pill.href = path('/billing');
     pill.target = '_blank'; pill.rel = 'noopener noreferrer';
     pill.setAttribute('aria-label', text('Credits & billing', '积分与账单'));
-    pill.title = text('Total account credits. Video bonus credits can only be used for videos.', '账户总积分。赠送的视频积分仅可用于视频生成。');
+    pill.title = text('Total account credits. Bonus credits can only be used for 720P videos.', '账户总积分。赠送积分仅可用于 720P 视频。');
     creditValue = element('b', 'site-account-credit-value', '—');
     pill.append(creditValue, doc.createTextNode(text(' credits', ' 积分')));
     toggle = element('button', 'site-account-toggle'); toggle.type = 'button';
@@ -86,6 +89,8 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
     panel = element('div', 'site-account-panel'); panel.hidden = true;
     panel.append(element('strong', '', name));
     if (user.email) panel.append(element('small', '', String(user.email)));
+    bonusNotice = createBonusCreditNotice({ anchor: panel.lastChild, className: 'site-account-bonus-notice', locale: zh ? 'zh' : 'en' });
+    panel.append(element('small', 'site-account-bonus-notice', text('Purchased credits never expire.', '购买的积分永久有效。')));
     const billing = element('a', 'site-account-billing', text('Buy credits', '购买积分')); billing.href = path('/checkout');
     billing.target = '_blank'; billing.rel = 'noopener noreferrer';
     bindCreditPurchaseLink(billing, { locale: zh ? 'zh' : 'en', eventTarget, requestCheckout: options => requestCreditCheckout({ ...options, fetchImpl }) });
@@ -109,8 +114,16 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
   }
   async function refresh() {
     const current = ++version; controller?.abort(); controller = new AbortController();
+    clearTimeout(bonusExpiryTimer);
     try {
-      const account = await loadSiteAccount({ fetchImpl, signal: controller.signal, onSession: user => { if (active && current === version) render(user); } });
+      const account = await loadSiteAccount({ fetchImpl, signal: controller.signal, onSession: user => { if (active && current === version) render(user); }, onCredits: credits => {
+        const now = Date.now();
+        if (active && current === version) bonusNotice?.update({ ...credits, authenticated: true });
+        if (active && current === version && credits.bonusRemaining > 0 && Number.isSafeInteger(credits.bonusExpiresAt) && credits.bonusExpiresAt > now) {
+          bonusExpiryTimer = setTimeout(() => { void refresh(); }, Math.min(2147483647, credits.bonusExpiresAt - now + 1000));
+          bonusExpiryTimer?.unref?.();
+        }
+      } });
       if (active && current === version && creditValue) creditValue.textContent = account.credits === null ? '—' : formatDisplayCredits(account.credits, zh ? 'zh-CN' : 'en-US');
     } catch { /* Keep the last known account and the working login link on transient failures. */ }
   }
@@ -123,7 +136,7 @@ export function initializeSiteAccount(root, { fetchImpl = fetch, eventTarget = w
   eventTarget.addEventListener('seedance:auth-changed',refresh);eventTarget.addEventListener('seedance:payment-verified',refresh);
   void refresh();
   return () => {
-    active = false; version += 1; controller?.abort(); cleanupTrialEntry?.(); cleanupCheckoutReturn?.();
+    active = false; version += 1; controller?.abort(); clearTimeout(bonusExpiryTimer); bonusNotice?.destroy(); cleanupTrialEntry?.(); cleanupCheckoutReturn?.();
     doc.removeEventListener('mousedown', outside); doc.removeEventListener('keydown', escape); doc.removeEventListener('visibilitychange', visible);
     eventTarget.removeEventListener('focus', refresh); eventTarget.removeEventListener('pageshow', refresh); eventTarget.removeEventListener('seedance:credits-updated', creditsUpdated);
     eventTarget.removeEventListener('seedance:auth-changed',refresh);eventTarget.removeEventListener('seedance:payment-verified',refresh);

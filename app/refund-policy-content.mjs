@@ -1,4 +1,6 @@
-const support = '<a href="mailto:zw83716@gmail.com">zw83716@gmail.com</a>';
+import { SUPPORT_EMAIL } from './site-trust.mjs';
+
+const support = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
 const site = '<a href="https://seedance3-pro.com/">seedance3-pro.com</a>';
 const section = (id, title, content) => ({ id, title, content });
 

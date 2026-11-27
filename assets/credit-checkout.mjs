@@ -66,6 +66,7 @@ export function bindCreditPurchaseLink(link, { locale = 'en', eventTarget = wind
   const updateHref = () => { const packId = selectedPackId(); link.href = creditPurchaseUrl(locale, currentCreditReturn(eventTarget.location), packId, Boolean(packId)); };
   updateHref();
   link.target = '_blank'; link.rel = 'noopener noreferrer';
+  if (purchaseMode !== 'direct') link.setAttribute('aria-haspopup', 'dialog');
   const click = async event => {
     updateHref();
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

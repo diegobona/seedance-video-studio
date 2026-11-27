@@ -73,5 +73,5 @@ export function h3VideoCaseTryUrl(videoCase: H3VideoCase) {
     duration: '5',
     aspect_ratio: videoCase.aspectRatio,
   })
-  return '/app/video/seedance-2-5?' + search.toString()
+  return '/app/video/seedance-2-0?' + search.toString()
 }

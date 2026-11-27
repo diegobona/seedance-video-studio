@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {videoCreditCost,videoWorkflowCreditCost} from '../app/video-credit-pricing.mjs';
 import {toDisplayCredits} from '../assets/credit-units.mjs';
 const standard='vgenv_v3_base_standard_768p',enhanced=standard+'_2x';
-test('1080P quotes preserve supplier cost ratio without undercharging any supported duration',()=>{
- const expected=[7,9,10,12,14,15,17,19,20,22,24,25];
+test('1080P charges 16 displayed credits per second rounded up to the ledger unit',()=>{
+ const expected=[7,8,10,12,13,15,16,18,20,21,23,24];
  for(let duration=4;duration<=15;duration++){
   const base=videoCreditCost({duration,resolution:'768p'});
   const hd=videoCreditCost({duration,resolution:'1080p'});
   assert.equal(base,duration);assert.equal(hd,expected[duration-4]);
-  assert.ok(hd*3>=base*5,'revenue ratio covers .05/.03 supplier ratio');
-  assert.ok((hd-1)*3<base*5,'round only to the next ledger credit');
+  assert.ok(toDisplayCredits(hd)>=duration*16,'charge covers the requested 16-credit rate');
+  assert.ok(toDisplayCredits(hd)-duration*16<10,'round only to the next ledger credit');
   assert.equal(videoWorkflowCreditCost({duration,resolution:'1080p'},enhanced),hd);
  }
- assert.deepEqual([4,5,10,15].map(duration=>toDisplayCredits(videoCreditCost({duration,resolution:'1080p'}))),[70,90,170,250]);
+ assert.deepEqual([4,5,10,15].map(duration=>toDisplayCredits(videoCreditCost({duration,resolution:'1080p'}))),[70,80,160,240]);
 });
 test('trusted workflow and selected quality must agree; legacy workflows cannot buy upscale at standard price',()=>{
  assert.equal(videoWorkflowCreditCost({duration:5,resolution:'768p'},standard),5);

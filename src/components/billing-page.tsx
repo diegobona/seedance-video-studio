@@ -7,6 +7,7 @@ import { AuthDialog } from './auth-dialog'
 import { UserMenu } from './user-menu'
 import { SiteLanguageSwitch } from './site-language-switch'
 import { BillingCreditPacks } from './billing-credit-packs'
+import { BonusCreditBalanceNotice } from './bonus-credit-balance-notice'
 import { OrderHistory, type PurchaseOrder } from './order-history'
 import { RefundRequestDialog } from './refund-request-ui'
 import { SiteTrustFooter } from './site-trust'
@@ -22,12 +23,12 @@ interface CreditEntry {
   status: 'reserved' | 'settled' | 'refunded'
   credits: number; dailyCredits: number; paidCredits: number
 }
-interface BillingBalance { remaining: number; bonusRemaining: number }
-export function BillingCreditBalances({ locale, remaining, bonusRemaining }: BillingBalance & { locale: string }) {
+interface BillingBalance { remaining: number; bonusRemaining: number; bonusExpiresAt?: number | null }
+export function BillingCreditBalances({ locale, remaining, bonusRemaining, bonusExpiresAt }: BillingBalance & { locale: string }) {
   const zh = locale === 'zh'
   return <section className="billing-credit-balances" aria-label={zh ? '可用积分' : 'Available credits'}>
     <p>{zh ? '购买积分：' : 'Purchased credits: '}{toDisplayCredits(remaining)}</p>
-    <p>{zh ? '视频赠送积分：' : 'Video bonus credits: '}{toDisplayCredits(bonusRemaining)} <small>{zh ? '仅限视频，可与购买积分合并使用。' : 'Video generation only; combine with purchased credits.'}</small></p>
+    <BonusCreditBalanceNotice bonusRemaining={bonusRemaining} bonusExpiresAt={bonusExpiresAt} locale={locale} />
   </section>
 }
 export function BillingPage() {
@@ -64,8 +65,8 @@ export function BillingPage() {
     const balanceRequest = fetch('/api/credits/balance', { credentials: 'same-origin', cache: 'no-store', signal })
       .then(async response => {
         if (!response.ok) throw new Error('balance')
-        const result = await response.json() as { credits: { remaining: number; bonusRemaining?: number } }
-        const data = { remaining: result.credits.remaining, bonusRemaining: result.credits.bonusRemaining ?? 0 }
+        const result = await response.json() as { credits: BillingBalance }
+        const data = { remaining: result.credits.remaining, bonusRemaining: result.credits.bonusRemaining ?? 0, bonusExpiresAt: result.credits.bonusExpiresAt }
         toDisplayCredits(data.remaining); toDisplayCredits(data.bonusRemaining)
         if (active()) { setBalance({ userId, data }); setBalanceError(false) }
       }).catch(() => { if (active()) setBalanceError(true) })
@@ -118,7 +119,8 @@ export function BillingPage() {
     void load(controller.signal)
     const refresh = () => { void load(controller.signal) }
     window.addEventListener('focus', refresh)
-    return () => { requestVersion.current++; controller.abort(); window.removeEventListener('focus', refresh) }
+    window.addEventListener('seedance:credits-updated', refresh)
+    return () => { requestVersion.current++; controller.abort(); window.removeEventListener('focus', refresh); window.removeEventListener('seedance:credits-updated', refresh) }
   }, [session?.user.id, load])
 
   const submitRefund=async(reason:string)=>{
@@ -160,13 +162,13 @@ export function BillingPage() {
         hasMore={Boolean(history?.nextCursor)} loadingMore={loadingMore} onRefresh={() => void load()} onLoadMore={() => void loadMore()} onLogin={() => setAuthOpen(true)} onRequestRefund={order=>{if(session?.user.id)setRefundOrder({owner:session.user.id,order})}} />
       {REGISTERED_FREE_CREDITS_ENABLED && <>
       <p>{text('50 daily credits for every signed-in account, including purchasers. Daily credits reset at 00:00 Asia/Shanghai and do not accumulate. Purchased credits never expire.', '所有登录账户（包括付费用户）每天获得 50 积分。每日积分在北京时间 00:00 重置，不累积；购买积分永久有效。')}</p>
-      <p>{text('A 5-second video costs 50 credits at 768P or 90 credits at 1080P. Daily credits are used first; the studio shows the exact split before generation.', '5 秒视频：768P 消耗 50 积分，1080P 消耗 90 积分。优先扣除每日积分，生成前可查看具体扣费组成。')}</p>
+      <p>{text('A 5-second video costs 50 credits at 720P or 80 credits at 1080P. Daily credits are used first; the studio shows the exact split before generation.', '5 秒视频：720P 消耗 50 积分，1080P 消耗 80 积分。优先扣除每日积分，生成前可查看具体扣费组成。')}</p>
       <p>{text('The daily 50 credits cover one 5-second video.', '每日 50 积分可生成 1 条 5 秒视频。')}</p>
       <p>{text('Each network shares a daily limit of 100 free credits across guest and registered generation. This limit resets at 00:00 Asia/Shanghai. Purchased credits are excluded.', '同一网络每天共享 100 积分免费额度，游客和注册用户的生成用量均计入；北京时间 00:00 重置，购买积分不受此上限影响。')}</p>
       </>}
       {!REGISTERED_FREE_CREDITS_ENABLED && <>
         <p>{text('Buy credits to generate videos. Purchased credits never expire.', '购买积分即可生成视频，购买积分永久有效。')}</p>
-        <p>{text('A 5-second video costs 50 credits at 768P or 90 credits at 1080P. The studio shows the cost before generation.', '5 秒视频：768P 消耗 50 积分，1080P 消耗 90 积分。工作室会在生成前显示费用。')}</p>
+        <p>{text('A 5-second video costs 50 credits at 720P or 80 credits at 1080P. The studio shows the cost before generation.', '5 秒视频：720P 消耗 50 积分，1080P 消耗 80 积分。工作室会在生成前显示费用。')}</p>
       </>}
       {status && <div className="billing-status" role="status">{status === 'paid'
         ? text('Payment verified. Your purchased credits have been added.', '支付已核实，购买积分已到账。')
@@ -185,7 +187,7 @@ export function BillingPage() {
             {usage.map(entry => <tr key={entry.id}><td>{new Date(entry.createdAt).toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}</td><td>{entry.kind === 'image' ? text('Image', '图片') : text('Video', '视频')}</td><td>{toDisplayCredits(entry.credits)}</td>{REGISTERED_FREE_CREDITS_ENABLED && <td>{toDisplayCredits(entry.dailyCredits)} / {toDisplayCredits(entry.paidCredits)}</td>}<td>{entry.status === 'reserved' ? text('Reserved · pending', '预扣 · 进行中') : entry.status === 'refunded' ? text('Refunded', '已退还') : text('Settled', '已结算')}</td></tr>)}
           </tbody></table></div>}
       </section>}
-      <p>{text('Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.', 'Google 新用户登录后一次性获赠 30 个视频积分。768P 视频生成 40 积分起，赠送积分可与购买积分合并使用。')}</p>
+      <p>{text('New users get 50 video bonus credits once. Use them for one 5-second 720P video. Bonus credits expire 7 days after signup.', '新用户一次性获赠 50 个视频积分，可生成一条 5 秒 720P 视频。赠送积分在注册后 7 天过期。')}</p>
     </main>
     <SiteTrustFooter />
     <AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} />

@@ -2,14 +2,17 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import ts from 'typescript'
 import { canonicalModelPath, legacyModelRedirect } from '../app/seo-routes.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const read = (path) => readFileSync(resolve(root, path), 'utf8')
 
 test('legacy model URLs resolve to one canonical tool URL', () => {
-  const config = JSON.parse(read('wrangler.jsonc'))
-  assert.equal(canonicalModelPath('minimax-h3'), '/app/video/seedance-2-5')
+  const parsed = ts.parseConfigFileTextToJson('wrangler.jsonc', read('wrangler.jsonc'))
+  assert.equal(parsed.error, undefined)
+  const config = parsed.config
+  assert.equal(canonicalModelPath('minimax-h3'), '/app/video/seedance-2-0')
   assert.equal(canonicalModelPath('gpt-image-2'), '/app/image/gpt-image-2-5')
   assert.equal(canonicalModelPath('pose-to-image'), null)
   assert.equal(canonicalModelPath('__proto__'), null)
@@ -23,7 +26,7 @@ test('legacy model URLs resolve to one canonical tool URL', () => {
     ['/app/?model=minimax-h3', '/app/video/minimax-h3'],
     ['/app/?model=gpt-image-2', '/app/image/gpt-image-2'],
   ]) {
-    assert.equal(legacyModelRedirect(new URL(oldPath, 'https://seedance3-pro.com')), expected.replace('/video/minimax-h3', '/video/seedance-2-5').replace('/image/gpt-image-2', '/image/gpt-image-2-5'))
+    assert.equal(legacyModelRedirect(new URL(oldPath, 'https://seedance3-pro.com')), expected.replace('/video/minimax-h3', '/video/seedance-2-0').replace('/image/gpt-image-2', '/image/gpt-image-2-5'))
     if (!oldPath.startsWith('/app')) {
       for (const host of ['seedance3-pro.com', 'www.seedance3-pro.com']) {
         assert.ok(config.routes.some(route => route.pattern === host + oldPath || route.pattern === `${host}/*`), `${host}${oldPath} must reach the redirect handler`)
@@ -41,12 +44,12 @@ test('sitemap publishes new model pages and excludes redirects, workspace and em
   const sitemap = read('sitemap.xml')
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
   assert.equal(new Set(urls).size, urls.length)
-  for (const path of ['/app/video/seedance-2-5', '/app/image/gpt-image-2-5', '/app/image/gpt-image-2-5-1k', '/pose-to-image']) {
+  for (const path of ['/app/video/seedance-2-0', '/app/image/gpt-image-2-5', '/app/image/gpt-image-2-5-1k', '/pose-to-image']) {
     assert.ok(urls.includes(`https://seedance3-pro.com${path}`), path)
     assert.ok(urls.includes(`https://seedance3-pro.com/zh${path}`), 'Chinese edition of ' + path)
   }
   assert.ok(!urls.includes('https://seedance3-pro.com/app/'))
-  for (const path of ['/minimax-h3-ai-video-generator.html', '/gpt-image-2.html', '/prompt-guide', '/prompts/gpt-image-2/images', '/pricing.html', '/nano-banana-2-lite.html', '/app/video/minimax-h3', '/app/image/gpt-image-2']) {
+  for (const path of ['/minimax-h3-ai-video-generator.html', '/gpt-image-2.html', '/prompt-guide', '/prompts/minimax-h3/videos', '/prompts/gpt-image-2/images', '/pricing.html', '/nano-banana-2-lite.html', '/app/video/minimax-h3', '/app/video/seedance-2-5', '/app/image/gpt-image-2']) {
     assert.ok(!urls.some(url => new URL(url).pathname === path || new URL(url).pathname === '/zh' + path), path)
   }
   assert.ok(urls.includes('https://seedance3-pro.com/seedance-2-5-prompts'))
@@ -69,7 +72,7 @@ test('Pose content remains on its existing public URLs and generic workspace is 
 
 test('the homepage directs model searches to distinct model tool pages', () => {
   const homepage = read('index.html')
-  assert.match(homepage, /href="\.\/app\/video\/seedance-2-5"/)
+  assert.match(homepage, /href="\.\/app\/video\/seedance-2-0"/)
   assert.match(homepage, /href="\.\/app\/image\/gpt-image-2-5-1k"/)
   assert.match(homepage, /href="\.\/pose-to-image"/)
   for (const path of ['./prompt-guide', './seedance-2-5-prompts', './gpt-image-2-5-prompts', './seedance-3-0-prompts']) {

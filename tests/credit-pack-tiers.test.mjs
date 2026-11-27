@@ -16,11 +16,11 @@ test('new packs have exact prices, output and default selection', () => {
   const html=renderCreditPackCard(pack,locale);
   assert.ok(html.includes(`<h2>${pack.name}</h2>`));assert.ok(html.includes(`pack=${pack.id}`));
   assert.ok(html.indexOf('credit-tier-credits')<html.indexOf('credit-tier-output'));
-  assert.match(html,locale==='zh'?/购买积分<\/a>/:/Buy credits<\/a>/);
+  assert.ok(html.includes(`${locale==='zh'?'购买':'Get'} ${pack.name}</a>`));
   assert.ok(html.includes('aria-label="'));
-  assert.ok(html.includes('768P'));
-  assert.equal(html.includes(locale==='zh'?'推荐':'Recommended'),pack.id==='creator');
-  assert.doesNotMatch(html,/50% OFF|data-promo-countdown|<del|per second|\/ 秒|credit-tier-savings|4S-15S/);
+  assert.ok(html.includes('720P'));
+  assert.equal(html.includes(locale==='zh'?'最受欢迎':'MOST POPULAR'),pack.id==='creator');
+  assert.doesNotMatch(html,/data-promo-countdown|per second|\/ 秒|credit-tier-savings|4S-15S/);
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
  }
 });

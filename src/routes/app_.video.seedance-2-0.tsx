@@ -2,11 +2,11 @@ import { localizeHead } from '../lib/site-i18n'
 import { createFileRoute } from '@tanstack/react-router'
 import { StudioPage } from './app'
 
-const url = 'https://seedance3-pro.com/app/video/seedance-2-5'
+const url = 'https://seedance3-pro.com/app/video/seedance-2-0'
 const title = 'Seedance 2.5 Video Generator | Text & Image to Video'
 const description = 'Create Seedance 2.5 videos online from text or reference images. Describe your scene, choose your settings, and explore original video prompts and examples.'
 
-export const Route = createFileRoute('/app_/video/seedance-2-5')({
+export const Route = createFileRoute('/app_/video/seedance-2-0')({
   head: () => (localizeHead({
     meta: [
       { title },
@@ -26,6 +26,6 @@ export const Route = createFileRoute('/app_/video/seedance-2-5')({
       { rel: 'canonical', href: url },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     ],
-  }, "/app/video/seedance-2-5", 'en')),
+  }, "/app/video/seedance-2-0", 'en')),
   component: () => <StudioPage initialModel="minimax-h3" modelLanding />,
 })

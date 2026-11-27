@@ -1,6 +1,5 @@
 import { toDisplayCredits } from '../../app/credit-units.mjs'
 import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
-import { CREDIT_PACKS, creditPackValue } from '../../assets/credit-packs.mjs'
 import { BRAND_MARK } from '../../app/site-brand.mjs'
 import { localizeHead } from '../lib/site-i18n'
 import { SiteLanguageSwitch } from '../components/site-language-switch'
@@ -10,7 +9,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { AuthDialog } from '../components/auth-dialog'
 import { authClient } from '../lib/auth-client'
 import { UserMenu } from '../components/user-menu'
-import { CreditPackPurchase } from '../components/credit-pack-purchase'
 import { ModelLandingContent } from '../components/model-landing-content'
 import { Flux3LandingContent, Flux3LandingEntry } from '../components/flux-3-landing-content'
 import { flux3Content } from '../../app/flux-3-content.mjs'
@@ -53,10 +51,6 @@ function AppPage() {
 
 export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = false, landingPage }: { initialModel?: string; modelLanding?: boolean; landingPage?: 'flux-3' }) {
   const { t, path, locale } = useSiteI18n()
-  const entryPack = CREDIT_PACKS[0]
-  const entryValue = creditPackValue(entryPack)
-  const entryCredits = toDisplayCredits(entryPack.credits).toLocaleString('en-US')
-  const entryVideoCount = locale === 'zh' ? `约 ${entryPack.videoCount} 条视频 · 5 秒 · 768P` : `Approx. ${entryPack.videoCount} videos · 5s · 768P`
   const fluxLanding = landingPage === 'flux-3'
   const initiallyPose = initialModel === 'pose-to-image'
   const initiallyH3 = initialModel === 'minimax-h3'
@@ -68,10 +62,10 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
   const [authOpen, setAuthOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
   const { data: session, isPending: authPending } = authClient.useSession()
-  const trialNoticeTitle = t(session?.user || authPending ? REGISTERED_FREE_CREDITS_ENABLED ? 'Daily free credits' : 'Credits' : 'Free trial')
-  const [dailyTrialBefore, dailyTrialAfter] = t(!session?.user
+  const trialNoticeTitle = t(initiallyVideo ? 'Credits' : session?.user || authPending ? REGISTERED_FREE_CREDITS_ENABLED ? 'Daily free credits' : 'Credits' : 'Free trial')
+  const [dailyTrialBefore, dailyTrialAfter] = REGISTERED_FREE_CREDITS_ENABLED ? t(!session?.user
     ? 'Sign up to get {credits} free credits {daily}, shared across images and videos.'
-    : 'All signed-in accounts get {credits} credits {daily}, shared across images and videos.').replace('{credits}', String(toDisplayCredits(DAILY_FREE_CREDIT_GRANT))).split('{daily}')
+    : 'All signed-in accounts get {credits} credits {daily}, shared across images and videos.').replace('{credits}', String(toDisplayCredits(DAILY_FREE_CREDIT_GRANT))).split('{daily}') : ['', '']
   const initialGuestImage = !session?.user && Boolean(getImageModel(initialModel))
   const initialGuestVideo = !session?.user && initiallyH3
   const openAuth = useCallback((mode: 'login' | 'register' = 'login') => {
@@ -152,7 +146,7 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
 
         <main className="workspace" id="workspace">
           <header className="workspace-header">
-            <div><button className="sidebar-open" type="button" aria-label={t("Open model navigation")}>☰</button><a href={path("/")}>{t("Home")}</a><a href={path('/pricing')} target="_blank" rel="noopener noreferrer">{t('Pricing')}</a></div>
+            <div><button className="sidebar-open" type="button" aria-label={t("Open model navigation")}>☰</button><a href={path("/")}>{t("Home")}</a><a href={path('/pricing')}>{t('Pricing')}</a></div>
             <div className="workspace-header-account"><a className="studio-creations-link" href={path('/creations')}>{locale==='zh'?'我的作品':'My creations'}</a><SiteLanguageSwitch /><UserMenu onLogin={() => openAuth()} /></div>
           </header>
 
@@ -164,25 +158,17 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
               <span aria-hidden="true">✦</span>
               <p>{t("Seedance 3.0 is not available here yet. Try Seedance 2.5 in the meantime.")}</p>
             </aside>
-            <aside className="studio-trial-notice" data-trial-state={initialGuestImage || initialGuestVideo ? 'guest-available' : 'account'} role="note" aria-label={trialNoticeTitle}>
+            <aside className="studio-trial-notice" hidden={initiallyVideo} data-trial-state={initialGuestImage || initialGuestVideo ? 'guest-available' : 'account'} role="note" aria-label={trialNoticeTitle}>
               <div className="studio-trial-copy">
                 <span className="studio-trial-icon" aria-hidden="true">✦</span>
                 <div>
                 <strong id="trial-notice-title">{trialNoticeTitle}</strong><span id="trial-guest-message" hidden={!initialGuestImage}>{t('Try images for free. No sign-up or login required.')}</span>
-                <p id="trial-allowance-message" className="studio-daily-allowance" hidden={!REGISTERED_FREE_CREDITS_ENABLED}>{dailyTrialBefore}<strong className="studio-trial-daily">{t("daily")}</strong>{dailyTrialAfter}</p>
-                <p id="daily-credit-reset-notice" hidden={!REGISTERED_FREE_CREDITS_ENABLED}>{t('Credits reset daily and do not accumulate.')}</p>
-                <p id="trial-purchase-message" hidden={REGISTERED_FREE_CREDITS_ENABLED}>{t(initiallyVideo ? session?.user ? 'New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.' : 'Videos start at 40 credits · 768P' : session?.user ? 'Buy credits to keep creating. Purchased credits never expire.' : 'Guests get a one-time free image trial.')}</p>
+                {REGISTERED_FREE_CREDITS_ENABLED && <>
+                  <p id="trial-allowance-message" className="studio-daily-allowance">{dailyTrialBefore}<strong className="studio-trial-daily">{t("daily")}</strong>{dailyTrialAfter}</p>
+                  <p id="daily-credit-reset-notice">{t('Credits reset daily and do not accumulate.')}</p>
+                </>}
+                <p id="trial-purchase-message" hidden={REGISTERED_FREE_CREDITS_ENABLED}>{t(initiallyVideo ? 'New users get 50 video bonus credits once.' : session?.user ? 'Buy credits to keep creating. Purchased credits never expire.' : 'Guests get a one-time free image trial.')}</p>
                 </div>
-              </div>
-              <div className="studio-trial-actions">
-                <div className="studio-pack-summary">
-                  <p className="studio-pack-price">US${entryValue.price} <small>{entryCredits} {locale === 'zh' ? '积分' : 'credits'}</small></p>
-                  <p id="studio-pack-output" className="studio-pack-output" data-video={initiallyVideo}>{initiallyVideo
-                    ? entryVideoCount
-                    : locale === 'zh' ? '可用于图片和视频生成' : 'For image and video generation'}</p>
-                  <small>{locale === 'zh' ? '永久有效 · 无订阅' : 'Never expires · No subscription'}</small>
-                </div>
-                <CreditPackPurchase className="studio-credit-pack-link" showAssurance={false} />
               </div>
             </aside>
             <div className="creation-grid" id="creation-grid" hidden={initiallyPose}>
@@ -211,9 +197,9 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                 </div>
                 <div className="settings-grid" id="video-settings" hidden={!initiallyVideo}>
                   <label>{t("Duration")}{/* Options are owned by studio.js; React must not reconcile its replaced nodes after auth loads. */}<select id="video-duration" defaultValue="5" aria-describedby="guest-video-duration-hint" /></label>
-                  <label className="resolution-setting"><span className="resolution-heading"><span>{t("Resolution")}</span></span><select id="video-resolution" defaultValue="768p" aria-describedby="guest-video-duration-hint"><option value="768p">768P</option><option value="1080p">1080P</option></select></label>
+                  <label className="resolution-setting"><span className="resolution-heading"><span>{t("Resolution")}</span></span><select id="video-resolution" defaultValue="768p" aria-describedby="guest-video-duration-hint"><option value="768p">720P</option><option value="1080p">1080P</option></select></label>
                   <label>{t("Aspect ratio")}<select id="video-aspect-ratio" defaultValue="16:9"><option value="9:16">{t("9:16 portrait")}</option><option value="16:9">{t("16:9 landscape")}</option><option value="1:1">{t("1:1 square")}</option></select></label>
-                  <p id="guest-video-duration-hint" className="guest-duration-hint" hidden={Boolean(session?.user)}>{locale === 'zh' ? '视频生成 40 积分起 · 768P' : 'Videos start at 40 credits · 768P'}</p>
+                  <p id="guest-video-duration-hint" className="guest-duration-hint" hidden={Boolean(session?.user)}>{locale === 'zh' ? '视频生成 40 积分起 · 720P' : 'Videos start at 40 credits · 720P'}</p>
                 </div>
                 <div className="settings-grid image-settings" id="image-settings" hidden={initiallyVideo}>
                   <label>{t("Quantity")}<select id="image-quantity"><option value="1">{t("1 image")}</option><option value="2">{t("2 images")}</option><option value="3" disabled={!session?.user && Boolean(getImageModel(initialModel))}>{t("3 images")}</option></select></label>
@@ -231,13 +217,14 @@ export function StudioPage({ initialModel = DEFAULT_MODEL_ID, modelLanding = fal
                 <section id="credit-summary" className="credit-summary" aria-label={t("Generation credit summary")} aria-live="polite">
                   <div className="credit-summary-panel credit-summary-cost"><span>{initiallyVideo ? locale === 'zh' ? '本次消耗' : 'Cost' : t("THIS GENERATION")}</span><strong id="generation-credit-cost" className="credit-summary-value">{initialGuestImage ? t('1 free image') : initiallyVideo ? t("50 credits") : t("10 credits")}</strong></div>
                   <div className="credit-summary-panel credit-summary-balance"><span id="credit-balance-label">{initiallyVideo ? locale === 'zh' ? '可用' : 'Available' : t('AFTER GENERATION')}</span><strong id="current-credit-balance" className="credit-summary-value">{initialGuestImage ? t('— images remaining') : t("— credits")}</strong></div>
+                  <a className="credit-summary-more" href={path('/checkout')} aria-haspopup="dialog">{t('Get more credits')}</a>
                 </section>
                 <div className="credit-split-details">
                   <p id="credit-balance-split" hidden />
                   <p id="credit-debit-preview" hidden />
                   <label id="paid-only-option" hidden><input id="paid-only-checkbox" type="checkbox" />{t("Use purchased credits only for this generation")}</label>
                   <p id="free-budget-notice" hidden role="status" />
-                  <p id="credit-purchase-notice" hidden role="status">{t("Not enough credits.")} <a href={path('/checkout')} target="_blank" rel="noopener noreferrer">{t("Buy Credits")} ↗</a></p>
+                  <p id="credit-purchase-notice" hidden role="status">{t("Not enough credits.")} <a href={path('/checkout')} aria-haspopup="dialog">{t("Buy Credits")}</a></p>
                 </div>
                 <p className="launch-notice" id="launch-notice" role="note" hidden>{initiallyVideo ? t("Credit usage is shown before generation.") : initiallyGpt25 ? t("GPT Image 2.5 uses 10 credits per image.") : t("Launching soon. Image generation at $0.01/image.")}</p>
                 <button className="generate-button" id="generate-button" type="button" aria-describedby="credit-summary" disabled><span id="generate-button-label">{initialGuestImage ? t('Generate 1 image · free') : initiallyVideo && !session?.user ? locale === 'zh' ? '生成 | 50 积分' : 'Generate | 50 Credits' : initiallyVideo ? locale === 'zh' ? '生成' : 'Generate' : t("Generate image · 10 credits")}</span></button>

@@ -1,22 +1,31 @@
-/* Card appearance is shared by pricing, billing, checkout and the picker. */
-.credit-tier{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;height:100%;padding:28px;border:1px solid #8aabc31f;border-radius:20px;background:linear-gradient(155deg,#131e2c,#101823 78%);color:#f4f7fc;font-family:var(--font-sans,system-ui,sans-serif);text-align:left}
-.credit-tier-1{border-color:#78ded480;background:linear-gradient(150deg,#172a42,#102031 75%)}
+/* Shared by pricing, billing, checkout and the purchase dialog. */
+.credit-tier{box-sizing:border-box;container-type:inline-size;display:flex;flex-direction:column;min-width:0;height:100%;padding:28px;border:1px solid #8aabc330;border-radius:18px;background:linear-gradient(155deg,#131e2c,#101823 78%);color:#f4f7fc;font-family:var(--font-sans,system-ui,sans-serif);text-align:left}
+.credit-tier[data-pack-id="creator"]{transform:translateY(-4px);border-color:#78ded4;background:linear-gradient(150deg,#172a42,#102031 75%);box-shadow:0 0 0 1px #78ded420}
 .credit-tier [hidden]{display:none!important}
-.credit-tier-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
-.credit-tier-heading h2{margin:0;color:inherit;font:650 22px/1.3 var(--font-sans,system-ui,sans-serif);letter-spacing:-.4px}
-.credit-tier-tag{flex:none;border-radius:20px;padding:6px 9px;background:#78ded41c;color:#a2e9e2;font-size:11px;font-weight:650;line-height:1.2;white-space:nowrap}
-.credit-tier-pricing{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0 0 28px}
-.credit-tier-pricing>strong{font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
-.credit-tier-currency{font-size:20px;letter-spacing:-.3px;margin-right:3px}
-.credit-tier-pricing>span{font-size:13px;line-height:1.5;color:#96a9bd}
-.credit-tier-credits{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0;color:#78ded4;line-height:1.2}
-.credit-tier-credits>strong{font-size:40px;font-weight:700;letter-spacing:-1.1px;font-variant-numeric:tabular-nums}
-.credit-tier-credits>span{font-size:15px;color:#b8cbd9}
-.credit-tier-output{margin:12px 0 28px;padding:0;color:#a7bacb;font-size:13px;line-height:1.6}
-.credit-tier-buy{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;margin-top:auto;padding:13px 16px;border:1px solid #638cf940;border-radius:11px;background:#2f57c2;color:#fff;font:650 14px/1.4 var(--font-sans,system-ui,sans-serif);text-align:center;text-decoration:none;cursor:pointer}
+.credit-tier-badges{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:31px;margin-bottom:18px}
+.credit-tier-sale{padding:5px 8px;border-radius:5px;background:#ffb66b1c;color:#ffc58a;font-size:11px;font-weight:700;white-space:nowrap}
+.credit-tier-tag{margin-left:auto;padding:5px 0;color:#9ce8df;font-size:10px;font-weight:700;line-height:1.5;white-space:nowrap}
+.credit-tier-heading{margin-bottom:20px}
+.credit-tier-heading h2{margin:0;color:inherit;font:700 17px/1.3 var(--font-sans,system-ui,sans-serif);letter-spacing:1.2px;text-transform:uppercase}
+.credit-tier-pricing{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:82px;margin:0 0 22px}
+.credit-tier-pricing del{font-size:18px;color:#91a0b3;line-height:1.5}
+.credit-tier-pricing>strong{font-size:44px;font-weight:750;line-height:1.1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:#78ded4}
+.credit-tier-currency{font:inherit;margin:0}
+.credit-tier-credits{display:flex;align-items:center;flex-wrap:wrap;gap:9px 10px;margin:0;color:#f4f7fc;font-size:22px;line-height:1.3}
+.credit-tier-total{display:inline-flex;flex:none;align-items:baseline;gap:5px;white-space:nowrap;font-size:22px;font-weight:400}
+.credit-tier-total>strong{font-size:inherit;font-weight:650;font-variant-numeric:tabular-nums}
+.credit-tier-total>span{font-size:16px;color:#c7d3df}
+.credit-tier-bonus{box-sizing:border-box;display:inline-flex;flex:none;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border:1px solid #78ded44d;border-radius:999px;background:linear-gradient(115deg,#78ded424,#78ded40e);box-shadow:inset 0 1px 0 #d4fff112;color:#a2eee0;font-size:12px;font-weight:550;line-height:1.4;white-space:normal}
+.credit-tier-bonus-icon{display:block;flex:none;width:13px;height:13px;color:#78ded4}
+@container(max-width:250px){.credit-tier-bonus{font-size:11px;padding:6px 8px}.credit-tier-bonus-icon{display:none}}
+.credit-tier-output{margin:auto 0 22px;padding:8px 0 0;color:#a7bacb;font-size:13px;line-height:1.6}
+.credit-tier-buy{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:13px 16px;border:1px solid #638cf940;border-radius:10px;background:#2f57c2;color:#fff;font:650 14px/1.4 var(--font-sans,system-ui,sans-serif);text-align:center;text-decoration:none;cursor:pointer}
 .credit-tier-buy:hover{background:#3b68d6}
 .credit-tier-buy:focus-visible{outline:2px solid #78ded4;outline-offset:4px}
 .credit-tier-buy:disabled{opacity:.6;cursor:wait}
-.credit-pricing-heading .credit-pack-terms-summary,.credit-checkout-page>header .credit-pack-terms-summary,.credit-picker header .credit-pack-terms-summary,.billing-packs-heading .credit-pack-terms-summary{font-size:15px;font-weight:400;line-height:1.65;letter-spacing:normal;color:#b8c7d6;margin:12px 0 0;text-wrap:balance}
-@media(max-width:1000px){.credit-tier{padding:24px 20px}.credit-tier-heading{gap:8px}.credit-tier-heading h2{font-size:20px}.credit-tier-tag{font-size:10px;padding:6px 8px}}
-@media(max-width:760px){.credit-tier{padding:26px}.credit-tier-heading h2{font-size:22px}.credit-tier-tag{font-size:11px}.credit-tier-pricing{margin-bottom:24px}.credit-tier-credits>strong{font-size:38px}}
+.credit-tier-features{display:grid;gap:11px;list-style:none;margin:24px 0 0;padding:0;font-size:14px;line-height:1.5;color:#c7d3df}
+.credit-tier-features li{display:flex;align-items:baseline;gap:10px}
+.credit-tier-features li>span{color:#78ded4}
+.credit-pricing-heading .credit-pack-terms-summary,.credit-checkout-page>header .credit-pack-terms-summary,.credit-picker header .credit-pack-terms-summary,.billing-page .billing-packs-heading .credit-pack-terms-summary{font-size:15px;font-weight:400;line-height:1.65;letter-spacing:normal;color:#b8c7d6;margin:12px 0 0;text-wrap:balance}
+@media(max-width:1000px){.credit-tier{padding:24px 20px}.credit-tier-badges{flex-wrap:wrap;min-height:52px}.credit-tier-tag{font-size:10px}}
+@media(max-width:760px){.credit-tier{padding:26px}.credit-tier[data-pack-id="creator"]{transform:none}.credit-tier-badges{min-height:31px}}

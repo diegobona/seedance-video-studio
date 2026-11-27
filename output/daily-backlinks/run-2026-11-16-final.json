@@ -1,0 +1,43 @@
+{
+  "id": "scheduled-2026-11-16",
+  "date": "2026-11-16",
+  "status": "partial_completed",
+  "target": 5,
+  "nextOrder": 137,
+  "resumePendingFromOrder": 37,
+  "records": [
+    {
+      "hostname": "quora.com",
+      "status": "published",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://www.quora.com/",
+      "reason": "本人普通免费Create Post发布真实产品介绍，明确Successfully posted回执；公开帖子URL尚在核对，个人主页暂报错。",
+      "dofollow": "否：官网链接rel=noopener nofollow",
+      "publicUrl": "https://www.quora.com/profile/Chow-Will-1/Seedance3-Pro-a-short-guide-to-the-current-video-workflow-Seedance3-Pro-provides-a-browser-based-way-to-create-short-A",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/quora-success-2026-11-16.jpg",
+      "robots": "noindex, follow",
+      "nextAction": "已发布但不是有效dofollow索引页；后续不重复提交。"
+    }
+  ],
+  "sourceUnchanged": true,
+  "productVerification": {
+    "date": "2026-11-16",
+    "source": "Edge实际打开首页与/pricing",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment, purchased credits never expire, no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  }
+}

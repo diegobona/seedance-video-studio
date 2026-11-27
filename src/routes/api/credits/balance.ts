@@ -11,7 +11,7 @@ import { createGuestImageTrialStore } from '../../../db/guest-image-trials'
 import { getGuestImageBalance } from '../../../lib/guest-image-trial'
 import { reconcileGuestCredits } from '../../../lib/guest-credit-reconciliation'
 import { claimRegisteredVideoTrial, googleLoginRequired } from '../../../lib/registered-video-trial'
-import { isGoogleAccount } from '../../../db/registered-video-trials'
+import { isVerifiedRegisteredAccount } from '../../../db/registered-video-trials'
 
 export const Route = createFileRoute('/api/credits/balance')({
   server: {
@@ -29,11 +29,11 @@ export const Route = createFileRoute('/api/credits/balance')({
               secret: env.BETTER_AUTH_SECRET,store: createGuestImageTrialStore(db),
             }) }, { headers: { 'cache-control': 'no-store' } })
           }
-          if (!session?.user?.id || video && !await isGoogleAccount(db,session.user.id)) {
+          if (!session?.user?.id || video && !await isVerifiedRegisteredAccount(db,session.user.id)) {
             if (!video) return googleLoginRequired()
             return Response.json({ success: true, credits: { remaining: 0, guest: false, authenticated: false,
               loginRequired: true, signupGrant: NEW_VIDEO_BONUS_CREDITS, minVideoCost: MIN_VIDEO_CREDIT_COST, generationCost: 5, maxDuration: 15, expiresDaily: false,
-              videoResolutionLabel: '768P', maxReferences: 5 } }, { headers: { 'cache-control': 'no-store' } })
+              bonusRemaining:0,paidRemaining:0,bonusExpiresAt:null,videoResolutionLabel: '720P', maxReferences: 5 } }, { headers: { 'cache-control': 'no-store' } })
           }
           const trial = video ? await claimRegisteredVideoTrial(request,session.user.id,env.BETTER_AUTH_SECRET,db) : null
           if (video && trial?.kind === 'legacy_trial' && trial.remaining >= 5) {
@@ -41,8 +41,8 @@ export const Route = createFileRoute('/api/credits/balance')({
             return Response.json({ success: true, credits: { remaining: trial.remaining, trialRemaining: trial.remaining,
               paidRemaining, guest: true, authenticated: true, loginRequired: false,
               generationCost: 5, maxDuration: 5, expiresDaily: false,
-              videoModelName: env.GUEST_VIDEO_PROVIDER === 'seeapi' ? 'MiniMax H3 Max Turbo' : 'MiniMax H3',
-              videoResolutionLabel: '768P', maxReferences: env.GUEST_VIDEO_PROVIDER === 'seeapi' ? 1 : 5,
+              videoModelName: 'Seedance 2.0',
+              videoResolutionLabel: '720P', maxReferences: env.GUEST_VIDEO_PROVIDER === 'seeapi' ? 1 : 5,
               videoInputModes: ['text','reference','frames'] } }, { headers: { 'cache-control': 'no-store' } })
           }
           if (video) {
@@ -52,7 +52,8 @@ export const Route = createFileRoute('/api/credits/balance')({
             const bonusRemaining = breakdown?.bonusRemaining ?? 0
             return Response.json({success:true, credits:{ remaining:paidRemaining+bonusRemaining, paidRemaining, bonusRemaining,
               guest:false,authenticated:true,loginRequired:false,signupGrant:NEW_VIDEO_BONUS_CREDITS,minVideoCost:MIN_VIDEO_CREDIT_COST,
-              generationCost:5,maxDuration:15,expiresDaily:false,videoResolutionLabel:'768P',maxReferences:9,
+              bonusExpiresAt:breakdown?.bonusExpiresAt ?? null,
+              generationCost:5,maxDuration:15,expiresDaily:false,videoResolutionLabel:'720P',maxReferences:9,
               videoInputModes:['text','reference','frames'] }},{headers:{'cache-control':'no-store'}})
           }
           return await getCreditBalanceResponse({
@@ -61,7 +62,7 @@ export const Route = createFileRoute('/api/credits/balance')({
               if (session?.user?.id) {
                 await reconcileGuestCredits(sessionRequest, session.user.id, env.BETTER_AUTH_SECRET, db)
                 // The header can load before a video form. Await the idempotent grant
-                // so its first balance includes any eligible Google signup bonus.
+                // so its first balance includes any eligible registration bonus.
                 if (accountSummary) await claimRegisteredVideoTrial(sessionRequest, session.user.id, env.BETTER_AUTH_SECRET, db)
               }
               return session?.user?.id ? { user: { id: session.user.id } } : null

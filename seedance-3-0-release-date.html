@@ -23,7 +23,6 @@
   <meta name="twitter:image:alt" content="Seedance 3.0 release date guide">
   <meta name="theme-color" content="#090a0c">
   <link rel="stylesheet" href="./site.css?v=20261028-checkout-ui">
-  <link rel="stylesheet" href="/assets/credit-pack-offer.css?v=20261028-adjacent">
   <link rel="stylesheet" href="/assets/release-video-preview.css?v=20261028-expand">
   <style id="daily-news-layout">
     #latest-news, #release-timeline { scroll-margin-top: 110px; }
@@ -45,55 +44,6 @@
     .article-shell > .article-lead { max-width: 1120px; margin-top: 20px; }
     .article-shell > .section-copy { max-width: 1120px; margin-top: 12px; }
     .article-shell > .release-forecast { max-width: none; margin-top: 18px; padding: 18px 22px; }
-    .article-shell > .release-tools-section.article-content.prose { max-width: none; margin-top: 28px; }
-    .release-tools-section .release-tools-heading { display: grid; gap: 10px; margin: 0; padding: 0; font-family: var(--font-sans, system-ui, sans-serif); }
-    .release-tools-section .release-tools-transition { margin: 0; color: #c5d2dc; font-family: var(--font-sans, system-ui, sans-serif); font-size: clamp(18px,1.5vw,20px); font-weight: 450; line-height: 1.55; text-wrap: pretty; }
-    .release-tools-section .release-tools-heading h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; margin: 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: clamp(28px,3vw,36px); font-weight: 750; line-height: 1.2; letter-spacing: -.035em; text-align: left; }
-    .release-tools-heading .release-model-name { white-space: nowrap; }
-    .release-tools-section #available-tools { scroll-margin-top: 140px; }
-    .release-tools-section .release-tools-offer { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: 24px; margin: 14px 0 0; padding: 20px; border-radius: 18px; font-family: var(--font-sans, system-ui, sans-serif); }
-    .release-tools-section .release-offer-copy { display: grid; grid-template-columns: minmax(0,1fr) 180px; align-items: center; gap: 0 20px; min-width: 0; }
-    .release-offer-copy > .credit-pack-offer { grid-column: 1 / -1; margin-bottom: 14px; }
-    .release-tools-section .release-purchase-block { min-width: 0; padding: 0; }
-    .release-tools-section .release-tools-title { display: flex; align-items: baseline; gap: 6px; margin: 0 0 8px; font-size: 15px; }
-    .release-tools-section .release-tools-title strong { font-size: 17px; line-height: 1.4; }
-    .release-tools-section .release-pack-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin: 0 0 14px; color: var(--text); font-size: 14px; line-height: 1.5; }
-    .release-tools-section .release-pack-value strong { font-size: 28px; }
-    .release-tools-section .release-pack-duration { margin: 0 0 12px; color: #d0ddd9; font-size: 13px; line-height: 1.5; }
-    .release-tools-section .release-pack-rate { margin: 5px 0 9px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
-    .release-tools-section .release-pack-rate strong { color: var(--lime); font-size: 14px; font-weight: 650; }
-    .release-tools-section .release-paid-detail { margin: 0; font-size: 12px; line-height: 1.6; }
-    .release-tools-section .release-buy-action { margin: 12px 0 0; }
-    .release-tools-section .release-trial-block { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; align-self: stretch; gap: 10px; min-width: 0; padding: 6px 0 6px 22px; }
-    .release-tools-section .release-trial-block::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: linear-gradient(180deg,transparent,#85e5dc66 22%,#85e5dc33 78%,transparent); }
-    .release-tools-section .release-trial-detail { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 14px; line-height: 1.4; }
-    .release-tools-section .release-trial-detail strong { display: block; color: #b8c8d3; font-size: 13px; font-weight: 500; line-height: 1.5; }
-    .release-tools-section .release-trial-detail > span { order: -1; display: block; color: #edf9f7; font-size: 16px; font-weight: 650; line-height: 1.35; }
-    .release-tools-section .release-trial-detail small { display: block; margin-top: 5px; color: #d0ddd9; font-size: 13px; font-weight: 400; line-height: 1.5; }
-    .release-tools-section .release-trial-detail b { display: block; margin-bottom: 3px; color: var(--lime); font-size: 38px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
-    .release-tools-section .release-buy-action .button, .release-tools-section .release-trial-block .button { min-height: 38px; padding: 9px 16px; font-size: 13px; text-decoration: none; white-space: nowrap; }
-    .release-tools-section .release-trial-block .button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 44px; max-width: 100%; padding: 10px 14px; border: 1px solid #a2f1e6; border-radius: 10px; background: linear-gradient(110deg,#9aeee2,#66d6dc); color: #08282b; box-shadow: 0 5px 18px #55dcca26; font-size: 16px; font-weight: 750; text-decoration: none; }
-    .release-tools-section .release-trial-block .button:hover { background: linear-gradient(110deg,#b5fff0,#85e5e8); color: #061e22; border-color: #c5fff4; box-shadow: 0 7px 22px #55dcca3b; text-decoration: none; }
-    .release-tools-section .release-trial-block .button:focus-visible { outline: 2px solid #b5fff0; outline-offset: 4px; }
-    .release-tools-section [data-checkout-error] { margin: 10px 0 0; color: #ff9a79; font-size: 13px; line-height: 1.5; }
-    .release-tools-section .release-examples-heading { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
-    .release-tools-section .release-tools-grid { gap: 12px; }
-    .release-tools-section .release-tool-example video { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px; }
-    .release-tools-section .release-tool-example figcaption { flex-wrap: wrap; gap: 2px 8px; margin-top: 7px; line-height: 1.4; }
-    .release-tools-section .release-tool-example figcaption strong, .release-tools-section .release-tool-example figcaption a { font-size: 11px; }
-    @media (max-width: 1050px) {
-      .release-tools-section .release-tools-offer { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
-      .release-tools-section .release-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-    }
-    @media (max-width: 540px) {
-      .release-tools-section .release-offer-copy { grid-template-columns: minmax(0,1fr); gap: 14px; }
-      .release-offer-copy > .credit-pack-offer { margin-bottom: 0; }
-      .release-tools-section .release-trial-block { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 18px 0 0; }
-      .release-tools-section .release-trial-block::before { inset: 0 0 auto; width: auto; height: 1px; background: linear-gradient(90deg,#85e5dc55,transparent); }
-      .release-tools-section .release-trial-detail { gap: 5px; }
-      .release-tools-section .release-trial-detail b { display: inline; margin: 0 4px 0 0; font-size: 28px; vertical-align: baseline; }
-      .release-tools-section .release-tools-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
-    }
     .article-shell > .article-content.prose { max-width: 1120px; margin-top: 40px; }
     @media (max-width: 640px) {
       .article-shell > .release-forecast { padding: 18px; }
@@ -117,33 +67,33 @@
       {
         "@type": "Article",
         "@id": "https://seedance3-pro.com/seedance-3-0-release-date#article",
-        "headline": "Seedance 3.0 Release Date: Estimate & Latest Updates",
-        "description": "Seedance 3.0 is estimated for January–February 2027 based on earlier release timing. Check source announcements, release updates, and tools you can use now.",
+        "headline":"Seedance 3.0 Release Date: Estimate & Latest Updates",
+        "description":"Seedance 3.0 is estimated for January–February 2027 based on earlier release timing. Check source announcements, release updates, and tools you can use now.",
         "datePublished": "2026-10-06",
-        "dateModified": "2026-10-24",
+        "dateModified": "2026-11-24",
         "inLanguage": "en",
         "mainEntityOfPage": "https://seedance3-pro.com/seedance-3-0-release-date",
         "image": "https://seedance3-pro.com/og-cover.svg",
-        "author": { "@type": "Organization", "name": "SEEDANCE 3.0" },
-        "publisher": { "@type": "Organization", "name": "SEEDANCE 3.0", "logo": { "@type": "ImageObject", "url": "https://seedance3-pro.com/assets/seedance-mark.svg" } }
+        "author": { "@type": "Organization", "name":"SEEDANCE 3.0" },
+        "publisher": { "@type": "Organization", "name":"SEEDANCE 3.0", "logo": { "@type": "ImageObject", "url": "https://seedance3-pro.com/assets/seedance-mark.svg" } }
       },
       {
         "@type": "FAQPage",
         "@id": "https://seedance3-pro.com/seedance-3-0-release-date#release-faq",
         "inLanguage": "en",
         "mainEntity": [
-          { "@type": "Question", "name": "When is Seedance 3.0 coming out?", "acceptedAnswer": { "@type": "Answer", "text": "Seedance 3.0 is estimated for January–February 2027 based on the 169-day interval between the Seedance 2.0 and 2.5 announcements. This is an estimate; a launch date has not been announced in the ByteDance Seed sources reviewed as of October 2026." } },
-          { "@type": "Question", "name": "Will Seedance 3.0 be free?", "acceptedAnswer": { "@type": "Answer", "text": "We have not confirmed a Seedance 3.0 free plan or trial in the official sources reviewed as of October 2026. Free credits for other models or platforms do not establish a Seedance 3.0 offer." } },
-          { "@type": "Question", "name": "How much will Seedance 3.0 cost?", "acceptedAnswer": { "@type": "Answer", "text": "Seedance 3.0 subscription and API prices remain unconfirmed in the official sources reviewed as of October 2026. We will add them with a link to the original source once they are announced. Prices for existing tools do not establish what 3.0 will cost." } },
-          { "@type": "Question", "name": "How will Seedance 3.0 compare with Seedance 2.5?", "acceptedAnswer": { "@type": "Answer", "text": "Seedance 2.5's official documentation covers 30-second generation, multimodal references, and editing. As of October 2026, we have not confirmed comparable Seedance 3.0 specifications or benchmarks in the sources reviewed. We cannot yet say whether it will offer better quality, faster generation, or lower costs." } }
+          { "@type": "Question", "name":"When is Seedance 3.0 coming out?", "acceptedAnswer": { "@type": "Answer", "text":"Seedance 3.0 is estimated for January–February 2027 based on the 169-day interval between the Seedance 2.0 and 2.5 announcements. This is an estimate; a launch date has not been announced in the ByteDance Seed sources reviewed as of October 2026." } },
+          { "@type": "Question", "name":"Will Seedance 3.0 be free?", "acceptedAnswer": { "@type": "Answer", "text":"We have not confirmed a Seedance 3.0 free plan or trial in the official sources reviewed as of October 2026. Free credits for other models or platforms do not establish a Seedance 3.0 offer." } },
+          { "@type": "Question", "name":"How much will Seedance 3.0 cost?", "acceptedAnswer": { "@type": "Answer", "text":"Seedance 3.0 subscription and API prices remain unconfirmed in the official sources reviewed as of October 2026. We will add them with a link to the original source once they are announced. Prices for existing tools do not establish what 3.0 will cost." } },
+          { "@type": "Question", "name":"How will Seedance 3.0 compare with Seedance 2.5?", "acceptedAnswer": { "@type": "Answer", "text":"Seedance 2.5's official documentation covers 30-second generation, multimodal references, and editing. As of October 2026, we have not confirmed comparable Seedance 3.0 specifications or benchmarks in the sources reviewed. We cannot yet say whether it will offer better quality, faster generation, or lower costs." } }
         ]
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://seedance3-pro.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://seedance3-pro.com/blog" },
-          { "@type": "ListItem", "position": 3, "name": "Seedance 3.0 Release Date", "item": "https://seedance3-pro.com/seedance-3-0-release-date" }
+          { "@type": "ListItem", "position": 1, "name":"Home", "item": "https://seedance3-pro.com/" },
+          { "@type": "ListItem", "position": 2, "name":"Blog", "item": "https://seedance3-pro.com/blog" },
+          { "@type": "ListItem", "position": 3, "name":"Seedance 3.0 Release Date", "item": "https://seedance3-pro.com/seedance-3-0-release-date" }
         ]
       }
     ]
@@ -153,12 +103,13 @@
   <script src="/assets/site-navigation.js" defer></script>
   <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link rel="stylesheet" href="/assets/site-trust.css?v=20261101-credit-packs">
+  <link rel="stylesheet" href="/assets/release-tools.css?v=20261113-simple">
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-bonus-50">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-bonus-50"></script>
 </head>
 <body>
 <!-- SITE_PROMO_START -->
@@ -167,11 +118,11 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>30 bonus credits for new users</strong></p>
-        <a class="site-promo-action" href="/app/video/seedance-2-5">Explore videos<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>50 bonus credits for new users</strong></p>
+        <a class="site-promo-action" href="/app/video/seedance-2-0">Explore videos<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>Credit packs</strong><span> — From US$9.99</span></p>
+        <p class="site-promo-copy"><strong>AI video</strong><span> — ≈ US$0.01/second</span></p>
         <a class="site-promo-action" href="/pricing">View pricing<span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -189,7 +140,7 @@
   <header class="site-header" data-site-header>
     <div class="container inner">
       <a class="brand" href="/" aria-label="SEEDANCE 3.0 home"><img class="brand-mark" src="/assets/seedance-mark.svg?v=20261028-checkout-ui" width="40" height="40" alt=""><span>SEEDANCE 3.0</span></a>
-      <nav class="desktop-nav compact-nav" aria-label="Primary navigation"><a href="/app/video/seedance-2-5">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date" aria-current="page">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
+      <nav class="desktop-nav compact-nav" aria-label="Primary navigation"><a href="/app/video/seedance-2-0">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date" aria-current="page">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
       <div class="header-actions">
         <nav class="site-language-switch" data-site-language-switch aria-label="Site language"><a href="/zh/seedance-3-0-release-date?lang=zh" data-language="zh" lang="zh-Hans">中文</a><span aria-hidden="true">|</span><a href="/seedance-3-0-release-date?lang=en" data-language="en" lang="en" aria-current="true">EN</a></nav>
         <a class="button small" href="/#create">Try for free</a>
@@ -197,7 +148,7 @@
         <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="mobile-navigation" aria-expanded="false">☰</button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/app/video/seedance-2-5">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date" aria-current="page">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/app/video/seedance-2-0">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date" aria-current="page">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
   </header>
   <main class="article-main">
     <div class="container">
@@ -207,7 +158,7 @@
         <h1 class="article-title">Seedance 3.0 Release Date: Estimate &amp; Latest Updates</h1>
         <!-- FACT-CHECK: Keep estimated timing separate from announced dates. Recheck the ByteDance Seed model catalog and visual blog before changing the 3.0 status. -->
         <p class="article-lead"><strong>As of now, ByteDance Seed has not announced a Seedance 3.0 release date in the model catalog and visual blog reviewed here.</strong> The estimated window below is based on earlier release timing. The timeline links to the announcements and sources checked.</p>
-        <p class="section-copy">Last updated: <time data-release-updated datetime="2026-10-24">2026-10-24</time></p>
+        <p class="section-copy">Last updated: <time data-release-updated datetime="2026-11-24">2026-11-24</time></p>
         <aside class="release-forecast" aria-labelledby="release-forecast-label">
           <p class="release-forecast-label" id="release-forecast-label">Estimated release window</p>
           <p class="release-forecast-window"><strong>Expected January–February 2027</strong></p>
@@ -216,37 +167,26 @@
         </aside>
         <section class="article-content prose release-tools-section" aria-labelledby="available-tools">
           <hgroup class="release-tools-heading">
-            <p class="release-tools-transition">Seedance 3.0 isn’t available yet. Start creating with 2.5 today.</p>
-            <h2 id="available-tools"><span class="release-model-name">Seedance 2.5</span></h2>
+            <p class="release-tools-transition">Seedance 3.0 isn’t available yet. Start creating with Seedance 2.0 today.</p>
+            <h2 id="available-tools"><span class="release-model-name">Seedance 2.0</span></h2>
           </hgroup>
-          <div class="release-tools-offer" aria-label="Seedance 2.5 pricing and video bonus credits">
+          <div class="release-tools-offer" aria-label="Video bonus credits and examples">
             <div class="release-offer-copy">
-              <div class="credit-pack-offer" data-credit-pack-offer data-promo-only>
-                <span class="credit-offer-badge"><span class="credit-offer-flame" aria-hidden="true">🔥</span><span>50% OFF</span></span>
-                
-              </div>
-              <div class="release-purchase-block" aria-label="Video credit pack">
-                <p class="release-pack-value"><strong>US$9.99</strong><span>one-time purchase</span></p>
-                <p class="release-tools-title"><strong>Approx. 140 videos · 5s · 768P</strong></p>
-                <p class="release-pack-rate">7,000 credits</p>
-                <p class="release-paid-detail">Credits never expire. No subscription.</p>
-                <p class="release-buy-action"><a class="button primary" data-credit-pack-buy data-pack-id="starter" href="/checkout?pack=starter" target="_blank" rel="noopener noreferrer">Buy credits ↗</a></p>
-              </div>
               <div class="release-trial-block" aria-label="Video bonus credits">
-                <p class="release-trial-detail"><strong>Video bonus for new Google users</strong><span><b>30</b> bonus credits<small>Videos start at 40 credits · Purchase required · 768P</small></span></p>
-                <a class="button secondary" href="/app/video/seedance-2-5">Create a video ↗</a>
+                <p class="release-trial-detail"><strong>Video bonus for new users</strong><span><b>50</b> bonus credits</span></p><p data-preserve-model-names>One 5-second 720P video<br>Bonus credits expire 7 days after signup</p>
+                <a class="button secondary" href="/app/video/seedance-2-0">Create a video ↗</a>
               </div>
             </div>
             <div class="release-offer-examples">
             <p class="release-examples-heading"><strong>Video references</strong></p>
             <div class="release-tools-grid">
               <figure class="release-tool-example" data-release-example="front-row-confidence">
-                <video src="/assets/seedance25-samples/front-row-confidence.mp4" poster="/assets/seedance25-samples/front-row-confidence.webp" width="640" height="360" controls muted loop playsinline preload="none" aria-label="Front-row confidence"></video>
-                <figcaption><strong>Front-row confidence</strong><a href="/app/video/seedance-2-5?prompt=A+10-second+photorealistic+fashion-event+video%2C+16%3A9%2C+one+continuous+shot+in+bright+natural+daylight.+An+adult+woman+with+long%2C+loose+dark+hair+sits+cross-legged+in+a+cream+upholstered+armchair+with+polished+metal+armrests.+She+wears+an+elegant+black+halter-neck%2C+wide-leg+jumpsuit+and+a+delicate+gold+bracelet.+Oversized+black+sunglasses+rest+on+her+head.+A+large%2C+softly+defocused+crowd+behind+a+dark+waist-high+barrier+applauds%2C+raises+phones+and+cameras%2C+and+reacts+enthusiastically.+A+broad+concrete+grandstand+fills+the+upper+background.%0A0%E2%80%931.2s%3A+Eye-level%2C+centered+medium+shot.+She+rests+both+forearms+on+the+chair%2C+looks+directly+into+the+lens+and+makes+a+subtle%2C+confident+head+movement.+Keep+her+expression+relaxed+and+self-assured%3B+a+light+breeze+moves+a+few+strands+of+hair.%0A1.2%E2%80%933.4s%3A+She+raises+her+right+hand%2C+grips+the+upper+corner+of+the+sunglasses%2C+and+smoothly+slides+them+from+the+top+of+her+head+onto+her+face.+Track+the+fingers+and+glasses+naturally+without+changing+their+shape.+Her+other+arm+stays+relaxed+on+the+armrest.%0A3.4%E2%80%935.2s%3A+Still+holding+the+frame%2C+she+lowers+the+sunglasses+slightly+down+her+nose%2C+tilts+her+head+and+looks+over+the+lenses+at+the+camera+with+a+restrained%2C+playful+smile.+Maintain+sharp+eyes+and+natural+skin+texture+while+the+audience+continues+moving+softly+behind+her.%0A5.2%E2%80%936.7s%3A+She+takes+the+sunglasses+off+and+leans+toward+the+camera.+Her+face+briefly+fills+more+of+the+frame%3B+her+hair+swings+forward+with+the+motion.+Keep+the+lens+perspective+natural%2C+with+no+sudden+cut+or+facial+distortion.%0A6.7%E2%80%9310s%3A+She+rises+smoothly+from+the+chair.+The+camera+rapidly+but+steadily+dollies+backward+to+reveal+her+full+outfit%2C+several+matching+cream+chairs+and+the+cheering+audience.+She+shifts+her+weight%2C+sways+her+shoulders+and+takes+a+small%2C+poised+step%2C+ending+in+a+relaxed+standing+pose.%0ALook%3A+premium+live-action+fashion+footage%2C+warm+neutral+skin+tones%2C+realistic+black+fabric+folds%2C+soft+background+bokeh+and+coherent+sunlit+shadows.+Preserve+the+same+face%2C+outfit%2C+chair+and+crowd+throughout.+Natural+hands%2C+stable+sunglasses%2C+continuous+movement%3B+no+cuts%2C+captions+or+added+graphics.&amp;duration=10&amp;aspect_ratio=16%3A9">Try this prompt ↗</a></figcaption>
+                <video src="/assets/seedance25-samples/front-row-confidence.mp4" poster="/assets/seedance25-samples/front-row-confidence.webp" width="640" height="360" controls autoplay muted loop playsinline preload="auto" aria-label="Front-row confidence"></video>
+                <figcaption><strong>Front-row confidence</strong><a href="/app/video/seedance-2-0?prompt=A+10-second+photorealistic+fashion-event+video%2C+16%3A9%2C+one+continuous+shot+in+bright+natural+daylight.+An+adult+woman+with+long%2C+loose+dark+hair+sits+cross-legged+in+a+cream+upholstered+armchair+with+polished+metal+armrests.+She+wears+an+elegant+black+halter-neck%2C+wide-leg+jumpsuit+and+a+delicate+gold+bracelet.+Oversized+black+sunglasses+rest+on+her+head.+A+large%2C+softly+defocused+crowd+behind+a+dark+waist-high+barrier+applauds%2C+raises+phones+and+cameras%2C+and+reacts+enthusiastically.+A+broad+concrete+grandstand+fills+the+upper+background.%0A0%E2%80%931.2s%3A+Eye-level%2C+centered+medium+shot.+She+rests+both+forearms+on+the+chair%2C+looks+directly+into+the+lens+and+makes+a+subtle%2C+confident+head+movement.+Keep+her+expression+relaxed+and+self-assured%3B+a+light+breeze+moves+a+few+strands+of+hair.%0A1.2%E2%80%933.4s%3A+She+raises+her+right+hand%2C+grips+the+upper+corner+of+the+sunglasses%2C+and+smoothly+slides+them+from+the+top+of+her+head+onto+her+face.+Track+the+fingers+and+glasses+naturally+without+changing+their+shape.+Her+other+arm+stays+relaxed+on+the+armrest.%0A3.4%E2%80%935.2s%3A+Still+holding+the+frame%2C+she+lowers+the+sunglasses+slightly+down+her+nose%2C+tilts+her+head+and+looks+over+the+lenses+at+the+camera+with+a+restrained%2C+playful+smile.+Maintain+sharp+eyes+and+natural+skin+texture+while+the+audience+continues+moving+softly+behind+her.%0A5.2%E2%80%936.7s%3A+She+takes+the+sunglasses+off+and+leans+toward+the+camera.+Her+face+briefly+fills+more+of+the+frame%3B+her+hair+swings+forward+with+the+motion.+Keep+the+lens+perspective+natural%2C+with+no+sudden+cut+or+facial+distortion.%0A6.7%E2%80%9310s%3A+She+rises+smoothly+from+the+chair.+The+camera+rapidly+but+steadily+dollies+backward+to+reveal+her+full+outfit%2C+several+matching+cream+chairs+and+the+cheering+audience.+She+shifts+her+weight%2C+sways+her+shoulders+and+takes+a+small%2C+poised+step%2C+ending+in+a+relaxed+standing+pose.%0ALook%3A+premium+live-action+fashion+footage%2C+warm+neutral+skin+tones%2C+realistic+black+fabric+folds%2C+soft+background+bokeh+and+coherent+sunlit+shadows.+Preserve+the+same+face%2C+outfit%2C+chair+and+crowd+throughout.+Natural+hands%2C+stable+sunglasses%2C+continuous+movement%3B+no+cuts%2C+captions+or+added+graphics.&amp;duration=10&amp;aspect_ratio=16%3A9">Try this prompt ↗</a></figcaption>
               </figure>
               <figure class="release-tool-example" data-release-example="fire-and-shadow-duel">
-                <video src="/assets/seedance25-samples/fire-and-shadow-duel.mp4" poster="/assets/seedance25-samples/fire-and-shadow-duel.webp" width="640" height="360" controls muted loop playsinline preload="none" aria-label="Fire and shadow"></video>
-                <figcaption><strong>Fire and shadow</strong><a href="/app/video/seedance-2-5?prompt=A+10-second+high-energy+2D+anime+fight%2C+16%3A9+widescreen%2C+with+crisp+hand-drawn+linework%2C+detailed+cel+shading+and+fluid+action+animation.+Two+young+adult+male+fighters+battle+on+a+vast%2C+dark%2C+cracked+stone+platform+beneath+a+smoky+gray+sky+with+a+muted+pink+horizon.+Fighter+A+has+spiky+orange+hair%2C+a+loose+ivory+hooded+jacket+over+black+clothing%2C+dark+trousers+and+boots%3B+bright+orange-gold+fire+wraps+around+his+fist.+Fighter+B+has+spiky+dark+hair+with+burgundy+highlights%2C+a+torn+black+outer+layer+over+a+pale+shirt+and+dark+trousers%3B+black+ink-like+energy+ribbons+with+vivid+violet+cores+stream+from+his+body.+Keep+both+designs+consistent.%0A0%E2%80%931.2s%3A+Low%2C+wide+side+view+as+both+fighters+sprint+toward+each+other+and+trade+a+close-range+strike.+Their+feet+kick+up+pale+dust+across+the+tiles.+Orange+flame+arcs+sweep+from+the+left%2C+meeting+black-and-purple+energy+from+the+right%3B+sparks+burst+between+them.+Use+strong+directional+motion+and+readable+silhouettes.%0A1.2%E2%80%932.6s%3A+Rapid+close-up+cuts%3A+orange-haired+fighter+leaning+forward+with+a+determined+grin+and+fire+illuminating+his+sleeve%3B+then+an+oblique+close-up+of+the+dark-haired+fighter%2C+jaw+clenched+and+eyes+focused%2C+with+his+opponent+and+burning+fist+still+readable+behind+him.+Track+alongside+their+motion.%0A2.6%E2%80%934.3s%3A+Return+to+a+dynamic+side+view.+The+orange-haired+fighter+swings+a+broad%2C+blazing+punch%3B+his+opponent+ducks+low+and+rushes+past%2C+one+hand+skimming+near+the+stone+floor.+Long+orange+fire+trails+and+jagged+black-violet+ribbons+describe+their+opposing+paths.+Cloth%2C+hair%2C+dust+and+fragments+follow+the+momentum.%0A4.3%E2%80%936.7s%3A+A+fast+rising%2C+rotating+camera+follows+their+clash+upward.+Briefly+look+down+over+sweeping+energy+arcs%2C+then+track+the+two+fighters+crossing+in+midair.+Use+foreshortening%2C+speed+streaks%2C+sharp+silhouette+changes+and+a+few+deliberate+motion-smear+frames%3B+keep+their+positions+intelligible.%0A6.7%E2%80%938.8s%3A+The+orange-haired+fighter+launches+toward+the+lens%2C+blazing+fist+leading.+Pull+backward+rapidly+with+radial+speed+lines%2C+then+reveal+his+low+dash+over+the+stone+platform+and+a+thin+dust+wake.%0A8.8%E2%80%9310s%3A+Build+into+a+final+collision%3A+a+short+high-contrast+black-and-white+impact+flash+and+explosive+radial+strokes%2C+followed+by+the+fighters+converging+amid+orange+sparks+and+violet-black+energy.%0AUse+punchy+cuts+and+forceful+camera+moves%2C+not+a+continuous+take.+Keep+impacts+non-graphic.+No+subtitles+or+added+graphic+overlays.&amp;duration=10&amp;aspect_ratio=16%3A9">Try this prompt ↗</a></figcaption>
+                <video src="/assets/seedance25-samples/fire-and-shadow-duel.mp4" poster="/assets/seedance25-samples/fire-and-shadow-duel.webp" width="640" height="360" controls autoplay muted loop playsinline preload="auto" aria-label="Fire and shadow"></video>
+                <figcaption><strong>Fire and shadow</strong><a href="/app/video/seedance-2-0?prompt=A+10-second+high-energy+2D+anime+fight%2C+16%3A9+widescreen%2C+with+crisp+hand-drawn+linework%2C+detailed+cel+shading+and+fluid+action+animation.+Two+young+adult+male+fighters+battle+on+a+vast%2C+dark%2C+cracked+stone+platform+beneath+a+smoky+gray+sky+with+a+muted+pink+horizon.+Fighter+A+has+spiky+orange+hair%2C+a+loose+ivory+hooded+jacket+over+black+clothing%2C+dark+trousers+and+boots%3B+bright+orange-gold+fire+wraps+around+his+fist.+Fighter+B+has+spiky+dark+hair+with+burgundy+highlights%2C+a+torn+black+outer+layer+over+a+pale+shirt+and+dark+trousers%3B+black+ink-like+energy+ribbons+with+vivid+violet+cores+stream+from+his+body.+Keep+both+designs+consistent.%0A0%E2%80%931.2s%3A+Low%2C+wide+side+view+as+both+fighters+sprint+toward+each+other+and+trade+a+close-range+strike.+Their+feet+kick+up+pale+dust+across+the+tiles.+Orange+flame+arcs+sweep+from+the+left%2C+meeting+black-and-purple+energy+from+the+right%3B+sparks+burst+between+them.+Use+strong+directional+motion+and+readable+silhouettes.%0A1.2%E2%80%932.6s%3A+Rapid+close-up+cuts%3A+orange-haired+fighter+leaning+forward+with+a+determined+grin+and+fire+illuminating+his+sleeve%3B+then+an+oblique+close-up+of+the+dark-haired+fighter%2C+jaw+clenched+and+eyes+focused%2C+with+his+opponent+and+burning+fist+still+readable+behind+him.+Track+alongside+their+motion.%0A2.6%E2%80%934.3s%3A+Return+to+a+dynamic+side+view.+The+orange-haired+fighter+swings+a+broad%2C+blazing+punch%3B+his+opponent+ducks+low+and+rushes+past%2C+one+hand+skimming+near+the+stone+floor.+Long+orange+fire+trails+and+jagged+black-violet+ribbons+describe+their+opposing+paths.+Cloth%2C+hair%2C+dust+and+fragments+follow+the+momentum.%0A4.3%E2%80%936.7s%3A+A+fast+rising%2C+rotating+camera+follows+their+clash+upward.+Briefly+look+down+over+sweeping+energy+arcs%2C+then+track+the+two+fighters+crossing+in+midair.+Use+foreshortening%2C+speed+streaks%2C+sharp+silhouette+changes+and+a+few+deliberate+motion-smear+frames%3B+keep+their+positions+intelligible.%0A6.7%E2%80%938.8s%3A+The+orange-haired+fighter+launches+toward+the+lens%2C+blazing+fist+leading.+Pull+backward+rapidly+with+radial+speed+lines%2C+then+reveal+his+low+dash+over+the+stone+platform+and+a+thin+dust+wake.%0A8.8%E2%80%9310s%3A+Build+into+a+final+collision%3A+a+short+high-contrast+black-and-white+impact+flash+and+explosive+radial+strokes%2C+followed+by+the+fighters+converging+amid+orange+sparks+and+violet-black+energy.%0AUse+punchy+cuts+and+forceful+camera+moves%2C+not+a+continuous+take.+Keep+impacts+non-graphic.+No+subtitles+or+added+graphic+overlays.&amp;duration=10&amp;aspect_ratio=16%3A9">Try this prompt ↗</a></figcaption>
               </figure>
             </div>
             <p class="video-example-note">AI results vary and won’t exactly match the example.</p>
@@ -339,9 +279,9 @@
     <button type="button" class="footer-contact-close" popovertarget="footer-contact" popovertargetaction="hide" aria-label="Close">×</button>
     <h2>Contact us</h2>
     <p>For help with the service or an order, email us.</p>
-    <div class="footer-contact-email"><span>zw83716@gmail.com</span><button type="button" data-copy-contact="zw83716@gmail.com" data-copied="Copied" data-copy-failed="Could not copy. Select the email address to copy it manually.">Copy email</button></div>
+    <div class="footer-contact-email"><span>support@seedance3-pro.com</span><button type="button" data-copy-contact="support@seedance3-pro.com" data-copied="Copied" data-copy-failed="Could not copy. Select the email address to copy it manually.">Copy email</button></div>
     <div class="footer-contact-status" role="status" aria-live="polite"></div>
-    <a class="footer-contact-mail" href="mailto:zw83716@gmail.com">Open email app ↗</a>
+    <a class="footer-contact-mail" href="mailto:support@seedance3-pro.com">Open email app ↗</a>
   </div>
 </div>
 <!-- SITE_TRUST_END -->
@@ -362,8 +302,6 @@
     })();
   </script>
   <script src="./main.js"></script>
-  <script type="module" src="/assets/credit-pack-purchase.mjs"></script>
-  <script type="module" src="/assets/credit-pack-offer-ui.mjs?v=20261028-compact"></script>
   <script type="module" src="/assets/release-video-preview.mjs?v=20261028-expand"></script>
 <script src="/assets/site-contact.js?v=20261101-contact" defer></script>
 </body>

@@ -10,7 +10,12 @@ for (const directory of ['', 'zh/']) {
     const target = new URL(directory + file, root);
     const html = await readFile(target, 'utf8');
     const pathname = '/' + directory + (file === 'index.html' ? '' : file.slice(0, -5));
-    const output = withSiteNavigation(html, pathname);
+    // Historical source names on the release tracker must survive tool-label normalization.
+    const sourceName = 'Seedance 2.5', sourceToken = '__RELEASE_SOURCE_SEEDANCE_25__';
+    const releasePage = file === 'seedance-3-0-release-date.html';
+    if (releasePage && html.includes(sourceToken)) throw new Error('Release source token collision');
+    const input = releasePage ? html.replaceAll(sourceName, sourceToken) : html;
+    const output = withSiteNavigation(input, pathname).replaceAll(sourceToken, sourceName);
     if (output !== html) { await writeFile(fileURLToPath(target), output); changed++; }
   }
 }

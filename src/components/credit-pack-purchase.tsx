@@ -93,9 +93,8 @@ export function CreditPackPurchase({ className, disabled = false, showAssurance 
   }, [])
 
   return <div className="credit-pack-purchase" ref={purchaseRoot}>
-    <button type="button" className={className} onClick={buy} disabled={disabled || isPending || busy} aria-busy={busy}>
+    <button type="button" className={className} onClick={buy} disabled={disabled || isPending || busy} aria-busy={busy} aria-haspopup="dialog">
       {busy ? text('Choose a pack…', '选择积分包…') : text('Buy Credits', '购买积分')}
-      {!busy && <span aria-hidden="true"> ↗</span>}
     </button>
     {showAssurance && <PurchaseAssurance />}
     {error && <p className="credit-pack-error" role="alert">{creditCheckoutErrorMessage({ code: error }, locale)}</p>}

@@ -24,7 +24,7 @@ test('Google trial is account-bound, one-time, atomic, refundable and separate f
     const wallet = trials[0]!.walletUserId
     assert.ok(trials.every(trial => trial?.walletUserId === wallet && trial.remaining === 10))
     assert.equal((await db.prepare('SELECT count(*) AS n FROM registered_video_trial').first<{ n: number }>())!.n,1)
-    assert.equal(await store.claim('email-user','c'.repeat(64),null),null)
+    assert.equal((await store.claim('email-user','c'.repeat(64),null))?.remaining,5,'any verified registered account is eligible')
     assert.equal(await store.claim('other-user',network,null),null,'another account cannot reuse a network')
     assert.equal(await store.claim('other-user','d'.repeat(64),device),null,'another account cannot reuse a device')
     const tasks = createD1VideoGenerationTaskStore(db,network)

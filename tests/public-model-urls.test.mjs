@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
 import { canonicalModelPath, legacyModelRedirect, modelIdFromPath } from '../app/seo-routes.mjs';
-import { localizedPath, languageSwitchPath } from '../app/site-locale.mjs';
+import { localizedPath, languageSwitchPath, localeFromPath, stripLocalePath, localeRedirect } from '../app/site-locale.mjs';
 import { buildModelUrl } from '../app/model-routing.mjs';
 import { withSiteNavigation } from '../app/site-navigation.mjs';
+import { withPublicModelPaths } from '../app/public-model-paths.mjs';
 import { partnerImageRedirect } from '../app/partner-image-redirect.mjs';
 import { localizedUrl } from '../scripts/generate-zh-site.mjs';
 
@@ -12,10 +15,12 @@ const origin = 'https://seedance3-pro.com';
 
 test('renamed tool routes retain working generation model IDs', () => {
   for (const prefix of ['', '/zh']) {
+    assert.equal(modelIdFromPath(prefix + '/app/video/seedance-2-0'), 'minimax-h3');
     assert.equal(modelIdFromPath(prefix + '/app/video/seedance-2-5'), 'minimax-h3');
     assert.equal(modelIdFromPath(prefix + '/app/image/gpt-image-2-5'), 'gpt-image-2');
     assert.equal(modelIdFromPath(prefix + '/app/image/gpt-image-2-5-1k'), 'gpt-image-2-5-1k');
-    assert.equal(canonicalModelPath('minimax-h3', prefix ? 'zh' : 'en'), prefix + '/app/video/seedance-2-5');
+    assert.equal(canonicalModelPath('minimax-h3', prefix ? 'zh' : 'en'), prefix + '/app/video/seedance-2-0');
+    assert.equal(canonicalModelPath('seedance-2-5', prefix ? 'zh' : 'en'), prefix + '/app/video/seedance-2-0');
     assert.equal(canonicalModelPath('gpt-image-2', prefix ? 'zh' : 'en'), prefix + '/app/image/gpt-image-2-5');
   }
 });
@@ -23,7 +28,9 @@ test('renamed tool routes retain working generation model IDs', () => {
 test('legacy tools and both prompt libraries redirect once with handoff and attribution intact', () => {
   for (const prefix of ['', '/zh']) {
     for (const [from, to] of [
-      ['/app/video/minimax-h3', '/app/video/seedance-2-5'],
+      ['/app/video/minimax-h3', '/app/video/seedance-2-0'],
+      ['/app/video/seedance-2-5', '/app/video/seedance-2-0'],
+      ['/app/video/seedance-2-5/', '/app/video/seedance-2-0'],
       ['/app/image/gpt-image-2', '/app/image/gpt-image-2-5'],
       ['/minimax-h3-prompts', '/seedance-2-5-prompts'],
       ['/minimax-h3-prompts/corgi-sprint', '/seedance-2-5-prompts/corgi-sprint'],
@@ -39,11 +46,44 @@ test('legacy tools and both prompt libraries redirect once with handoff and attr
   }
 });
 
+test('old Seedance tool requests permanently redirect before locale preferences, preserving request state', async () => {
+  let localeCalls = 0;
+  const modules = {
+    '../app/seo-routes.mjs': { legacyModelRedirect },
+    '../app/site-locale.mjs': { localeFromPath, stripLocalePath, localeRedirect: (...args) => { localeCalls++; return localeRedirect(...args); } },
+    '../app/hidden-models.mjs': { hiddenModelDestination: () => null },
+    '../app/partner-image-redirect.mjs': { partnerImageRedirect },
+    './lib/site-static-proxy': { canonicalSiteRedirect: () => null },
+    './lib/database-maintenance': { databaseMaintenanceResponse: () => null },
+    './lib/credit-promotion-response': { creditPromotionResponse: () => null },
+  };
+  const exports = {};
+  const source = readFileSync(new URL('../src/server.ts', import.meta.url), 'utf8');
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  runInNewContext(compiled, { exports, require: name => modules[name] ?? {}, Request, Response, Headers, URL });
+  for (const method of ['GET', 'HEAD']) {
+    for (const prefix of ['', '/zh']) {
+      for (const slash of ['', '/']) {
+        const suffix = '?ref=pixal3d&prompt=hello%20world&reference=example&tag=one&tag=two#editor';
+        const request = new Request(origin + prefix + '/app/video/seedance-2-5' + slash + suffix, {
+          method, headers: { cookie: 'seedance_locale=zh' },
+        });
+        const response = await exports.default.fetch(request, {}, { waitUntil() {} });
+        assert.equal(response.status, 308);
+        assert.equal(response.headers.get('location'), origin + prefix + '/app/video/seedance-2-0' + suffix);
+        assert.equal(await response.text(), '');
+      }
+    }
+  }
+  assert.equal(localeCalls, 0, 'old tool URLs keep permanent redirects even when Chinese is preferred');
+});
+
 test('model selection and locale switches use public names without losing query state', () => {
   assert.equal(localizedPath('/minimax-h3-prompts/corgi-sprint?ref=home#prompt', 'zh'), '/zh/seedance-2-5-prompts/corgi-sprint?ref=home#prompt');
-  assert.equal(languageSwitchPath('/zh/app/video/minimax-h3?prompt=fox#editor', 'en'), '/app/video/seedance-2-5?prompt=fox&lang=en#editor');
+  assert.equal(languageSwitchPath('/zh/app/video/minimax-h3?prompt=fox#editor', 'en'), '/app/video/seedance-2-0?prompt=fox&lang=en#editor');
+  assert.equal(languageSwitchPath('/app/video/seedance-2-5?prompt=fox#editor', 'zh'), '/zh/app/video/seedance-2-0?prompt=fox&lang=zh#editor');
   const selection = new URL(buildModelUrl(origin + '/zh/app/?model=pose-to-image&ref=anyposes#editor', 'minimax-h3'), origin);
-  assert.equal(selection.pathname, '/zh/app/video/seedance-2-5');
+  assert.equal(selection.pathname, '/zh/app/video/seedance-2-0');
   assert.equal(selection.searchParams.get('ref'), 'anyposes');
   assert.equal(selection.searchParams.has('model'), false);
   assert.equal(selection.hash, '#editor');
@@ -62,19 +102,21 @@ test('model selection and locale switches use public names without losing query 
 test('static page links and metadata use public URLs while media and provider values stay intact', () => {
   const input = '<html><head><link rel="canonical" href="https://seedance3-pro.com/zh/minimax-h3-prompts"><script type="application/ld+json">{"url":"https://seedance3-pro.com/gpt-image-2-prompts/example"}</script></head><body><a href="./app/video/minimax-h3?from=home">Video</a><a href="/zh/gpt-image-2-prompts/example">Prompt</a><img src="/media/showcase-h3/example.jpg"><script>const model="minimax-h3";</script></body></html>';
   const output = withSiteNavigation(input, '/zh/showcase');
-  assert.ok(output.includes('href="./app/video/seedance-2-5?from=home"'));
+  assert.ok(output.includes('href="./app/video/seedance-2-0?from=home"'));
   assert.ok(output.includes('href="/zh/gpt-image-2-5-prompts/example"'));
   assert.ok(output.includes('https://seedance3-pro.com/zh/seedance-2-5-prompts'));
   assert.ok(output.includes('https://seedance3-pro.com/gpt-image-2-5-prompts/example'));
   assert.ok(output.includes('src="/media/showcase-h3/example.jpg"'));
   assert.ok(output.includes('const model="minimax-h3";'));
-  assert.equal(withSiteNavigation(output, '/zh/showcase'), output);
+  assert.equal(withPublicModelPaths(output), output);
 });
 
 test('canonical video route renders the working studio instead of the old preview', () => {
   for (const prefix of ['', 'zh.']) {
-    const source = readFileSync(new URL('../src/routes/' + prefix + 'app_.video.seedance-2-5.tsx', import.meta.url), 'utf8');
+    const source = readFileSync(new URL('../src/routes/' + prefix + 'app_.video.seedance-2-0.tsx', import.meta.url), 'utf8');
     assert.match(source, /initialModel="minimax-h3"/);
+    assert.match(source, /const url = 'https:\/\/seedance3-pro\.com\/app\/video\/seedance-2-0'/);
+    assert.match(source, new RegExp("createFileRoute\\('" + (prefix ? '/zh' : '') + "/app_/video/seedance-2-0'\\)"));
     assert.doesNotMatch(source, /noindex,follow/);
   }
 });

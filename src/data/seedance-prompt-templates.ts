@@ -21,5 +21,5 @@ export const seedancePromptTemplates = [
 ] as const
 
 export function templateTryUrl(item: typeof seedancePromptTemplates[number]) {
-  return '/app/video/seedance-2-5?' + new URLSearchParams({ prompt: item.prompt, duration: '5', aspect_ratio: item.ratio }).toString()
+  return '/app/video/seedance-2-0?' + new URLSearchParams({ prompt: item.prompt, duration: '5', aspect_ratio: item.ratio }).toString()
 }

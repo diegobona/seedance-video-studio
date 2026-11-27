@@ -11,10 +11,10 @@ export interface CreditReservation {
   remainingCredits: number
 }
 
-export interface CreditReservationOptions { unitCostMicros?: number; videoBonus?: boolean; paidOnly?: boolean; networkKey?: string }
-export interface CreditBreakdown { remaining: number; dailyRemaining: number; paidRemaining: number; freeBudgetRemainingMicros: number; bonusRemaining?: number }
+export interface CreditReservationOptions { unitCostMicros?: number; videoBonus?: boolean; bonusOnly?: boolean; paidOnly?: boolean; networkKey?: string }
+export interface CreditBreakdown { remaining: number; dailyRemaining: number; paidRemaining: number; freeBudgetRemainingMicros: number; bonusRemaining?: number; bonusExpiresAt?: number | null }
 export class CreditPolicyError extends Error {
-  constructor(public code: 'FREE_BUDGET_EXCEEDED' | 'NETWORK_FREE_BUDGET_EXCEEDED' | 'BILLING_HOLD' | 'CREDIT_BACKEND_UNSUPPORTED') { super(code) }
+  constructor(public code: 'FREE_BUDGET_EXCEEDED' | 'NETWORK_FREE_BUDGET_EXCEEDED' | 'VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED' | 'BILLING_HOLD' | 'CREDIT_BACKEND_UNSUPPORTED') { super(code) }
 }
 export interface GenerationCreditStore {
   reserve(userId: string, credits: number, options?: CreditReservationOptions): Promise<CreditReservation | null>

@@ -3,7 +3,7 @@
   "sourceSha256": "c03dd7246d92928f0a4952c982bc3feab4dabfac6cf24fd23982725e2e100a5f",
   "createdAt": "2026-11-10",
   "timezone": "Asia/Shanghai",
-  "dailyTime": "20:00",
+  "dailyTime": "23:00",
   "dailySuccessfulSubmissionTarget": 5,
   "excludedDomains": [
     "producthunt.com",

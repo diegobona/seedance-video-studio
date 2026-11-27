@@ -3,10 +3,11 @@ import { h3VideoCases } from '../src/data/h3-video-cases.ts';
 import translations from '../src/data/ui-zh.json';
 import { xVideoSources } from './showcase-video-sources.mjs';
 import { renderRelatedVideoCases } from './showcase-related.mjs';
+import { modelDisplayNames } from './model-display-names.mjs';
 
 const zh = document.documentElement.lang.startsWith('zh');
 const text = (en, cn) => zh ? cn : en;
-const translate = value => zh ? translations[value] || value : value;
+const translate = value => modelDisplayNames(zh ? translations[value] || value : value);
 const dialog = document.querySelector('#showcase-case');
 const summaries = {
   'front-row-confidence': ['An outdoor fashion moment built around a playful sunglasses gesture.', '户外时尚活动中，以墨镜动作和人物神态展开的一段镜头。'],
@@ -35,7 +36,7 @@ function readCase(card, index) {
   const xId = /\/status\/(\d+)/.exec(external?.dataset.xPostUrl || '')?.[1];
   const prompt = sample ? (zh && sample.promptZh || sample.prompt) : original?.prompt || card.querySelector('.community-video-prompt')?.textContent.trim() || '';
   const localOriginal = card.classList.contains('community-video-card--original');
-  const model = sample?.sourceType === 'user-provided' ? '' : sample || localOriginal ? 'Seedance 2.5' : /Seedance 2\.0/.test(card.textContent) ? 'Seedance 2.0' : '';
+  const model = sample?.sourceType === 'user-provided' ? '' : sample || localOriginal ? 'Seedance 2.0' : /Seedance 2\.0/.test(card.textContent) ? 'Seedance 2.0' : '';
   return {
     id: sample?.id || slug || (xId && `x-${xId}`) || (external?.dataset.communityVideoId && `youtube-${external.dataset.communityVideoId}`) || stableId(originalUrl || prompt),
     caseUrl: original ? `${zh ? '/zh' : ''}/seedance-2-5-prompts/${original.slug}` : '',
@@ -110,7 +111,7 @@ function openCase(item, trigger, syncUrl = true) {
   original.hidden = !item.originalUrl;
   if (item.originalUrl) original.href = item.originalUrl; else original.removeAttribute('href');
   const tryLink = dialog.querySelector('[data-case-try]');
-  tryLink.href = `${zh ? '/zh' : ''}/app/video/seedance-2-5?` + new URLSearchParams({prompt:item.prompt,duration:String(item.generationDuration),aspect_ratio:item.ratio || '16:9'});
+  tryLink.href = `${zh ? '/zh' : ''}/app/video/seedance-2-0?` + new URLSearchParams({prompt:item.prompt,duration:String(item.generationDuration),aspect_ratio:item.ratio || '16:9'});
   copy.textContent = text('Copy prompt', '复制提示词');
   facts.replaceChildren();
   if (item.model) addFact(text('Model', '模型'), item.model);

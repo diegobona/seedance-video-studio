@@ -15,7 +15,7 @@ function packPickerBrowser() {
   const document = { activeElement: { focus() {} }, documentElement: { style: {} },
     querySelector: () => ({ sheet: {} }), createElement: () => dialog, body: { append() {} },
   };
-  return { document, dialog, cards, close, location: { pathname: '/app/video/seedance-2-5', search: '' } };
+  return { document, dialog, cards, close, location: { pathname: '/app/video/seedance-2-0', search: '' } };
 }
 
 test('insufficient-video purchase picker shows the selected credit shortfall before all three packs', async () => {
@@ -31,6 +31,9 @@ test('insufficient-video purchase picker shows the selected credit shortfall bef
       assert.ok(browser.dialog.innerHTML.includes(headline));
       assert.ok(browser.dialog.innerHTML.indexOf(headline) < browser.dialog.innerHTML.indexOf('credit-picker-options'));
       assert.equal((browser.dialog.innerHTML.match(/data-credit-pack-buy/g) || []).length, 3);
+      assert.doesNotMatch(browser.dialog.innerHTML, /credit-pricing-details|credit-conversion|credit-pricing-faq|credit-tax-note|credit-tier-features/);
+      assert.ok(browser.dialog.innerHTML.includes(`href="${locale === 'zh' ? '/zh' : ''}/pricing"`));
+      assert.match(browser.dialog.innerHTML, /See full comparison|查看完整对比/);
     } finally { browser.close.dispatchEvent(new Event('click')); await result; }
   }
 });
@@ -55,7 +58,7 @@ test('picking a pack from the shortfall dialog retains the selected pack and sou
   browser.open = () => ({ location: { replace: url => destinations.push(url) } });
   const result = checkout.openCreditPurchase({ requiredCredits: 5, availableCredits: 3, eventTarget: browser,
     requestCheckout: async options => {
-      assert.deepEqual(options, { locale: 'en', packId: 'studio', returnTo: '/app/video/seedance-2-5' });
+      assert.deepEqual(options, { locale: 'en', packId: 'studio', returnTo: '/app/video/seedance-2-0' });
       return 'https://checkout.stripe.com/c/pay/test';
     },
   });
@@ -108,7 +111,7 @@ test('authentication continues in the reserved tab and automatically resumes che
 
 test('new-tab and fallback purchase destinations go to checkout with the source page preserved', () => {
   assert.equal(checkout.creditPurchaseUrl('en', '/seedance-3-0-release-date'), '/checkout?return_to=%2Fseedance-3-0-release-date');
-  assert.equal(checkout.creditPurchaseUrl('zh', '/zh/app/video/seedance-2-5'), '/zh/checkout?return_to=%2Fzh%2Fapp%2Fvideo%2Fseedance-2-5');
+  assert.equal(checkout.creditPurchaseUrl('zh', '/zh/app/video/seedance-2-0'), '/zh/checkout?return_to=%2Fzh%2Fapp%2Fvideo%2Fseedance-2-0');
   assert.equal(checkout.creditPurchaseUrl('en', 'https://evil.test'), '/checkout');
 });
 

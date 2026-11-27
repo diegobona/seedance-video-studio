@@ -1,0 +1,34 @@
+.article-shell > .release-tools-section.article-content.prose { max-width: none; margin-top: 28px; }
+.release-tools-section .release-tools-heading { display: grid; gap: 10px; margin: 0; padding: 0; font-family: var(--font-sans,system-ui,sans-serif); }
+.release-tools-section .release-tools-transition { margin: 0; color: #c5d2dc; font-size: clamp(18px,1.5vw,20px); font-weight: 450; line-height: 1.55; text-wrap: pretty; }
+.release-tools-section .release-tools-heading h2 { margin: 0; font-family: inherit; font-size: clamp(28px,3vw,36px); font-weight: 750; line-height: 1.2; letter-spacing: -.035em; text-align: left; }
+.release-tools-section #available-tools { scroll-margin-top: 140px; }
+.release-tools-section .release-tools-offer { display: grid; grid-template-columns: minmax(190px,240px) minmax(0,1fr); align-items: center; gap: 32px; margin: 18px 0 0; padding: 28px; border-radius: 18px; font-family: var(--font-sans,system-ui,sans-serif); }
+.release-tools-section .release-offer-copy, .release-tools-section .release-offer-examples { min-width: 0; }
+.release-tools-section .release-trial-block { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.release-tools-section .release-trial-detail { display: flex; flex-direction: column; gap: 12px; margin: 0; line-height: 1.4; }
+.release-tools-section .release-trial-detail strong { color: #b8c8d3; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.release-tools-section .release-trial-detail > span { order: -1; display: block; color: #edf9f7; font-size: 18px; font-weight: 650; line-height: 1.35; }
+.release-tools-section .release-trial-detail b { display: block; margin-bottom: 5px; color: var(--lime); font-size: 52px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
+.release-tools-section .release-trial-block .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 10px 18px; border: 1px solid #a2f1e6; border-radius: 10px; background: linear-gradient(110deg,#9aeee2,#66d6dc); color: #08282b; box-shadow: 0 5px 18px #55dcca26; font-size: 15px; font-weight: 750; text-decoration: none; white-space: nowrap; box-sizing: border-box; }
+.release-tools-section .release-trial-block .button:hover { background: linear-gradient(110deg,#b5fff0,#85e5e8); color: #061e22; border-color: #c5fff4; }
+.release-tools-section .release-trial-block .button:focus-visible { outline: 2px solid #b5fff0; outline-offset: 4px; }
+.release-tools-section .release-examples-heading { margin: 0 0 12px; font-size: 14px; line-height: 1.4; }
+.release-tools-section .release-tools-grid { gap: 16px; }
+.release-tools-section .release-tool-example { margin: 0; min-width: 0; }
+.release-tools-section .release-tool-example video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px; }
+.release-tools-section .release-tool-example figcaption { flex-wrap: wrap; gap: 4px 8px; margin-top: 10px; line-height: 1.4; }
+.release-tools-section .release-tool-example figcaption strong, .release-tools-section .release-tool-example figcaption a { font-size: 12px; }
+.release-tools-section .video-example-note { margin: 14px 0 0; font-size: 12px; }
+@media (max-width: 800px) {
+  .release-tools-section .release-tools-offer { grid-template-columns: minmax(0,1fr); gap: 24px; padding: 22px; }
+  .release-tools-section .release-trial-block { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #85e5dc33; }
+  .release-tools-section .release-trial-detail { gap: 6px; }
+  .release-tools-section .release-trial-detail b { display: inline; margin: 0 6px 0 0; font-size: 38px; }
+  .release-tools-section .release-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  .release-tools-section .release-tools-offer { padding: 18px; }
+  .release-tools-section .release-trial-block .button { width: 100%; }
+  .release-tools-section .release-tools-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+}

@@ -2,8 +2,8 @@ import { localeFromPath, localizedPath, stripLocalePath } from './site-locale.mj
 import { publicModelPath } from './public-model-paths.mjs'
 
 const modelPaths = Object.freeze({
-  'minimax-h3': '/app/video/seedance-2-5',
-  'seedance-2-5': '/app/video/seedance-2-5',
+  'minimax-h3': '/app/video/seedance-2-0',
+  'seedance-2-5': '/app/video/seedance-2-0',
   'seedance-3': '/app/video/seedance-3',
   'gpt-image-2': '/app/image/gpt-image-2-5',
   'gpt-image-2-5-1k': '/app/image/gpt-image-2-5-1k',

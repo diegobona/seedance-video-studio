@@ -24,7 +24,7 @@ test('both locales keep concise TDK, six FAQs and distinct video/image intention
     assert.equal(page.questions.length, 6);
     assert.equal(page.headings.length, 7);
     assert.doesNotMatch(JSON.stringify(page), /FLUX 3\.0|Flux3|coming soon/i);
-    assert.ok(page.videoCta.includes('MiniMax H3'));
+    assert.ok(page.videoCta.includes('Seedance 2.0'));
     assert.ok(page.imageCta.includes('GPT Image 2.5'));
   }
   assert.match(read('src/lib/flux-3-head.ts'), /index,follow/);

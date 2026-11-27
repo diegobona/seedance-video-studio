@@ -1,6 +1,7 @@
 import { toDisplayCredits } from '../../app/credit-units.mjs'
 import { videoWorkflowCreditCost } from '../../app/video-credit-pricing.mjs'
 import { isVgenvWorkflow } from '../../scripts/vgenv-video.mjs'
+import { YIR_TEXT_WORKFLOW_ID, YIR_IMAGE_WORKFLOW_ID } from '../../scripts/yir-video.mjs'
 import { withCreditHeaders, type CreditReservationOptions } from './generation-credits'
 import { creditBudgetErrorResponse } from './credit-budget-response'
 import { GUEST_VIDEO_DURATION_SECONDS } from '../../app/guest-video.mjs'
@@ -109,6 +110,8 @@ interface ProtectedVideoGenerationStartOptions {
   getSession: (request: Request) => Promise<SessionLike>
   preflight: (request: Request, userId: string) => Promise<VideoGenerationPreflight>
   taskStore: VideoGenerationTaskStore
+  // Selected by the server from current entitlement, never copied from a header.
+  creditSource?: 'bonus' | 'paid'
   resolveWorkflow?: (payload: VideoGenerationPayload) => string
   submit: (payload: VideoGenerationPayload, context: VideoTaskProviderContext) => Promise<{ providerTaskId: string }>
 }
@@ -141,6 +144,7 @@ async function protectVideoGenerationStartUnsafe({
   getSession,
   preflight,
   taskStore,
+  creditSource,
   resolveWorkflow,
   submit,
 }: ProtectedVideoGenerationStartOptions) {
@@ -168,6 +172,13 @@ async function protectVideoGenerationStartUnsafe({
     ?? (payload.referenceImageIds?.length ? REFERENCE_VIDEO_WORKFLOW_ID : VIDEO_WORKFLOW_ID)
   const creditCost = videoWorkflowCreditCost(payload, workflowId)
   if (creditCost === null) return Response.json({ success: false, code: 'INVALID_VIDEO_REQUEST', message: 'Unsupported video model, duration or resolution.' }, { status: 400 })
+  if (creditSource === 'bonus' && (session.user.isGuest || creditCost !== 5 || payload.duration !== 5 || payload.resolution !== '768p'
+    || ![YIR_TEXT_WORKFLOW_ID, YIR_IMAGE_WORKFLOW_ID].includes(workflowId))) {
+    return Response.json({ success: false, code: 'BONUS_VIDEO_PARAMETERS', message: 'Welcome video credits support one 5-second video at 720P.' }, { status: 400, headers: { 'cache-control': 'no-store' } })
+  }
+  if (creditSource === 'paid' && !isVgenvWorkflow(workflowId)) {
+    return Response.json({ success: false, code: 'INVALID_VIDEO_REQUEST', message: 'The selected video configuration is unavailable.' }, { status: 400, headers: { 'cache-control': 'no-store' } })
+  }
   let reservation
   try {
     reservation = await taskStore.reserveAndCreate(session.user.id, creditCost, {
@@ -177,8 +188,9 @@ async function protectVideoGenerationStartUnsafe({
       aspectRatio: payload.aspectRatio,
     }, undefined, {
       unitCostMicros: 60_000,
-      paidOnly: request.headers.get('x-seedance-credit-source') === 'paid',
-      videoBonus: !session.user.isGuest && request.headers.get('x-seedance-credit-source') === 'video',
+      paidOnly: creditSource === 'paid' || creditSource !== 'bonus' && request.headers.get('x-seedance-credit-source') === 'paid',
+      videoBonus: creditSource === 'bonus',
+      ...(creditSource === 'bonus' ? { bonusOnly: true } : {}),
     })
   } catch (error) {
     const response = creditBudgetErrorResponse(error)
@@ -187,6 +199,9 @@ async function protectVideoGenerationStartUnsafe({
   }
   if (!reservation) {
     const remainingCredits = await taskStore.getBalance(session.user.id)
+    if (creditSource === 'bonus') return withCreditHeaders(Response.json({ success: false, code: 'VIDEO_BONUS_UNAVAILABLE',
+      message: 'Welcome video credits are unavailable for this request. Refresh your balance or use purchased credits.',
+      credits: { cost: creditCost, remaining: remainingCredits } }, { status: 402 }), creditCost, remainingCredits)
     return withCreditHeaders(Response.json({
       success: false,
       code: session.user.isGuest ? 'GUEST_TRIAL_INSUFFICIENT' : 'INSUFFICIENT_CREDITS',

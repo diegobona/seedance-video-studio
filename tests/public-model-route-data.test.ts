@@ -11,7 +11,7 @@ test('every published prompt case retains its slug and exact generation prompt a
     for (const video of h3VideoCases) {
       assert.equal(localizedPath(h3VideoCaseUrl(video.slug), locale), prefix + '/seedance-2-5-prompts/' + video.slug)
       const tryUrl = new URL(localizedPath(h3VideoCaseTryUrl(video), locale), 'https://seedance3-pro.com')
-      assert.equal(tryUrl.pathname, prefix + '/app/video/seedance-2-5')
+      assert.equal(tryUrl.pathname, prefix + '/app/video/seedance-2-0')
       assert.equal(tryUrl.searchParams.get('prompt'), video.prompt)
       assert.equal(legacyModelRedirect(new URL(prefix + '/minimax-h3-prompts/' + video.slug, tryUrl)), prefix + '/seedance-2-5-prompts/' + video.slug)
     }

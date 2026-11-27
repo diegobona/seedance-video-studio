@@ -7,5 +7,5 @@ export function hiddenModelDestination(url) {
     || /^\/flux-3(?:-video-generator)?(?:\.html)?$/.test(path) || model === 'muse-video';
   if (!image && !video) return null;
   const prefix = /^\/zh(?:\/|$)/.test(url.pathname) ? '/zh' : '';
-  return prefix + (image ? '/app/image/gpt-image-2-5-1k' : '/app/video/seedance-2-5');
+  return prefix + (image ? '/app/image/gpt-image-2-5-1k' : '/app/video/seedance-2-0');
 }

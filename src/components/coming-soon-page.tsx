@@ -18,7 +18,7 @@ export function ComingSoonPage({ kind, title, description, primaryHref, primaryL
         <SiteLanguageSwitch />
         <nav aria-label={t("Explore published pages")}>
           <a href={path("/")}>{t("Seedance 3.0 ")}<span className="release-badge">{t("Coming Soon")}</span></a>
-          <a href={path("/app/video/seedance-2-5")}>{t("Seedance 2.5 Video")}</a>
+          <a href={path("/app/video/seedance-2-0")}>{t("Seedance 2.5 Video")}</a>
           <a href={path("/app/image/gpt-image-2-5-1k")}>{t("GPT Image 2.5")}</a>
           <a href={path("/showcase")}>{t("Showcase")}</a>
         </nav>
@@ -39,7 +39,7 @@ export function ComingSoonPage({ kind, title, description, primaryHref, primaryL
       <section className="resource-links" aria-label={t("Available now")}>
         <p>{t("Explore what is available now")}</p>
         <div>
-          <a href={path("/app/video/seedance-2-5")}>{t("Seedance 2.5 video generator")}</a>
+          <a href={path("/app/video/seedance-2-0")}>{t("Seedance 2.5 video generator")}</a>
           <a href={path("/app/image/gpt-image-2-5-1k")}>{t("GPT Image 2.5")}</a>
           <a href={path("/pose-to-image")}>{t("Pose Control")}</a>
           <a href={path("/blog")}>{t("Blog")}</a>

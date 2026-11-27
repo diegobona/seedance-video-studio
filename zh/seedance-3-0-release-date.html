@@ -23,7 +23,6 @@
   <meta name="twitter:image:alt" content="Seedance 3.0 release date guide">
   <meta name="theme-color" content="#090a0c">
   <link rel="stylesheet" href="/site.css?v=20261028-checkout-ui">
-  <link rel="stylesheet" href="/assets/credit-pack-offer.css?v=20261028-adjacent">
   <link rel="stylesheet" href="/assets/release-video-preview.css?v=20261028-expand">
   <style id="daily-news-layout">
     #latest-news, #release-timeline { scroll-margin-top: 110px; }
@@ -45,55 +44,6 @@
     .article-shell > .article-lead { max-width: 1120px; margin-top: 20px; }
     .article-shell > .section-copy { max-width: 1120px; margin-top: 12px; }
     .article-shell > .release-forecast { max-width: none; margin-top: 18px; padding: 18px 22px; }
-    .article-shell > .release-tools-section.article-content.prose { max-width: none; margin-top: 28px; }
-    .release-tools-section .release-tools-heading { display: grid; gap: 10px; margin: 0; padding: 0; font-family: var(--font-sans, system-ui, sans-serif); }
-    .release-tools-section .release-tools-transition { margin: 0; color: #c5d2dc; font-family: var(--font-sans, system-ui, sans-serif); font-size: clamp(18px,1.5vw,20px); font-weight: 450; line-height: 1.55; text-wrap: pretty; }
-    .release-tools-section .release-tools-heading h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; margin: 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: clamp(28px,3vw,36px); font-weight: 750; line-height: 1.2; letter-spacing: -.035em; text-align: left; }
-    .release-tools-heading .release-model-name { white-space: nowrap; }
-    .release-tools-section #available-tools { scroll-margin-top: 140px; }
-    .release-tools-section .release-tools-offer { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: 24px; margin: 14px 0 0; padding: 20px; border-radius: 18px; font-family: var(--font-sans, system-ui, sans-serif); }
-    .release-tools-section .release-offer-copy { display: grid; grid-template-columns: minmax(0,1fr) 180px; align-items: center; gap: 0 20px; min-width: 0; }
-    .release-offer-copy > .credit-pack-offer { grid-column: 1 / -1; margin-bottom: 14px; }
-    .release-tools-section .release-purchase-block { min-width: 0; padding: 0; }
-    .release-tools-section .release-tools-title { display: flex; align-items: baseline; gap: 6px; margin: 0 0 8px; font-size: 15px; }
-    .release-tools-section .release-tools-title strong { font-size: 17px; line-height: 1.4; }
-    .release-tools-section .release-pack-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin: 0 0 14px; color: var(--text); font-size: 14px; line-height: 1.5; }
-    .release-tools-section .release-pack-value strong { font-size: 28px; }
-    .release-tools-section .release-pack-duration { margin: 0 0 12px; color: #d0ddd9; font-size: 13px; line-height: 1.5; }
-    .release-tools-section .release-pack-rate { margin: 5px 0 9px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
-    .release-tools-section .release-pack-rate strong { color: var(--lime); font-size: 14px; font-weight: 650; }
-    .release-tools-section .release-paid-detail { margin: 0; font-size: 12px; line-height: 1.6; }
-    .release-tools-section .release-buy-action { margin: 12px 0 0; }
-    .release-tools-section .release-trial-block { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; align-self: stretch; gap: 10px; min-width: 0; padding: 6px 0 6px 22px; }
-    .release-tools-section .release-trial-block::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: linear-gradient(180deg,transparent,#85e5dc66 22%,#85e5dc33 78%,transparent); }
-    .release-tools-section .release-trial-detail { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 14px; line-height: 1.4; }
-    .release-tools-section .release-trial-detail strong { display: block; color: #b8c8d3; font-size: 13px; font-weight: 500; line-height: 1.5; }
-    .release-tools-section .release-trial-detail > span { order: -1; display: block; color: #edf9f7; font-size: 16px; font-weight: 650; line-height: 1.35; }
-    .release-tools-section .release-trial-detail small { display: block; margin-top: 5px; color: #d0ddd9; font-size: 13px; font-weight: 400; line-height: 1.5; }
-    .release-tools-section .release-trial-detail b { display: block; margin-bottom: 3px; color: var(--lime); font-size: 38px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
-    .release-tools-section .release-buy-action .button, .release-tools-section .release-trial-block .button { min-height: 38px; padding: 9px 16px; font-size: 13px; text-decoration: none; white-space: nowrap; }
-    .release-tools-section .release-trial-block .button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 44px; max-width: 100%; padding: 10px 14px; border: 1px solid #a2f1e6; border-radius: 10px; background: linear-gradient(110deg,#9aeee2,#66d6dc); color: #08282b; box-shadow: 0 5px 18px #55dcca26; font-size: 16px; font-weight: 750; text-decoration: none; }
-    .release-tools-section .release-trial-block .button:hover { background: linear-gradient(110deg,#b5fff0,#85e5e8); color: #061e22; border-color: #c5fff4; box-shadow: 0 7px 22px #55dcca3b; text-decoration: none; }
-    .release-tools-section .release-trial-block .button:focus-visible { outline: 2px solid #b5fff0; outline-offset: 4px; }
-    .release-tools-section [data-checkout-error] { margin: 10px 0 0; color: #ff9a79; font-size: 13px; line-height: 1.5; }
-    .release-tools-section .release-examples-heading { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
-    .release-tools-section .release-tools-grid { gap: 12px; }
-    .release-tools-section .release-tool-example video { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px; }
-    .release-tools-section .release-tool-example figcaption { flex-wrap: wrap; gap: 2px 8px; margin-top: 7px; line-height: 1.4; }
-    .release-tools-section .release-tool-example figcaption strong, .release-tools-section .release-tool-example figcaption a { font-size: 11px; }
-    @media (max-width: 1050px) {
-      .release-tools-section .release-tools-offer { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
-      .release-tools-section .release-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-    }
-    @media (max-width: 540px) {
-      .release-tools-section .release-offer-copy { grid-template-columns: minmax(0,1fr); gap: 14px; }
-      .release-offer-copy > .credit-pack-offer { margin-bottom: 0; }
-      .release-tools-section .release-trial-block { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 18px 0 0; }
-      .release-tools-section .release-trial-block::before { inset: 0 0 auto; width: auto; height: 1px; background: linear-gradient(90deg,#85e5dc55,transparent); }
-      .release-tools-section .release-trial-detail { gap: 5px; }
-      .release-tools-section .release-trial-detail b { display: inline; margin: 0 4px 0 0; font-size: 28px; vertical-align: baseline; }
-      .release-tools-section .release-tools-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
-    }
     .article-shell > .article-content.prose { max-width: 1120px; margin-top: 40px; }
     @media (max-width: 640px) {
       .article-shell > .release-forecast { padding: 18px; }
@@ -110,20 +60,20 @@
     {
       "@type": "Article",
       "@id": "https://seedance3-pro.com/zh/seedance-3-0-release-date#article",
-      "headline": "Seedance 3.0 发布时间：预计日期与最新动态",
-      "description": "根据此前版本的发布间隔，Seedance 3.0 预计于 2027 年 1–2 月发布，具体日期仍待公布。查看发布公告、最新动态，以及现在可用的创作工具。",
+      "headline":"Seedance 3.0 发布时间：预计日期与最新动态",
+      "description":"根据此前版本的发布间隔，Seedance 3.0 预计于 2027 年 1–2 月发布，具体日期仍待公布。查看发布公告、最新动态，以及现在可用的创作工具。",
       "datePublished": "2026-10-06",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-11-24",
       "inLanguage": "zh-Hans",
       "mainEntityOfPage": "https://seedance3-pro.com/zh/seedance-3-0-release-date",
       "image": "https://seedance3-pro.com/og-cover.svg",
       "author": {
         "@type": "Organization",
-        "name": "SEEDANCE 3.0"
+        "name":"SEEDANCE 3.0"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "SEEDANCE 3.0",
+        "name":"SEEDANCE 3.0",
         "logo": {
           "@type": "ImageObject",
           "url": "https://seedance3-pro.com/assets/seedance-mark.svg"
@@ -137,34 +87,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Seedance 3.0 什么时候发布？",
+          "name":"Seedance 3.0 什么时候发布？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "根据 Seedance 2.0 与 2.5 发布公告相隔 169 天的间隔，Seedance 3.0 预计于 2027 年 1–2 月发布。这是预计时间；截至 2026 年 10 月，本页核对的字节跳动 Seed 来源尚未公布具体发布日期。"
+            "text":"根据 Seedance 2.0 与 2.5 发布公告相隔 169 天的间隔，Seedance 3.0 预计于 2027 年 1–2 月发布。这是预计时间；截至 2026 年 10 月，本页核对的字节跳动 Seed 来源尚未公布具体发布日期。"
           }
         },
         {
           "@type": "Question",
-          "name": "Seedance 3.0 会免费吗？",
+          "name":"Seedance 3.0 会免费吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "截至 2026 年 10 月，在已核对的官方资料中，还无法确认 Seedance 3.0 是否提供免费方案或试用。其他模型或平台的免费额度，不能视为 Seedance 3.0 的优惠政策。"
+            "text":"截至 2026 年 10 月，在已核对的官方资料中，还无法确认 Seedance 3.0 是否提供免费方案或试用。其他模型或平台的免费额度，不能视为 Seedance 3.0 的优惠政策。"
           }
         },
         {
           "@type": "Question",
-          "name": "Seedance 3.0 多少钱？",
+          "name":"Seedance 3.0 多少钱？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Seedance 3.0 的订阅和 API 价格，截至 2026 年 10 月仍未在本页核对的官方资料中得到确认。官方公布后，我们会补充价格，并附上原始来源链接。现有工具的价格不能当作 3.0 的定价。"
+            "text":"Seedance 3.0 的订阅和 API 价格，截至 2026 年 10 月仍未在本页核对的官方资料中得到确认。官方公布后，我们会补充价格，并附上原始来源链接。现有工具的价格不能当作 3.0 的定价。"
           }
         },
         {
           "@type": "Question",
-          "name": "Seedance 3.0 和 Seedance 2.5 相比如何？",
+          "name":"Seedance 3.0 和 Seedance 2.5 相比如何？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Seedance 2.5 的官方文档已公布 30 秒生成、多模态参考和编辑能力。截至 2026 年 10 月，本页核对的资料尚未确认 Seedance 3.0 的对应规格或评测，因此还不能判断它在画质、速度或成本上是否更有优势。"
+            "text":"Seedance 2.5 的官方文档已公布 30 秒生成、多模态参考和编辑能力。截至 2026 年 10 月，本页核对的资料尚未确认 Seedance 3.0 的对应规格或评测，因此还不能判断它在画质、速度或成本上是否更有优势。"
           }
         }
       ]
@@ -175,19 +125,19 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "首页",
+          "name":"首页",
           "item": "https://seedance3-pro.com/zh/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "博客",
+          "name":"博客",
           "item": "https://seedance3-pro.com/zh/blog"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Seedance 3.0 发布时间",
+          "name":"Seedance 3.0 发布时间",
           "item": "https://seedance3-pro.com/zh/seedance-3-0-release-date"
         }
       ]
@@ -206,12 +156,13 @@
   <script src="/assets/site-navigation.js" defer></script>
   <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link rel="stylesheet" href="/assets/site-trust.css?v=20261101-credit-packs">
+  <link rel="stylesheet" href="/assets/release-tools.css?v=20261113-simple">
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-bonus-50">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-bonus-50"></script>
 </head>
 <body>
 <!-- SITE_PROMO_START -->
@@ -220,11 +171,11 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>新用户赠送 30 积分</strong></p>
-        <a class="site-promo-action" href="/zh/app/video/seedance-2-5">查看视频<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>新用户赠送 50 积分</strong></p>
+        <a class="site-promo-action" href="/zh/app/video/seedance-2-0">查看视频<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>积分包</strong><span> — US$9.99 起</span></p>
+        <p class="site-promo-copy"><strong>AI 视频</strong><span> — ≈ US$0.01/秒</span></p>
         <a class="site-promo-action" href="/zh/pricing">查看价格<span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -242,7 +193,7 @@
   <header class="site-header" data-site-header>
     <div class="container inner">
       <a class="brand" href="/zh/" aria-label="SEEDANCE 3.0 首页"><img class="brand-mark" src="/assets/seedance-mark.svg?v=20261028-checkout-ui" width="40" height="40" alt=""><span>SEEDANCE 3.0</span></a>
-      <nav class="desktop-nav compact-nav" aria-label="主导航"><a href="/zh/app/video/seedance-2-5">AI Video</a><a href="/zh/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/zh/pricing">价格</a><a class="home-extra-nav" href="/zh/seedance-3-0-release-date" aria-current="page">发布时间</a><a class="home-extra-nav" href="/zh/showcase">作品展示</a><a class="home-extra-nav" href="/zh/blog">博客</a></nav>
+      <nav class="desktop-nav compact-nav" aria-label="主导航"><a href="/zh/app/video/seedance-2-0">AI Video</a><a href="/zh/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/zh/pricing">价格</a><a class="home-extra-nav" href="/zh/seedance-3-0-release-date" aria-current="page">发布时间</a><a class="home-extra-nav" href="/zh/showcase">作品展示</a><a class="home-extra-nav" href="/zh/blog">博客</a></nav>
       <div class="header-actions">
         <nav class="site-language-switch" data-site-language-switch aria-label="网站语言"><a href="/zh/seedance-3-0-release-date?lang=zh" data-language="zh" lang="zh-Hans" aria-current="true">中文</a><span aria-hidden="true">|</span><a href="/seedance-3-0-release-date?lang=en" data-language="en" lang="en">EN</a></nav>
         <a class="button small" href="/zh/#create">免费试用</a>
@@ -250,7 +201,7 @@
         <button class="menu-button" type="button" aria-label="打开导航" aria-controls="mobile-navigation" aria-expanded="false">☰</button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-navigation" aria-label="移动端导航"><a href="/zh/app/video/seedance-2-5">AI Video</a><a href="/zh/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/zh/pricing">价格</a><a class="home-extra-nav" href="/zh/seedance-3-0-release-date" aria-current="page">发布时间</a><a class="home-extra-nav" href="/zh/showcase">作品展示</a><a class="home-extra-nav" href="/zh/blog">博客</a></nav>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="移动端导航"><a href="/zh/app/video/seedance-2-0">AI Video</a><a href="/zh/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/zh/pricing">价格</a><a class="home-extra-nav" href="/zh/seedance-3-0-release-date" aria-current="page">发布时间</a><a class="home-extra-nav" href="/zh/showcase">作品展示</a><a class="home-extra-nav" href="/zh/blog">博客</a></nav>
   </header>
   <main class="article-main">
     <div class="container">
@@ -260,7 +211,7 @@
         <h1 class="article-title">Seedance 3.0 发布时间：预计日期与最新动态</h1>
         <!-- FACT-CHECK: Keep estimated timing separate from announced dates. Recheck the ByteDance Seed model catalog and visual blog before changing the 3.0 status. -->
         <p class="article-lead"><strong>截至目前，本页核对的字节跳动 Seed 模型目录和视觉博客尚未公布 Seedance 3.0 的具体发布日期。</strong> 下方预计时间根据此前版本的发布间隔推算，相关公告和来源见时间线。</p>
-        <p class="section-copy">Last updated: <time data-release-updated datetime="2026-10-24">2026-10-24</time></p>
+        <p class="section-copy">Last updated: <time data-release-updated datetime="2026-11-24">2026-11-24</time></p>
         <aside class="release-forecast" aria-labelledby="release-forecast-label">
           <p class="release-forecast-label" id="release-forecast-label">预计发布时间</p>
           <p class="release-forecast-window"><strong>预计 2027 年 1–2 月发布</strong></p>
@@ -269,37 +220,26 @@
         </aside>
         <section class="article-content prose release-tools-section" aria-labelledby="available-tools">
           <hgroup class="release-tools-heading">
-            <p class="release-tools-transition">Seedance 3.0 暂未开放，先用 2.5 开始创作。</p>
-            <h2 id="available-tools"><span class="release-model-name">Seedance 2.5</span></h2>
+            <p class="release-tools-transition">Seedance 3.0 暂未开放，先用 Seedance 2.0 开始创作。</p>
+            <h2 id="available-tools"><span class="release-model-name">Seedance 2.0</span></h2>
           </hgroup>
-          <div class="release-tools-offer" aria-label="Seedance 2.5 价格与视频赠送积分">
+          <div class="release-tools-offer" aria-label="视频赠送积分与示例">
             <div class="release-offer-copy">
-              <div class="credit-pack-offer" data-credit-pack-offer data-promo-only>
-                <span class="credit-offer-badge"><span class="credit-offer-flame" aria-hidden="true">🔥</span><span>50% OFF</span></span>
-                
-              </div>
-              <div class="release-purchase-block" aria-label="视频积分包">
-                <p class="release-pack-value"><strong>US$9.99</strong><span>一次性购买</span></p>
-                <p class="release-tools-title"><strong>约 140 条视频 · 5 秒 · 768P</strong></p>
-                <p class="release-pack-rate">7,000 积分</p>
-                <p class="release-paid-detail">积分永久有效，无订阅。</p>
-                <p class="release-buy-action"><a class="button primary" data-credit-pack-buy data-pack-id="starter" href="/zh/checkout?pack=starter" target="_blank" rel="noopener noreferrer">购买积分 ↗</a></p>
-              </div>
               <div class="release-trial-block" aria-label="视频赠送积分">
-                <p class="release-trial-detail"><strong>Google 新用户视频赠送积分</strong><span><b>30</b> 赠送积分<small>视频生成 40 积分起 · 需购买积分 · 768P</small></span></p>
-                <a class="button secondary" href="/zh/app/video/seedance-2-5">创作视频 ↗</a>
+                <p class="release-trial-detail"><strong>新用户视频赠送积分</strong><span><b>50</b> 赠送积分</span></p><p data-preserve-model-names>一条 5 秒 720P 视频<br>赠送积分在注册后 7 天过期</p>
+                <a class="button secondary" href="/zh/app/video/seedance-2-0">创建视频 ↗</a>
               </div>
             </div>
             <div class="release-offer-examples">
             <p class="release-examples-heading"><strong>视频参考</strong></p>
             <div class="release-tools-grid">
               <figure class="release-tool-example" data-release-example="front-row-confidence">
-                <video src="/assets/seedance25-samples/front-row-confidence.mp4" poster="/assets/seedance25-samples/front-row-confidence.webp" width="640" height="360" controls muted loop playsinline preload="none" aria-label="前排焦点"></video>
-                <figcaption><strong>前排焦点</strong><a href="/zh/app/video/seedance-2-5?prompt=10+%E7%A7%92%E5%86%99%E5%AE%9E%E6%97%B6%E5%B0%9A%E6%B4%BB%E5%8A%A8%E8%A7%86%E9%A2%91%EF%BC%8C16%3A9+%E6%A8%AA%E6%9E%84%E5%9B%BE%EF%BC%8C%E6%98%8E%E4%BA%AE%E8%87%AA%E7%84%B6%E6%97%A5%E5%85%89%EF%BC%8C%E5%85%A8%E7%A8%8B%E4%B8%80%E4%B8%AA%E8%BF%9E%E7%BB%AD%E9%95%9C%E5%A4%B4%E3%80%82%E6%88%90%E5%B9%B4%E5%A5%B3%E6%80%A7%E7%95%99%E7%9D%80%E8%87%AA%E7%84%B6%E6%8A%AB%E6%95%A3%E7%9A%84%E6%B7%B1%E8%89%B2%E9%95%BF%E5%8F%91%EF%BC%8C%E8%BA%AB%E7%A9%BF%E9%BB%91%E8%89%B2%E6%8C%82%E8%84%96%E9%98%94%E8%85%BF%E8%BF%9E%E4%BD%93%E8%A3%A4%EF%BC%8C%E6%89%8B%E8%85%95%E4%BD%A9%E6%88%B4%E7%BB%86%E9%87%91%E8%89%B2%E6%89%8B%E9%93%BE%EF%BC%8C%E4%BA%A4%E5%8F%A0%E5%8F%8C%E8%85%BF%E5%9D%90%E5%9C%A8%E7%B1%B3%E7%99%BD%E8%89%B2%E8%BD%AF%E5%8C%85%E6%89%B6%E6%89%8B%E6%A4%85%E4%B8%AD%EF%BC%8C%E6%89%B6%E6%89%8B%E4%B8%BA%E6%8A%9B%E5%85%89%E9%87%91%E5%B1%9E%E3%80%82%E5%AE%BD%E5%A4%A7%E7%9A%84%E9%BB%91%E8%89%B2%E5%A2%A8%E9%95%9C%E6%9E%B6%E5%9C%A8%E5%A4%B4%E9%A1%B6%E3%80%82%E8%BA%AB%E5%90%8E%E6%B7%B1%E8%89%B2%E5%8D%8A%E9%AB%98%E9%9A%94%E6%8C%A1%E5%A4%96%E6%98%AF%E7%83%AD%E6%83%85%E9%BC%93%E6%8E%8C%E3%80%81%E4%B8%BE%E8%B5%B7%E6%89%8B%E6%9C%BA%E5%92%8C%E7%9B%B8%E6%9C%BA%E7%9A%84%E8%A7%82%E4%BC%97%EF%BC%8C%E4%B8%8A%E6%96%B9%E5%8F%AF%E8%A7%81%E5%AE%BD%E9%98%94%E7%9A%84%E6%B7%B7%E5%87%9D%E5%9C%9F%E7%9C%8B%E5%8F%B0%EF%BC%9B%E8%83%8C%E6%99%AF%E9%80%82%E5%BA%A6%E8%99%9A%E5%8C%96%EF%BC%8C%E4%BA%BA%E7%89%A9%E4%BF%9D%E6%8C%81%E6%B8%85%E6%99%B0%E3%80%82%0A0%E2%80%931.2+%E7%A7%92%EF%BC%9A%E5%B9%B3%E8%A7%86%E3%80%81%E5%B1%85%E4%B8%AD%E7%9A%84%E4%B8%AD%E6%99%AF%E3%80%82%E5%A5%B9%E5%8F%8C%E8%87%82%E8%87%AA%E7%84%B6%E6%90%AD%E5%9C%A8%E6%89%B6%E6%89%8B%E4%B8%8A%EF%BC%8C%E7%9B%B4%E8%A7%86%E9%95%9C%E5%A4%B4%EF%BC%8C%E8%BD%BB%E5%BE%AE%E8%BD%AC%E5%A4%B4%EF%BC%8C%E8%A1%A8%E6%83%85%E4%BB%8E%E5%AE%B9%E3%80%81%E8%87%AA%E4%BF%A1%EF%BC%9B%E5%BE%AE%E9%A3%8E%E5%B8%A6%E5%8A%A8%E5%87%A0%E7%BC%95%E5%A4%B4%E5%8F%91%E3%80%82%0A1.2%E2%80%933.4+%E7%A7%92%EF%BC%9A%E5%A5%B9%E6%8A%AC%E8%B5%B7%E5%8F%B3%E6%89%8B%EF%BC%8C%E6%8C%87%E5%B0%96%E6%8D%8F%E4%BD%8F%E5%A2%A8%E9%95%9C%E4%B8%8A%E8%A7%92%EF%BC%8C%E5%B0%86%E5%A2%A8%E9%95%9C%E4%BB%8E%E5%A4%B4%E9%A1%B6%E9%A1%BA%E5%8A%BF%E6%BB%91%E5%88%B0%E7%9C%BC%E5%89%8D%E6%88%B4%E4%B8%8A%E3%80%82%E9%95%9C%E6%A1%86%E5%BD%A2%E7%8A%B6%E4%BF%9D%E6%8C%81%E7%A8%B3%E5%AE%9A%EF%BC%8C%E6%89%8B%E6%8C%87%E5%8A%A8%E4%BD%9C%E8%BF%9E%E8%B4%AF%EF%BC%9B%E5%8F%A6%E4%B8%80%E5%8F%AA%E6%89%8B%E4%BB%8D%E6%94%BE%E6%9D%BE%E5%9C%B0%E6%90%AD%E5%9C%A8%E6%89%B6%E6%89%8B%E4%B8%8A%E3%80%82%0A3.4%E2%80%935.2+%E7%A7%92%EF%BC%9A%E4%BF%9D%E6%8C%81%E6%8D%8F%E7%9D%80%E9%95%9C%E6%A1%86%EF%BC%8C%E5%B0%86%E5%A2%A8%E9%95%9C%E7%95%A5%E5%BE%AE%E4%B8%8B%E7%A7%BB%E8%87%B3%E9%BC%BB%E6%A2%81%EF%BC%8C%E8%BD%BB%E8%BD%BB%E5%81%8F%E5%A4%B4%EF%BC%8C%E4%BB%8E%E9%95%9C%E7%89%87%E4%B8%8A%E6%96%B9%E7%9C%8B%E5%90%91%E9%95%9C%E5%A4%B4%EF%BC%8C%E9%9C%B2%E5%87%BA%E5%85%8B%E5%88%B6%E3%80%81%E4%BF%8F%E7%9A%AE%E7%9A%84%E5%BE%AE%E7%AC%91%E3%80%82%E4%BF%9D%E6%8C%81%E7%9C%BC%E7%9D%9B%E6%B8%85%E6%99%B0%E3%80%81%E8%82%A4%E8%B4%A8%E7%9C%9F%E5%AE%9E%EF%BC%8C%E5%90%8E%E6%8E%92%E8%A7%82%E4%BC%97%E6%8C%81%E7%BB%AD%E8%87%AA%E7%84%B6%E5%9C%B0%E9%BC%93%E6%8E%8C%E3%80%82%0A5.2%E2%80%936.7+%E7%A7%92%EF%BC%9A%E5%8F%96%E4%B8%8B%E5%A2%A8%E9%95%9C%E5%B9%B6%E5%90%91%E9%95%9C%E5%A4%B4%E5%89%8D%E5%80%BE%EF%BC%8C%E8%84%B8%E9%83%A8%E9%80%90%E6%B8%90%E5%8D%A0%E6%8D%AE%E6%9B%B4%E5%A4%A7%E7%94%BB%E5%B9%85%EF%BC%8C%E9%95%BF%E5%8F%91%E9%9A%8F%E5%8A%A8%E4%BD%9C%E8%BD%BB%E6%91%86%E3%80%82%E9%95%9C%E5%A4%B4%E9%80%8F%E8%A7%86%E8%87%AA%E7%84%B6%EF%BC%8C%E4%B8%8D%E5%88%87%E9%95%9C%EF%BC%8C%E4%B8%8D%E6%8B%89%E4%BC%B8%E4%BA%94%E5%AE%98%E3%80%82%0A6.7%E2%80%9310+%E7%A7%92%EF%BC%9A%E5%A5%B9%E4%BB%8E%E5%BA%A7%E6%A4%85%E4%B8%AD%E6%B5%81%E7%95%85%E8%B5%B7%E8%BA%AB%EF%BC%8C%E6%91%84%E5%BD%B1%E6%9C%BA%E5%90%8C%E6%97%B6%E5%BF%AB%E9%80%9F%E3%80%81%E5%B9%B3%E7%A8%B3%E5%9C%B0%E5%90%91%E5%90%8E%E7%A7%BB%E5%8A%A8%EF%BC%8C%E7%94%B1%E8%BF%91%E6%99%AF%E6%8B%89%E5%BC%80%E8%87%B3%E5%85%A8%E8%BA%AB%EF%BC%8C%E9%9C%B2%E5%87%BA%E9%BB%91%E8%89%B2%E9%98%94%E8%85%BF%E8%A3%A4%E3%80%81%E5%A4%9A%E5%BC%A0%E5%90%8C%E6%AC%BE%E7%B1%B3%E7%99%BD%E5%BA%A7%E6%A4%85%E5%8F%8A%E8%BA%AB%E5%90%8E%E7%9A%84%E8%A7%82%E4%BC%97%E3%80%82%E5%A5%B9%E8%BD%BB%E8%BD%BB%E8%BD%AC%E7%A7%BB%E9%87%8D%E5%BF%83%E3%80%81%E6%91%86%E5%8A%A8%E8%82%A9%E9%83%A8%E3%80%81%E8%BF%88%E5%87%BA%E4%B8%80%E5%B0%8F%E6%AD%A5%EF%BC%8C%E4%BB%A5%E8%87%AA%E7%84%B6%E8%87%AA%E4%BF%A1%E7%9A%84%E7%AB%99%E5%A7%BF%E6%94%B6%E5%B0%BE%E3%80%82%0A%E7%94%BB%E9%9D%A2%E8%A6%81%E6%B1%82%EF%BC%9A%E9%AB%98%E8%B4%A8%E6%84%9F%E7%9C%9F%E4%BA%BA%E6%97%B6%E5%B0%9A%E7%9F%AD%E7%89%87%EF%BC%8C%E6%9A%96%E4%B8%AD%E6%80%A7%E8%89%B2%E8%B0%83%EF%BC%8C%E8%87%AA%E7%84%B6%E7%9A%AE%E8%82%A4%E7%BA%B9%E7%90%86%EF%BC%8C%E9%BB%91%E8%89%B2%E5%B8%83%E6%96%99%E8%A4%B6%E7%9A%B1%E6%B8%85%E6%99%B0%EF%BC%8C%E6%97%A5%E7%85%A7%E9%98%B4%E5%BD%B1%E8%BF%9E%E8%B4%AF%E3%80%82%E5%85%A8%E7%A8%8B%E4%BF%9D%E6%8C%81%E9%9D%A2%E5%AD%94%E3%80%81%E6%9C%8D%E8%A3%85%E3%80%81%E5%BA%A7%E6%A4%85%E5%92%8C%E8%A7%82%E4%BC%97%E7%A9%BA%E9%97%B4%E4%B8%80%E8%87%B4%EF%BC%9B%E6%89%8B%E6%8C%87%E4%B8%8E%E5%A2%A8%E9%95%9C%E7%BB%93%E6%9E%84%E7%A8%B3%E5%AE%9A%EF%BC%8C%E5%8A%A8%E4%BD%9C%E6%9C%89%E7%9C%9F%E5%AE%9E%E6%83%AF%E6%80%A7%EF%BC%8C%E4%B8%8D%E5%8A%A0%E5%85%A5%E5%AD%97%E5%B9%95%E6%88%96%E9%A2%9D%E5%A4%96%E5%9B%BE%E5%BD%A2%E3%80%82&amp;duration=10&amp;aspect_ratio=16%3A9">试同款 ↗</a></figcaption>
+                <video src="/assets/seedance25-samples/front-row-confidence.mp4" poster="/assets/seedance25-samples/front-row-confidence.webp" width="640" height="360" controls autoplay muted loop playsinline preload="auto" aria-label="前排焦点"></video>
+                <figcaption><strong>前排焦点</strong><a href="/zh/app/video/seedance-2-0?prompt=10+%E7%A7%92%E5%86%99%E5%AE%9E%E6%97%B6%E5%B0%9A%E6%B4%BB%E5%8A%A8%E8%A7%86%E9%A2%91%EF%BC%8C16%3A9+%E6%A8%AA%E6%9E%84%E5%9B%BE%EF%BC%8C%E6%98%8E%E4%BA%AE%E8%87%AA%E7%84%B6%E6%97%A5%E5%85%89%EF%BC%8C%E5%85%A8%E7%A8%8B%E4%B8%80%E4%B8%AA%E8%BF%9E%E7%BB%AD%E9%95%9C%E5%A4%B4%E3%80%82%E6%88%90%E5%B9%B4%E5%A5%B3%E6%80%A7%E7%95%99%E7%9D%80%E8%87%AA%E7%84%B6%E6%8A%AB%E6%95%A3%E7%9A%84%E6%B7%B1%E8%89%B2%E9%95%BF%E5%8F%91%EF%BC%8C%E8%BA%AB%E7%A9%BF%E9%BB%91%E8%89%B2%E6%8C%82%E8%84%96%E9%98%94%E8%85%BF%E8%BF%9E%E4%BD%93%E8%A3%A4%EF%BC%8C%E6%89%8B%E8%85%95%E4%BD%A9%E6%88%B4%E7%BB%86%E9%87%91%E8%89%B2%E6%89%8B%E9%93%BE%EF%BC%8C%E4%BA%A4%E5%8F%A0%E5%8F%8C%E8%85%BF%E5%9D%90%E5%9C%A8%E7%B1%B3%E7%99%BD%E8%89%B2%E8%BD%AF%E5%8C%85%E6%89%B6%E6%89%8B%E6%A4%85%E4%B8%AD%EF%BC%8C%E6%89%B6%E6%89%8B%E4%B8%BA%E6%8A%9B%E5%85%89%E9%87%91%E5%B1%9E%E3%80%82%E5%AE%BD%E5%A4%A7%E7%9A%84%E9%BB%91%E8%89%B2%E5%A2%A8%E9%95%9C%E6%9E%B6%E5%9C%A8%E5%A4%B4%E9%A1%B6%E3%80%82%E8%BA%AB%E5%90%8E%E6%B7%B1%E8%89%B2%E5%8D%8A%E9%AB%98%E9%9A%94%E6%8C%A1%E5%A4%96%E6%98%AF%E7%83%AD%E6%83%85%E9%BC%93%E6%8E%8C%E3%80%81%E4%B8%BE%E8%B5%B7%E6%89%8B%E6%9C%BA%E5%92%8C%E7%9B%B8%E6%9C%BA%E7%9A%84%E8%A7%82%E4%BC%97%EF%BC%8C%E4%B8%8A%E6%96%B9%E5%8F%AF%E8%A7%81%E5%AE%BD%E9%98%94%E7%9A%84%E6%B7%B7%E5%87%9D%E5%9C%9F%E7%9C%8B%E5%8F%B0%EF%BC%9B%E8%83%8C%E6%99%AF%E9%80%82%E5%BA%A6%E8%99%9A%E5%8C%96%EF%BC%8C%E4%BA%BA%E7%89%A9%E4%BF%9D%E6%8C%81%E6%B8%85%E6%99%B0%E3%80%82%0A0%E2%80%931.2+%E7%A7%92%EF%BC%9A%E5%B9%B3%E8%A7%86%E3%80%81%E5%B1%85%E4%B8%AD%E7%9A%84%E4%B8%AD%E6%99%AF%E3%80%82%E5%A5%B9%E5%8F%8C%E8%87%82%E8%87%AA%E7%84%B6%E6%90%AD%E5%9C%A8%E6%89%B6%E6%89%8B%E4%B8%8A%EF%BC%8C%E7%9B%B4%E8%A7%86%E9%95%9C%E5%A4%B4%EF%BC%8C%E8%BD%BB%E5%BE%AE%E8%BD%AC%E5%A4%B4%EF%BC%8C%E8%A1%A8%E6%83%85%E4%BB%8E%E5%AE%B9%E3%80%81%E8%87%AA%E4%BF%A1%EF%BC%9B%E5%BE%AE%E9%A3%8E%E5%B8%A6%E5%8A%A8%E5%87%A0%E7%BC%95%E5%A4%B4%E5%8F%91%E3%80%82%0A1.2%E2%80%933.4+%E7%A7%92%EF%BC%9A%E5%A5%B9%E6%8A%AC%E8%B5%B7%E5%8F%B3%E6%89%8B%EF%BC%8C%E6%8C%87%E5%B0%96%E6%8D%8F%E4%BD%8F%E5%A2%A8%E9%95%9C%E4%B8%8A%E8%A7%92%EF%BC%8C%E5%B0%86%E5%A2%A8%E9%95%9C%E4%BB%8E%E5%A4%B4%E9%A1%B6%E9%A1%BA%E5%8A%BF%E6%BB%91%E5%88%B0%E7%9C%BC%E5%89%8D%E6%88%B4%E4%B8%8A%E3%80%82%E9%95%9C%E6%A1%86%E5%BD%A2%E7%8A%B6%E4%BF%9D%E6%8C%81%E7%A8%B3%E5%AE%9A%EF%BC%8C%E6%89%8B%E6%8C%87%E5%8A%A8%E4%BD%9C%E8%BF%9E%E8%B4%AF%EF%BC%9B%E5%8F%A6%E4%B8%80%E5%8F%AA%E6%89%8B%E4%BB%8D%E6%94%BE%E6%9D%BE%E5%9C%B0%E6%90%AD%E5%9C%A8%E6%89%B6%E6%89%8B%E4%B8%8A%E3%80%82%0A3.4%E2%80%935.2+%E7%A7%92%EF%BC%9A%E4%BF%9D%E6%8C%81%E6%8D%8F%E7%9D%80%E9%95%9C%E6%A1%86%EF%BC%8C%E5%B0%86%E5%A2%A8%E9%95%9C%E7%95%A5%E5%BE%AE%E4%B8%8B%E7%A7%BB%E8%87%B3%E9%BC%BB%E6%A2%81%EF%BC%8C%E8%BD%BB%E8%BD%BB%E5%81%8F%E5%A4%B4%EF%BC%8C%E4%BB%8E%E9%95%9C%E7%89%87%E4%B8%8A%E6%96%B9%E7%9C%8B%E5%90%91%E9%95%9C%E5%A4%B4%EF%BC%8C%E9%9C%B2%E5%87%BA%E5%85%8B%E5%88%B6%E3%80%81%E4%BF%8F%E7%9A%AE%E7%9A%84%E5%BE%AE%E7%AC%91%E3%80%82%E4%BF%9D%E6%8C%81%E7%9C%BC%E7%9D%9B%E6%B8%85%E6%99%B0%E3%80%81%E8%82%A4%E8%B4%A8%E7%9C%9F%E5%AE%9E%EF%BC%8C%E5%90%8E%E6%8E%92%E8%A7%82%E4%BC%97%E6%8C%81%E7%BB%AD%E8%87%AA%E7%84%B6%E5%9C%B0%E9%BC%93%E6%8E%8C%E3%80%82%0A5.2%E2%80%936.7+%E7%A7%92%EF%BC%9A%E5%8F%96%E4%B8%8B%E5%A2%A8%E9%95%9C%E5%B9%B6%E5%90%91%E9%95%9C%E5%A4%B4%E5%89%8D%E5%80%BE%EF%BC%8C%E8%84%B8%E9%83%A8%E9%80%90%E6%B8%90%E5%8D%A0%E6%8D%AE%E6%9B%B4%E5%A4%A7%E7%94%BB%E5%B9%85%EF%BC%8C%E9%95%BF%E5%8F%91%E9%9A%8F%E5%8A%A8%E4%BD%9C%E8%BD%BB%E6%91%86%E3%80%82%E9%95%9C%E5%A4%B4%E9%80%8F%E8%A7%86%E8%87%AA%E7%84%B6%EF%BC%8C%E4%B8%8D%E5%88%87%E9%95%9C%EF%BC%8C%E4%B8%8D%E6%8B%89%E4%BC%B8%E4%BA%94%E5%AE%98%E3%80%82%0A6.7%E2%80%9310+%E7%A7%92%EF%BC%9A%E5%A5%B9%E4%BB%8E%E5%BA%A7%E6%A4%85%E4%B8%AD%E6%B5%81%E7%95%85%E8%B5%B7%E8%BA%AB%EF%BC%8C%E6%91%84%E5%BD%B1%E6%9C%BA%E5%90%8C%E6%97%B6%E5%BF%AB%E9%80%9F%E3%80%81%E5%B9%B3%E7%A8%B3%E5%9C%B0%E5%90%91%E5%90%8E%E7%A7%BB%E5%8A%A8%EF%BC%8C%E7%94%B1%E8%BF%91%E6%99%AF%E6%8B%89%E5%BC%80%E8%87%B3%E5%85%A8%E8%BA%AB%EF%BC%8C%E9%9C%B2%E5%87%BA%E9%BB%91%E8%89%B2%E9%98%94%E8%85%BF%E8%A3%A4%E3%80%81%E5%A4%9A%E5%BC%A0%E5%90%8C%E6%AC%BE%E7%B1%B3%E7%99%BD%E5%BA%A7%E6%A4%85%E5%8F%8A%E8%BA%AB%E5%90%8E%E7%9A%84%E8%A7%82%E4%BC%97%E3%80%82%E5%A5%B9%E8%BD%BB%E8%BD%BB%E8%BD%AC%E7%A7%BB%E9%87%8D%E5%BF%83%E3%80%81%E6%91%86%E5%8A%A8%E8%82%A9%E9%83%A8%E3%80%81%E8%BF%88%E5%87%BA%E4%B8%80%E5%B0%8F%E6%AD%A5%EF%BC%8C%E4%BB%A5%E8%87%AA%E7%84%B6%E8%87%AA%E4%BF%A1%E7%9A%84%E7%AB%99%E5%A7%BF%E6%94%B6%E5%B0%BE%E3%80%82%0A%E7%94%BB%E9%9D%A2%E8%A6%81%E6%B1%82%EF%BC%9A%E9%AB%98%E8%B4%A8%E6%84%9F%E7%9C%9F%E4%BA%BA%E6%97%B6%E5%B0%9A%E7%9F%AD%E7%89%87%EF%BC%8C%E6%9A%96%E4%B8%AD%E6%80%A7%E8%89%B2%E8%B0%83%EF%BC%8C%E8%87%AA%E7%84%B6%E7%9A%AE%E8%82%A4%E7%BA%B9%E7%90%86%EF%BC%8C%E9%BB%91%E8%89%B2%E5%B8%83%E6%96%99%E8%A4%B6%E7%9A%B1%E6%B8%85%E6%99%B0%EF%BC%8C%E6%97%A5%E7%85%A7%E9%98%B4%E5%BD%B1%E8%BF%9E%E8%B4%AF%E3%80%82%E5%85%A8%E7%A8%8B%E4%BF%9D%E6%8C%81%E9%9D%A2%E5%AD%94%E3%80%81%E6%9C%8D%E8%A3%85%E3%80%81%E5%BA%A7%E6%A4%85%E5%92%8C%E8%A7%82%E4%BC%97%E7%A9%BA%E9%97%B4%E4%B8%80%E8%87%B4%EF%BC%9B%E6%89%8B%E6%8C%87%E4%B8%8E%E5%A2%A8%E9%95%9C%E7%BB%93%E6%9E%84%E7%A8%B3%E5%AE%9A%EF%BC%8C%E5%8A%A8%E4%BD%9C%E6%9C%89%E7%9C%9F%E5%AE%9E%E6%83%AF%E6%80%A7%EF%BC%8C%E4%B8%8D%E5%8A%A0%E5%85%A5%E5%AD%97%E5%B9%95%E6%88%96%E9%A2%9D%E5%A4%96%E5%9B%BE%E5%BD%A2%E3%80%82&amp;duration=10&amp;aspect_ratio=16%3A9">试同款 ↗</a></figcaption>
               </figure>
               <figure class="release-tool-example" data-release-example="fire-and-shadow-duel">
-                <video src="/assets/seedance25-samples/fire-and-shadow-duel.mp4" poster="/assets/seedance25-samples/fire-and-shadow-duel.webp" width="640" height="360" controls muted loop playsinline preload="none" aria-label="烈焰与暗影"></video>
-                <figcaption><strong>烈焰与暗影</strong><a href="/zh/app/video/seedance-2-5?prompt=10+%E7%A7%92%E9%AB%98%E5%BC%BA%E5%BA%A6%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%BC%AB%E6%88%98%E6%96%97%E7%9F%AD%E7%89%87%EF%BC%8C16%3A9+%E6%A8%AA%E6%9E%84%E5%9B%BE%EF%BC%8C%E6%B8%85%E6%99%B0%E6%89%8B%E7%BB%98%E7%BA%BF%E7%A8%BF%E3%80%81%E7%BB%86%E8%87%B4%E8%B5%9B%E7%92%90%E7%8F%9E%E9%98%B4%E5%BD%B1%E3%80%81%E6%B5%81%E7%95%85%E4%B8%94%E5%AF%8C%E6%9C%89%E5%8A%9B%E9%87%8F%E6%84%9F%E7%9A%84%E5%8A%A8%E4%BD%9C%E3%80%82%E5%9C%BA%E6%99%AF%E4%B8%BA%E5%B9%BF%E9%98%94%E3%80%81%E6%9A%97%E8%89%B2%E3%80%81%E5%B8%A6%E8%A3%82%E7%BC%9D%E7%9A%84%E7%9F%B3%E7%A0%96%E5%B9%B3%E5%8F%B0%EF%BC%8C%E4%B8%8A%E6%96%B9%E6%98%AF%E7%81%B0%E6%9A%97%E7%83%9F%E4%BA%91%EF%BC%8C%E5%9C%B0%E5%B9%B3%E7%BA%BF%E6%B3%9B%E7%9D%80%E4%BD%8E%E9%A5%B1%E5%92%8C%E7%B2%89%E7%81%B0%E8%89%B2%E3%80%82%E4%B8%A4%E5%90%8D%E6%88%90%E5%B9%B4%E7%94%B7%E6%80%A7%E8%A7%92%E8%89%B2%E5%AF%B9%E6%88%98%EF%BC%9A%E8%A7%92%E8%89%B2+A+%E4%B8%BA%E6%A9%99%E8%89%B2%E5%88%BA%E7%8C%AC%E7%9F%AD%E5%8F%91%EF%BC%8C%E7%A9%BF%E5%AE%BD%E6%9D%BE%E7%B1%B3%E7%99%BD%E8%89%B2%E8%BF%9E%E5%B8%BD%E5%A4%96%E5%A5%97%E3%80%81%E9%BB%91%E8%89%B2%E5%86%85%E6%90%AD%E3%80%81%E6%B7%B1%E8%89%B2%E9%95%BF%E8%A3%A4%E4%B8%8E%E9%9D%B4%E5%AD%90%EF%BC%8C%E6%8B%B3%E5%A4%B4%E5%8C%85%E8%A3%B9%E6%98%8E%E4%BA%AE%E7%9A%84%E6%A9%99%E9%87%91%E7%81%AB%E7%84%B0%EF%BC%9B%E8%A7%92%E8%89%B2+B+%E4%B8%BA%E5%B8%A6%E9%85%92%E7%BA%A2%E9%AB%98%E5%85%89%E7%9A%84%E6%B7%B1%E8%89%B2%E5%88%BA%E7%8C%AC%E7%9F%AD%E5%8F%91%EF%BC%8C%E7%A9%BF%E7%A0%B4%E6%8D%9F%E9%BB%91%E8%89%B2%E5%A4%96%E5%A5%97%E3%80%81%E6%B5%85%E8%89%B2%E5%86%85%E6%90%AD%E4%B8%8E%E6%B7%B1%E8%89%B2%E9%95%BF%E8%A3%A4%EF%BC%8C%E5%91%A8%E8%BA%AB%E6%8B%96%E6%9B%B3%E5%A2%A8%E8%BF%B9%E8%88%AC%E7%9A%84%E9%BB%91%E8%89%B2%E8%83%BD%E9%87%8F%E5%B8%A6%EF%BC%8C%E5%86%85%E9%83%A8%E9%97%AA%E7%9D%80%E9%B2%9C%E6%98%8E%E7%B4%AB%E5%85%89%E3%80%82%E8%A7%92%E8%89%B2%E5%A4%96%E5%BD%A2%E5%85%A8%E7%A8%8B%E4%B8%80%E8%87%B4%E3%80%82%0A0%E2%80%931.2+%E7%A7%92%EF%BC%9A%E4%BD%8E%E6%9C%BA%E4%BD%8D%E4%BE%A7%E9%9D%A2%E5%B9%BF%E8%A7%92%EF%BC%8C%E4%B8%A4%E4%BA%BA%E7%96%BE%E5%86%B2%E6%8E%A5%E8%BF%91%E5%B9%B6%E8%BF%91%E8%BA%AB%E4%BA%A4%E9%94%8B%EF%BC%8C%E8%B8%8F%E5%9C%B0%E6%8E%80%E8%B5%B7%E6%B5%85%E8%89%B2%E5%B0%98%E9%9B%BE%E3%80%82%E5%B7%A6%E4%BE%A7%E6%A9%99%E8%89%B2%E7%81%AB%E7%84%B0%E5%BC%A7%E4%B8%8E%E5%8F%B3%E4%BE%A7%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E7%9B%B8%E6%92%9E%EF%BC%8C%E4%B8%AD%E5%A4%AE%E8%BF%B8%E5%87%BA%E7%81%AB%E8%8A%B1%EF%BC%8C%E8%BF%90%E5%8A%A8%E6%96%B9%E5%90%91%E6%98%8E%E7%A1%AE%EF%BC%8C%E4%BA%BA%E7%89%A9%E5%89%AA%E5%BD%B1%E6%B8%85%E6%A5%9A%E3%80%82%0A1.2%E2%80%932.6+%E7%A7%92%EF%BC%9A%E5%BF%AB%E9%80%9F%E5%88%87%E5%85%A5%E8%A7%92%E8%89%B2%E7%89%B9%E5%86%99%E3%80%82%E5%85%88%E6%8B%8D%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E5%89%8D%E5%80%BE%E3%80%81%E7%9B%AE%E5%85%89%E5%9D%9A%E5%AE%9A%E3%80%81%E7%95%A5%E5%B8%A6%E7%AC%91%E6%84%8F%EF%BC%8C%E7%81%AB%E5%85%89%E7%85%A7%E4%BA%AE%E6%8B%B3%E5%A4%B4%E4%B8%8E%E8%A1%A3%E8%A2%96%EF%BC%9B%E5%86%8D%E5%88%87%E6%B7%B1%E5%8F%91%E8%A7%92%E8%89%B2%E4%BE%A7%E5%89%8D%E6%96%B9%E7%89%B9%E5%86%99%EF%BC%8C%E4%BB%96%E5%92%AC%E7%B4%A7%E7%89%99%E5%85%B3%EF%BC%8C%E7%9B%AE%E5%85%89%E9%94%81%E5%AE%9A%E5%AF%B9%E6%89%8B%EF%BC%8C%E5%90%8E%E6%96%B9%E4%BB%8D%E8%83%BD%E7%9C%8B%E5%88%B0%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E5%8F%8A%E7%87%83%E7%83%A7%E7%9A%84%E6%8B%B3%E5%A4%B4%E3%80%82%E6%91%84%E5%BD%B1%E6%9C%BA%E8%B4%B4%E7%9D%80%E4%BA%BA%E7%89%A9%E6%A8%AA%E5%90%91%E8%BF%90%E5%8A%A8%E3%80%82%0A2.6%E2%80%934.3+%E7%A7%92%EF%BC%9A%E5%88%87%E5%9B%9E%E5%8A%A8%E6%80%81%E4%BE%A7%E9%9D%A2%E9%95%9C%E5%A4%B4%E3%80%82%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E6%8C%A5%E5%87%BA%E5%A4%A7%E5%B9%85%E5%BA%A6%E7%81%AB%E7%84%B0%E6%8B%B3%EF%BC%8C%E5%8F%A6%E4%B8%80%E4%BA%BA%E5%8E%8B%E4%BD%8E%E9%87%8D%E5%BF%83%E9%97%AA%E9%81%BF%E5%B9%B6%E6%8E%A0%E8%BF%87%EF%BC%8C%E6%89%8B%E6%8E%8C%E8%B4%B4%E8%BF%91%E7%9F%B3%E9%9D%A2%EF%BC%8C%E8%BA%AB%E5%90%8E%E6%8B%96%E5%87%BA%E9%94%AF%E9%BD%BF%E7%8A%B6%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E3%80%82%E7%81%AB%E7%84%B0%E3%80%81%E8%A1%A3%E6%91%86%E3%80%81%E5%A4%B4%E5%8F%91%E3%80%81%E5%B0%98%E5%9F%83%E4%B8%8E%E7%BB%86%E7%A2%8E%E7%9F%B3%E5%B1%91%E5%9D%87%E6%B2%BF%E7%9C%9F%E5%AE%9E%E8%BF%90%E5%8A%A8%E6%96%B9%E5%90%91%E5%BB%B6%E5%B1%95%E3%80%82%0A4.3%E2%80%936.7+%E7%A7%92%EF%BC%9A%E6%91%84%E5%BD%B1%E6%9C%BA%E5%BF%AB%E9%80%9F%E4%B8%8A%E5%8D%87%E5%B9%B6%E6%97%8B%E8%BD%AC%EF%BC%8C%E7%9F%AD%E6%9A%82%E4%BF%AF%E8%A7%86%E4%B8%A4%E8%82%A1%E8%83%BD%E9%87%8F%E5%BD%A2%E6%88%90%E7%9A%84%E5%BC%A7%E7%BA%BF%EF%BC%8C%E5%86%8D%E8%B7%9F%E9%9A%8F%E4%B8%A4%E4%BA%BA%E5%9C%A8%E7%A9%BA%E4%B8%AD%E4%BA%A4%E9%94%99%E3%80%82%E8%BF%90%E7%94%A8%E5%BC%BA%E9%80%8F%E8%A7%86%E3%80%81%E9%80%9F%E5%BA%A6%E7%BA%BF%E3%80%81%E5%B0%91%E9%87%8F%E6%9C%89%E6%84%8F%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%8A%A8%E4%BD%9C%E6%8B%96%E5%BD%B1%E5%B8%A7%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%8F%8C%E6%96%B9%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%E5%8F%AF%E8%AF%BB%EF%BC%8C%E4%B8%8D%E8%AE%A9%E8%A7%92%E8%89%B2%E5%87%AD%E7%A9%BA%E5%8F%98%E5%BD%A2%E3%80%82%0A6.7%E2%80%938.8+%E7%A7%92%EF%BC%9A%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E4%B8%BE%E7%9D%80%E7%87%83%E7%83%A7%E7%9A%84%E6%8B%B3%E5%A4%B4%E6%9C%9D%E9%95%9C%E5%A4%B4%E7%AA%81%E8%BF%9B%EF%BC%8C%E9%95%9C%E5%A4%B4%E9%AB%98%E9%80%9F%E5%90%8E%E9%80%80%EF%BC%8C%E5%91%A8%E8%BE%B9%E5%87%BA%E7%8E%B0%E6%94%BE%E5%B0%84%E7%8A%B6%E9%80%9F%E5%BA%A6%E7%BA%BF%EF%BC%8C%E9%9A%8F%E5%90%8E%E5%B1%95%E7%A4%BA%E5%85%B6%E8%B4%B4%E8%BF%91%E7%9F%B3%E7%A0%96%E5%B9%B3%E5%8F%B0%E7%9A%84%E4%BD%8E%E5%A7%BF%E6%80%81%E5%86%B2%E5%88%BA%EF%BC%8C%E8%84%9A%E5%90%8E%E6%8B%96%E5%87%BA%E7%BB%86%E9%95%BF%E5%B0%98%E5%B0%BE%E3%80%82%0A8.8%E2%80%9310+%E7%A7%92%EF%BC%9A%E5%8A%A8%E4%BD%9C%E6%8E%A8%E5%90%91%E7%A2%B0%E6%92%9E%E9%AB%98%E6%BD%AE%EF%BC%8C%E4%BB%A5%E7%9F%AD%E4%BF%83%E9%BB%91%E7%99%BD%E9%AB%98%E5%8F%8D%E5%B7%AE%E5%86%B2%E5%87%BB%E5%B8%A7%E3%80%81%E5%90%91%E5%A4%96%E6%94%BE%E5%B0%84%E7%9A%84%E7%AC%94%E8%A7%A6%E5%BC%BA%E8%B0%83%E6%92%9E%E5%87%BB%EF%BC%8C%E5%86%8D%E5%9B%9E%E5%88%B0%E6%A9%99%E8%89%B2%E7%81%AB%E8%8A%B1%E4%B8%8E%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E4%BA%A4%E6%B1%87%E7%9A%84%E5%8F%8C%E6%96%B9%E8%BA%AB%E5%BD%B1%E3%80%82%0A%E6%95%B4%E4%BD%93%E5%BC%BA%E8%B0%83%E7%B4%A7%E5%87%91%E5%89%AA%E8%BE%91%E3%80%81%E6%9C%89%E5%8A%9B%E5%BA%A6%E7%9A%84%E9%95%9C%E5%A4%B4%E8%BF%90%E5%8A%A8%E3%80%81%E6%B8%85%E6%A5%9A%E7%9A%84%E5%8A%A8%E4%BD%9C%E8%A1%94%E6%8E%A5%E4%B8%8E%E4%B8%80%E8%87%B4%E7%9A%84%E8%A7%92%E8%89%B2%E8%AE%BE%E8%AE%A1%EF%BC%9B%E4%BD%BF%E7%94%A8%E5%A4%9A%E9%95%9C%E5%A4%B4%EF%BC%8C%E4%B8%8D%E5%81%9A%E4%B8%80%E9%95%9C%E5%88%B0%E5%BA%95%E3%80%82%E4%B8%8D%E8%A1%A8%E7%8E%B0%E8%A1%80%E8%85%A5%E7%BB%86%E8%8A%82%EF%BC%8C%E4%B8%8D%E5%8A%A0%E5%85%A5%E5%AD%97%E5%B9%95%E6%88%96%E9%A2%9D%E5%A4%96%E7%95%8C%E9%9D%A2%E5%9B%BE%E5%BD%A2%E3%80%82&amp;duration=10&amp;aspect_ratio=16%3A9">试同款 ↗</a></figcaption>
+                <video src="/assets/seedance25-samples/fire-and-shadow-duel.mp4" poster="/assets/seedance25-samples/fire-and-shadow-duel.webp" width="640" height="360" controls autoplay muted loop playsinline preload="auto" aria-label="烈焰与暗影"></video>
+                <figcaption><strong>烈焰与暗影</strong><a href="/zh/app/video/seedance-2-0?prompt=10+%E7%A7%92%E9%AB%98%E5%BC%BA%E5%BA%A6%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%BC%AB%E6%88%98%E6%96%97%E7%9F%AD%E7%89%87%EF%BC%8C16%3A9+%E6%A8%AA%E6%9E%84%E5%9B%BE%EF%BC%8C%E6%B8%85%E6%99%B0%E6%89%8B%E7%BB%98%E7%BA%BF%E7%A8%BF%E3%80%81%E7%BB%86%E8%87%B4%E8%B5%9B%E7%92%90%E7%8F%9E%E9%98%B4%E5%BD%B1%E3%80%81%E6%B5%81%E7%95%85%E4%B8%94%E5%AF%8C%E6%9C%89%E5%8A%9B%E9%87%8F%E6%84%9F%E7%9A%84%E5%8A%A8%E4%BD%9C%E3%80%82%E5%9C%BA%E6%99%AF%E4%B8%BA%E5%B9%BF%E9%98%94%E3%80%81%E6%9A%97%E8%89%B2%E3%80%81%E5%B8%A6%E8%A3%82%E7%BC%9D%E7%9A%84%E7%9F%B3%E7%A0%96%E5%B9%B3%E5%8F%B0%EF%BC%8C%E4%B8%8A%E6%96%B9%E6%98%AF%E7%81%B0%E6%9A%97%E7%83%9F%E4%BA%91%EF%BC%8C%E5%9C%B0%E5%B9%B3%E7%BA%BF%E6%B3%9B%E7%9D%80%E4%BD%8E%E9%A5%B1%E5%92%8C%E7%B2%89%E7%81%B0%E8%89%B2%E3%80%82%E4%B8%A4%E5%90%8D%E6%88%90%E5%B9%B4%E7%94%B7%E6%80%A7%E8%A7%92%E8%89%B2%E5%AF%B9%E6%88%98%EF%BC%9A%E8%A7%92%E8%89%B2+A+%E4%B8%BA%E6%A9%99%E8%89%B2%E5%88%BA%E7%8C%AC%E7%9F%AD%E5%8F%91%EF%BC%8C%E7%A9%BF%E5%AE%BD%E6%9D%BE%E7%B1%B3%E7%99%BD%E8%89%B2%E8%BF%9E%E5%B8%BD%E5%A4%96%E5%A5%97%E3%80%81%E9%BB%91%E8%89%B2%E5%86%85%E6%90%AD%E3%80%81%E6%B7%B1%E8%89%B2%E9%95%BF%E8%A3%A4%E4%B8%8E%E9%9D%B4%E5%AD%90%EF%BC%8C%E6%8B%B3%E5%A4%B4%E5%8C%85%E8%A3%B9%E6%98%8E%E4%BA%AE%E7%9A%84%E6%A9%99%E9%87%91%E7%81%AB%E7%84%B0%EF%BC%9B%E8%A7%92%E8%89%B2+B+%E4%B8%BA%E5%B8%A6%E9%85%92%E7%BA%A2%E9%AB%98%E5%85%89%E7%9A%84%E6%B7%B1%E8%89%B2%E5%88%BA%E7%8C%AC%E7%9F%AD%E5%8F%91%EF%BC%8C%E7%A9%BF%E7%A0%B4%E6%8D%9F%E9%BB%91%E8%89%B2%E5%A4%96%E5%A5%97%E3%80%81%E6%B5%85%E8%89%B2%E5%86%85%E6%90%AD%E4%B8%8E%E6%B7%B1%E8%89%B2%E9%95%BF%E8%A3%A4%EF%BC%8C%E5%91%A8%E8%BA%AB%E6%8B%96%E6%9B%B3%E5%A2%A8%E8%BF%B9%E8%88%AC%E7%9A%84%E9%BB%91%E8%89%B2%E8%83%BD%E9%87%8F%E5%B8%A6%EF%BC%8C%E5%86%85%E9%83%A8%E9%97%AA%E7%9D%80%E9%B2%9C%E6%98%8E%E7%B4%AB%E5%85%89%E3%80%82%E8%A7%92%E8%89%B2%E5%A4%96%E5%BD%A2%E5%85%A8%E7%A8%8B%E4%B8%80%E8%87%B4%E3%80%82%0A0%E2%80%931.2+%E7%A7%92%EF%BC%9A%E4%BD%8E%E6%9C%BA%E4%BD%8D%E4%BE%A7%E9%9D%A2%E5%B9%BF%E8%A7%92%EF%BC%8C%E4%B8%A4%E4%BA%BA%E7%96%BE%E5%86%B2%E6%8E%A5%E8%BF%91%E5%B9%B6%E8%BF%91%E8%BA%AB%E4%BA%A4%E9%94%8B%EF%BC%8C%E8%B8%8F%E5%9C%B0%E6%8E%80%E8%B5%B7%E6%B5%85%E8%89%B2%E5%B0%98%E9%9B%BE%E3%80%82%E5%B7%A6%E4%BE%A7%E6%A9%99%E8%89%B2%E7%81%AB%E7%84%B0%E5%BC%A7%E4%B8%8E%E5%8F%B3%E4%BE%A7%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E7%9B%B8%E6%92%9E%EF%BC%8C%E4%B8%AD%E5%A4%AE%E8%BF%B8%E5%87%BA%E7%81%AB%E8%8A%B1%EF%BC%8C%E8%BF%90%E5%8A%A8%E6%96%B9%E5%90%91%E6%98%8E%E7%A1%AE%EF%BC%8C%E4%BA%BA%E7%89%A9%E5%89%AA%E5%BD%B1%E6%B8%85%E6%A5%9A%E3%80%82%0A1.2%E2%80%932.6+%E7%A7%92%EF%BC%9A%E5%BF%AB%E9%80%9F%E5%88%87%E5%85%A5%E8%A7%92%E8%89%B2%E7%89%B9%E5%86%99%E3%80%82%E5%85%88%E6%8B%8D%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E5%89%8D%E5%80%BE%E3%80%81%E7%9B%AE%E5%85%89%E5%9D%9A%E5%AE%9A%E3%80%81%E7%95%A5%E5%B8%A6%E7%AC%91%E6%84%8F%EF%BC%8C%E7%81%AB%E5%85%89%E7%85%A7%E4%BA%AE%E6%8B%B3%E5%A4%B4%E4%B8%8E%E8%A1%A3%E8%A2%96%EF%BC%9B%E5%86%8D%E5%88%87%E6%B7%B1%E5%8F%91%E8%A7%92%E8%89%B2%E4%BE%A7%E5%89%8D%E6%96%B9%E7%89%B9%E5%86%99%EF%BC%8C%E4%BB%96%E5%92%AC%E7%B4%A7%E7%89%99%E5%85%B3%EF%BC%8C%E7%9B%AE%E5%85%89%E9%94%81%E5%AE%9A%E5%AF%B9%E6%89%8B%EF%BC%8C%E5%90%8E%E6%96%B9%E4%BB%8D%E8%83%BD%E7%9C%8B%E5%88%B0%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E5%8F%8A%E7%87%83%E7%83%A7%E7%9A%84%E6%8B%B3%E5%A4%B4%E3%80%82%E6%91%84%E5%BD%B1%E6%9C%BA%E8%B4%B4%E7%9D%80%E4%BA%BA%E7%89%A9%E6%A8%AA%E5%90%91%E8%BF%90%E5%8A%A8%E3%80%82%0A2.6%E2%80%934.3+%E7%A7%92%EF%BC%9A%E5%88%87%E5%9B%9E%E5%8A%A8%E6%80%81%E4%BE%A7%E9%9D%A2%E9%95%9C%E5%A4%B4%E3%80%82%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E6%8C%A5%E5%87%BA%E5%A4%A7%E5%B9%85%E5%BA%A6%E7%81%AB%E7%84%B0%E6%8B%B3%EF%BC%8C%E5%8F%A6%E4%B8%80%E4%BA%BA%E5%8E%8B%E4%BD%8E%E9%87%8D%E5%BF%83%E9%97%AA%E9%81%BF%E5%B9%B6%E6%8E%A0%E8%BF%87%EF%BC%8C%E6%89%8B%E6%8E%8C%E8%B4%B4%E8%BF%91%E7%9F%B3%E9%9D%A2%EF%BC%8C%E8%BA%AB%E5%90%8E%E6%8B%96%E5%87%BA%E9%94%AF%E9%BD%BF%E7%8A%B6%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E3%80%82%E7%81%AB%E7%84%B0%E3%80%81%E8%A1%A3%E6%91%86%E3%80%81%E5%A4%B4%E5%8F%91%E3%80%81%E5%B0%98%E5%9F%83%E4%B8%8E%E7%BB%86%E7%A2%8E%E7%9F%B3%E5%B1%91%E5%9D%87%E6%B2%BF%E7%9C%9F%E5%AE%9E%E8%BF%90%E5%8A%A8%E6%96%B9%E5%90%91%E5%BB%B6%E5%B1%95%E3%80%82%0A4.3%E2%80%936.7+%E7%A7%92%EF%BC%9A%E6%91%84%E5%BD%B1%E6%9C%BA%E5%BF%AB%E9%80%9F%E4%B8%8A%E5%8D%87%E5%B9%B6%E6%97%8B%E8%BD%AC%EF%BC%8C%E7%9F%AD%E6%9A%82%E4%BF%AF%E8%A7%86%E4%B8%A4%E8%82%A1%E8%83%BD%E9%87%8F%E5%BD%A2%E6%88%90%E7%9A%84%E5%BC%A7%E7%BA%BF%EF%BC%8C%E5%86%8D%E8%B7%9F%E9%9A%8F%E4%B8%A4%E4%BA%BA%E5%9C%A8%E7%A9%BA%E4%B8%AD%E4%BA%A4%E9%94%99%E3%80%82%E8%BF%90%E7%94%A8%E5%BC%BA%E9%80%8F%E8%A7%86%E3%80%81%E9%80%9F%E5%BA%A6%E7%BA%BF%E3%80%81%E5%B0%91%E9%87%8F%E6%9C%89%E6%84%8F%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%8A%A8%E4%BD%9C%E6%8B%96%E5%BD%B1%E5%B8%A7%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%8F%8C%E6%96%B9%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%E5%8F%AF%E8%AF%BB%EF%BC%8C%E4%B8%8D%E8%AE%A9%E8%A7%92%E8%89%B2%E5%87%AD%E7%A9%BA%E5%8F%98%E5%BD%A2%E3%80%82%0A6.7%E2%80%938.8+%E7%A7%92%EF%BC%9A%E6%A9%99%E5%8F%91%E8%A7%92%E8%89%B2%E4%B8%BE%E7%9D%80%E7%87%83%E7%83%A7%E7%9A%84%E6%8B%B3%E5%A4%B4%E6%9C%9D%E9%95%9C%E5%A4%B4%E7%AA%81%E8%BF%9B%EF%BC%8C%E9%95%9C%E5%A4%B4%E9%AB%98%E9%80%9F%E5%90%8E%E9%80%80%EF%BC%8C%E5%91%A8%E8%BE%B9%E5%87%BA%E7%8E%B0%E6%94%BE%E5%B0%84%E7%8A%B6%E9%80%9F%E5%BA%A6%E7%BA%BF%EF%BC%8C%E9%9A%8F%E5%90%8E%E5%B1%95%E7%A4%BA%E5%85%B6%E8%B4%B4%E8%BF%91%E7%9F%B3%E7%A0%96%E5%B9%B3%E5%8F%B0%E7%9A%84%E4%BD%8E%E5%A7%BF%E6%80%81%E5%86%B2%E5%88%BA%EF%BC%8C%E8%84%9A%E5%90%8E%E6%8B%96%E5%87%BA%E7%BB%86%E9%95%BF%E5%B0%98%E5%B0%BE%E3%80%82%0A8.8%E2%80%9310+%E7%A7%92%EF%BC%9A%E5%8A%A8%E4%BD%9C%E6%8E%A8%E5%90%91%E7%A2%B0%E6%92%9E%E9%AB%98%E6%BD%AE%EF%BC%8C%E4%BB%A5%E7%9F%AD%E4%BF%83%E9%BB%91%E7%99%BD%E9%AB%98%E5%8F%8D%E5%B7%AE%E5%86%B2%E5%87%BB%E5%B8%A7%E3%80%81%E5%90%91%E5%A4%96%E6%94%BE%E5%B0%84%E7%9A%84%E7%AC%94%E8%A7%A6%E5%BC%BA%E8%B0%83%E6%92%9E%E5%87%BB%EF%BC%8C%E5%86%8D%E5%9B%9E%E5%88%B0%E6%A9%99%E8%89%B2%E7%81%AB%E8%8A%B1%E4%B8%8E%E9%BB%91%E7%B4%AB%E8%83%BD%E9%87%8F%E4%BA%A4%E6%B1%87%E7%9A%84%E5%8F%8C%E6%96%B9%E8%BA%AB%E5%BD%B1%E3%80%82%0A%E6%95%B4%E4%BD%93%E5%BC%BA%E8%B0%83%E7%B4%A7%E5%87%91%E5%89%AA%E8%BE%91%E3%80%81%E6%9C%89%E5%8A%9B%E5%BA%A6%E7%9A%84%E9%95%9C%E5%A4%B4%E8%BF%90%E5%8A%A8%E3%80%81%E6%B8%85%E6%A5%9A%E7%9A%84%E5%8A%A8%E4%BD%9C%E8%A1%94%E6%8E%A5%E4%B8%8E%E4%B8%80%E8%87%B4%E7%9A%84%E8%A7%92%E8%89%B2%E8%AE%BE%E8%AE%A1%EF%BC%9B%E4%BD%BF%E7%94%A8%E5%A4%9A%E9%95%9C%E5%A4%B4%EF%BC%8C%E4%B8%8D%E5%81%9A%E4%B8%80%E9%95%9C%E5%88%B0%E5%BA%95%E3%80%82%E4%B8%8D%E8%A1%A8%E7%8E%B0%E8%A1%80%E8%85%A5%E7%BB%86%E8%8A%82%EF%BC%8C%E4%B8%8D%E5%8A%A0%E5%85%A5%E5%AD%97%E5%B9%95%E6%88%96%E9%A2%9D%E5%A4%96%E7%95%8C%E9%9D%A2%E5%9B%BE%E5%BD%A2%E3%80%82&amp;duration=10&amp;aspect_ratio=16%3A9">试同款 ↗</a></figcaption>
               </figure>
             </div>
             <p class="video-example-note">AI 生成结果会有差异，无法与示例完全一致。</p>
@@ -392,9 +332,9 @@
     <button type="button" class="footer-contact-close" popovertarget="footer-contact" popovertargetaction="hide" aria-label="关闭">×</button>
     <h2>联系我们</h2>
     <p>有使用或订单问题，请通过邮箱联系我们。</p>
-    <div class="footer-contact-email"><span>zw83716@gmail.com</span><button type="button" data-copy-contact="zw83716@gmail.com" data-copied="已复制" data-copy-failed="复制失败，请选中邮箱手动复制。">复制邮箱</button></div>
+    <div class="footer-contact-email"><span>support@seedance3-pro.com</span><button type="button" data-copy-contact="support@seedance3-pro.com" data-copied="已复制" data-copy-failed="复制失败，请选中邮箱手动复制。">复制邮箱</button></div>
     <div class="footer-contact-status" role="status" aria-live="polite"></div>
-    <a class="footer-contact-mail" href="mailto:zw83716@gmail.com">打开邮件应用 ↗</a>
+    <a class="footer-contact-mail" href="mailto:support@seedance3-pro.com">打开邮件应用 ↗</a>
   </div>
 </div>
 <!-- SITE_TRUST_END -->
@@ -415,8 +355,6 @@
     })();
   </script>
   <script src="/assets/main.zh.js"></script>
-  <script type="module" src="/assets/credit-pack-purchase.mjs"></script>
-  <script type="module" src="/assets/credit-pack-offer-ui.mjs?v=20261028-compact"></script>
   <script type="module" src="/assets/release-video-preview.mjs?v=20261028-expand"></script>
 <script src="/assets/site-contact.js?v=20261101-contact" defer></script>
 </body>

@@ -65,6 +65,7 @@ export function createD1VideoGenerationTaskStore(db: D1Database, networkKey?: st
   }
   return {
     async reserveAndCreate(userId, credits, metadata, localTaskId = crypto.randomUUID(), options = {}) {
+      if (options.bonusOnly && (credits !== 5 || metadata.duration !== 5 || metadata.resolution !== '768p')) return null
       const reservationId = crypto.randomUUID()
       const results = await creditBatch<TaskRow>(db, [
         ...prepareD1CreditReservation(db, userId, credits, reservationId, { ...options, ...(networkKey ? { networkKey } : {}) }),

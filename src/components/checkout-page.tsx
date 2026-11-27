@@ -7,7 +7,9 @@ import {SiteTrustFooter} from './site-trust'
 import {requestCreditCheckout,creditCheckoutErrorMessage,rememberCheckoutIntent,hasCheckoutIntent,clearCheckoutIntent} from '../../assets/credit-checkout.mjs'
 import {normalizeCreditReturn} from '../../assets/credit-return.mjs'
 import {CREDIT_PACKS,creditPack} from '../../assets/credit-packs.mjs'
-import {renderPricingPack,creditPackFootnote,creditPackTerms,creditPackPurchaseCopy} from '../../assets/credit-pack-cards.mjs'
+import {renderPricingPack,renderCreditPackFeatures,creditPackTerms,creditPackPurchaseCopy} from '../../assets/credit-pack-cards.mjs'
+import {renderCreditSale,mountCreditSale} from '../../assets/credit-pack-offer.mjs'
+import {creditTaxNote,renderCreditPricingDetails} from '../../assets/credit-pricing-content.mjs'
 import '../styles/auth.css'
 import '../../assets/credit-pack-cards.css'
 import '../styles/checkout.css'
@@ -19,6 +21,8 @@ export function CheckoutPage(){
  const [ready,setReady]=useState(false),[busyPack,setBusyPack]=useState<string|null>(null),[error,setError]=useState(''),[authOpen,setAuthOpen]=useState(false);
  const inFlight=useRef(false),initialIntentHandled=useRef(false),pendingPack=useRef<string|null>(null);
  const text=(en:string,zh:string)=>locale==='zh'?zh:en;
+ const saleRoot=useRef<HTMLElement|null>(null);
+ useEffect(()=>saleRoot.current?mountCreditSale(saleRoot.current):undefined,[locale]);
  useEffect(()=>{setReady(true)},[]);
  const clearPurchaseIntent=useCallback(()=>{
   pendingPack.current=null;clearCheckoutIntent();
@@ -53,10 +57,11 @@ export function CheckoutPage(){
   }
   if(session?.user.id)resumePurchase();
  },[isPending,session?.user.id,resumePurchase]);
- return <><SiteHeader/><main className="credit-checkout-page">
- <header><h1>{text('Checkout','结账')}</h1><p className="credit-pack-terms-summary">{creditPackTerms(locale)}</p></header>
- <div className="checkout-cards">{CREDIT_PACKS.map((pack,index)=><article className={`credit-tier credit-tier-${index}`} data-credit-pack-card data-pack-id={pack.id} key={pack.id}><div className="checkout-pack-details" dangerouslySetInnerHTML={{__html:renderPricingPack(pack,locale,{detailsOnly:true})}} suppressHydrationWarning/><button className="credit-tier-buy" type="button" onClick={()=>void buy(pack.id)} disabled={!ready||busyPack!==null} aria-busy={busyPack===pack.id} aria-label={creditPackPurchaseCopy(pack,locale).ariaLabel}>{busyPack===pack.id?text('Opening checkout…','正在打开付款…'):creditPackPurchaseCopy(pack,locale).label}</button></article>)}</div>
- <p className="checkout-note">{creditPackFootnote(locale)}</p>
+ return <><SiteHeader/><main ref={saleRoot} className="credit-checkout-page">
+ <header><h1>{text('Credit packs','积分包')}</h1><p className="credit-pack-terms-summary">{creditPackTerms(locale)}</p><p className="credit-tax-note">{creditTaxNote(locale)}</p></header>
+ <div className="credit-sale-mount" dangerouslySetInnerHTML={{__html:renderCreditSale(locale)}}/>
+ <div className="checkout-cards">{CREDIT_PACKS.map((pack,index)=><article className={`credit-tier credit-tier-${index}`} data-credit-pack-card data-pack-id={pack.id} key={pack.id}><div className="checkout-pack-details" dangerouslySetInnerHTML={{__html:renderPricingPack(pack,locale,{detailsOnly:true})}} suppressHydrationWarning/><button className="credit-tier-buy" type="button" onClick={()=>void buy(pack.id)} disabled={!ready||busyPack!==null} aria-busy={busyPack===pack.id} aria-label={creditPackPurchaseCopy(pack,locale).ariaLabel}>{busyPack===pack.id?text('Opening checkout…','正在打开付款…'):creditPackPurchaseCopy(pack,locale).label}</button><div className="checkout-pack-details" dangerouslySetInnerHTML={{__html:renderCreditPackFeatures(pack,locale)}}/></article>)}</div>
+ <div className="credit-pricing-details" dangerouslySetInnerHTML={{__html:renderCreditPricingDetails(locale)}}/>
  {error&&<p role="alert" className="checkout-error">{error}</p>}
  </main><SiteTrustFooter/><AuthDialog open={authOpen} onClose={()=>{setAuthOpen(false);clearPurchaseIntent()}} onAuthenticated={resumePurchase}/></>
 }

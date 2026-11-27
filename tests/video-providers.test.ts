@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { selectVideoWorkflow, assertVideoProviderConfigured, submitVideoTask, queryVideoTask, COMPSHARE_FIRST_FRAME_WORKFLOW_ID as compshare } from '../src/lib/video-providers'
+import { selectRegisteredVideoCreditSource, selectVideoWorkflow, assertVideoProviderConfigured, submitVideoTask, queryVideoTask, COMPSHARE_FIRST_FRAME_WORKFLOW_ID as compshare, YIR_TEXT_WORKFLOW_ID as yirText, YIR_IMAGE_WORKFLOW_ID as yirImage } from '../src/lib/video-providers'
 import { VGENV_WORKFLOW_ID as vgenv } from '../scripts/vgenv-video.mjs'
 import { VIDEO_WORKFLOW_ID as text, REFERENCE_VIDEO_WORKFLOW_ID as reference } from '../src/lib/protected-video-generation'
 import { SEEAPI_TEXT_WORKFLOW_ID as seeText, SEEAPI_IMAGE_WORKFLOW_ID as seeImage } from '../scripts/seeapi-video.mjs'
@@ -10,6 +10,47 @@ const image = { ...payload, referenceImageIds: [crypto.randomUUID()], referenceI
 const environment = { H3_REFERENCE_PROVIDER: 'compshare', AUTODL_TOKEN: 'autodl-token', COMPSHARE_API_KEY: 'sk-ml-private' }
 const localTaskId = crypto.randomUUID()
 const enhancedWorkflow = 'vgenv_v3_base_standard_768p_2x'
+
+test('registered bonus selection needs a full current grant and an eligible request; client preference grants no entitlement', () => {
+  const input = { ...payload, resolution: '768p' }
+  assert.equal(selectRegisteredVideoCreditSource(input, 5), 'bonus')
+  assert.equal(selectRegisteredVideoCreditSource(input, 5, 'paid'), 'paid')
+  for (const remaining of [0, 3, 4, NaN]) {
+    assert.equal(selectRegisteredVideoCreditSource(input, remaining, 'bonus'), null)
+    assert.equal(selectRegisteredVideoCreditSource(input, remaining), 'paid')
+  }
+  for (const change of [{ duration: 4 }, { duration: 10 }, { resolution: '1080p' },
+    { inputMode: 'reference' as const, referenceImageIds: Array.from({ length: 6 }, () => crypto.randomUUID()) }]) {
+    assert.equal(selectRegisteredVideoCreditSource({ ...input, ...change }, 5, 'bonus'), null)
+    assert.equal(selectRegisteredVideoCreditSource({ ...input, ...change }, 5), 'paid')
+  }
+  for (const source of ['yir', 'vgenv', 'trial', 'free']) assert.equal(selectRegisteredVideoCreditSource(input, 5, source), null)
+})
+
+test('registered bonus always uses Yir independently of guest switches and cannot fall back to paid credentials', async () => {
+  const input = { ...payload, resolution: '768p' }
+  for (const GUEST_VIDEO_PROVIDER of [undefined, 'yir', 'seeapi', 'typo']) {
+    const env = { GUEST_VIDEO_PROVIDER, VGENV_API_KEY: 'paid-test-key', SEEAPI_API_KEY: 'legacy-test-key' }
+    assert.equal(selectVideoWorkflow(input, env, { bonus: true }), yirText)
+    assert.equal(selectVideoWorkflow({ ...image, resolution: '768p' }, env, { bonus: true }), yirImage)
+    assert.equal(selectVideoWorkflow(input, env), vgenv)
+    assert.throws(() => assertVideoProviderConfigured(yirText, env))
+  }
+  let calls = 0
+  await assert.rejects(submitVideoTask(input, { workflowId: yirText, localTaskId,
+    environment: { VGENV_API_KEY: 'paid-test-key' }, fetchImpl: async () => { calls++; throw Error('must not send') } }))
+  assert.equal(calls, 0)
+  assert.deepEqual(await submitVideoTask(input, { workflowId: yirText, localTaskId,
+    environment: { YIR_API_KEY: 'bonus-test-key' }, fetchImpl: async (url, init) => {
+      calls++
+      assert.equal(url, 'https://gateway.yir.ai/v1/videos/generations')
+      const body = JSON.parse(String(init?.body))
+      assert.equal(body.model, 'minimax/minimax-h3')
+      assert.deepEqual(body.routing, { only: ['metaso'], fallback: false })
+      return Response.json({ id: 'bonus-job' })
+    } }), { providerTaskId: 'bonus-job' })
+  assert.equal(calls, 1)
+})
 
 test('1080p selects a distinct trusted workflow and dispatches 768p plus 2x', async () => {
   const input = { ...payload, resolution: '1080p' }

@@ -125,7 +125,7 @@ test('image-to-video and Pose share URLs retain Chinese locale and scene/referen
         return Response.json({ success: true, id: referenceId });
       },
     });
-    assert.equal(destination, `/zh/app/video/seedance-2-5?reference=${referenceId}&aspect_ratio=9%3A16`);
+    assert.equal(destination, `/zh/app/video/seedance-2-0?reference=${referenceId}&aspect_ratio=9%3A16`);
     assert.equal(buildModelUrl('https://example.com/zh/app/?reference=abc#editor', 'pose-to-image'), '/zh/app/?reference=abc&model=pose-to-image#editor');
     assert.equal(buildPoseShareUrl('https://example.com/zh/app/image/gpt-image-2?model=pose-to-image', 'scene-data'), 'https://example.com/zh/app/?model=pose-to-image#pose=scene-data');
     assert.equal(buildPoseShareUrl('https://example.com/app/image/gpt-image-2', 'scene-data'), 'https://example.com/app/?model=pose-to-image#pose=scene-data');

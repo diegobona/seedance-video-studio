@@ -5,7 +5,7 @@ import { renderSiteHeader, withSiteNavigation } from '../app/site-navigation.mjs
 
 test('shared navigation keeps language, selected destination and homepage handoff', () => {
   const home = renderSiteHeader({ pathname: '/zh/', locale: 'zh' });
-  assert.match(home, /href="\/zh\/app\/video\/seedance-2-5\?from=home" data-video-workbench/);
+  assert.match(home, /href="\/zh\/app\/video\/seedance-2-0\?from=home" data-video-workbench/);
   const showcase = renderSiteHeader({ pathname: '/zh/showcase', locale: 'zh' });
   assert.match(showcase, /href="\/zh\/showcase" aria-current="page">作品展示/);
   assert.match(showcase, /href="\/zh\/app\/image\/gpt-image-2-5-1k"/);

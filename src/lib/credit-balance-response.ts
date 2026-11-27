@@ -8,7 +8,7 @@ interface CreditBalanceResponseOptions {
   getSession: (request: Request) => Promise<SessionLike>
   getBalance: (userId: string) => Promise<number>
   getBreakdown?: (userId: string) => Promise<{
-    remaining: number; dailyRemaining: number; paidRemaining: number; bonusRemaining?: number; freeBudgetRemainingMicros?: number
+    remaining: number; dailyRemaining: number; paidRemaining: number; bonusRemaining?: number; bonusExpiresAt?: number | null; freeBudgetRemainingMicros?: number
   }>
   getGuestBalance?: () => Promise<{ remaining: number; guest: boolean; generationCost: number; maxDuration?: number; maxImages?: number; remainingImages?: number; expiresDaily: boolean }>
 }
@@ -40,6 +40,7 @@ export async function getCreditBalanceResponse({ request, getSession, getBalance
         dailyRemaining: breakdown.dailyRemaining,
         paidRemaining: breakdown.paidRemaining,
         bonusRemaining: breakdown.bonusRemaining ?? 0,
+        bonusExpiresAt: breakdown.bonusExpiresAt ?? null,
       } : {}),
       generationCost: GPT_IMAGE_2_CREDIT_COST,
       dailyGrant: DAILY_FREE_CREDIT_GRANT,

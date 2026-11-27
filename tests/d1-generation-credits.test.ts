@@ -39,20 +39,20 @@ test('D1 reservations prevent concurrent overspending and duplicate refunds', as
   }
 })
 
-test('D1 daily grants replace yesterday free credits while preserving permanent credits', async () => {
+test('D1 paused daily grants remove yesterday free credits while preserving permanent credits', async () => {
   const { db, dispose } = await createD1TestDatabase()
   try {
     await addUser(db, 'daily', 70, 'free', 5, await day(db, -1))
     const store = createD1GenerationCreditStore(db)
-    assert.equal(await getD1CurrentCreditBalance(db, 'daily'), 70)
+    assert.equal(await getD1CurrentCreditBalance(db, 'daily'), 65)
     const reservation = await store.reserve('daily', 20)
     assert.ok(reservation)
-    assert.equal(reservation.remainingCredits, 50)
+    assert.equal(reservation.remainingCredits, 45)
     const row = await db.prepare('SELECT daily_free_credits, daily_credit_date FROM generation_credit_reservation WHERE id = ?')
       .bind(reservation.id).first<{ daily_free_credits: number; daily_credit_date: string }>()
-    assert.equal(row!.daily_free_credits, 5)
+    assert.equal(row!.daily_free_credits, 0)
     assert.equal(row!.daily_credit_date, await day(db))
-    assert.equal(await store.getBalance('daily'), 50)
+    assert.equal(await store.getBalance('daily'), 45)
   } finally {
     await dispose()
   }
@@ -88,10 +88,10 @@ test('D1 cross-day refunds return permanent credits without carrying yesterday f
       db.prepare('UPDATE "user" SET daily_credit_date = ? WHERE id = ?').bind(yesterday, 'cross-day'),
       db.prepare('UPDATE generation_credit_reservation SET daily_credit_date = ? WHERE id = ?').bind(yesterday, reservation.id),
     ])
-    assert.deepEqual(await store.refund(reservation.id), { remainingCredits: 30 })
-    assert.deepEqual(await store.refund(reservation.id), { remainingCredits: 30 })
+    assert.deepEqual(await store.refund(reservation.id), { remainingCredits: 25 })
+    assert.deepEqual(await store.refund(reservation.id), { remainingCredits: 25 })
     const row = await db.prepare('SELECT daily_free_credits, daily_credit_date FROM "user" WHERE id = ?').bind('cross-day').first()
-    assert.deepEqual(row, { daily_free_credits: 5, daily_credit_date: today })
+    assert.deepEqual(row, { daily_free_credits: 0, daily_credit_date: today })
   } finally {
     await dispose()
   }
@@ -146,8 +146,8 @@ test('D1 normalizes legacy daily dates and rejects invalid credit amounts', asyn
     await addUser(db, 'legacy-paid', 20)
     await db.prepare('UPDATE "user" SET daily_credit_date=NULL WHERE id=?').bind('legacy-paid').run()
     const store = createD1GenerationCreditStore(db)
-    assert.equal(await store.getBalance('legacy-free'), 10)
-    assert.equal(await store.getBalance('legacy-paid'), 25)
+    assert.equal(await store.getBalance('legacy-free'), 5)
+    assert.equal(await store.getBalance('legacy-paid'), 20)
     assert.equal(await store.getBalance('missing'), 0)
     for (const amount of [0, -1, 0.5, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
       await assert.rejects(store.reserve('legacy-paid', amount), /positive integer/)
@@ -190,7 +190,7 @@ test('D1 enables credit triggers after import without charging existing reservat
   }
 })
 
-test('D1 reservation insert applies the current daily grant when an earlier refresh becomes stale', async () => {
+test('D1 reservation insert removes paused daily credits when an earlier refresh becomes stale', async () => {
   const { db, dispose } = await createD1TestDatabase()
   try {
     const today = await day(db)
@@ -201,10 +201,10 @@ test('D1 reservation insert applies the current daily grant when an earlier refr
     await statements[statements.length - 1].run()
     const account = await db.prepare('SELECT credit_balance, daily_free_credits, daily_credit_date FROM "user" WHERE id = ?')
       .bind('midnight').first()
-    assert.deepEqual(account, { credit_balance: 50, daily_free_credits: 0, daily_credit_date: today })
+    assert.deepEqual(account, { credit_balance: 45, daily_free_credits: 0, daily_credit_date: today })
     const reservation = await db.prepare('SELECT daily_free_credits, daily_credit_date FROM generation_credit_reservation WHERE id = ?')
       .bind('midnight-reservation').first()
-    assert.deepEqual(reservation, { daily_free_credits: 5, daily_credit_date: today })
+    assert.deepEqual(reservation, { daily_free_credits: 0, daily_credit_date: today })
   } finally {
     await dispose()
   }

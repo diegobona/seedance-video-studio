@@ -1,6 +1,7 @@
 import type { VideoGenerationPayload } from './protected-video-generation'
 import { shouldOptimizeVideoPrompt } from '../../app/prompt-optimization-policy.mjs'
 import { validGuestVideoInput } from '../../app/guest-video-input.mjs'
+import { MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH } from './video-quality-guidance'
 
 // Adapted from MiniMax-AI's h3-prompt-writing skill and base-mode guide, reviewed 2026-11-09:
 // https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing
@@ -15,7 +16,7 @@ Use the H3 base-mode sections in this order: integrated_multimodal_description, 
 Describe observable composition, lighting, action and camera movement, with meaningful speed and extent. Use soundscape for ambience and action sounds, not duplicate dialogue. Use N/A for music unless requested; use N/A for soundscape only for explicitly silent footage.
 For speech use stable (S1) speaker IDs and <d>[Language] exact words</d>. Put visible text in double quotes.
 In I2VA mode the attached image is Picture 1, the opening frame at 0.00 seconds. Describe only visible image details, preserve identity, clothing, layout and style; develop the requested action from that frame. Start with an alignment sentence using <Picture 1> and [Shot 1]. With no image, use T2VA and no picture references.
-Return only a JSON object with string values: alignment (empty for T2VA), integrated_multimodal_description, overall_soundscape, non_diegetic_music. Keep the assembled prompt below 6000 characters. No explanations, markdown fences, URLs or additional fields.`
+Return only a JSON object with string values: alignment (empty for T2VA), integrated_multimodal_description, overall_soundscape, non_diegetic_music. Keep the assembled prompt below ${MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH} characters. No explanations, markdown fences, URLs or additional fields.`
 
 // Image-to-video needs minimal editing, not the scene expansion used for text-to-video.
 const H3_IMAGE_REWRITE_INSTRUCTIONS = `You perform a light edit of an image-to-video prompt for MiniMax H3 (I2VA).
@@ -27,7 +28,7 @@ The clip lasts five seconds. Keep the instruction concise, usually one to three 
 Use one continuous [Shot 1] unless the user explicitly requests cuts. Only for those requested cuts, number shots consecutively and introduce subsequent shots with At MM:SS.mmm, strictly within five seconds. Begin the visual description with [Shot 1], without a timestamp.
 Write descriptions in English. Preserve requested speech, lyrics and visible text verbatim in the original language. For requested speech use stable (S1) speaker IDs and <d>[Language] exact words</d>. Put requested visible text in double quotes.
 Set overall_soundscape and non_diegetic_music to N/A unless the user explicitly requests the corresponding sounds or music. Do not infer ambience, footsteps or other sounds from the image or action; do not duplicate dialogue in soundscape.
-Return only a JSON object with string values: alignment (empty; the server adds the first-frame alignment), integrated_multimodal_description, overall_soundscape, non_diegetic_music. Keep the assembled prompt below 6000 characters. No explanations, markdown fences, URLs or additional fields.`
+Return only a JSON object with string values: alignment (empty; the server adds the first-frame alignment), integrated_multimodal_description, overall_soundscape, non_diegetic_music. Keep the assembled prompt below ${MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH} characters. No explanations, markdown fences, URLs or additional fields.`
 
 // These modes need spatial/temporal clarification as well as conservative editing.
 const H3_REFERENCE_FRAME_INSTRUCTIONS = `You optimize a reference-based video prompt for MiniMax H3.
@@ -36,7 +37,7 @@ Preserve the user's intent, subjects, action order, style and explicit constrain
 Use the images for visible appearance and continuity; do not unnecessarily redescribe them. Do not guess hidden image details or override user-specified image roles. If a role or action is ambiguous, keep that ambiguity rather than inventing an assignment. A detailed prompt needs targeted clarification, not expansion for its own sake.
 The entire clip is five seconds. Keep one coherent action sequence with concise transitions and realistic pacing. Do not rush a long story into five seconds or add extra actions to fill time. Preserve required endpoints and explicit events; when requirements conflict, do not silently discard them or invent a resolution. Prefer a continuous [Shot 1]. Only include cuts explicitly requested or necessary to show an explicitly requested viewpoint change, never a decorative montage. For any later shot use consecutive [Shot N] and At MM:SS.mmm, strictly within five seconds.
 Write descriptions in English. Preserve requested dialogue, lyrics and visible text verbatim in their original language. For speech use stable (S1) speaker IDs and <d>[Language] exact words</d>. Put visible text in double quotes. Do not add dialogue, subtitles or sounds. Set overall_soundscape and non_diegetic_music to N/A unless the user explicitly requested the corresponding sounds or music.
-Return only a JSON object with string values: alignment (empty; endpoint alignment is handled by the server), integrated_multimodal_description (begin with [Shot 1]), overall_soundscape, non_diegetic_music. Keep the assembled prompt below 6000 characters. No explanations, markdown fences, URLs or additional fields.`
+Return only a JSON object with string values: alignment (empty; endpoint alignment is handled by the server), integrated_multimodal_description (begin with [Shot 1]), overall_soundscape, non_diegetic_music. Keep the assembled prompt below ${MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH} characters. No explanations, markdown fences, URLs or additional fields.`
 
 const REFERENCE_MODE_PRIORITIES = `REFERENCE MODE PRIORITIES: The images are numbered Picture 1 onwards in attachment order and are reference material, not designated opening or final frames. Follow the user-assigned role of each image: subject identity, clothing, scene, prop or style. Use <Picture N> to link the correct reference to the relevant subject or feature, keeping different people distinct. Do not copy a reference image's background when the user only referenced its person. Clarify who acts on whom, relative positions, action direction and the order of reactions where supported by the prompt. Keep the sequence readable in five seconds. Do not invent missing image roles, force every image into the shot or turn numbered references into a slideshow.`
 
@@ -45,7 +46,7 @@ const FRAME_MODE_PRIORITIES = `FRAME MODE PRIORITIES: Picture 1 is the opening f
 export type PromptOptimizationStatus = 'off' | 'optimized' | 'fallback'
 type Environment = { DEEPSEEK_API_KEY?: string }
 type Diagnostic = { reason: string; mode: 'I2VA' | 'T2VA'; elapsedMs: number; httpStatus?: number }
-type Options = { guest: boolean; environment: Environment; fetchImpl?: typeof fetch; timeoutMs?: number; onDiagnostic?: (event: Diagnostic) => void }
+type Options = { guest: boolean; bonus?: boolean; environment: Environment; fetchImpl?: typeof fetch; timeoutMs?: number; onDiagnostic?: (event: Diagnostic) => void }
 const FIELDS = ['alignment', 'integrated_multimodal_description', 'overall_soundscape', 'non_diegetic_music'] as const
 
 async function boundedJson(response: Response) {
@@ -77,7 +78,7 @@ function assemblePrompt(content: string, count: number, inputMode?: string) {
     ? 'Use <Picture 1> as the opening frame at 0.00 seconds in [Shot 1].'
       + (count === 2 ? ' Use <Picture 2> as the final frame at the end of the five-second clip.' : '') : ''
   const prompt = [alignment, ...FIELDS.slice(1).map(field => `${field}: ${value[field].trim()}`)].filter(Boolean).join('\n\n')
-  if (prompt.length > 6000 || /https?:\/\/|<Video|<Audio/i.test(prompt)
+  if (prompt.length > MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH || /https?:\/\/|<Video|<Audio/i.test(prompt)
     || [...prompt.matchAll(/<Picture\s*([^>]*)>/gi)].some(match => !/^[1-5]$/.test(match[1]) || Number(match[1]) > count)
     || (!image && /<Picture/i.test(prompt))) throw new Error('Invalid rewrite content')
   let previousTime = 0
@@ -100,7 +101,9 @@ function assemblePrompt(content: string, count: number, inputMode?: string) {
 export async function optimizeGuestVideoPrompt(payload: VideoGenerationPayload, options: Options): Promise<{
   payload: VideoGenerationPayload; status: PromptOptimizationStatus
 }> {
-  if (!options.guest || !shouldOptimizeVideoPrompt(payload.prompt, payload.optimizePrompt)) return { payload, status: 'off' }
+  // This must receive the original prompt. Fixed quality guidance is appended
+  // by the route afterwards, so it cannot push a short prompt over the threshold.
+  if (!(options.guest || options.bonus) || !shouldOptimizeVideoPrompt(payload.prompt, payload.optimizePrompt)) return { payload, status: 'off' }
   const fallback = { payload, status: 'fallback' as const }
   const key = options.environment.DEEPSEEK_API_KEY?.trim()
   const references = payload.referenceImageUrls ?? []

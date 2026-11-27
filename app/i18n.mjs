@@ -6,24 +6,46 @@ import { modelDisplayNames } from './model-display-names.mjs';
 // Keys remain readable English; prompts, model IDs and provider enum values are
 // deliberately kept out of this dictionary's automatic UI translation path.
 export const ZH_MESSAGES = Object.freeze({
+  "Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.": "今日全站 50 个免费视频试用名额当前已满。请稍后重试，或使用购买积分。此次未扣除赠送积分。",
+  "Bonus credits: 5s · 720P. Purchased credits: Seedance 2.0.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。",
+  "Saving your reference image for Seedance 2.0…": "正在为 Seedance 2.0 保存参考图片…",
+  "Seedance 2.0 supports only one reference image. Remove the current image before adding another.": "Seedance 2.0 只能上传一张参考图，请先移除当前图片再添加。",
+  "Seedance 2.0 supports up to 9 reference images.": "Seedance 2.0 最多支持 9 张参考图。",
+  "This image is unavailable. Save it and upload it in Seedance 2.0 instead.": "图片不可用，请保存后在 Seedance 2.0 中上传。",
+  "Could not retrieve this image. Please try again or save and upload it in Seedance 2.0.": "无法获取图片，请重试或保存后在 Seedance 2.0 中上传。",
+  "The image link expired. Save and upload the image in Seedance 2.0 instead.": "图片链接已过期，请保存后在 Seedance 2.0 中上传。",
+  "Could not transfer this image. Save it, then upload it as a reference in Seedance 2.0.": "无法传入这张图片，请保存后在 Seedance 2.0 中上传为参考图片。",
+  "This image link is unavailable. Save and upload the image in Seedance 2.0 instead.": "图片链接不可用，请保存图片后在 Seedance 2.0 中上传。",
+  "This image is unavailable. Save it and upload it in the video workspace instead.": "图片不可用，请保存后在视频工作区中上传。",
+  "Could not retrieve this image. Please try again or save and upload it in the video workspace.": "无法获取图片，请重试或保存后在视频工作区中上传。",
+  "The image link expired. Save and upload the image in the video workspace instead.": "图片链接已过期，请保存后在视频工作区中上传。",
+  "Video generator": "视频生成器",
+  "Welcome video credits are unavailable for this request. Refresh your balance or use purchased credits.": "赠送积分暂不可用于本次生成。请刷新余额或使用购买积分。",
+  "Welcome video credits support one 5-second video at 720P.": "赠送积分可用于一条 5 秒 720P 视频。",
+  "Bonus credits expire 7 days after signup": "赠送积分在注册后 7 天过期",
+  "Bonus credits can only be used for 720P videos.": "赠送积分仅可用于 720P 视频。",
+  "Bonus credits cover one 5-second 720P video.": "赠送积分可生成一条 5 秒 720P 视频。",
+  "Video bonus credits (720P only)": "视频赠送积分（仅限 720P）",
+  "Bonus credits: 5s · 720P. Purchased credits: Seedance 2.5.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。",
   "Generate image · {cost} credits": "生成图片 · {cost} 积分",
   "50 credits": "50 积分",
   "10 credits": "10 积分",
   "Generate video · 50 credits": "生成视频 · 50 积分",
-  "Videos start at 40 credits · 768P": "视频生成 40 积分起 · 768P",
+  "Videos start at 40 credits · 720P": "视频生成 40 积分起 · 720P",
   "— credits remaining": "剩余 — 积分",
   "Buy credits · {missing} more needed": "购买积分 · 还差 {missing} 积分",
   "This video needs {cost} credits. Balance: {remaining}. Add {missing} credits to continue.": "本次视频需 {cost} 积分，当前余额 {remaining} 积分，还差 {missing} 积分。",
   "Balance: {bonus} video bonus · {paid} purchased credits": "余额：{bonus} 视频赠送积分 · {paid} 购买积分",
   "Next generation: {bonus} video bonus + {paid} purchased credits.": "本次扣除：{bonus} 视频赠送积分 + {paid} 购买积分。",
-  "Your existing video trial is available. 5s per video · 768P.": "已有视频试用额度仍可使用，每条 5 秒 · 768P。",
-  "Sign in with Google · 30 bonus credits": "Google 登录 · 赠送 30 积分",
-  "New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。",
+  "Your existing video trial is available. 5s per video · 720P.": "已有视频试用额度仍可使用，每条 5 秒 · 720P。",
+  "Sign in · 50 bonus credits": "登录 · 赠送 50 积分",
+  "New users get 50 video bonus credits once.": "新用户一次性获赠 50 个视频积分。",
+  "Get more credits": "获取更多积分",
   "Try images for free. No sign-up or login required.": "无需注册和登录，即可免费试用生图。",
   "Guests get a one-time free image trial.": "游客可获得一次性免费生图体验。",
-  "Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.": "Google 新用户登录后一次性获赠 30 个视频积分。768P 视频生成 40 积分起，赠送积分可与购买积分合并使用。",
+  "Sign up to get 50 video bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.": "新用户注册后获赠 50 个视频积分，可生成一条 5 秒 720P 视频。赠送积分在注册后 7 天过期。",
   "Do I need to sign in to generate videos?": "生成视频需要登录吗？",
-  "Yes. Video generation requires Google sign-in. Eligible new users receive 30 video bonus credits once; videos start at 40 credits, so purchase credits to generate. Failed generations refund the reserved credits.": "需要。视频生成须先 Google 登录。符合条件的新用户一次性获赠 30 个视频积分；视频生成 40 积分起，需购买积分后生成。生成失败会退还预扣积分。",
+  "Yes. Sign in to generate videos. Eligible new users receive 50 bonus credits for one 5-second 720P video, valid for 7 days after signup. Purchased credits are required for other durations and 1080P.": "需要。登录后即可生成视频。符合条件的新用户获赠 50 积分，可在注册后 7 天内生成一条 5 秒 720P 视频。其他时长和 1080P 使用购买积分。",
   "Security check": "安全验证",
   "Loading security check…": "正在加载安全验证…",
   "You will continue automatically after verification.": "验证通过后将自动继续",
@@ -79,7 +101,7 @@ export const ZH_MESSAGES = Object.freeze({
   "10 credits per image": "每张图片 10 积分",
   "The trial costs 10 credits per image. Review the total for your selected image count and sign in to generate.": "每张图片消耗 10 积分。请先查看所选图片数量对应的总积分。",
 
-  'TRIAL · 768P': '试用 · 768P',
+  'TRIAL · 720P': '试用 · 720P',
   '1–9 images · PNG, JPEG or WebP · max 10 MB each': '1–9 张图 · PNG、JPEG 或 WebP · 每张最大 10 MB',
   'Describe the role of each reference image, then describe the motion and camera movement.': '说明每张参考图的用途，再描述主体动作和镜头运动。',
   'Your homepage draft is ready.': '已接续首页草稿，可继续编辑。',
@@ -132,7 +154,7 @@ export const ZH_MESSAGES = Object.freeze({
   'Video generated · {seconds} free seconds remaining.': '视频已生成 · 还剩 {seconds} 秒免费额度。',
   'Your free video seconds are used up. Sign up for 5 free credits every day.': '游客免费视频额度已用完，注册后每天获得 5 积分。',
   'Not enough free video seconds for this duration. Choose 5 seconds or sign up to keep creating.': '剩余免费秒数不足，请选择 5 秒或注册后继续创作。',
-  'Guest videos support 5 seconds per generation at 768p.': '游客视频每次固定生成 5 秒，固定 768p。',
+  'Guest videos support 5 seconds per generation at 768p.': '游客视频每次固定生成 5 秒，固定 720P。',
   'This network has already claimed the guest video trial. Sign up to keep creating.': '当前网络已领取过游客体验额度，请注册后继续创作。',
   'This device or network has already claimed the guest video trial. Sign up to keep creating.': '当前设备或网络已领取过游客视频额度，请注册后继续创作。',
   'This device or network has already claimed the guest image trial. Sign up to keep creating.': '当前设备或网络已领取过游客图片额度，请注册后继续创作。',
@@ -206,7 +228,7 @@ export const ZH_MESSAGES = Object.freeze({
   'Animate this image ↗': '让这张图片动起来 ↗',
   'Animate this image {number}': '让图片 {number} 动起来',
   'Preparing image…': '正在准备图片…',
-  'Saving your reference image for Seedance 2.5…': '正在为 Seedance 2.5 保存参考图片…',
+  'Saving your reference image for Seedance 2.5…': "正在为 Seedance 2.0 保存参考图片…",
   'GENERATED IMAGES': "生成的图像",
   'Provider image links may expire. Open or download each result when it is ready.': "服务商提供的图像链接可能会失效。结果就绪后，请及时打开或下载。",
   'Generated video': '生成的视频',
@@ -240,8 +262,8 @@ export const ZH_MESSAGES = Object.freeze({
   'Could not load the image. Please upload it again.': '无法加载图片，请重新上传。',
   'Prompt structure added.': '已添加提示词结构。',
   'Example prompt loaded. Click again for another.': '已载入示例提示词，再次点击可切换示例。',
-  'Seedance 2.5 supports only one reference image. Remove the current image before adding another.': 'Seedance 2.5 只能上传一张参考图，请先移除当前图片再添加。',
-  'Seedance 2.5 supports up to 9 reference images.': 'Seedance 2.5 最多支持 9 张参考图。',
+  'Seedance 2.5 supports only one reference image. Remove the current image before adding another.': "Seedance 2.0 只能上传一张参考图，请先移除当前图片再添加。",
+  'Seedance 2.5 supports up to 9 reference images.': "Seedance 2.0 最多支持 9 张参考图。",
   'Choose 1 to 9 valid reference images.': '请选择 1 至 9 张有效的参考图。',
   'Choose one valid reference image.': '请选择一张有效的参考图。',
   'Reference image ready.': '参考图已就绪。',
@@ -272,7 +294,7 @@ export const ZH_MESSAGES = Object.freeze({
   'Log in to check video generation.': '请登录后查看视频进度。',
   'Log in to upload reference images.': '请登录后上传参考图片。',
   'Log in to animate this image.': '请登录后让这张图片动起来。',
-  'Free trial video generation supports 768p only.': '免费试用的视频分辨率仅支持 768p。',
+  'Free trial video generation supports 768p only.': '免费试用的视频分辨率仅支持 720P。',
   'Generation limit reached. Please wait a minute and try again.': '已达到生成频率限制，请等待一分钟后重试。',
   'Please wait a minute and try again.': '请等待一分钟后重试。',
   'Reference uploads are temporarily unavailable.': '参考图上传暂时不可用，请稍后重试。',
@@ -285,9 +307,9 @@ export const ZH_MESSAGES = Object.freeze({
   'A reference image expired or is unavailable. Please upload it again.': '参考图片已过期或不可用，请重新上传。',
   'A reference image expired or is unavailable. Please remove it and upload it again.': '参考图片已过期或不可用，请移除后重新上传。',
   'Image transfer is temporarily unavailable.': '图片传入暂时不可用，请稍后重试。',
-  'This image is unavailable. Save it and upload it in Seedance 2.5 instead.': '图片不可用，请保存后在 Seedance 2.5 中上传。',
-  'Could not retrieve this image. Please try again or save and upload it in Seedance 2.5.': '无法获取图片，请重试或保存后在 Seedance 2.5 中上传。',
-  'The image link expired. Save and upload the image in Seedance 2.5 instead.': '图片链接已过期，请保存后在 Seedance 2.5 中上传。',
+  'This image is unavailable. Save it and upload it in Seedance 2.5 instead.': "图片不可用，请保存后在 Seedance 2.0 中上传。",
+  'Could not retrieve this image. Please try again or save and upload it in Seedance 2.5.': "无法获取图片，请重试或保存后在 Seedance 2.0 中上传。",
+  'The image link expired. Save and upload the image in Seedance 2.5 instead.': "图片链接已过期，请保存后在 Seedance 2.0 中上传。",
   'Image service returned an invalid image URL.': '图片服务返回了无效图片链接。',
   'Image service returned invalid image data.': '图片服务返回了无效图片数据。',
   'Video polling was aborted.': '已停止检查视频生成进度。',
@@ -306,8 +328,8 @@ export const ZH_MESSAGES = Object.freeze({
   'Video service returned an invalid task status.': '视频服务返回了无效任务状态。',
   'Choose PNG, JPEG or WebP images, up to 10 MB each.': '请选择 PNG、JPEG 或 WebP 图片，每张不超过 10 MB。',
   'Reference upload returned an invalid response.': '参考图上传返回了无效响应，请重试。',
-  'Could not transfer this image. Save it, then upload it as a reference in Seedance 2.5.': '无法传入这张图片，请保存后在 Seedance 2.5 中上传为参考图片。',
-  'This image link is unavailable. Save and upload the image in Seedance 2.5 instead.': '图片链接不可用，请保存图片后在 Seedance 2.5 中上传。',
+  'Could not transfer this image. Save it, then upload it as a reference in Seedance 2.5.': "无法传入这张图片，请保存后在 Seedance 2.0 中上传为参考图片。",
+  'This image link is unavailable. Save and upload the image in Seedance 2.5 instead.': "图片链接不可用，请保存图片后在 Seedance 2.0 中上传。",
   'The reference must be a PNG, JPEG or WebP image up to 10 MB.': '参考图须为 PNG、JPEG 或 WebP 图片，大小不超过 10 MB。',
   'Image transfer failed. Please try again.': '图片传入失败，请重试。',
   'Invalid reference image link. Please choose an image again.': '参考图片链接无效，请重新选择图片。',
@@ -376,14 +398,15 @@ export function currentLocale() {
   return localeFromPath(globalThis.window?.location?.pathname || globalThis.location?.pathname || '/');
 }
 
-export function t(message, values = {}, locale = currentLocale()) {
+export function t(message, values = {}, locale = currentLocale(), displayOptions = {}) {
   const source = String(message ?? '');
   const translated = locale === 'zh' && Object.hasOwn(ZH_MESSAGES, source) ? ZH_MESSAGES[source] : source;
   return modelDisplayNames(videoResolutionLabel(translated.replace(/\{([a-zA-Z][\w]*)\}/g, (placeholder, key) =>
-    Object.hasOwn(values, key) ? String(values[key]) : placeholder)));
+    Object.hasOwn(values, key) ? String(values[key]) : placeholder)), displayOptions);
 }
 
 const ERROR_MESSAGES = Object.freeze({
+  VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED: "Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.",
   FREE_BUDGET_EXCEEDED: REGISTERED_FREE_CREDITS_ENABLED ? 'Today’s free generation budget is reached. Wait until reset, or explicitly choose purchased credits.' : 'Free generation is temporarily limited by a safety budget. This attempt was not charged; your remaining allowance is unchanged.',
   NETWORK_FREE_BUDGET_EXCEEDED: REGISTERED_FREE_CREDITS_ENABLED ? 'This network’s daily free allowance is used up. It resets at 00:00 Asia/Shanghai. You can choose to use purchased credits.' : 'The free trial is temporarily unavailable on this network. Log in and buy credits to continue.',
   AUTH_REQUIRED: 'Please log in to continue.',
@@ -410,6 +433,7 @@ const ZH_ERROR_MESSAGES = Object.freeze({
 
 export function localizedErrorMessage(message, code = '', fallback = 'Image generation failed.', locale = currentLocale()) {
   const source = String(message || fallback);
+  if (code === 'VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED') return t(ERROR_MESSAGES[code], {}, locale);
   if (code === 'FREE_BUDGET_EXCEEDED' && !REGISTERED_FREE_CREDITS_ENABLED) return t(ERROR_MESSAGES[code], {}, locale);
   if (locale !== 'zh') return modelDisplayNames(videoResolutionLabel(source));
   if (Object.hasOwn(ZH_MESSAGES, source)) return t(source, {}, locale);

@@ -7,7 +7,7 @@ import siteLanguage from '../../assets/site-language.js?raw'
 import '../../assets/site-language.css'
 import { localeFromPath, localizedPath } from '../../app/site-locale.mjs'
 import { SiteTrustFooter } from '../components/site-trust'
-import { PLAUSIBLE_INIT, PLAUSIBLE_SCRIPT_URL } from '../lib/plausible'
+import { PLAUSIBLE_INIT, PLAUSIBLE_SCRIPT_URL, PVUV_API_URL, PVUV_SCRIPT_URL, PVUV_SITE_ID } from '../lib/site-analytics'
 import { BRAND_VERSION, BRAND_STYLE_VERSION } from '../../app/site-brand.mjs'
 import { SitePromoBanner } from '../components/site-promo-banner'
 
@@ -49,6 +49,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         {import.meta.env.PROD && <>
           <script id="plausible-script" async src={PLAUSIBLE_SCRIPT_URL} />
           <script id="plausible-init" dangerouslySetInnerHTML={{ __html: PLAUSIBLE_INIT }} />
+          {!/^\/(?:zh\/)?refund-review\/?$/.test(pathname) && <script defer src={PVUV_SCRIPT_URL} data-site={PVUV_SITE_ID} data-api={PVUV_API_URL} />}
         </>}
       </head>
       <body>

@@ -8,11 +8,17 @@ export function creditDebitPreview(credits, cost, paidOnly = false) {
     || !Number.isSafeInteger(credits.paidRemaining) || credits.paidRemaining < 0
     || !Number.isSafeInteger(cost) || cost < 0) return null;
   const daily = paidOnly ? 0 : Math.min(dailyRemaining, cost);
-  const bonus = paidOnly || !hasBonus ? 0 : Math.min(credits.bonusRemaining, cost - daily);
+  const bonus = paidOnly || !hasBonus || cost !== 5 || daily !== 0 || credits.bonusRemaining < cost ? 0 : cost;
   const paid = cost - daily - bonus;
   return { daily, paid, dailyAfter: dailyRemaining - daily,
     ...(hasBonus ? { bonus, bonusAfter: credits.bonusRemaining - bonus } : {}),
     paidAfter: Math.max(0, credits.paidRemaining - paid), insufficient: paid > credits.paidRemaining };
+}
+
+export function millisecondsUntilBonusExpiry(credits, now = Date.now()) {
+  const expiresAt = credits?.bonusExpiresAt;
+  return Number.isSafeInteger(expiresAt) && expiresAt > now && credits?.bonusRemaining > 0
+    ? Math.min(2147483647, expiresAt - now + 1000) : null;
 }
 
 export function verifiedCheckoutStatus(checkout, sessionId, orders = []) {

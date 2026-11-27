@@ -3,11 +3,33 @@ import test from 'node:test'
 import { H3_REWRITE_INSTRUCTIONS, optimizeGuestVideoPrompt } from '../src/lib/guest-prompt-optimization'
 import { protectVideoGenerationStart, type VideoGenerationPayload } from '../src/lib/protected-video-generation'
 import { readVideoGenerationInput } from '../src/lib/video-generation-input'
+import { appendVideoQualityGuidance, MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH } from '../src/lib/video-quality-guidance'
 
 const base: VideoGenerationPayload = { prompt: 'A cat turns toward the camera.', duration: 5, resolution: '768p', aspectRatio: '16:9' }
 const environment = { DEEPSEEK_API_KEY: 'test-secret-never-in-client' }
 const fields = { alignment: '', integrated_multimodal_description: '[Shot 1] A cat turns toward the camera in one continuous shot.', overall_soundscape: 'Soft room ambience.', non_diegetic_music: 'N/A' }
 const answer = (value = fields, finish_reason = 'stop') => Response.json({ choices: [{ finish_reason, message: { content: JSON.stringify(value) } }] })
+
+test('all rewrite modes reserve fixed guidance within the final 6,000-character budget', async () => {
+  for (const inputMode of ['text', 'image', 'reference', 'frames'] as const) {
+    const payload = { ...base, ...(inputMode === 'text' ? {} : { ...(inputMode === 'image' ? {} : { inputMode }),
+      referenceImageUrls: ['https://example.test/one.png', ...(inputMode === 'frames' ? ['https://example.test/two.png'] : [])] }) }
+    const options = { guest: true, environment, fetchImpl: async () => answer() }
+    const baseline = await optimizeGuestVideoPrompt(payload, options)
+    assert.equal(baseline.status, 'optimized')
+    const padding = MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH - baseline.payload.prompt.length
+    for (const extra of [0, 1]) {
+      const result = await optimizeGuestVideoPrompt(payload, { ...options, fetchImpl: async (_url, init) => {
+        const request = JSON.parse(String(init?.body))
+        assert.ok(request.messages[0].content.includes(`below ${MAX_OPTIMIZED_VIDEO_PROMPT_LENGTH} characters`))
+        return answer({ ...fields, integrated_multimodal_description: fields.integrated_multimodal_description + 'x'.repeat(padding + extra) })
+      } })
+      assert.equal(result.status, extra ? 'fallback' : 'optimized', inputMode)
+      if (!extra) assert.equal(appendVideoQualityGuidance(result.payload.prompt).length, 6000)
+      else assert.equal(result.payload.prompt, payload.prompt, 'overlong rewrite falls back without truncating original')
+    }
+  }
+})
 
 test('defaults on for guests; uses bounded server-side request and preserves original payload', async () => {
   const result = await optimizeGuestVideoPrompt(base, { guest: true, environment, fetchImpl: async (url, init) => {

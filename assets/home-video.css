@@ -2,6 +2,7 @@
 @media(max-width:920px){.home-page .desktop-nav{display:flex;gap:18px}.home-page .desktop-nav .home-extra-nav{display:none}.home-page .header-actions>.button{display:none}.home-page .site-header .inner{gap:14px}.home-page .brand{font-size:13px}.home-page .brand-mark{width:30px;height:30px;flex-basis:30px}.home-page .menu-button{display:none}.home-intro{gap:20px}.home-create{gap:12px}.home-video-form,.home-preview{padding:17px}.home-panel-heading h2{font-size:16px}.home-panel-heading>a{font-size:10px}.home-credit-line{flex-wrap:wrap}.home-example-tabs button{padding:7px 5px;font-size:9px}.home-showcase .showcase-title-row{flex-wrap:wrap}}
 @media(max-width:760px){.home-page .container{width:calc(100% - 28px)}.home-page .site-header .inner{min-height:62px}.home-page .brand span{display:none}.home-page .desktop-nav{font-size:13px;gap:20px}.home-page .header-actions{gap:0}.home-page .site-language-switch{font-size:10px}.home-intro{display:block;padding-top:22px;padding-bottom:20px}.home-intro .display{font-size:33px}.home-intro .outline{font-size:21px}.home-intro-copy{margin-top:16px;max-width:none}.home-intro-copy p{font-size:13px;margin-top:8px}.home-intro-copy small{font-size:11px}.home-free-badge{font-size:10px;padding:5px 9px}.home-create{grid-template-columns:1fr;gap:15px}.home-video-form,.home-preview{padding:18px;border-radius:18px}.home-video-form textarea{min-height:85px}.home-panel-heading{margin-bottom:13px}.home-panel-heading h2 span{display:inline;margin-left:6px}.home-mode-switch{margin-bottom:12px}.home-preview{scroll-margin-top:75px}.home-showcase{padding-top:28px}.home-showcase .video-grid{display:grid;grid-template-columns:1fr;gap:18px}.home-showcase-heading{align-items:flex-start}.home-showcase-heading>p{max-width:125px;text-align:right;line-height:1.6;font-size:11px}.home-showcase .showcase-title-row{flex-wrap:nowrap}.home-secondary-tools{padding:20px;align-items:flex-start;flex-direction:column;gap:5px}.home-secondary-tools h2{font-size:20px}.home-page .section{padding:45px 0}.home-settings{gap:9px}.home-credit-line{font-size:10px}.home-live-dot{font-size:8px}}
 .home-intro-copy{position:relative;isolation:isolate;flex:0 0 300px;max-width:300px;padding:0}
+.home-intro-copy[hidden]{display:none!important}
 .home-intro-copy::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 25% 40%,#3a8dde18,transparent 68%);filter:blur(10px);pointer-events:none}
 .home-trial-offer{display:grid;grid-template-columns:minmax(42px,max-content) minmax(0,1fr) 44px;align-items:center;gap:8px;padding:0;border:0;border-radius:0;background:none}
 .home-trial-number{display:block;padding-inline-end:2px;white-space:nowrap;color:#a6e7e5;font-family:var(--font-sans,system-ui,sans-serif);font-size:34px;font-weight:750;line-height:1.05;letter-spacing:-.05em;background:linear-gradient(155deg,#f0fffc 15%,#85e5dc 55%,#3a8dde);background-clip:text;-webkit-text-fill-color:transparent}
@@ -97,7 +98,12 @@
 .video-prompt-error[hidden] { display:none !important; }
 textarea[aria-invalid="true"] { border-color:#ff6b6b; }
 
-.home-credit-line{justify-content:center;flex-wrap:nowrap;gap:0;margin:13px 0 0;color:var(--text);font-size:14px;line-height:1.5}
+.home-credit-line{justify-content:center;flex-wrap:wrap;gap:10px 0;margin:13px 0 0;color:var(--text);font-size:14px;line-height:1.5}
+.home-credit-more{display:inline-flex;align-items:center;justify-content:center;margin-left:14px;min-height:36px;padding:7px 11px;border:1px solid rgba(120,222,212,.4);border-radius:8px;background:rgba(120,222,212,.08);color:#78ded4;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.home-credit-more:hover{border-color:#78ded4;background:rgba(120,222,212,.16)}
+.home-credit-more:focus-visible{outline:2px solid #78ded4;outline-offset:3px}
+.home-credit-bonus-note{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
+@media(max-width:620px){.home-credit-more{flex-basis:100%;margin-left:0;min-height:40px}}
 .home-credit-line>span:first-child,.home-credit-line [data-home-balance],.home-credit-line [data-home-balance].is-insufficient{color:var(--text);font-size:inherit;font-weight:500}
 .home-credit-line>span{white-space:nowrap}
 .home-credit-line>span+span:before{content:'|';margin:0 12px;color:var(--muted);font-weight:400}

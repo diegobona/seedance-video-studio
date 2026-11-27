@@ -173,7 +173,7 @@ test("available model detection follows the rendered enabled buttons", () => {
   assert.match(script, /normalizeModelId\(modelId,\s*availableModelIds\)/i);
 });
 
-test("video controls expose text and reference modes, dynamic durations, and both quality tiers with 768P as default", () => {
+test("video controls expose text and reference modes, dynamic durations, and both quality tiers with 720P as default", () => {
   const route = readFileSync(resolve(root, "src", "routes", "app.tsx"), "utf8");
   const videoSettings = route.match(/<div[^>]+id="video-settings"[\s\S]*?<\/div>/i)?.[0] || "";
 
@@ -181,7 +181,7 @@ test("video controls expose text and reference modes, dynamic durations, and bot
   assert.match(videoSettings, /id="video-duration"[^>]*defaultValue="5"/);
   assert.match(videoSettings, /id="video-resolution"[^>]*defaultValue="768p"/);
   assert.doesNotMatch(videoSettings, /id="video-resolution"[^>]*disabled/i);
-  assert.match(videoSettings, /value="768p">768P<\/option>/);
+  assert.match(videoSettings, /value="768p">720P<\/option>/);
   assert.match(videoSettings, /value="1080p">1080P<\/option>/);
   assert.doesNotMatch(videoSettings, /480p/i);
   assert.match(videoSettings, /id="video-aspect-ratio"/i);

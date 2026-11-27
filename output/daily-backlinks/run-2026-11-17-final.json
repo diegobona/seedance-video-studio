@@ -1,0 +1,110 @@
+{
+  "id": "scheduled-2026-11-17",
+  "date": "2026-11-17",
+  "status": "partial_interrupted",
+  "target": 5,
+  "nextOrder": 137,
+  "resumePendingFromOrder": 66,
+  "records": [
+    {
+      "hostname": "youtube.com",
+      "status": "blocked_channel_eligibility",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.youtube.com/channel/UCocrwnztKom-TgHMJ7BGuKg/posts?show_create_dialog=1",
+      "reason": "Edge已登录并准备免费社区帖子，但外部链接需验证；验证弹窗明确要求积累频道历史，当前无法启用可点击外链。未发布，避免把纯文本网址算外链。",
+      "nextAction": "频道解锁外部链接后再恢复。"
+    },
+    {
+      "hostname": "linkedin.com",
+      "status": "blocked_login_callback",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.linkedin.com/",
+      "reason": "用户已明确授权本次Google登录及条款；Google确认页点击超时，改用Enter后仍未回到登录成功页。临时标签已关闭。",
+      "nextAction": "可恢复同站同步骤已有授权；必要时用户完成Google确认。"
+    },
+    {
+      "hostname": "zhihu.com",
+      "status": "pending_user_login",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.zhihu.com/",
+      "reason": "今日仍需扫码或手机验证码，未提供可用登录信息，未提交。"
+    },
+    {
+      "hostname": "stackshare.io",
+      "status": "published",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://stackshare.io/",
+      "publicUrl": "https://stackshare.io/seedance3-pro",
+      "reason": "免费List a New Tool提交后跳转Seedance3 Pro公开产品页，已观察官网Visit Website链接。",
+      "dofollow": "否，rel=noopener noreferrer nofollow ugc",
+      "robots": "index, follow",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/stackshare-success-2026-11-17.jpg",
+      "nextAction": "无需重复提交；收录成功不等于Google已收录。"
+    },
+    {
+      "hostname": "hashnode.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://hashnode.com/login",
+      "reason": "确认免费博客；继续登录同时接受Hashnode新条款，工具要求操作时确认，未继续。"
+    },
+    {
+      "hostname": "pinterest.com",
+      "status": "pending_user_login",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.pinterest.com/",
+      "reason": "仍未登录，注册要求生日及新账号条款；未编造生日，未发布。"
+    },
+    {
+      "hostname": "saasworthy.com",
+      "status": "blocked_business_email",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.saasworthy.com/vendorsportal/index.php?r=site/login",
+      "reason": "公开Gmail邮箱请求OTP后，门户错误匹配其他公司管理员并要求联系Admin。未收到可用申请回执。"
+    },
+    {
+      "hostname": "startupstash.com",
+      "status": "blocked_business_email",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://form.typeform.com/to/b8EyDE?typeform-medium=embed-snippet",
+      "reason": "填写公开Google显示名及支持邮箱后，表单明确仅接受work/business email，拒绝Gmail。未提交。"
+    },
+    {
+      "hostname": "sites.google.com",
+      "status": "existing_backlink",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "publicUrl": "https://sites.google.com/view/seedance3/%E9%A6%96%E9%A1%B5",
+      "reason": "Nov17 publication review showed original publication date October18 2026. Existing backlink; copy correction attempted, public revision needs verification.",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/google-sites-correction-2026-11-17.jpg"
+    }
+  ],
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "productVerification": {
+    "date": "2026-11-17",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "interruptionReason": "User interrupted previous browser workflow; one confirmed new submission."
+}

@@ -89,9 +89,9 @@ export function createTrackedVideoTaskStore(
         if (!result) await removeSafely(taskId)
         return result
       } catch (error) {
-        // Policy rejections happen before a reservation. An unknown database error
+        // Policy rejections leave no committed reservation. An unknown database error
         // may occur after commit, so retain its recovery marker.
-        if (['FREE_BUDGET_EXCEEDED', 'BILLING_HOLD', 'CREDIT_BACKEND_UNSUPPORTED']
+        if (['FREE_BUDGET_EXCEEDED', 'NETWORK_FREE_BUDGET_EXCEEDED', 'VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED', 'BILLING_HOLD', 'CREDIT_BACKEND_UNSUPPORTED']
           .includes(String((error as { code?: unknown } | null)?.code))) await removeSafely(taskId)
         throw error
       }

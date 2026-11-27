@@ -1,0 +1,121 @@
+{
+  "id": "continuation-2026-11-22",
+  "date": "2026-11-22",
+  "status": "paused_by_user",
+  "target": 5,
+  "nextOrder": 148,
+  "resumePendingFromOrder": 148,
+  "records": [
+    {
+      "hostname": "linktr.ee",
+      "status": "published",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://linktr.ee/admin",
+      "publicUrl": "https://linktr.ee/seedance3pro",
+      "type": "公开产品链接页",
+      "reason": "跳过Pro试用，选择Free；公开页显示Seedance3 Pro、准确Seedance 2.0简介及可点击官网卡片。",
+      "dofollow": "未验证rel/robots/X-Robots-Tag与索引；仅确认公开可点击官网链接。",
+      "screenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/linktree-2026-11-22-published.png",
+      "nextAction": "不重复提交；后续核查链接属性。"
+    },
+    {
+      "hostname": "addons.mozilla.org",
+      "status": "blocked_terms_approval",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://addons.mozilla.org/en-US/firefox/#login",
+      "reason": "Mozilla账号登录同时同意服务条款，浏览器工具要求单独确认；已询问，待回复。",
+      "nextAction": "用户批准后按原序恢复Google登录及公开资料外链。"
+    },
+    {
+      "hostname": "llmstxt.site",
+      "status": "blocked_missing_required_asset",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://llmstxt.site/submit",
+      "reason": "提交页要求llms.txt URL。实际Edge打开 https://seedance3-pro.com/llms.txt 返回Page Not Found/404，本地也未找到对应文件。",
+      "nextAction": "待产品部署真实llms.txt后再提交；本次不修改官网部署。"
+    },
+    {
+      "hostname": "startuphub.ai",
+      "status": "paid_skip",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.startuphub.ai/submit",
+      "reason": "实际提交页明确要求Starter $5/月或$44.99/年，Pay and your profile goes live；原表免费备注已过时，未付费。",
+      "nextAction": "仅在站方恢复真正免费提交渠道后再考虑。"
+    },
+    {
+      "hostname": "itch.io",
+      "status": "blocked_rate_limit",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://itch.io/",
+      "reason": "Edge实际打开首页返回429 Too Many Requests，未进行注册、上传或发布。",
+      "nextAction": "待站方限流解除再检查；不绕过限流。"
+    },
+    {
+      "hostname": "vimeo.com",
+      "status": "paused_by_user",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://vimeo.com/",
+      "reason": "已打开官网，未完成登录或提交；用户要求长期暂停所有外链提交。",
+      "nextAction": "仅在用户明确恢复后从本条继续。"
+    }
+  ],
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "actionApprovals": [
+    {
+      "hostname": "startupranking.com",
+      "step": "Google login, terms, privacy, site emails, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "submitaitools.org",
+      "step": "Color human verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "peerpush.com",
+      "step": "Google login, terms, privacy, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "launchingnext.com",
+      "step": "Arithmetic verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    }
+  ],
+  "productVerification": {
+    "date": "2026-11-21",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "trigger": "继续提交，跨北京时间零点接续",
+  "continuedFrom": "scheduled-2026-11-21",
+  "pause": {
+    "date": "2026-11-22",
+    "indefinite": true,
+    "resumeOnlyOnNewUserInstruction": true,
+    "reason": "用户明确要求一直暂停，除非收到新的指令。"
+  }
+}

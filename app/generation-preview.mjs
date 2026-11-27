@@ -1,5 +1,15 @@
 import { currentLocale, t } from './i18n.mjs';
 import { createVideoProgress } from './video-progress.mjs';
+import { modelDisplayNames } from './model-display-names.mjs';
+
+const displayModelName = name => {
+  const value = String(name ?? '');
+  // Old saved labels may contain a workflow identifier. Keep those identifiers
+  // in task state, and expose only the corresponding public label.
+  if (/^(?:(?:yir|seeapi):|minimax\/)?minimax[-_]h3(?:[-_:/].*)?$/i.test(value)) return t('Video generator');
+  if (/^vgenv_v3_base_standard_768p(?:_2x)?$/i.test(value)) return 'Seedance 2.0';
+  return t(modelDisplayNames(value));
+};
 
 function previewRatio(value) {
   const parts = /^\s*(\d+(?:\.\d+)?)\s*[:/]\s*(\d+(?:\.\d+)?)\s*$/.exec(String(value));
@@ -131,7 +141,7 @@ export function createGenerationPreviewController({
   function renderNotification() {
     const notification = newestNotification();
     reveal.hidden = !notification;
-    if (notification) reveal.textContent = t('{model} is ready · View result', { model: notification.modelName }, currentLocale());
+    if (notification) reveal.textContent = t('{model} is ready · View result', { model: displayModelName(notification.modelName) }, currentLocale());
   }
 
   function historyBatch(batch) {
@@ -141,7 +151,7 @@ export function createGenerationPreviewController({
       batch.wrapper.setAttribute('data-kind', batch.kind);
       const heading = document.createElement('h3');
       heading.className = 'preview-history-heading';
-      heading.textContent = batch.modelName;
+      heading.textContent = displayModelName(batch.modelName);
       batch.gallery = document.createElement('div');
       batch.gallery.className = 'preview-history-gallery result-gallery';
       const note = document.createElement('p');
@@ -217,7 +227,7 @@ export function createGenerationPreviewController({
     retainChildren(resultGallery, latest?.items || []);
     if (latest) {
       resultHeading.textContent = t(latest.kind === 'video' ? 'GENERATED VIDEO' : 'GENERATED IMAGES', {}, currentLocale());
-      resultModel.textContent = latest.modelName;
+      resultModel.textContent = displayModelName(latest.modelName);
       resultNote.textContent = latest.note;
       resultNote.hidden = !latest.note;
     }

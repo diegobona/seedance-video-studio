@@ -141,29 +141,31 @@ var e = [
 		posterUrl: t + "/grandma-dance-floor.jpg"
 	}
 ], r = {
+	"Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.": "今日全站 50 个免费视频试用名额当前已满。请稍后重试，或使用购买积分。此次未扣除赠送积分。",
 	"Video bonus credits (video only)": "视频赠送积分（仅限视频）",
 	"Sign In": "登录",
 	"Sign in now and get free credits!": "立即登录，领取免费积分！",
 	"Sign in with Google": "使用 Google 登录",
-	"Sign in with Google · 30 bonus credits": "Google 登录 · 赠送 30 积分",
-	"New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。",
+	"Sign in · 50 bonus credits": "登录 · 赠送 50 积分",
+	"New users get 50 video bonus credits once.": "新用户一次性获赠 50 个视频积分。",
+	"Get more credits": "获取更多积分",
 	"Try images for free. No sign-up or login required.": "无需注册和登录，即可免费试用生图。",
 	"Guests get a one-time free image trial.": "游客可获得一次性免费生图体验。",
-	"Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.": "Google 新用户登录后一次性获赠 30 个视频积分。768P 视频生成 40 积分起，赠送积分可与购买积分合并使用。",
+	"Sign up to get 50 video bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.": "新用户注册后获赠 50 个视频积分，可生成一条 5 秒 720P 视频。赠送积分在注册后 7 天过期。",
 	"Do I need to sign in to generate videos?": "生成视频需要登录吗？",
-	"Yes. Video generation requires Google sign-in. Eligible new users receive 30 video bonus credits once; videos start at 40 credits, so purchase credits to generate. Failed generations refund the reserved credits.": "需要。视频生成须先 Google 登录。符合条件的新用户一次性获赠 30 个视频积分；视频生成 40 积分起，需购买积分后生成。生成失败会退还预扣积分。",
+	"Yes. Sign in to generate videos. Eligible new users receive 50 bonus credits for one 5-second 720P video, valid for 7 days after signup. Purchased credits are required for other durations and 1080P.": "需要。登录后即可生成视频。符合条件的新用户获赠 50 积分，可在注册后 7 天内生成一条 5 秒 720P 视频。其他时长和 1080P 使用购买积分。",
 	"AI results vary and won’t exactly match the example.": "AI 生成结果会有差异，无法与示例完全一致。",
 	Pricing: "价格",
 	"Not enough credits.": "额度不足。",
 	"Continue with Google to sign in or create your account.": "使用 Google 登录或创建账户。",
-	"Seedance 3.0 is not available here yet. Try Seedance 2.5 in the meantime.": "Seedance 3.0 尚未上线，可先使用 Seedance 2.5 创作视频。",
+	"Seedance 3.0 is not available here yet. Try Seedance 2.5 in the meantime.": "Seedance 3.0 尚未上线，可先使用 Seedance 2.0 创作视频。",
 	"Credits reset daily and do not accumulate.": "积分每日重置，不累积。",
 	"Sign up": "注册",
 	"Try for free. No sign-up or login required.": "无需注册和登录，即可免费试用",
 	"Free trial used up": "游客免费体验额度已用完",
 	"Daily free credits": "每日免费积分",
 	"Sign up to get {credits} free credits {daily}, shared across images and videos.": "注册后{daily}获得 {credits} 积分，图片和视频共用。",
-	"Can I try Seedance 2.5 without an account?": "没有账号可以试用 Seedance 2.5 吗？",
+	"Can I try Seedance 2.5 without an account?": "没有账号可以试用 Seedance 2.0 吗？",
 	"No registration or login required.": "无需注册和登录",
 	"GPT Image 2 and 2.5 share 2 free images.": "GPT Image 2 和 2.5 共用 2 张免费图片额度",
 	"Generate 1 image · free": "免费生成 1 张图片",
@@ -191,14 +193,14 @@ var e = [
 	"IMAGE MODELS": "图像模型",
 	"Generation & editing": "图像生成与编辑",
 	"PROMPT LIBRARIES": "提示词库",
-	"Seedance 2.5 Prompt Library": "Seedance 2.5 提示词库",
+	"Seedance 2.5 Prompt Library": "Seedance 2.0 提示词库",
 	"GPT Image 2 Prompt Library": "GPT Image 2 提示词库",
 	"Seedance 3.0 Prompt Library": "Seedance 3.0 提示词库",
 	"Planned tests": "计划测试",
 	"← Back to SEEDANCE 3.0": "← 返回 SEEDANCE 3.0 首页",
 	"Open model navigation": "打开模型导航",
 	Home: "首页",
-	"Turn text or reference images into a Seedance 2.5 video. Describe your scene, choose your settings, or start with an example from the": "使用文本或参考图生成 Seedance 2.5 视频。描述场景、选择设置，或从以下提示词库中的示例开始：",
+	"Turn text or reference images into a Seedance 2.5 video. Describe your scene, choose your settings, or start with an example from the": "使用文本或参考图生成 Seedance 2.0 视频。描述场景、选择设置，或从以下提示词库中的示例开始：",
 	"Create or edit images with GPT Image 2 using text and reference images. Describe your idea, combine visual references, or start with an example from the": "使用文本和参考图，在 GPT Image 2 中生成或编辑图像。描述创意、组合视觉参考，或从以下提示词库中的示例开始：",
 	"Selected model": "当前模型",
 	"Create from": "生成方式",
@@ -258,7 +260,7 @@ var e = [
 	"Your captured Pose Studio scene": "你从姿势工作室截取的场景",
 	"Describe the characters, clothing, scene and style on the left, then generate your image.": "在左侧描述人物、服装、场景与风格，然后生成图像。",
 	"Video trial details": "视频试用说明",
-	"Seedance 2.5 trial": "Seedance 2.5 试用",
+	"Seedance 2.5 trial": "Seedance 2.0 试用",
 	"Direct your first shot": "设计你的第一个镜头",
 	"Start with the subject and action, then add camera movement, setting and lighting. Describe the scene you want to bring to life.": "先描述主体与动作，再补充运镜、环境和光线，让你想象中的场景动起来。",
 	"Choose from the available video durations": "从可用的视频时长中选择",
@@ -377,7 +379,7 @@ var e = [
 	"Password is too short": "密码长度不足",
 	"Email is required": "请填写邮箱",
 	"Explore published pages": "浏览已发布页面",
-	"Seedance 2.5 Video": "Seedance 2.5 视频",
+	"Seedance 2.5 Video": "Seedance 2.0 视频",
 	Showcase: "作品展示",
 	"Coming soon": "即将发布",
 	"Coming Soon": "即将发布",
@@ -385,7 +387,7 @@ var e = [
 	"View current examples": "查看现有示例",
 	"Available now": "当前可用",
 	"Explore what is available now": "探索当前可用的功能",
-	"Seedance 2.5 video generator": "Seedance 2.5 视频生成器",
+	"Seedance 2.5 video generator": "Seedance 2.0 视频生成器",
 	"GPT Image 2 image generator": "GPT Image 2 图像生成器",
 	"Pose Control": "姿势控制",
 	Blog: "博客",
@@ -419,22 +421,22 @@ var e = [
 	"Original video examples": "原创视频示例",
 	"Original scenes generated for this site. Watch each finished video, read the prompt used to create it, and explore the creative direction behind the shot.": "这些原创场景专为本站生成。观看完成的视频，阅读实际使用的提示词，了解镜头背后的创作思路。",
 	"Have a scene of your own?": "有你自己的场景创意吗？",
-	"Open the Seedance 2.5 video tool ↗": "打开 Seedance 2.5 视频工具 ↗",
+	"Open the Seedance 2.5 video tool ↗": "打开 Seedance 2.0 视频工具 ↗",
 	"Close case and return to video library": "关闭案例并返回视频提示词库",
 	"Your browser does not support video playback.": "你的浏览器不支持视频播放。",
 	"Video details": "视频详情",
 	"Original video": "原创视频",
 	"September 25, 2026": "2026 年 9 月 25 日",
 	"Watch the finished scene, then use the exact text prompt as a starting point for your own variation.": "观看完成的场景，以原始提示词为起点，创作你自己的变体。",
-	"Open Seedance 2.5 Video ↗": "打开 Seedance 2.5 视频 ↗",
+	"Open Seedance 2.5 Video ↗": "打开 Seedance 2.0 视频 ↗",
 	"Prompt used for this video": "这个视频使用的提示词",
 	"Generate Video ↗": "生成视频 ↗",
 	"How this scene was framed": "这个场景的镜头设计",
 	"More original video prompts": "更多原创视频提示词",
-	"Seedance 2.5 Prompt Library ↗": "Seedance 2.5 提示词库 ↗",
-	"Seedance 2.5 video examples": "Seedance 2.5 视频示例",
+	"Seedance 2.5 Prompt Library ↗": "Seedance 2.0 提示词库 ↗",
+	"Seedance 2.5 video examples": "Seedance 2.0 视频示例",
 	"VIDEO EXAMPLES": "视频示例",
-	"MADE WITH Seedance 2.5": "使用 Seedance 2.5 创作",
+	"MADE WITH Seedance 2.5": "使用 Seedance 2.0 创作",
 	"Choose an example video": "选择示例视频",
 	"About this tool": "关于这个工具",
 	"How to use this generator": "如何使用这个生成器",
@@ -451,7 +453,7 @@ var e = [
 	"Questions about this tool": "常见问题",
 	"Explore related tools": "探索相关工具",
 	"Seedance home": "Seedance 首页",
-	"Seedance 2.5 video": "Seedance 2.5 视频",
+	"Seedance 2.5 video": "Seedance 2.0 视频",
 	"GPT Image 2 image": "GPT Image 2 图像",
 	"AI VIDEO / WORKSPACE PREVIEW": "AI 视频 / 工作区预览",
 	"Seedance 3.0 Video Generator": "Seedance 3.0 视频生成器",
@@ -476,7 +478,7 @@ var e = [
 	"Planned test · No generated video yet": "计划测试 · 尚未生成视频",
 	"Use prompt ↗": "使用提示词 ↗",
 	"Choose a planned prompt": "选择计划测试提示词",
-	"Original Seedance 2.5 video prompts": "原创 Seedance 2.5 视频提示词",
+	"Original Seedance 2.5 video prompts": "原创 Seedance 2.0 视频提示词",
 	"Like (coming soon)": "点赞（即将开放）",
 	"Try Now": "立即试用",
 	"Share (coming soon)": "分享（即将开放）",
@@ -506,17 +508,17 @@ var e = [
 	"AI IMAGE / POSE CONTROL": "AI 图像 / 姿势控制",
 	"AI VIDEO / TEXT TO VIDEO": "AI 视频 / 文生视频",
 	"AI IMAGE / GENERATE & EDIT": "AI 图像 / 生成与编辑",
-	"Seedance 2.5 Video Generator": "Seedance 2.5 视频生成器",
-	"Seedance 2.5 AI Video Generator": "Seedance 2.5 AI 视频生成器",
+	"Seedance 2.5 Video Generator": "Seedance 2.0 视频生成器",
+	"Seedance 2.5 AI Video Generator": "Seedance 2.0 AI 视频生成器",
 	"GPT Image 2 Generator & Editor": "GPT Image 2 图像生成与编辑器",
 	"Video generator": "视频生成器",
 	"Image generator": "图像生成器",
-	"Create a video from a text prompt in the Seedance 2.5 workspace. Choose your video settings and follow the result here.": "在 Seedance 2.5 工作区使用文本提示词生成视频，选择视频设置并在这里查看结果。",
+	"Create a video from a text prompt in the Seedance 2.5 workspace. Choose your video settings and follow the result here.": "在 Seedance 2.0 工作区使用文本提示词生成视频，选择视频设置并在这里查看结果。",
 	"Generate video · 50 credits": "生成视频 · 50 积分",
 	"Generate image · 5 credits": "生成图像 · 5 积分",
 	"Describe the subject, action, setting, camera movement, lighting, and final shot…": "描述主体、动作、环境、运镜、光线与最终镜头…",
 	"Describe the subject, action, environment, composition, lighting, style, and details to preserve…": "描述主体、动作、环境、构图、光线、风格与需要保留的细节…",
-	"Create text-to-video clips in the Seedance 2.5 workspace": "在 Seedance 2.5 工作区生成文生视频片段",
+	"Create text-to-video clips in the Seedance 2.5 workspace": "在 Seedance 2.0 工作区生成文生视频片段",
 	"Enter a scene description and choose from the video settings available in the workspace. Review the credit cost before submitting. Sign-in and available credits are required to generate.": "输入场景描述，并选择工作区提供的视频设置。提交前检查积分消耗。生成需要登录并拥有足够积分。",
 	"Text prompts": "文本提示词",
 	"Describe your subject, action, setting, camera movement and lighting in one prompt.": "在一条提示词中描述主体、动作、环境、运镜与光线。",
@@ -533,7 +535,7 @@ var e = [
 	"The duration and resolution controls show the options currently available in the workspace.": "时长与分辨率控件会显示工作区当前支持的选项。",
 	"Do I need an account?": "需要账户吗？",
 	"Yes. Sign in and check your available credits before generation.": "需要。生成前请登录并检查可用积分。",
-	"Seedance 2.5 text-to-video and image-to-video": "Seedance 2.5 文生视频与图生视频",
+	"Seedance 2.5 text-to-video and image-to-video": "Seedance 2.0 文生视频与图生视频",
 	"Describe a new scene from scratch, or use reference images to guide the people, objects and setting. Add an action and camera direction to turn the idea into a short video.": "从零描述新场景，或用参考图指定人物、物体与环境。加入动作与运镜，让创意成为短视频。",
 	"Describe the subject, action, setting, camera movement and lighting. No reference image is needed.": "描述主体、动作、环境、运镜与光线，无需参考图。",
 	"Image to video": "图生视频",
@@ -542,7 +544,7 @@ var e = [
 	"Follow the generation status in the workspace and open the completed video.": "在工作区查看生成状态，完成后打开视频。",
 	"Choose Text to video, or select Reference to video and upload your images.": "选择“文生视频”，或选择“参考图生视频”并上传图片。",
 	"Describe one main action and the camera movement. With multiple images, identify each subject or setting by its image number.": "描述一个主要动作和镜头运动。使用多张图片时，通过图像编号指定各个主体或环境。",
-	"Can Seedance 2.5 generate a video from a single image?": "Seedance 2.5 可以用单张图片生成视频吗？",
+	"Can Seedance 2.5 generate a video from a single image?": "Seedance 2.0 可以用单张图片生成视频吗？",
 	"Yes. Select Reference to video, upload one image, and describe the action and camera movement you want. You can also add more reference images to guide the scene.": "可以。选择“参考图生视频”，上传一张图片并描述想要的动作与运镜。也可以添加更多参考图来引导场景。",
 	"How do I use multiple reference images?": "如何使用多张参考图？",
 	"Select Reference to video and add your images within the limits shown in the upload area. Images are numbered in upload order. For example: use Image 1 as the setting and animate the character from Image 2 walking through it.": "选择“参考图生视频”，按照上传区域显示的限制添加图片。图片按上传顺序编号。例如：使用图 1 作为环境，让图 2 中的角色在其中行走。",
@@ -551,7 +553,7 @@ var e = [
 	"How many credits does a video cost?": "生成一个视频需要多少积分？",
 	"The form shows the credit cost for your selected settings and your available balance before submission. Sign in to generate.": "提交前，表单会显示当前设置的积分消耗与可用余额。登录后即可生成。",
 	"Can I reuse an example prompt?": "可以复用示例提示词吗？",
-	"Yes. Select Try it beside a video example to fill the prompt field, then adjust it before generating. The Seedance 2.5 Prompt Library includes more original videos and their exact prompts.": "可以。点击视频示例旁的“试一试”即可填入提示词，再根据需要修改后生成。Seedance 2.5 提示词库中还有更多原创视频与实际使用的提示词。",
+	"Yes. Select Try it beside a video example to fill the prompt field, then adjust it before generating. The Seedance 2.5 Prompt Library includes more original videos and their exact prompts.": "可以。点击视频示例旁的“试一试”即可填入提示词，再根据需要修改后生成。Seedance 2.0 提示词库中还有更多原创视频与实际使用的提示词。",
 	"GPT Image 2 text-to-image and reference editing": "GPT Image 2 文生图与参考图编辑",
 	"Turn a written idea into an image, revise an existing picture, or combine references for the subject, setting and visual style. Explain what to change and which details to keep.": "将文字创意变成图像，修改已有图片，或组合主体、环境与风格参考。说明要修改什么，以及哪些细节需要保留。",
 	"Text to image": "文生图",
@@ -578,36 +580,36 @@ var e = [
 	"Do I need an account or credits?": "需要账户或积分吗？",
 	"Sign in to generate. The form shows the credit cost for your selected settings and your available balance before submission.": "登录后即可生成。提交前，表单会显示所选设置的积分消耗与可用余额。",
 	"AI VIDEO / VIDEO PROMPTS": "AI 视频 / 视频提示词",
-	"Explore Seedance 2.5 video prompts through original scenes. Open a video for its exact prompt, or select Try Now to make your own version.": "通过原创场景探索 Seedance 2.5 视频提示词。打开视频查看实际使用的提示词，或选择“立即试用”创作自己的版本。",
+	"Explore Seedance 2.5 video prompts through original scenes. Open a video for its exact prompt, or select Try Now to make your own version.": "通过原创场景探索 Seedance 2.0 视频提示词。打开视频查看实际使用的提示词，或选择“立即试用”创作自己的版本。",
 	"AI IMAGE / IMAGE PROMPTS": "AI 图像 / 图像提示词",
 	"Explore GPT Image 2 prompts through original images in different styles. Open an image for its exact prompt, or select Try Now to make your own version.": "通过不同风格的原创图像探索 GPT Image 2 提示词。打开图像查看实际使用的提示词，或选择“立即试用”创作自己的版本。",
-	"How to use these Seedance 2.5 prompts": "如何使用这些 Seedance 2.5 提示词",
+	"How to use these Seedance 2.5 prompts": "如何使用这些 Seedance 2.0 提示词",
 	"How to use these GPT Image 2 prompts": "如何使用这些 GPT Image 2 提示词",
 	"Study how a prompt sets up the subject, action, camera movement and final visual joke. These original scenes explore playful product ideas, animals and everyday comedy.": "了解提示词如何安排主体、动作、运镜与最后的视觉笑点。这些原创场景涵盖趣味产品创意、动物与日常喜剧。",
 	"Compare how subject, composition, lighting and material descriptions shape an image. Explore editorial cartoons, paper cut art, surreal product photography, woodblock prints and claymation.": "比较主体、构图、光线与材质描述如何塑造图像，探索时事漫画、剪纸艺术、超现实产品摄影、木版画与黏土动画。",
 	"Adapt the subject, action or camera direction, review the current video settings, then generate your variation.": "调整主体、动作或运镜方向，检查当前视频设置，再生成你的变体。",
 	"Adapt the subject, palette or composition, add reference images if useful, then review the current image settings and generate.": "调整主体、配色或构图，根据需要添加参考图，检查当前图像设置后生成。",
-	"Open Seedance 2.5 Video Generator": "打开 Seedance 2.5 视频生成器",
+	"Open Seedance 2.5 Video Generator": "打开 Seedance 2.0 视频生成器",
 	"Open GPT Image 2 Generator": "打开 GPT Image 2 生成器",
 	"Open GPT Image 2.5 Generator": "打开 GPT Image 2.5 生成器",
 	"The phone that folded too far": "折叠过头的手机",
-	"Foldable Phone Origami Crane Video Prompt | Seedance 2.5": "折叠手机变纸鹤视频提示词 | Seedance 2.5",
+	"Foldable Phone Origami Crane Video Prompt | Seedance 2.5": "折叠手机变纸鹤视频提示词 | Seedance 2.0",
 	"A polished phone reveal turns into a tiny origami escape in one café shot.": "一个咖啡馆镜头中，精致的手机展示变成了小纸鹤的逃逸。",
 	"The prompt begins like a clean product demo, then adds one impossible physical transformation. Holding the café shot through the person’s deadpan reaction gives the visual joke room to land without captions.": "提示词以简洁的产品展示开场，再加入一次不可能的物理变化。镜头持续停留在咖啡馆里，记录人物面无表情的反应，让视觉笑点无需字幕也能成立。",
 	"Directions to the coffee in your hand": "导航到你手中的咖啡",
-	"Smart Glasses Coffee Navigation Video Prompt | Seedance 2.5": "智能眼镜咖啡导航视频提示词 | Seedance 2.5",
+	"Smart Glasses Coffee Navigation Video Prompt | Seedance 2.5": "智能眼镜咖啡导航视频提示词 | Seedance 2.0",
 	"A pair of smart glasses offers directions to a coffee mug already within reach.": "智能眼镜为近在手边的咖啡杯提供导航。",
 	"This vertical sketch makes the navigation arrow the setup and the wearer’s restrained reaction the payoff. The familiar kitchen setting keeps the augmented-reality gag easy to understand at a glance.": "这段竖屏小品用导航箭头铺垫，再以佩戴者克制的反应制造笑点。熟悉的厨房环境让增强现实的玩笑一眼就能看懂。",
 	"The corgi wins the sprint": "赢得短跑的柯基",
-	"Corgi Wins a Sprint AI Video Prompt | Seedance 2.5": "柯基赢得短跑 AI 视频提示词 | Seedance 2.5",
+	"Corgi Wins a Sprint AI Video Prompt | Seedance 2.5": "柯基赢得短跑 AI 视频提示词 | Seedance 2.0",
 	"A serious track sprint gets an unexpected winner: a delighted corgi.": "一场严肃的短跑比赛迎来意外赢家：一只开心的柯基。",
 	"The sports-camera treatment makes a small neighborhood race feel momentous. Keeping the runner, corgi and finish line in one short shot makes the comic reversal immediate.": "运动镜头让社区小比赛显得格外隆重。把跑者、柯基与终点线放在同一个短镜头中，让喜剧反转立刻发生。",
 	"The cat steals the runway": "抢走 T 台风头的猫",
-	"Black Cat Fashion Runway Video Prompt | Seedance 2.5": "黑猫时装秀视频提示词 | Seedance 2.5",
+	"Black Cat Fashion Runway Video Prompt | Seedance 2.5": "黑猫时装秀视频提示词 | Seedance 2.0",
 	"A black cat confidently takes center stage during a fashion walk.": "一只自信的黑猫在时装秀中占据舞台中央。",
 	"The fashion lighting establishes an editorial mood before the cat becomes the unexpected star. A single vertical runway shot keeps the animal, model and shifting attention together.": "时尚灯光先营造大片氛围，再让猫成为意外主角。单个竖屏 T 台镜头把动物、模特与转移的注意力放在同一画面里。",
 	"Grandma owns the dance floor": "奶奶掌控舞池",
-	"Grandma Dance Floor Party Video Prompt | Seedance 2.5": "奶奶舞池派对视频提示词 | Seedance 2.5",
+	"Grandma Dance Floor Party Video Prompt | Seedance 2.5": "奶奶舞池派对视频提示词 | Seedance 2.0",
 	"A grandmother leads the family party with one effortless dance move.": "奶奶用一个轻松的舞步带动了整个家庭派对。",
 	"The scene flips the expected party dynamic: the hesitant younger guests follow the grandmother’s lead. A close vertical composition gives her expression and the family’s reaction equal weight.": "场景反转了常见的派对角色关系：犹豫的年轻人跟着奶奶跳舞。近距离竖屏构图让奶奶的表情与家人的反应同样突出。",
 	"Reunion on a rainy platform": "雨中站台重逢",
@@ -688,19 +690,19 @@ var e = [
 	"Prompt guide": "提示词指南",
 	"A practical prompt guide is on its way.": "实用提示词指南即将推出。",
 	"We are building a guide for directing video scenes, refining images, and working from pose references. Each section will be based on workflows you can actually try here.": "我们正在制作视频场景设计、图像优化与姿势参考指南。每个章节都将基于你可以在这里实际体验的工作流程。",
-	"Try the Seedance 2.5 video tool": "试用 Seedance 2.5 视频工具",
+	"Try the Seedance 2.5 video tool": "试用 Seedance 2.0 视频工具",
 	"AI Creative Studio | SEEDANCE 3.0": "AI 创意工作室 | SEEDANCE 3.0",
 	"Generate and edit images in the SEEDANCE creative studio.": "在 SEEDANCE 创意工作室生成与编辑图像。",
-	"Seedance 2.5 Video Generator | Text & Image to Video": "Seedance 2.5 视频生成器 | 文生视频与图生视频",
-	"Create Seedance 2.5 videos online from text or reference images. Describe your scene, choose your settings, and explore original video prompts and examples.": "在线使用文本或参考图生成 Seedance 2.5 视频。描述场景、选择设置，并探索原创视频提示词与示例。",
+	"Seedance 2.5 Video Generator | Text & Image to Video": "Seedance 2.0 视频生成器 | 文生视频与图生视频",
+	"Create Seedance 2.5 videos online from text or reference images. Describe your scene, choose your settings, and explore original video prompts and examples.": "在线使用文本或参考图生成 Seedance 2.0 视频。描述场景、选择设置，并探索原创视频提示词与示例。",
 	"GPT Image 2 Generator | AI Image Creation & Editing": "GPT Image 2 生成器 | AI 图像生成与编辑",
 	"Generate and edit images with GPT Image 2 online. Combine reference images, describe your changes, or start with an original prompt from the Prompt Library.": "在线使用 GPT Image 2 生成与编辑图像。组合参考图、描述修改，或从提示词库的原创提示词开始。",
-	"Seedance 2.5 Video Studio Preview | Seedance": "Seedance 2.5 视频工作室预览 | Seedance",
-	"Explore the Seedance 2.5 video workspace. Describe a scene, choose the available output settings and create a video from your text prompt.": "探索 Seedance 2.5 视频工作区。描述场景，选择可用的输出设置，通过文本提示词生成视频。",
+	"Seedance 2.5 Video Studio Preview | Seedance": "Seedance 2.0 视频工作室预览 | Seedance",
+	"Explore the Seedance 2.5 video workspace. Describe a scene, choose the available output settings and create a video from your text prompt.": "探索 Seedance 2.0 视频工作区。描述场景，选择可用的输出设置，通过文本提示词生成视频。",
 	"Seedance 3.0 Video Workspace Preview | SEEDANCE": "Seedance 3.0 视频工作区预览 | SEEDANCE",
 	"Preview the Seedance 3.0 video workspace and draft a prompt. Generation is coming soon.": "预览 Seedance 3.0 视频工作区并草拟提示词。生成功能即将推出。",
-	"Seedance 2.5 Prompt Library | Original Examples": "Seedance 2.5 提示词库 | 原创示例",
-	"Browse Seedance 2.5 video prompts with original examples and creative notes. Watch each scene, read its exact prompt, and try your own version in the generator.": "浏览 Seedance 2.5 视频提示词、原创示例与创作说明。观看场景，阅读实际使用的提示词，在生成器中尝试你自己的版本。",
+	"Seedance 2.5 Prompt Library | Original Examples": "Seedance 2.0 提示词库 | 原创示例",
+	"Browse Seedance 2.5 video prompts with original examples and creative notes. Watch each scene, read its exact prompt, and try your own version in the generator.": "浏览 Seedance 2.0 视频提示词、原创示例与创作说明。观看场景，阅读实际使用的提示词，在生成器中尝试你自己的版本。",
 	"GPT Image 2 Prompt Library | Original Examples": "GPT Image 2 提示词库 | 原创示例",
 	"Browse GPT Image 2 prompts for illustrations, product images and more. Explore original examples, read the exact prompts, and try your own image in the generator.": "浏览适用于插画、产品图等场景的 GPT Image 2 提示词。探索原创示例，阅读实际使用的提示词，并在生成器中创作自己的图像。",
 	"Seedance 3.0 Prompt Library Preview | SEEDANCE 3.0": "Seedance 3.0 提示词库预览 | SEEDANCE 3.0",
@@ -822,9 +824,9 @@ var e = [
 	"Generating…": "正在生成…",
 	"GPT Image 2.5 image examples": "GPT Image 2.5 图像示例",
 	"TRY WITH GPT IMAGE 2.5": "使用 GPT IMAGE 2.5 试一试",
-	"TRIAL · 768P ONLY": "试用 · 仅限 768P",
-	"TRIAL · 768P": "试用 · 768P",
-	"768p": "768p",
+	"TRIAL · 720P ONLY": "试用 · 仅限 720P",
+	"TRIAL · 720P": "试用 · 720P",
+	"768p": "720P",
 	"1–9 images · PNG, JPEG or WebP · max 10 MB each": "1–9 张图 · PNG、JPEG 或 WebP · 每张最大 10 MB",
 	"Describe the role of each reference image, then describe the motion and camera movement.": "说明每张参考图的用途，再描述主体动作和镜头运动。",
 	"Daily credits": "每日积分",
@@ -861,19 +863,19 @@ var e = [
 	"The free trial is temporarily unavailable on this network. Log in and buy credits to continue.": "当前网络暂时无法使用免费体验。请登录并购买积分后继续。",
 	"The reference image connection is unavailable. Generation was not submitted and your allowance was not charged.": "参考图暂时无法读取。本次未提交生成，也未扣除体验额度，请稍后重试。",
 	"Free generation is temporarily limited by a safety budget. This attempt was not charged; your remaining allowance is unchanged.": "免费生成暂时受到安全预算限制。本次未扣除额度，剩余体验额度保持不变。",
-	"Guest videos support 5 seconds per generation at 768p.": "游客视频每次固定生成 5 秒，固定 768p。",
+	"Guest videos support 5 seconds per generation at 768p.": "游客视频每次固定生成 5 秒，固定 720P。",
 	"Behind the curtain": "幕后光影",
 	"Clockwork worlds": "机械幻想之旅",
 	"Museum above the dunes": "沙丘上的艺术馆",
 	"A night at the concert hall": "金色音乐厅",
 	"A story in motion": "流动的叙事",
 	"Into the spotlight": "走进聚光灯",
-	"Source: ByteDance Seed · Seedance 2.5 ↗": "来源：字节跳动 Seed · Seedance 2.5 ↗",
+	"Source: ByteDance Seed · Seedance 2.5 ↗": "来源：字节跳动 Seed · Seedance 2.0 ↗",
 	PERFORMANCE: "表演",
 	STORYTELLING: "叙事",
 	MUSIC: "音乐",
 	"Explore short-shot prompt templates and video examples. Copy a prompt or open it in the generator to make your own version.": "探索短镜头提示词模板与视频案例。复制提示词，或直接在生成工具中创作自己的版本。",
-	"Seedance 2.5 Prompt Library | Templates & Examples": "Seedance 2.5 提示词库 | 模板与案例",
+	"Seedance 2.5 Prompt Library | Templates & Examples": "Seedance 2.0 提示词库 | 模板与案例",
 	"Browse 5-second video prompt templates for products, portraits, food, landscapes, pets and animation, alongside video examples. Copy a prompt and try your own version.": "探索产品、人物、美食、风景、宠物与动画的 5 秒视频提示词模板及视频案例。复制提示词，创作自己的版本。",
 	"Use now ↗": "立即使用 ↗",
 	"View prompt": "查看提示词",
@@ -883,17 +885,66 @@ var e = [
 	"Video reference": "视频参考",
 	"Reconstructed prompt": "画面反推提示词",
 	"View reconstructed prompt": "查看画面反推提示词",
-	"Videos start at 40 credits · 768P": "视频生成 40 积分起 · 768P",
+	"Videos start at 40 credits · 720P": "视频生成 40 积分起 · 720P",
 	"— credits remaining": "剩余 — 积分",
 	"Buy credits · {missing} more needed": "购买积分 · 还差 {missing} 积分",
 	"This video needs {cost} credits. Balance: {remaining}. Add {missing} credits to continue.": "本次视频需 {cost} 积分，当前余额 {remaining} 积分，还差 {missing} 积分。",
 	"Balance: {bonus} video bonus · {paid} purchased credits": "余额：{bonus} 视频赠送积分 · {paid} 购买积分",
 	"Next generation: {bonus} video bonus + {paid} purchased credits.": "本次扣除：{bonus} 视频赠送积分 + {paid} 购买积分。",
-	"Your existing video trial is available. 5s per video · 768P.": "已有视频试用额度仍可使用，每条 5 秒 · 768P。",
+	"Your existing video trial is available. 5s per video · 720P.": "已有视频试用额度仍可使用，每条 5 秒 · 720P。",
 	"50 credits": "50 积分",
 	"10 credits": "10 积分",
 	"Generate image · {cost} credits": "生成图片 · {cost} 积分",
-	"1080P enhanced output supports a first frame only. Remove the last frame or choose 768P.": "1080P 增强输出仅支持首帧。请移除尾帧或选择 768P。"
+	"1080P enhanced output supports a first frame only. Remove the last frame or choose 720P.": "1080P 增强输出仅支持首帧。请移除尾帧或选择 720P。",
+	"Bonus credits expire 7 days after signup": "赠送积分在注册后 7 天过期",
+	"Bonus credits can only be used for 720P videos.": "赠送积分仅可用于 720P 视频。",
+	"Bonus credits cover one 5-second 720P video.": "赠送积分可生成一条 5 秒 720P 视频。",
+	"Video bonus credits (720P only)": "视频赠送积分（仅限 720P）",
+	"Bonus credits: 5s · 720P. Purchased credits: Seedance 2.5.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。",
+	"Welcome video credits are unavailable for this request. Refresh your balance or use purchased credits.": "赠送积分暂不可用于本次生成。请刷新余额或使用购买积分。",
+	"Welcome video credits support one 5-second video at 720P.": "赠送积分可用于一条 5 秒 720P 视频。",
+	"This image is unavailable. Save it and upload it in the video workspace instead.": "图片不可用，请保存后在视频工作区中上传。",
+	"Could not retrieve this image. Please try again or save and upload it in the video workspace.": "无法获取图片，请重试或保存后在视频工作区中上传。",
+	"The image link expired. Save and upload the image in the video workspace instead.": "图片链接已过期，请保存后在视频工作区中上传。",
+	"Seedance 3.0 is not available here yet. Try Seedance 2.0 in the meantime.": "Seedance 3.0 尚未上线，可先使用 Seedance 2.0 创作视频。",
+	"Can I try Seedance 2.0 without an account?": "没有账号可以试用 Seedance 2.0 吗？",
+	"Seedance 2.0 Prompt Library": "Seedance 2.0 提示词库",
+	"Turn text or reference images into a Seedance 2.0 video. Describe your scene, choose your settings, or start with an example from the": "使用文本或参考图生成 Seedance 2.0 视频。描述场景、选择设置，或从以下提示词库中的示例开始：",
+	"Seedance 2.0 trial": "Seedance 2.0 试用",
+	"Seedance 2.0 Video": "Seedance 2.0 视频",
+	"Seedance 2.0 video generator": "Seedance 2.0 视频生成器",
+	"Open the Seedance 2.0 video tool ↗": "打开 Seedance 2.0 视频工具 ↗",
+	"Open Seedance 2.0 Video ↗": "打开 Seedance 2.0 视频 ↗",
+	"Seedance 2.0 Prompt Library ↗": "Seedance 2.0 提示词库 ↗",
+	"Seedance 2.0 video examples": "Seedance 2.0 视频示例",
+	"MADE WITH Seedance 2.0": "使用 Seedance 2.0 创作",
+	"Seedance 2.0 video": "Seedance 2.0 视频",
+	"Original Seedance 2.0 video prompts": "原创 Seedance 2.0 视频提示词",
+	"Seedance 2.0 Video Generator": "Seedance 2.0 视频生成器",
+	"Seedance 2.0 AI Video Generator": "Seedance 2.0 AI 视频生成器",
+	"Create a video from a text prompt in the Seedance 2.0 workspace. Choose your video settings and follow the result here.": "在 Seedance 2.0 工作区使用文本提示词生成视频，选择视频设置并在这里查看结果。",
+	"Create text-to-video clips in the Seedance 2.0 workspace": "在 Seedance 2.0 工作区生成文生视频片段",
+	"Seedance 2.0 text-to-video and image-to-video": "Seedance 2.0 文生视频与图生视频",
+	"Can Seedance 2.0 generate a video from a single image?": "Seedance 2.0 可以用单张图片生成视频吗？",
+	"Yes. Select Try it beside a video example to fill the prompt field, then adjust it before generating. The Seedance 2.0 Prompt Library includes more original videos and their exact prompts.": "可以。点击视频示例旁的“试一试”即可填入提示词，再根据需要修改后生成。Seedance 2.0 提示词库中还有更多原创视频与实际使用的提示词。",
+	"Explore Seedance 2.0 video prompts through original scenes. Open a video for its exact prompt, or select Try Now to make your own version.": "通过原创场景探索 Seedance 2.0 视频提示词。打开视频查看实际使用的提示词，或选择“立即试用”创作自己的版本。",
+	"How to use these Seedance 2.0 prompts": "如何使用这些 Seedance 2.0 提示词",
+	"Open Seedance 2.0 Video Generator": "打开 Seedance 2.0 视频生成器",
+	"Foldable Phone Origami Crane Video Prompt | Seedance 2.0": "折叠手机变纸鹤视频提示词 | Seedance 2.0",
+	"Smart Glasses Coffee Navigation Video Prompt | Seedance 2.0": "智能眼镜咖啡导航视频提示词 | Seedance 2.0",
+	"Corgi Wins a Sprint AI Video Prompt | Seedance 2.0": "柯基赢得短跑 AI 视频提示词 | Seedance 2.0",
+	"Black Cat Fashion Runway Video Prompt | Seedance 2.0": "黑猫时装秀视频提示词 | Seedance 2.0",
+	"Grandma Dance Floor Party Video Prompt | Seedance 2.0": "奶奶舞池派对视频提示词 | Seedance 2.0",
+	"Try the Seedance 2.0 video tool": "试用 Seedance 2.0 视频工具",
+	"Seedance 2.0 Video Generator | Text & Image to Video": "Seedance 2.0 视频生成器 | 文生视频与图生视频",
+	"Create Seedance 2.0 videos online from text or reference images. Describe your scene, choose your settings, and explore original video prompts and examples.": "在线使用文本或参考图生成 Seedance 2.0 视频。描述场景、选择设置，并探索原创视频提示词与示例。",
+	"Seedance 2.0 Video Studio Preview | Seedance": "Seedance 2.0 视频工作室预览 | Seedance",
+	"Explore the Seedance 2.0 video workspace. Describe a scene, choose the available output settings and create a video from your text prompt.": "探索 Seedance 2.0 视频工作区。描述场景，选择可用的输出设置，通过文本提示词生成视频。",
+	"Seedance 2.0 Prompt Library | Original Examples": "Seedance 2.0 提示词库 | 原创示例",
+	"Browse Seedance 2.0 video prompts with original examples and creative notes. Watch each scene, read its exact prompt, and try your own version in the generator.": "浏览 Seedance 2.0 视频提示词、原创示例与创作说明。观看场景，阅读实际使用的提示词，在生成器中尝试你自己的版本。",
+	"Source: ByteDance Seed · Seedance 2.0 ↗": "来源：字节跳动 Seed · Seedance 2.0 ↗",
+	"Seedance 2.0 Prompt Library | Templates & Examples": "Seedance 2.0 提示词库 | 模板与案例",
+	"Bonus credits: 5s · 720P. Purchased credits: Seedance 2.0.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。"
 }, i = {
 	"2050805445032337720": "https://video.twimg.com/amplify_video/2050804868496203776/vid/avc1/640x360/Urq2OsiErMhpMBnj.mp4?tag=27",
 	"2041561378495082582": "https://video.twimg.com/amplify_video/2041561292805390336/vid/avc1/640x360/69lcPa6ciXKpAd4f.mp4?tag=21",
@@ -905,36 +956,45 @@ var e = [
 	"2099966300961554796": "https://video.twimg.com/amplify_video/2099966059625226240/vid/avc1/480x852/hL2g1Aq-eNrbEgQQ.mp4?tag=29",
 	"2102952087823044888": "https://video.twimg.com/amplify_video/2102952041752715264/vid/avc1/480x852/uDrWWbvqCvXjFoMe.mp4?tag=29",
 	"2100405863123173606": "https://video.twimg.com/amplify_video/2100404208872919040/vid/avc1/640x360/AdEiCfpNUBZIEU7e.mp4?tag=29"
-}, a = (e) => String(e).replace(/[&<>"']/g, (e) => ({
+};
+//#endregion
+//#region app/model-display-names.mjs
+function a(e, { preserveModelNames: t = !1 } = {}) {
+	let n = String(e).replace(/\bMiniMax[\s-]+H3(?:[\s-]+Max[\s-]+Turbo)?\b/gi, "Video generator").replace(/\b(Seedance)\s*2\.5(?!\d|\.\d)/gi, (e, t) => `${t} 2.0`).replace(/\bS2\.5(?!\d|\.\d)/gi, (e) => e.replace("2.5", "2.0"));
+	return t ? n : n.replace(/\bGPT[\s-]*Image\s*2(?![.\d])/gi, "GPT Image 2.5").replace(/\bH3\b/g, "Video generator").replace(/\bG2\b(?!\.)/g, "G2.5");
+}
+//#endregion
+//#region app/showcase-related.mjs
+var o = (e) => String(e).replace(/[&<>"']/g, (e) => ({
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
 })[e]);
-function o(e, { locale: t = "en", currentId: n = "", translate: r = (e) => e, randomize: i = !1, previousIds: o = [] } = {}) {
-	let s = t === "zh" ? "/zh" : "", c = e.filter((e) => e.slug !== n);
+function s(e, { locale: t = "en", currentId: n = "", translate: r = (e) => e, randomize: i = !1, previousIds: s = [] } = {}) {
+	let c = t === "zh" ? "/zh" : "", l = e.filter((e) => e.slug !== n);
 	if (i) {
-		let e = c.filter((e) => !o.includes(e.slug));
-		e.length >= 3 && (c = e);
-		for (let e = c.length - 1; e > 0; e--) {
+		let e = l.filter((e) => !s.includes(e.slug));
+		e.length >= 3 && (l = e);
+		for (let e = l.length - 1; e > 0; e--) {
 			let t = Math.floor(Math.random() * (e + 1));
-			[c[e], c[t]] = [c[t], c[e]];
+			[l[e], l[t]] = [l[t], l[e]];
 		}
 	}
-	let l = c.slice(0, 3);
+	let u = l.slice(0, 3);
 	return `<section class="showcase-related" aria-label="${t === "zh" ? "相关视频案例" : "Related video cases"}">
     <div class="showcase-related-heading"><h3>${t === "zh" ? "更多视频案例" : "More video cases"}</h3>
-      <a href="${s}/seedance-2-5-prompts" target="_blank" rel="noopener noreferrer">${a(r("Seedance 2.5 Prompt Library"))} ↗</a></div>
-    <div class="showcase-related-grid">${l.map((e) => `<a class="showcase-related-card" href="${a(e.caseUrl || `${s}/seedance-2-5-prompts/${encodeURIComponent(e.slug)}`)}" data-related-case="${a(e.slug)}" aria-haspopup="dialog">
-      <div class="showcase-related-image"><img src="${a(e.posterUrl)}" alt="" loading="lazy" width="480" height="300"><span>${t === "zh" ? "查看案例" : "View case"} ↗</span></div>
-      <div class="showcase-related-copy"><h4>${a(r(e.title))}</h4><p>${a(r(e.summary))}</p></div>
+      <a href="${c}/seedance-2-5-prompts" target="_blank" rel="noopener noreferrer">${o(a(r("Seedance 2.5 Prompt Library")))} ↗</a></div>
+    <div class="showcase-related-grid">${u.map((e) => `<a class="showcase-related-card" href="${o(e.caseUrl || `${c}/seedance-2-5-prompts/${encodeURIComponent(e.slug)}`)}" data-related-case="${o(e.slug)}" aria-haspopup="dialog">
+      <div class="showcase-related-image"><img src="${o(e.posterUrl)}" alt="" loading="lazy" width="480" height="300"><span>${t === "zh" ? "查看案例" : "View case"} ↗</span></div>
+      <div class="showcase-related-copy"><h4>${o(r(e.title))}</h4><p>${o(r(e.summary))}</p></div>
     </a>`).join("")}</div>
   </section>`;
 }
 //#endregion
 //#region app/showcase-cases.mjs
-var s = document.documentElement.lang.startsWith("zh"), c = (e, t) => s ? t : e, l = (e) => s && r[e] || e, u = document.querySelector("#showcase-case"), d = {
+var c = document.documentElement.lang.startsWith("zh"), l = (e, t) => c ? t : e, u = (e) => a(c && r[e] || e), d = document.querySelector("#showcase-case"), f = {
 	"front-row-confidence": ["An outdoor fashion moment built around a playful sunglasses gesture.", "户外时尚活动中，以墨镜动作和人物神态展开的一段镜头。"],
 	"fire-and-shadow-duel": ["Two fighters clash through contrasting fire and shadow effects.", "两名角色近身交锋，以火焰与暗影的对比强化动作节奏。"],
 	backstage: ["Follow a performer from the dressing room toward the stage.", "跟随表演者从化妆间走向舞台，观察人物与镜头的连续运动。"],
@@ -944,96 +1004,96 @@ var s = document.documentElement.lang.startsWith("zh"), c = (e, t) => s ? t : e,
 	chase: ["Character movement and camera motion carry the scene forward.", "人物运动与摄影机调度共同推动场景叙事。"],
 	stage: ["A theatrical scene moves into the spotlight.", "以舞台灯光和人物动作展现表演瞬间。"]
 };
-function f(e) {
+function p(e) {
 	let t = 2166136261;
 	for (let n of e) t = Math.imul(t ^ n.charCodeAt(0), 16777619);
 	return `video-${(t >>> 0).toString(36)}`;
 }
-function p(t, r) {
-	let a = e.find((e) => e.id === t.dataset.sampleId), o = t.getAttribute("href")?.split("/").pop(), u = n.find((e) => e.slug === o), p = t.querySelector("video"), m = t.querySelector(".community-video-play"), h = t.querySelector(".community-video-links a"), g = a?.sourceUrl || h?.href || "", _ = /\/status\/(\d+)/.exec(m?.dataset.xPostUrl || "")?.[1], v = a ? s && a.promptZh || a.prompt : u?.prompt || t.querySelector(".community-video-prompt")?.textContent.trim() || "", y = t.classList.contains("community-video-card--original"), b = a?.sourceType === "user-provided" ? "" : a || y ? "Seedance 2.5" : /Seedance 2\.0/.test(t.textContent) ? "Seedance 2.0" : "";
+function m(t, r) {
+	let a = e.find((e) => e.id === t.dataset.sampleId), o = t.getAttribute("href")?.split("/").pop(), s = n.find((e) => e.slug === o), d = t.querySelector("video"), m = t.querySelector(".community-video-play"), h = t.querySelector(".community-video-links a"), g = a?.sourceUrl || h?.href || "", _ = /\/status\/(\d+)/.exec(m?.dataset.xPostUrl || "")?.[1], v = a ? c && a.promptZh || a.prompt : s?.prompt || t.querySelector(".community-video-prompt")?.textContent.trim() || "", y = t.classList.contains("community-video-card--original"), b = a?.sourceType === "user-provided" ? "" : a || y || /Seedance 2\.0/.test(t.textContent) ? "Seedance 2.0" : "";
 	return {
-		id: a?.id || o || _ && `x-${_}` || m?.dataset.communityVideoId && `youtube-${m.dataset.communityVideoId}` || f(g || v),
-		caseUrl: u ? `${s ? "/zh" : ""}/seedance-2-5-prompts/${u.slug}` : "",
-		title: u ? l(u.title) : t.querySelector("h3")?.textContent.trim() || "",
+		id: a?.id || o || _ && `x-${_}` || m?.dataset.communityVideoId && `youtube-${m.dataset.communityVideoId}` || p(g || v),
+		caseUrl: s ? `${c ? "/zh" : ""}/seedance-2-5-prompts/${s.slug}` : "",
+		title: s ? u(s.title) : t.querySelector("h3")?.textContent.trim() || "",
 		prompt: v,
-		src: a?.src || p?.dataset.previewSrc || _ && i[_] || "",
+		src: a?.src || d?.dataset.previewSrc || _ && i[_] || "",
 		youtubeId: m?.dataset.communityVideoId || "",
-		poster: a?.poster || p?.poster || t.querySelector("img")?.src || "",
-		summary: a ? d[a.id]?.[+!!s] : u ? l(u.summary) : v.split(/(?<=[.!?。])\s/)[0],
-		creativeNote: u ? l(u.creativeNote) : "",
-		credit: a?.sourceType === "user-provided" ? c("Video reference", "视频参考") : a ? g.includes("seed.bytedance.com") ? "ByteDance Seed" : "Evolink AI" : t.querySelector(".community-video-credit")?.textContent.trim() || "",
+		poster: a?.poster || d?.poster || t.querySelector("img")?.src || "",
+		summary: a ? f[a.id]?.[+!!c] : s ? u(s.summary) : v.split(/(?<=[.!?。])\s/)[0],
+		creativeNote: s ? u(s.creativeNote) : "",
+		credit: a?.sourceType === "user-provided" ? l("Video reference", "视频参考") : a ? g.includes("seed.bytedance.com") ? "ByteDance Seed" : "Evolink AI" : t.querySelector(".community-video-credit")?.textContent.trim() || "",
 		originalUrl: g,
 		model: b,
 		duration: a?.durationSeconds || Number(t.dataset.durationSeconds) || null,
 		generationDuration: a?.durationSeconds || 5,
-		ratio: u?.aspectRatio || (a ? a.previewRatio?.replace(/\s*\/\s*/, ":") || "16:9" : y ? t.classList.contains("community-video-card--original-portrait") ? "9:16" : "16:9" : null),
-		promptKind: y && !a ? c("Prompt used for this video", "此视频使用的提示词") : c("Suggested prompt based on this video", "根据视频画面整理的参考提示词")
+		ratio: s?.aspectRatio || (a ? a.previewRatio?.replace(/\s*\/\s*/, ":") || "16:9" : y ? t.classList.contains("community-video-card--original-portrait") ? "9:16" : "16:9" : null),
+		promptKind: y && !a ? l("Prompt used for this video", "此视频使用的提示词") : l("Suggested prompt based on this video", "根据视频画面整理的参考提示词")
 	};
 }
-var m, h, g, _ = /* @__PURE__ */ new Map(), v = u.querySelector("[data-case-media]"), y = u.querySelector("[data-case-copy]"), b = u.querySelector("[data-case-share]"), x = u.querySelector("[data-case-share-status]"), S = u.querySelector("[data-case-share-url]");
-function C(e) {
+var h, g, _, v = /* @__PURE__ */ new Map(), y = d.querySelector("[data-case-media]"), b = d.querySelector("[data-case-copy]"), x = d.querySelector("[data-case-share]"), S = d.querySelector("[data-case-share-status]"), C = d.querySelector("[data-case-share-url]");
+function w(e) {
 	let t = new URL(location.href);
 	return t.searchParams.set("case", e), t;
 }
-var w = u.querySelector("[data-case-facts]");
-function T(e, t, n) {
+var T = d.querySelector("[data-case-facts]");
+function E(e, t, n) {
 	let r = document.createElement("div");
 	n && (r.dataset.caseFact = n);
 	let i = document.createElement("dt"), a = document.createElement("dd");
-	return i.textContent = e, a.textContent = t, r.append(i, a), w.append(r), a;
+	return i.textContent = e, a.textContent = t, r.append(i, a), T.append(r), a;
 }
-function E(e) {
+function D(e) {
 	if (!Number.isFinite(e) || e <= 0) return;
-	let t = w.querySelector("[data-case-fact=\"duration\"] dd");
-	t ||= T(c("Video length", "视频时长"), "", "duration"), t.textContent = `${Number(e.toFixed(1))}${c(" seconds", " 秒")}`;
+	let t = T.querySelector("[data-case-fact=\"duration\"] dd");
+	t ||= E(l("Video length", "视频时长"), "", "duration"), t.textContent = `${Number(e.toFixed(1))}${l(" seconds", " 秒")}`;
 }
-function D(e, t, n = !0) {
-	let r = u.open;
-	r || (m = t, h = document.documentElement.style.overflow), g = e, n && new URL(location.href).searchParams.get("case") !== e.id && history.pushState(history.state, "", C(e.id)), x.textContent = "", S.hidden = !0, document.querySelectorAll(".community-video-preview").forEach((e) => e.pause()), u.querySelector("#showcase-case-title").textContent = e.title, u.querySelector("[data-case-summary]").textContent = e.summary || "", u.querySelector("[data-case-credit]").textContent = e.credit, u.querySelector("[data-case-prompt-label]").textContent = e.promptKind, u.querySelector("[data-case-prompt]").textContent = e.prompt;
-	let i = u.querySelector("[data-case-related]"), a = [...i.querySelectorAll("[data-related-case]")].map((e) => e.dataset.relatedCase);
-	i.innerHTML = o([..._.values()].map((e) => ({
+function O(e, t, n = !0) {
+	let r = d.open;
+	r || (h = t, g = document.documentElement.style.overflow), _ = e, n && new URL(location.href).searchParams.get("case") !== e.id && history.pushState(history.state, "", w(e.id)), S.textContent = "", C.hidden = !0, document.querySelectorAll(".community-video-preview").forEach((e) => e.pause()), d.querySelector("#showcase-case-title").textContent = e.title, d.querySelector("[data-case-summary]").textContent = e.summary || "", d.querySelector("[data-case-credit]").textContent = e.credit, d.querySelector("[data-case-prompt-label]").textContent = e.promptKind, d.querySelector("[data-case-prompt]").textContent = e.prompt;
+	let i = d.querySelector("[data-case-related]"), a = [...i.querySelectorAll("[data-related-case]")].map((e) => e.dataset.relatedCase);
+	i.innerHTML = s([...v.values()].map((e) => ({
 		slug: e.id,
 		title: e.title,
 		summary: e.summary || "",
 		posterUrl: e.poster,
-		caseUrl: e.caseUrl || `${s ? "/zh" : ""}/showcase?case=${encodeURIComponent(e.id)}`
+		caseUrl: e.caseUrl || `${c ? "/zh" : ""}/showcase?case=${encodeURIComponent(e.id)}`
 	})), {
-		locale: s ? "zh" : "en",
+		locale: c ? "zh" : "en",
 		currentId: e.id,
-		translate: l,
+		translate: u,
 		randomize: !0,
 		previousIds: a
 	});
-	let d = u.querySelector("[data-case-creative]");
-	d.hidden = !e.creativeNote, d.querySelector("p").textContent = e.creativeNote;
-	let f = u.querySelector("[data-case-source]");
+	let o = d.querySelector("[data-case-creative]");
+	o.hidden = !e.creativeNote, o.querySelector("p").textContent = e.creativeNote;
+	let f = d.querySelector("[data-case-source]");
 	f.hidden = !e.originalUrl, e.originalUrl ? f.href = e.originalUrl : f.removeAttribute("href");
-	let p = u.querySelector("[data-case-try]");
-	p.href = `${s ? "/zh" : ""}/app/video/seedance-2-5?` + new URLSearchParams({
+	let p = d.querySelector("[data-case-try]");
+	p.href = `${c ? "/zh" : ""}/app/video/seedance-2-0?` + new URLSearchParams({
 		prompt: e.prompt,
 		duration: String(e.generationDuration),
 		aspect_ratio: e.ratio || "16:9"
-	}), y.textContent = c("Copy prompt", "复制提示词"), w.replaceChildren(), e.model && T(c("Model", "模型"), e.model), e.duration && E(e.duration), e.ratio && T(c("Format", "画幅"), e.ratio);
-	let b = u.querySelector("[data-case-unavailable]");
-	if (b.hidden = !0, v.querySelector("video")?.pause(), v.replaceChildren(), e.src) {
+	}), b.textContent = l("Copy prompt", "复制提示词"), T.replaceChildren(), e.model && E(l("Model", "模型"), e.model), e.duration && D(e.duration), e.ratio && E(l("Format", "画幅"), e.ratio);
+	let m = d.querySelector("[data-case-unavailable]");
+	if (m.hidden = !0, y.querySelector("video")?.pause(), y.replaceChildren(), e.src) {
 		let t = document.createElement("video");
 		t.controls = !0, t.playsInline = !0, t.preload = "metadata", t.poster = e.poster, t.src = e.src, t.setAttribute("aria-label", e.title), t.addEventListener("loadedmetadata", () => {
-			g === e && E(t.duration);
+			_ === e && D(t.duration);
 		}), t.addEventListener("error", () => {
-			g === e && (b.hidden = !1);
-		}), v.append(t);
+			_ === e && (m.hidden = !1);
+		}), y.append(t);
 	} else if (/^[\w-]{11}$/.test(e.youtubeId)) {
 		let t = document.createElement("iframe");
-		t.src = `https://www.youtube-nocookie.com/embed/${e.youtubeId}`, t.title = e.title, t.referrerPolicy = "strict-origin-when-cross-origin", t.allowFullscreen = !0, t.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture", v.append(t);
+		t.src = `https://www.youtube-nocookie.com/embed/${e.youtubeId}`, t.title = e.title, t.referrerPolicy = "strict-origin-when-cross-origin", t.allowFullscreen = !0, t.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture", y.append(t);
 	} else {
 		let t = document.createElement("img");
-		t.src = e.poster, t.alt = e.title, v.append(t), b.hidden = !1;
+		t.src = e.poster, t.alt = e.title, y.append(t), m.hidden = !1;
 	}
-	document.documentElement.style.overflow = "hidden", r || u.showModal(), u.scrollTop = 0, u.querySelector("[data-case-close]").focus();
+	document.documentElement.style.overflow = "hidden", r || d.showModal(), d.scrollTop = 0, d.querySelector("[data-case-close]").focus();
 }
 document.querySelectorAll(".community-video-card").forEach((e, t) => {
-	let n = p(e, t);
-	_.set(n.id, n);
+	let n = m(e, t);
+	v.set(n.id, n);
 	let r = e;
 	if (r.tagName === "A") {
 		r = document.createElement("article");
@@ -1044,8 +1104,8 @@ document.querySelectorAll(".community-video-card").forEach((e, t) => {
 	let i = r.querySelector("h3");
 	i && (i.textContent = n.title), r.querySelectorAll(".community-video-case-link,.community-video-info-button").forEach((e) => e.remove());
 	let a = document.createElement(n.caseUrl ? "a" : "button");
-	n.caseUrl ? a.href = n.caseUrl : a.type = "button", a.className = "community-video-case-link", a.textContent = c("View case ↗", "查看案例 ↗"), a.setAttribute("aria-haspopup", "dialog"), a.setAttribute("aria-label", c(`View case: ${n.title}`, `查看案例：${n.title}`)), a.addEventListener("click", (e) => {
-		n.caseUrl && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) || (e.preventDefault(), D(n, a));
+	n.caseUrl ? a.href = n.caseUrl : a.type = "button", a.className = "community-video-case-link", a.textContent = l("View case ↗", "查看案例 ↗"), a.setAttribute("aria-haspopup", "dialog"), a.setAttribute("aria-label", l(`View case: ${n.title}`, `查看案例：${n.title}`)), a.addEventListener("click", (e) => {
+		n.caseUrl && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) || (e.preventDefault(), O(n, a));
 	}), r.append(a);
 	let o = r.querySelector(".community-video-play");
 	if (!o) {
@@ -1053,45 +1113,45 @@ document.querySelectorAll(".community-video-card").forEach((e, t) => {
 		let e = r.querySelector(".community-video-player");
 		o.append(...e.childNodes), e.append(o);
 	}
-	o.setAttribute("aria-label", a.getAttribute("aria-label")), o.setAttribute("aria-haspopup", "dialog"), o.addEventListener("click", () => D(n, o));
-}), u.querySelector("[data-case-related]").addEventListener("click", (e) => {
+	o.setAttribute("aria-label", a.getAttribute("aria-label")), o.setAttribute("aria-haspopup", "dialog"), o.addEventListener("click", () => O(n, o));
+}), d.querySelector("[data-case-related]").addEventListener("click", (e) => {
 	let t = e.target.closest("a[data-related-case]");
 	if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-	let n = _.get(t.dataset.relatedCase);
-	n && (e.preventDefault(), D(n, t));
-}), y.addEventListener("click", async () => {
-	let e = g;
-	try {
-		await navigator.clipboard.writeText(e.prompt), g === e && (y.textContent = c("Copied", "已复制"));
-	} catch {
-		g === e && (y.textContent = c("Copy failed — select the text below", "复制失败，请选择下方文字"));
-	}
+	let n = v.get(t.dataset.relatedCase);
+	n && (e.preventDefault(), O(n, t));
 }), b.addEventListener("click", async () => {
-	let e = g;
-	if (!e) return;
-	let t = C(e.id).href;
+	let e = _;
 	try {
-		await navigator.clipboard.writeText(t), g === e && (x.textContent = c("Link copied", "链接已复制"));
+		await navigator.clipboard.writeText(e.prompt), _ === e && (b.textContent = l("Copied", "已复制"));
 	} catch {
-		if (g !== e) return;
-		x.textContent = c("Copy this link to share", "复制此链接即可分享"), S.hidden = !1, S.value = t, S.focus(), S.select();
+		_ === e && (b.textContent = l("Copy failed — select the text below", "复制失败，请选择下方文字"));
 	}
-}), u.querySelector("[data-case-close]").addEventListener("click", () => u.close()), u.addEventListener("click", (e) => {
-	if (e.target !== u) return;
-	let t = u.getBoundingClientRect();
-	(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && u.close();
-}), u.addEventListener("close", () => {
-	if (u.open) return;
+}), x.addEventListener("click", async () => {
+	let e = _;
+	if (!e) return;
+	let t = w(e.id).href;
+	try {
+		await navigator.clipboard.writeText(t), _ === e && (S.textContent = l("Link copied", "链接已复制"));
+	} catch {
+		if (_ !== e) return;
+		S.textContent = l("Copy this link to share", "复制此链接即可分享"), C.hidden = !1, C.value = t, C.focus(), C.select();
+	}
+}), d.querySelector("[data-case-close]").addEventListener("click", () => d.close()), d.addEventListener("click", (e) => {
+	if (e.target !== d) return;
+	let t = d.getBoundingClientRect();
+	(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && d.close();
+}), d.addEventListener("close", () => {
+	if (d.open) return;
 	let e = new URL(location.href);
-	g && e.searchParams.get("case") === g.id && (e.searchParams.delete("case"), history.replaceState(history.state, "", e)), v.querySelector("video")?.pause(), v.replaceChildren(), g = null, document.documentElement.style.overflow = h, m?.focus();
+	_ && e.searchParams.get("case") === _.id && (e.searchParams.delete("case"), history.replaceState(history.state, "", e)), y.querySelector("video")?.pause(), y.replaceChildren(), _ = null, document.documentElement.style.overflow = g, h?.focus();
 });
-function O() {
-	let e = _.get(new URL(location.href).searchParams.get("case"));
-	e ? D(e, [...document.querySelectorAll(".community-video-card")].find((t) => t.dataset.caseId === e.id)?.querySelector(".community-video-case-link"), !1) : u.open && u.close();
+function k() {
+	let e = v.get(new URL(location.href).searchParams.get("case"));
+	e ? O(e, [...document.querySelectorAll(".community-video-card")].find((t) => t.dataset.caseId === e.id)?.querySelector(".community-video-case-link"), !1) : d.open && d.close();
 }
-if (window.addEventListener("popstate", O), O(), "IntersectionObserver" in window) {
+if (window.addEventListener("popstate", k), k(), "IntersectionObserver" in window) {
 	let e = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData, t = new IntersectionObserver((t) => t.forEach(({ target: t, isIntersecting: n }) => {
-		if (!n || e || u.open || document.hidden) {
+		if (!n || e || d.open || document.hidden) {
 			t.pause();
 			return;
 		}

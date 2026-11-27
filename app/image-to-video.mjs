@@ -27,7 +27,7 @@ export async function prepareImageForVideo({ image, width, height, fetchImpl = f
     throw Object.assign(new Error(localizedErrorMessage(result.message, result.code, 'Image transfer failed. Please try again.', locale)), { status: response.status });
   }
   const aspectRatio = height > width ? '9:16' : '16:9';
-  return localizedPath(`/app/video/seedance-2-5?reference=${result.id}&aspect_ratio=${encodeURIComponent(aspectRatio)}`, locale);
+  return localizedPath(`/app/video/seedance-2-0?reference=${result.id}&aspect_ratio=${encodeURIComponent(aspectRatio)}`, locale);
 }
 
 export async function loadVideoReference(id, { fetchImpl = fetch, signal } = {}) {

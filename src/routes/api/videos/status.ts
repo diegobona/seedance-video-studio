@@ -10,6 +10,7 @@ import { createGuestVideoTrialStore } from '../../../db/guest-video-trials'
 import { readGuestVideoResourceOwner } from '../../../lib/guest-resource-ownership'
 import { resolveGuestVideoTrial } from '../../../lib/guest-video-trial'
 import { createRegisteredVideoTrialStore } from '../../../db/registered-video-trials'
+import { withVideoDownloadAccess } from '../../../lib/video-download-access'
 import {
   protectVideoGenerationPoll,
 } from '../../../lib/protected-video-generation'
@@ -87,7 +88,7 @@ export const Route = createFileRoute('/api/videos/status')({
 
         const db = createAppDatabase(env)
         const taskStore = createTrackedVideoTaskStore(createVideoGenerationTaskStore(db), createVideoTaskActivity(env.VIDEO_REFERENCES))
-        return protectVideoGenerationPoll({
+        const response = await protectVideoGenerationPoll({
           request,
           localTaskId,
           getSession: async (sessionRequest) => {
@@ -119,6 +120,7 @@ export const Route = createFileRoute('/api/videos/status')({
             }
           },
         })
+        return withVideoDownloadAccess(response, db, request.url)
       },
     },
   },

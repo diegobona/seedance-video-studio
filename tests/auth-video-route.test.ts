@@ -128,6 +128,39 @@ test('trusted resolver rejects unavailable credentials before reserving; client 
   }
 })
 
+test('trusted bonus reservation is all-bonus and a concurrent lost grant never retries paid credits', async () => {
+  const harness = startHarness({ creditSource: 'bonus',
+    preflight: async () => ({ ok: true, payload: { ...validPayload, duration: 5 } }),
+    resolveWorkflow: () => 'yir:minimax-h3:metaso:text-to-video',
+  })
+  harness.options.taskStore.reserveAndCreate = (async (...args: unknown[]) => {
+    harness.calls.reserve.push(args)
+    return null
+  }) as never
+  harness.options.taskStore.getBalance = async () => 700
+  const response = await protectVideoGenerationStart(harness.options as never)
+  assert.equal(response.status, 402)
+  assert.equal((await response.json() as { code: string }).code, 'VIDEO_BONUS_UNAVAILABLE')
+  assert.equal(harness.calls.reserve.length, 1)
+  assert.deepEqual(harness.calls.reserve[0][4], { unitCostMicros: 60_000, paidOnly: false, videoBonus: true, bonusOnly: true })
+  assert.equal(harness.calls.submit, 0)
+})
+
+test('server source enforces provider isolation and a forged bonus header cannot enable bonus spending', async () => {
+  for (const [creditSource, workflow] of [['bonus', vgenv], ['paid', 'yir:minimax-h3:metaso:text-to-video']]) {
+    const harness = startHarness({ creditSource,
+      preflight: async () => ({ ok: true, payload: { ...validPayload, duration: 5 } }), resolveWorkflow: () => workflow })
+    assert.equal((await protectVideoGenerationStart(harness.options as never)).status, 400)
+    assert.equal(harness.calls.reserve.length, 0)
+    assert.equal(harness.calls.submit, 0)
+  }
+  const harness = startHarness({ request: new Request('https://example.test/api/videos/generate', {
+    method: 'POST', headers: { 'x-seedance-credit-source': 'bonus' },
+  }) })
+  assert.equal((await protectVideoGenerationStart(harness.options as never)).status, 202)
+  assert.deepEqual(harness.calls.reserve[0][4], { unitCostMicros: 60_000, paidOnly: false, videoBonus: false })
+})
+
 function startHarness(overrides: Record<string, unknown> = {}) {
   const calls = {
     reserve: [] as unknown[][],
@@ -697,7 +730,7 @@ test('enhanced pending and terminal polling report the trusted enhanced credit c
     const harness = pollHarness({ workflowId: 'vgenv_v3_base_standard_768p_2x', resolution: '1080p', duration: 5,
       status, ...(status === 'succeeded' ? { resultUrl: 'https://example.test/download?signature=opaque' } : {}) })
     const response = await protectVideoGenerationPoll(harness.options as never)
-    assert.equal(response.headers.get('x-seedance-credit-cost'), '9', status)
+    assert.equal(response.headers.get('x-seedance-credit-cost'), '8', status)
   }
 })
 

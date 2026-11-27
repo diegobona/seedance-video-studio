@@ -43,3 +43,4 @@
 @keyframes auth-spin { to { transform:rotate(360deg); } }
 @media(max-width:620px){.auth-dialog{padding:25px 20px}.workspace-header-account{margin-left:auto}.workspace-header{gap:10px}.credit-pill{padding:0 8px}.credit-pill b{font-size:10px}}
 .user-menu-panel .user-menu-billing{display:block;border-radius:8px;background:#465bc0;color:#fff;padding:10px 12px;text-decoration:none;margin:10px 0;font-size:13px}
+.user-menu-panel .credit-bonus-notice{margin:8px 0;color:var(--lime);font-size:12px;line-height:1.5}

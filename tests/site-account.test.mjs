@@ -55,8 +55,11 @@ class Element extends EventTarget {
   constructor(doc) { super(); this.ownerDocument = doc; this.children = []; this.dataset = {}; this.attributes = new Map(); }
   set textContent(value) { this.value = String(value); this.children = []; }
   get textContent() { return (this.value || '') + this.children.map(child => child.textContent).join(''); }
-  append(...children) { this.children.push(...children); }
-  replaceChildren(...children) { this.value = ''; this.children = children; }
+  append(...children) { for (const child of children) { child.parentNode = this; this.children.push(child); } }
+  replaceChildren(...children) { for(const child of this.children) child.parentNode = null; this.value = ''; this.children = []; this.append(...children); }
+  get lastChild() { return this.children.at(-1); }
+  after(child) { const parent=this.parentNode; child.parentNode=parent; parent.children.splice(parent.children.indexOf(this)+1,0,child); }
+  remove() { if(this.parentNode){const parent=this.parentNode;parent.children.splice(parent.children.indexOf(this),1);this.parentNode=null;} }
   setAttribute(key, value) { this.attributes.set(key, value); }
   getAttribute(key) { return this.attributes.get(key); }
   removeAttribute(key) { this.attributes.delete(key); }
@@ -81,20 +84,34 @@ function headerFixture(t, fetchImpl, lang = 'en') {
 }
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setTimeout(resolve, 0)); };
 
-test('public header formats the combined account summary once, including video-only bonus', async t => {
-  for (const [remaining, paidRemaining, expected] of [[3, 0, '30'], [703, 700, '7,030']]) {
+for(const lang of ['en','zh']) test(`${lang}: public menu removes used and expired bonuses, and restores only an active balance`,async t=>{
+ let credits={remaining:5,bonusRemaining:5,bonusExpiresAt:Date.now()+86400000,guest:false};
+ const f=headerFixture(t,async url=>Response.json(url.includes('/auth/')?{user}:{credits}),lang);
+ await flush();assert.match(f.root.querySelector('.site-account-bonus-notice').textContent,lang==='zh'?/还有 50 赠送积分/:/50 bonus credits left/);
+ for(const next of [{bonusRemaining:0,bonusExpiresAt:Date.now()+86400000},{bonusRemaining:5,bonusExpiresAt:Date.now()-1},{bonusRemaining:5,bonusExpiresAt:null}]){
+  credits={...credits,...next};f.events.dispatchEvent(new Event('seedance:credits-updated'));await flush();
+  assert.doesNotMatch(f.root.textContent,/bonus credits left|赠送积分|Bonus credits expire/);
+ }
+ credits={...credits,bonusRemaining:5,bonusExpiresAt:Date.now()+86400000};f.events.dispatchEvent(new Event('focus'));await flush();
+ assert.match(f.root.textContent,lang==='zh'?/还有 50 赠送积分/:/50 bonus credits left/);
+});
+
+test('public header formats the combined account summary once and explains bonus expiry', async t => {
+  for (const [remaining, paidRemaining, expected] of [[5, 0, '50'], [705, 700, '7,050']]) {
     const calls = [];
     const f = headerFixture(t, async url => {
       calls.push(url);
       return Response.json(url.includes('/auth/') ? { user } : { credits: {
         remaining: url.includes('account_summary=1') ? remaining : paidRemaining,
-        paidRemaining, bonusRemaining: 3, guest: false,
+        paidRemaining, bonusRemaining: 5, bonusExpiresAt: Date.now()+86400000, guest: false,
       } });
     });
     await flush();
     assert.equal(f.value(), expected);
     assert.deepEqual(calls, ['/api/auth/get-session', '/api/credits/balance?account_summary=1']);
     assert.match(f.root.querySelector('.site-account-credits').title, /bonus credits.*only.*videos/i);
+    assert.match(f.root.textContent, /50 bonus credits left · Expires in 1 day/);
+    assert.match(f.root.textContent, /Purchased credits never expire/);
   }
 });
 

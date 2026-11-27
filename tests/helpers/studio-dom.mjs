@@ -206,7 +206,7 @@ export function createStudioEnvironment({ fetchImpl, modelId = 'gpt-image-2' }) 
   document.getElementById('mode-group').append(referenceGroup);
   document.getElementById('video-resolution').disabled = false;
   document.getElementById('video-resolution').replaceChildren(...['768p', '1080p'].map(value => {
-    const option = document.createElement('option'); option.value = value; option.textContent = value.toUpperCase(); return option;
+    const option = document.createElement('option'); option.value = value; option.textContent = value === '768p' ? '720P' : value.toUpperCase(); return option;
   }));
   document.getElementById('video-aspect-ratio').disabled = false;
   const window = new EventTarget();

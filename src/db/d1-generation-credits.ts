@@ -3,6 +3,7 @@ import { CreditPolicyError, DAILY_FREE_CREDIT_GRANT, LEGACY_TRIAL_CREDIT_GRANT, 
 
 export const D1_NOW_SQL = "CAST(unixepoch('subsec') * 1000 AS INTEGER)"
 export const D1_CREDIT_DAY_SQL = "date('now', '+8 hours')"
+export const VIDEO_BONUS_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000
 
 function accountAlias(alias: string) {
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(alias)) throw new Error('Invalid SQL account alias.')
@@ -16,7 +17,12 @@ export function d1AvailableDailyCredits(alias = 'account') {
     WHEN ${account}.plan <> 'guest' THEN ${DAILY_FREE_CREDIT_GRANT} ELSE 0 END)`
 }
 
-export function d1EffectiveCreditBalance(alias = 'account') {
+export function d1AvailableVideoBonus(alias = 'account') {
+  const account = accountAlias(alias)
+  return `(CASE WHEN ${account}.created_at + ${VIDEO_BONUS_LIFETIME_MS} > ${D1_NOW_SQL} THEN ${account}.video_bonus_credits ELSE 0 END)`
+}
+
+function d1BalanceBeforeBonusExpiry(alias = 'account') {
   const account = accountAlias(alias)
   if (!REGISTERED_FREE_CREDITS_ENABLED) return `(${account}.credit_balance - CASE
     WHEN ${account}.daily_credit_date IS NULL AND ${account}.plan = 'free'
@@ -30,10 +36,16 @@ export function d1EffectiveCreditBalance(alias = 'account') {
     ELSE ${account}.credit_balance END)`
 }
 
+export function d1EffectiveCreditBalance(alias = 'account') {
+  const account = accountAlias(alias)
+  return `(${d1BalanceBeforeBonusExpiry(alias)} - ${account}.video_bonus_credits + ${d1AvailableVideoBonus(alias)})`
+}
+
 export function prepareD1CreditRefresh(db: D1Database, userId: string) {
   return db.prepare(`UPDATE "user" AS account
     SET credit_balance = ${d1EffectiveCreditBalance()},
       daily_free_credits = ${d1AvailableDailyCredits()},
+      video_bonus_credits = ${d1AvailableVideoBonus()},
       daily_credit_date = ${D1_CREDIT_DAY_SQL}
     WHERE account.id = ? RETURNING credit_balance AS remaining_credits`).bind(userId)
 }
@@ -53,13 +65,15 @@ export function prepareD1CreditReservation(db: D1Database, userId: string, credi
     throw new Error('Credit reservation amount must be a positive integer.')
   }
   const unitCost = options.unitCostMicros ?? 60_000
+  if (options.bonusOnly && options.paidOnly) throw new Error('Conflicting credit sources.')
   if (!Number.isSafeInteger(unitCost) || unitCost <= 0 || unitCost > 1_000_000) throw new Error('Invalid supplier unit cost.')
   const dailyDebit = options.paidOnly ? '0' : `min(?, ${d1AvailableDailyCredits()})`
   const network = options.networkKey
   if (network !== undefined && !/^[a-f0-9]{64}$/.test(network)) throw new Error('Invalid free network key.')
   const networkDebit = options.paidOnly ? '0' : `CASE WHEN account.plan='guest' THEN ? ELSE ${dailyDebit} END`
-  const bonusDebit = options.videoBonus && !options.paidOnly ? `min(${credits},account.video_bonus_credits)` : '0'
-  const available = options.videoBonus && !options.paidOnly ? d1EffectiveCreditBalance() : `(${d1EffectiveCreditBalance()}-account.video_bonus_credits)`
+  const useBonus = (options.videoBonus || options.bonusOnly) && !options.paidOnly
+  const bonusDebit = useBonus ? `min(${credits},${d1AvailableVideoBonus()})` : '0'
+  const available = options.bonusOnly ? d1AvailableVideoBonus() : useBonus ? d1EffectiveCreditBalance() : `(${d1EffectiveCreditBalance()}-${d1AvailableVideoBonus()})`
   return [
     prepareD1StaleCreditRefund(db, userId),
     prepareD1CreditRefresh(db, userId),
@@ -88,7 +102,7 @@ function numericBalance(value: unknown) {
 export async function getD1CurrentCreditBalance(db: D1Database, userId: string, includeVideoBonus = false) {
   const results = await db.batch<BalanceRow>([
     prepareD1CreditRefresh(db,userId),
-    db.prepare(`SELECT ${d1EffectiveCreditBalance()}${includeVideoBonus ? '' : '-account.video_bonus_credits'} AS remaining_credits
+    db.prepare(`SELECT ${d1EffectiveCreditBalance()}${includeVideoBonus ? '' : `-${d1AvailableVideoBonus()}`} AS remaining_credits
       FROM "user" AS account WHERE id=?`).bind(userId),
   ])
   const row = results[1].results[0]
@@ -120,7 +134,7 @@ export function createD1GenerationCreditStore(db: D1Database, networkKey?: strin
       const results = await creditBatch<BalanceRow>(db, [
         db.prepare(`UPDATE generation_credit_reservation SET status = 'refunded', updated_at = ${D1_NOW_SQL}
           WHERE id = ? AND status = 'reserved'`).bind(reservationId),
-        db.prepare(`SELECT ${d1EffectiveCreditBalance()}-account.video_bonus_credits AS remaining_credits
+        db.prepare(`SELECT ${d1EffectiveCreditBalance()}-${d1AvailableVideoBonus()} AS remaining_credits
           FROM generation_credit_reservation AS reservation JOIN "user" AS account ON account.id = reservation.user_id
           WHERE reservation.id = ?`).bind(reservationId),
       ])
@@ -139,6 +153,7 @@ export function createD1GenerationCreditStore(db: D1Database, networkKey?: strin
 export async function creditBatch<T>(db: D1Database, statements: D1PreparedStatement[]) {
   try { return await db.batch<T>(statements) } catch (error) {
     const message = String(error)
+    if (message.includes('VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED')) throw new CreditPolicyError('VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED')
     if (message.includes('NETWORK_FREE_BUDGET_EXCEEDED')) throw new CreditPolicyError('NETWORK_FREE_BUDGET_EXCEEDED')
     if (message.includes('FREE_BUDGET_EXCEEDED')) throw new CreditPolicyError('FREE_BUDGET_EXCEEDED')
     if (message.includes('BILLING_HOLD')) throw new CreditPolicyError('BILLING_HOLD')
@@ -155,8 +170,9 @@ export function d1FreeCostUsed(userIdSql: string) {
 export async function getD1CreditBreakdown(db: D1Database,userId: string): Promise<CreditBreakdown> {
   const results = await db.batch([
     prepareD1CreditRefresh(db,userId),
-    db.prepare(`SELECT ${d1EffectiveCreditBalance()} -account.video_bonus_credits AS remaining, ${d1AvailableDailyCredits()} AS dailyRemaining,
-      ${d1EffectiveCreditBalance()}-${d1AvailableDailyCredits()}-account.video_bonus_credits AS paidRemaining, account.video_bonus_credits AS bonusRemaining,
+    db.prepare(`SELECT ${d1EffectiveCreditBalance()} -${d1AvailableVideoBonus()} AS remaining, ${d1AvailableDailyCredits()} AS dailyRemaining,
+      ${d1EffectiveCreditBalance()}-${d1AvailableDailyCredits()}-${d1AvailableVideoBonus()} AS paidRemaining, ${d1AvailableVideoBonus()} AS bonusRemaining,
+      CASE WHEN EXISTS(SELECT 1 FROM video_signup_bonus WHERE user_id=account.id) THEN account.created_at+${VIDEO_BONUS_LIFETIME_MS} ELSE NULL END AS bonusExpiresAt,
       max(0,1000000-${d1FreeCostUsed('account.id')}) AS freeBudgetRemainingMicros FROM "user" AS account WHERE account.id=?`).bind(userId),
   ])
   return (results[1].results[0] as unknown as CreditBreakdown) ?? {remaining:0,dailyRemaining:0,paidRemaining:0,freeBudgetRemainingMicros:0}

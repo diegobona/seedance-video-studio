@@ -2,11 +2,12 @@ import { REGISTERED_FREE_CREDITS_ENABLED } from '../../app/credit-policy.mjs'
 import { translate, useSiteI18n, type SiteLocale } from '../lib/site-i18n'
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../lib/auth-client'
-import { millisecondsUntilCreditReset } from '../../app/daily-credits.mjs'
+import { millisecondsUntilCreditReset, millisecondsUntilBonusExpiry } from '../../app/daily-credits.mjs'
 import { formatDisplayCredits } from '../../app/credit-units.mjs'
 import { guestDeviceHeaders } from '../../assets/guest-device.mjs'
 import { creditPurchaseUrl, openCreditPurchase } from '../../assets/credit-checkout.mjs'
 import { initializeCheckoutReturnStatus } from '../../assets/checkout-return-status.mjs'
+import { BonusCreditBalanceNotice } from './bonus-credit-balance-notice'
 
 interface UserMenuProps {
   onLogin: () => void
@@ -19,6 +20,7 @@ interface CreditSummary {
   dailyRemaining: number | null
   paidRemaining: number | null
   bonusRemaining: number | null
+  bonusExpiresAt?: number | null
 }
 
 interface CreditState extends CreditSummary {
@@ -58,9 +60,12 @@ export function subscribeUserMenuCredits({ userId, onChange, eventTarget = windo
         generationCost: summary.generationCost, dailyGrant: summary.dailyGrant,
         dailyRemaining: balance(summary.dailyRemaining), paidRemaining: balance(summary.paidRemaining),
         bonusRemaining: balance(summary.bonusRemaining),
+        bonusExpiresAt: typeof summary.bonusExpiresAt === 'number' ? summary.bonusExpiresAt : null,
       })
       clearTimeout(dailyResetTimer)
-      if (REGISTERED_FREE_CREDITS_ENABLED) dailyResetTimer = setTimeout(() => { void loadCredits() }, millisecondsUntilCreditReset())
+      const bonusDelay = millisecondsUntilBonusExpiry(summary)
+      const delays = [REGISTERED_FREE_CREDITS_ENABLED ? millisecondsUntilCreditReset() : null, bonusDelay].filter((delay): delay is number => delay !== null)
+      if (delays.length) { dailyResetTimer = setTimeout(() => { void loadCredits() }, Math.min(...delays)); dailyResetTimer?.unref?.() }
     } catch { /* Keep the last confirmed account total during a temporary failure. */ }
   }
   const refreshCredits = () => { void loadCredits() }
@@ -100,7 +105,7 @@ export function UserMenuCreditRows({ credits, locale }: { credits: CreditSummary
     <div className="user-menu-credit-row"><span>{t('Credits')}</span><strong>{displayedCredits(credits?.remaining, locale)}</strong></div>
     {REGISTERED_FREE_CREDITS_ENABLED && <div className="user-menu-credit-row"><span>{t('Daily credits')}</span><strong>{displayedCredits(credits?.dailyRemaining, locale)}</strong></div>}
     <div className="user-menu-credit-row"><span>{t('Purchased credits')}</span><strong>{displayedCredits(credits?.paidRemaining, locale)}</strong></div>
-    <div className="user-menu-credit-row"><span>{t('Video bonus credits (video only)')}</span><strong>{displayedCredits(credits?.bonusRemaining, locale)}</strong></div>
+    <BonusCreditBalanceNotice bonusRemaining={credits?.bonusRemaining} bonusExpiresAt={credits?.bonusExpiresAt} locale={locale} />
     <small>{t(REGISTERED_FREE_CREDITS_ENABLED ? 'Daily: resets at 00:00 Asia/Shanghai. Purchased: never expires.' : 'Purchased credits never expire.')}</small>
   </>
 }
@@ -160,7 +165,7 @@ export function UserMenu({ onLogin }: UserMenuProps) {
           <a className="user-menu-billing" href={locale==='zh'?'/zh/creations':'/creations'}>{locale==='zh'?'我的作品':'My creations'}</a>
           <a className="user-menu-billing" href={(locale==='zh'?'/zh':'')+'/billing#orders'}>{locale==='zh'?'订单记录':'Order history'}</a>
           <UserMenuCreditRows credits={currentCredits} locale={locale} />
-          <a className="user-menu-billing" href={creditPurchaseUrl(locale)} target="_blank" rel="noopener noreferrer" aria-busy={purchasing}
+          <a className="user-menu-billing" href={creditPurchaseUrl(locale)} target="_blank" rel="noopener noreferrer" aria-busy={purchasing} aria-haspopup="dialog"
             onPointerDown={event => { event.currentTarget.href = creditPurchaseUrl(locale) }}
             onContextMenu={event => { event.currentTarget.href = creditPurchaseUrl(locale) }}
             onKeyDown={event => { event.currentTarget.href = creditPurchaseUrl(locale) }} onClick={async event => {

@@ -154,7 +154,7 @@ function PromptLibraryGuide({ model }: { model: 'minimax-h3' | 'gpt-image-2' }) 
         : <>{t("To plan a character composition, follow the ")}<a href={path("/how-to-control-character-poses-in-seedance-with-3d-pose-references")}>{t("3D pose reference tutorial")}</a>{t(". To add movement to a finished image, read the ")}<a href={path("/seedance-2-5-image-to-video-guide")}>{t("image-to-video workflow guide")}</a>.</>}</p>
       {!isVideo && <div className="prompt-library-seasonal"><div><h3>{t('Planning your Christmas photos?')}</h3><p>{t('Explore portraits, couples, families, pets and cards in our seasonal Christmas photo prompt collection.')}</p></div><a href={path('/ai-christmas-photo-prompt')}>{t('Christmas Photo Prompts')} ↗</a></div>}
       <nav aria-label={t("Related creative tools and prompt libraries")}>
-        <a href={path(isVideo ? '/app/video/seedance-2-5' : '/app/image/gpt-image-2-5-1k')}>{isVideo ? t("Open Seedance 2.5 Video Generator") : t("Open GPT Image 2.5 Generator")}</a>
+        <a href={path(isVideo ? '/app/video/seedance-2-0' : '/app/image/gpt-image-2-5-1k')}>{isVideo ? t("Open Seedance 2.5 Video Generator") : t("Open GPT Image 2.5 Generator")}</a>
         <a href={path(isVideo ? '/gpt-image-2-5-prompts' : '/seedance-2-5-prompts')} target="_blank" rel="noopener noreferrer">{isVideo ? t("GPT Image 2 Prompt Library") : t("Seedance 2.5 Prompt Library")}</a>
         <a href={path("/pose-to-image")}>{t("Explore the 3D Pose Editor")}</a>
         <a href={path("/showcase")}>{t("Browse the creative Showcase")}</a>
@@ -182,7 +182,7 @@ export function StudioShowcasePage({ model }: { model: StudioShowcaseModel }) {
           <nav aria-label={t("Model navigation")}>
             <div className="nav-section">
               <div className="section-heading"><span>{t("AI VIDEO")}</span><span>02</span></div>
-              <a className="model-button price-model" href={path("/app/video/seedance-2-5")}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span><em className="price-badge"><b>$0.01</b>{t("/sec")}</em></a>
+              <a className="model-button price-model" href={path("/app/video/seedance-2-0")}><span className="model-symbol cyan">{t("S2.5")}</span><span><strong>{t("Seedance 2.5")}</strong><small>{t("Text-to-video, image-to-video")}</small></span><em className="price-badge"><b>$0.01</b>{t("/sec")}</em></a>
               <a className="model-button release-model" href={path("/app/video/seedance-3")}><img src={BRAND_MARK} width="40" height="40" alt="" style={{ flexShrink: 0 }} /><span className="release-model-copy"><span className="release-title-row"><strong>{t("SEEDANCE 3.0")}</strong><em className="release-status">{t("Coming soon")}</em></span><small>{t("Workspace preview")}</small></span></a>
             </div>
             <div className="nav-section">

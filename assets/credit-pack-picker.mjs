@@ -1,5 +1,6 @@
 import { CREDIT_PACKS } from './credit-packs.mjs';
-import { renderPricingPack, creditPackFootnote, creditPackTerms } from './credit-pack-cards.mjs';
+import { renderPricingPack, creditPackTerms } from './credit-pack-cards.mjs';
+import { renderCreditSale, mountCreditSale } from './credit-pack-offer.mjs';
 import { formatDisplayCredits } from './credit-units.mjs';
 
 const activePickers = new WeakMap();
@@ -26,7 +27,7 @@ function loadPickerStyles(doc) {
       css.addEventListener('load', loaded);
       css.addEventListener('error', failed);
       if (!existing) {
-        css.rel = 'stylesheet'; css.href = `/assets/${name}.css?v=20261113-simple`;
+        css.rel = 'stylesheet'; css.href = `/assets/${name}.css?v=20261123-smart-pack`;
         css.dataset.creditStyle = name; doc.head.append(css);
       }
     });
@@ -63,11 +64,13 @@ export function showCreditPackPicker({ locale = 'en', eventTarget = window, onPu
     <header>${shortfall ? `<h2 id="credit-picker-title" class="credit-picker-shortfall">${shortfall}</h2><p class="credit-picker-pack-label">${text('Credit packs', '积分包')}</p>`
       : `<h2 id="credit-picker-title">${text('Credit packs', '积分包')}</h2>`}
       <p class="credit-pack-terms-summary">${creditPackTerms(locale)}</p></header>
+    ${renderCreditSale(locale)}
     <div class="credit-picker-options" role="group" aria-label="${text('Credit packs', '积分包')}">
-      ${CREDIT_PACKS.map(pack => renderPricingPack(pack, locale, { purchaseButton: true })).join('')}</div>
-    <p class="credit-picker-note">${creditPackFootnote(locale)}</p>
+      ${CREDIT_PACKS.map(pack => renderPricingPack(pack, locale, { purchaseButton: true, showFeatures: false })).join('')}</div>
+    <p class="credit-picker-comparison"><a href="${locale === 'zh' ? '/zh' : ''}/pricing">${text('See full comparison', '查看完整对比')} <span aria-hidden="true">→</span></a></p>
     <p class="credit-picker-error" role="alert" hidden></p>`;
   doc.body.append(dialog);
+  const stopSale = mountCreditSale(dialog);
   const buttons = [...dialog.querySelectorAll('button[data-credit-pack-buy]')];
   const error = dialog.querySelector('.credit-picker-error');
   let busy = false, settled = false;
@@ -75,7 +78,7 @@ export function showCreditPackPicker({ locale = 'en', eventTarget = window, onPu
   const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
   activePickers.set(doc, promise);
   const finish = (value, failure = null) => {
-    if (settled) return; settled = true;
+    if (settled) return; settled = true; stopSale();
     if (dialog.open) dialog.close(); dialog.remove(); activePickers.delete(doc);
     if (oldOverflow !== undefined) doc.documentElement.style.overflow = oldOverflow;
     previous?.focus?.(); if (failure) reject(failure); else resolve(value);

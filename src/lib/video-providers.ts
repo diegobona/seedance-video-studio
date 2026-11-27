@@ -15,17 +15,27 @@ function providerConfigurationError(retriable = false) {
   return Object.assign(new Error('Video provider is not configured.'), { code: 'VIDEO_PROVIDER_CONFIGURATION_ERROR', status: 503, retriable })
 }
 
-export function selectVideoWorkflow(payload: VideoGenerationPayload, environment: VideoProviderEnvironment, { guest = false } = {}): string {
-  if (guest && ['seeapi', 'yir'].includes(environment.GUEST_VIDEO_PROVIDER?.trim() ?? '')) {
+export function selectRegisteredVideoCreditSource(payload: VideoGenerationPayload, bonusRemaining: number, requestedSource = 'video'): 'bonus' | 'paid' | null {
+  if (!['video', 'paid', 'bonus'].includes(requestedSource)) return null
+  if (requestedSource === 'paid') return 'paid'
+  const references = Math.max(payload.referenceImageIds?.length ?? 0, payload.referenceImageUrls?.length ?? 0)
+  const bonusEligible = Number.isSafeInteger(bonusRemaining) && bonusRemaining >= 5
+    && payload.duration === 5 && payload.resolution === '768p' && validGuestVideoInput(payload.inputMode, references)
+  return bonusEligible ? 'bonus' : requestedSource === 'bonus' ? null : 'paid'
+}
+
+export function selectVideoWorkflow(payload: VideoGenerationPayload, environment: VideoProviderEnvironment, { guest = false, bonus = false } = {}): string {
+  const guestProvider = bonus ? 'yir' : environment.GUEST_VIDEO_PROVIDER?.trim()
+  if ((guest || bonus) && ['seeapi', 'yir'].includes(guestProvider ?? '')) {
     const count = Math.max(payload.referenceImageIds?.length ?? 0, payload.referenceImageUrls?.length ?? 0)
-    const validImages = environment.GUEST_VIDEO_PROVIDER?.trim() === 'yir'
+    const validImages = guestProvider === 'yir'
       ? validGuestVideoInput(payload.inputMode, count) : payload.inputMode === undefined && count <= 1
     if (payload.duration !== 5 || payload.resolution !== '768p' || !validImages) {
       throw Object.assign(new Error('Guest videos support five seconds and one reference image.'), { code: 'SEEAPI_INPUT_ERROR' })
     }
     // Previous guest AutoDL selection is retained below for rollback:
     // return selectVideoWorkflow(payload, { ...environment, GUEST_VIDEO_PROVIDER: undefined })
-    if (environment.GUEST_VIDEO_PROVIDER?.trim() === 'yir') return count ? YIR_IMAGE_WORKFLOW_ID : YIR_TEXT_WORKFLOW_ID
+    if (guestProvider === 'yir') return count ? YIR_IMAGE_WORKFLOW_ID : YIR_TEXT_WORKFLOW_ID
     return count ? SEEAPI_IMAGE_WORKFLOW_ID : SEEAPI_TEXT_WORKFLOW_ID
   }
   if (!guest) return payload.resolution === '1080p' ? VGENV_UPSCALE_WORKFLOW_ID : VGENV_WORKFLOW_ID

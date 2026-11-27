@@ -88,7 +88,7 @@ test('animate handoff uses the chosen image only, preserves portrait orientation
   } })
   assert.deepEqual(calls, [`/api/images/animate?image=${sourceId}`])
   const destination = new URL(url, 'https://seedance3-pro.com')
-  assert.equal(destination.pathname, '/app/video/minimax-h3')
+  assert.equal(destination.pathname, '/app/video/seedance-2-0')
   assert.equal(destination.searchParams.get('reference'), referenceId)
   assert.equal(destination.searchParams.get('aspect_ratio'), '9:16')
   assert.equal(destination.searchParams.has('prompt'), false)

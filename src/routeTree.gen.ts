@@ -59,7 +59,7 @@ import { Route as AppImageGptImage251kRouteImport } from './routes/app_.image.gp
 import { Route as AppImageMuseImageRouteImport } from './routes/app_.image.muse-image'
 import { Route as AppVideoFlux3RouteImport } from './routes/app_.video.flux-3'
 import { Route as AppVideoMuseVideoRouteImport } from './routes/app_.video.muse-video'
-import { Route as AppVideoSeedance25RouteImport } from './routes/app_.video.seedance-2-5'
+import { Route as AppVideoSeedance20RouteImport } from './routes/app_.video.seedance-2-0'
 import { Route as AppVideoSeedance3RouteImport } from './routes/app_.video.seedance-3'
 import { Route as PromptsGptImage2ImagesRouteImport } from './routes/prompts/gpt-image-2/images'
 import { Route as PromptsMinimaxH3VideosRouteImport } from './routes/prompts/minimax-h3/videos'
@@ -73,7 +73,7 @@ import { Route as ZhAppImageGptImage251kRouteImport } from './routes/zh.app_.ima
 import { Route as ZhAppImageMuseImageRouteImport } from './routes/zh.app_.image.muse-image'
 import { Route as ZhAppVideoFlux3RouteImport } from './routes/zh.app_.video.flux-3'
 import { Route as ZhAppVideoMuseVideoRouteImport } from './routes/zh.app_.video.muse-video'
-import { Route as ZhAppVideoSeedance25RouteImport } from './routes/zh.app_.video.seedance-2-5'
+import { Route as ZhAppVideoSeedance20RouteImport } from './routes/zh.app_.video.seedance-2-0'
 import { Route as ZhAppVideoSeedance3RouteImport } from './routes/zh.app_.video.seedance-3'
 
 const IndexRoute = IndexRouteImport.update({
@@ -328,9 +328,9 @@ const AppVideoMuseVideoRoute = AppVideoMuseVideoRouteImport.update({
   path: '/app/video/muse-video',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppVideoSeedance25Route = AppVideoSeedance25RouteImport.update({
-  id: '/app_/video/seedance-2-5',
-  path: '/app/video/seedance-2-5',
+const AppVideoSeedance20Route = AppVideoSeedance20RouteImport.update({
+  id: '/app_/video/seedance-2-0',
+  path: '/app/video/seedance-2-0',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppVideoSeedance3Route = AppVideoSeedance3RouteImport.update({
@@ -401,9 +401,9 @@ const ZhAppVideoMuseVideoRoute = ZhAppVideoMuseVideoRouteImport.update({
   path: '/zh/app/video/muse-video',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ZhAppVideoSeedance25Route = ZhAppVideoSeedance25RouteImport.update({
-  id: '/zh/app_/video/seedance-2-5',
-  path: '/zh/app/video/seedance-2-5',
+const ZhAppVideoSeedance20Route = ZhAppVideoSeedance20RouteImport.update({
+  id: '/zh/app_/video/seedance-2-0',
+  path: '/zh/app/video/seedance-2-0',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZhAppVideoSeedance3Route = ZhAppVideoSeedance3RouteImport.update({
@@ -463,7 +463,7 @@ export interface FileRoutesByFullPath {
   '/app/image/muse-image': typeof AppImageMuseImageRoute
   '/app/video/flux-3': typeof AppVideoFlux3Route
   '/app/video/muse-video': typeof AppVideoMuseVideoRoute
-  '/app/video/seedance-2-5': typeof AppVideoSeedance25Route
+  '/app/video/seedance-2-0': typeof AppVideoSeedance20Route
   '/app/video/seedance-3': typeof AppVideoSeedance3Route
   '/prompts/gpt-image-2/images': typeof PromptsGptImage2ImagesRoute
   '/prompts/minimax-h3/videos': typeof PromptsMinimaxH3VideosRoute
@@ -477,7 +477,7 @@ export interface FileRoutesByFullPath {
   '/zh/app/image/muse-image': typeof ZhAppImageMuseImageRoute
   '/zh/app/video/flux-3': typeof ZhAppVideoFlux3Route
   '/zh/app/video/muse-video': typeof ZhAppVideoMuseVideoRoute
-  '/zh/app/video/seedance-2-5': typeof ZhAppVideoSeedance25Route
+  '/zh/app/video/seedance-2-0': typeof ZhAppVideoSeedance20Route
   '/zh/app/video/seedance-3': typeof ZhAppVideoSeedance3Route
 }
 export interface FileRoutesByTo {
@@ -531,7 +531,7 @@ export interface FileRoutesByTo {
   '/app/image/muse-image': typeof AppImageMuseImageRoute
   '/app/video/flux-3': typeof AppVideoFlux3Route
   '/app/video/muse-video': typeof AppVideoMuseVideoRoute
-  '/app/video/seedance-2-5': typeof AppVideoSeedance25Route
+  '/app/video/seedance-2-0': typeof AppVideoSeedance20Route
   '/app/video/seedance-3': typeof AppVideoSeedance3Route
   '/prompts/gpt-image-2/images': typeof PromptsGptImage2ImagesRoute
   '/prompts/minimax-h3/videos': typeof PromptsMinimaxH3VideosRoute
@@ -545,7 +545,7 @@ export interface FileRoutesByTo {
   '/zh/app/image/muse-image': typeof ZhAppImageMuseImageRoute
   '/zh/app/video/flux-3': typeof ZhAppVideoFlux3Route
   '/zh/app/video/muse-video': typeof ZhAppVideoMuseVideoRoute
-  '/zh/app/video/seedance-2-5': typeof ZhAppVideoSeedance25Route
+  '/zh/app/video/seedance-2-0': typeof ZhAppVideoSeedance20Route
   '/zh/app/video/seedance-3': typeof ZhAppVideoSeedance3Route
 }
 export interface FileRoutesById {
@@ -600,7 +600,7 @@ export interface FileRoutesById {
   '/app_/image/muse-image': typeof AppImageMuseImageRoute
   '/app_/video/flux-3': typeof AppVideoFlux3Route
   '/app_/video/muse-video': typeof AppVideoMuseVideoRoute
-  '/app_/video/seedance-2-5': typeof AppVideoSeedance25Route
+  '/app_/video/seedance-2-0': typeof AppVideoSeedance20Route
   '/app_/video/seedance-3': typeof AppVideoSeedance3Route
   '/prompts/gpt-image-2/images': typeof PromptsGptImage2ImagesRoute
   '/prompts/minimax-h3/videos': typeof PromptsMinimaxH3VideosRoute
@@ -614,7 +614,7 @@ export interface FileRoutesById {
   '/zh/app_/image/muse-image': typeof ZhAppImageMuseImageRoute
   '/zh/app_/video/flux-3': typeof ZhAppVideoFlux3Route
   '/zh/app_/video/muse-video': typeof ZhAppVideoMuseVideoRoute
-  '/zh/app_/video/seedance-2-5': typeof ZhAppVideoSeedance25Route
+  '/zh/app_/video/seedance-2-0': typeof ZhAppVideoSeedance20Route
   '/zh/app_/video/seedance-3': typeof ZhAppVideoSeedance3Route
 }
 export interface FileRouteTypes {
@@ -670,7 +670,7 @@ export interface FileRouteTypes {
     | '/app/image/muse-image'
     | '/app/video/flux-3'
     | '/app/video/muse-video'
-    | '/app/video/seedance-2-5'
+    | '/app/video/seedance-2-0'
     | '/app/video/seedance-3'
     | '/prompts/gpt-image-2/images'
     | '/prompts/minimax-h3/videos'
@@ -684,7 +684,7 @@ export interface FileRouteTypes {
     | '/zh/app/image/muse-image'
     | '/zh/app/video/flux-3'
     | '/zh/app/video/muse-video'
-    | '/zh/app/video/seedance-2-5'
+    | '/zh/app/video/seedance-2-0'
     | '/zh/app/video/seedance-3'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -738,7 +738,7 @@ export interface FileRouteTypes {
     | '/app/image/muse-image'
     | '/app/video/flux-3'
     | '/app/video/muse-video'
-    | '/app/video/seedance-2-5'
+    | '/app/video/seedance-2-0'
     | '/app/video/seedance-3'
     | '/prompts/gpt-image-2/images'
     | '/prompts/minimax-h3/videos'
@@ -752,7 +752,7 @@ export interface FileRouteTypes {
     | '/zh/app/image/muse-image'
     | '/zh/app/video/flux-3'
     | '/zh/app/video/muse-video'
-    | '/zh/app/video/seedance-2-5'
+    | '/zh/app/video/seedance-2-0'
     | '/zh/app/video/seedance-3'
   id:
     | '__root__'
@@ -806,7 +806,7 @@ export interface FileRouteTypes {
     | '/app_/image/muse-image'
     | '/app_/video/flux-3'
     | '/app_/video/muse-video'
-    | '/app_/video/seedance-2-5'
+    | '/app_/video/seedance-2-0'
     | '/app_/video/seedance-3'
     | '/prompts/gpt-image-2/images'
     | '/prompts/minimax-h3/videos'
@@ -820,7 +820,7 @@ export interface FileRouteTypes {
     | '/zh/app_/image/muse-image'
     | '/zh/app_/video/flux-3'
     | '/zh/app_/video/muse-video'
-    | '/zh/app_/video/seedance-2-5'
+    | '/zh/app_/video/seedance-2-0'
     | '/zh/app_/video/seedance-3'
   fileRoutesById: FileRoutesById
 }
@@ -874,7 +874,7 @@ export interface RootRouteChildren {
   AppImageMuseImageRoute: typeof AppImageMuseImageRoute
   AppVideoFlux3Route: typeof AppVideoFlux3Route
   AppVideoMuseVideoRoute: typeof AppVideoMuseVideoRoute
-  AppVideoSeedance25Route: typeof AppVideoSeedance25Route
+  AppVideoSeedance20Route: typeof AppVideoSeedance20Route
   AppVideoSeedance3Route: typeof AppVideoSeedance3Route
   PromptsGptImage2ImagesRoute: typeof PromptsGptImage2ImagesRoute
   PromptsMinimaxH3VideosRoute: typeof PromptsMinimaxH3VideosRoute
@@ -887,7 +887,7 @@ export interface RootRouteChildren {
   ZhAppImageMuseImageRoute: typeof ZhAppImageMuseImageRoute
   ZhAppVideoFlux3Route: typeof ZhAppVideoFlux3Route
   ZhAppVideoMuseVideoRoute: typeof ZhAppVideoMuseVideoRoute
-  ZhAppVideoSeedance25Route: typeof ZhAppVideoSeedance25Route
+  ZhAppVideoSeedance20Route: typeof ZhAppVideoSeedance20Route
   ZhAppVideoSeedance3Route: typeof ZhAppVideoSeedance3Route
 }
 
@@ -1243,11 +1243,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppVideoMuseVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app_/video/seedance-2-5': {
-      id: '/app_/video/seedance-2-5'
-      path: '/app/video/seedance-2-5'
-      fullPath: '/app/video/seedance-2-5'
-      preLoaderRoute: typeof AppVideoSeedance25RouteImport
+    '/app_/video/seedance-2-0': {
+      id: '/app_/video/seedance-2-0'
+      path: '/app/video/seedance-2-0'
+      fullPath: '/app/video/seedance-2-0'
+      preLoaderRoute: typeof AppVideoSeedance20RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app_/video/seedance-3': {
@@ -1341,11 +1341,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZhAppVideoMuseVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/zh/app_/video/seedance-2-5': {
-      id: '/zh/app_/video/seedance-2-5'
-      path: '/zh/app/video/seedance-2-5'
-      fullPath: '/zh/app/video/seedance-2-5'
-      preLoaderRoute: typeof ZhAppVideoSeedance25RouteImport
+    '/zh/app_/video/seedance-2-0': {
+      id: '/zh/app_/video/seedance-2-0'
+      path: '/zh/app/video/seedance-2-0'
+      fullPath: '/zh/app/video/seedance-2-0'
+      preLoaderRoute: typeof ZhAppVideoSeedance20RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zh/app_/video/seedance-3': {
@@ -1434,7 +1434,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppImageMuseImageRoute: AppImageMuseImageRoute,
   AppVideoFlux3Route: AppVideoFlux3Route,
   AppVideoMuseVideoRoute: AppVideoMuseVideoRoute,
-  AppVideoSeedance25Route: AppVideoSeedance25Route,
+  AppVideoSeedance20Route: AppVideoSeedance20Route,
   AppVideoSeedance3Route: AppVideoSeedance3Route,
   PromptsGptImage2ImagesRoute: PromptsGptImage2ImagesRoute,
   PromptsMinimaxH3VideosRoute: PromptsMinimaxH3VideosRoute,
@@ -1447,7 +1447,7 @@ const rootRouteChildren: RootRouteChildren = {
   ZhAppImageMuseImageRoute: ZhAppImageMuseImageRoute,
   ZhAppVideoFlux3Route: ZhAppVideoFlux3Route,
   ZhAppVideoMuseVideoRoute: ZhAppVideoMuseVideoRoute,
-  ZhAppVideoSeedance25Route: ZhAppVideoSeedance25Route,
+  ZhAppVideoSeedance20Route: ZhAppVideoSeedance20Route,
   ZhAppVideoSeedance3Route: ZhAppVideoSeedance3Route,
 }
 export const routeTree = rootRouteImport

@@ -100,7 +100,7 @@ test('both homepages retain one keyword H1 and structured SEO while showing the 
     assert.match(html, /<link rel="canonical"/); assert.match(html, /application\/ld\+json/);
     assert.match(html, />AI Video<\/a>/); assert.match(html, />AI Image<\/a>/);
     assert.match(html, /app\/image\/gpt-image-2-5-1k/);
-    assert.match(html, /class="home-resolution">[\s\S]*?<select data-home-resolution><option value="768p">768P<\/option><option value="1080p">1080P<\/option>/);
+    assert.match(html, /class="home-resolution">[\s\S]*?<select data-home-resolution><option value="768p">720P<\/option><option value="1080p">1080P<\/option>/);
     assert.ok(html.indexOf('id="create"') < html.indexOf('id="showcase"'));
     assert.ok(html.indexOf('id="showcase"') < html.indexOf('id="pose-control"'));
     const pageContent=html.replace(/<!-- SITE_PROMO_START -->[\s\S]*?<!-- SITE_PROMO_END -->/g,'');

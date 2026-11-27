@@ -6,7 +6,7 @@ import { withSiteTypography } from './site-typography.mjs';
 import { withSitePromo } from './site-promo.mjs';
 
 export const PUBLIC_NAVIGATION = [
-  { href: '/app/video/seedance-2-5', en: 'AI Video', zh: 'AI Video' },
+  { href: '/app/video/seedance-2-0', en: 'AI Video', zh: 'AI Video' },
   { href: '/app/image/gpt-image-2-5-1k', en: 'AI Image', zh: 'AI Image' },
   { href: '/pricing', en: 'Pricing', zh: '价格' },
   { href: '/seedance-3-0-release-date', en: 'Release Date', zh: '发布时间' },

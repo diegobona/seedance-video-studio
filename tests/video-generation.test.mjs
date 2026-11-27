@@ -3,6 +3,34 @@ import test from "node:test";
 
 const LOCAL_TASK_ID = "123e4567-e89b-42d3-a456-426614174000";
 
+test('completed bonus results retain server download permission and protected media URLs', async () => {
+  const { pollVideoGenerationTask } = await import('../app/video-generation.mjs');
+  const videoUrl = `https://seedance.test/api/creations/media?id=${LOCAL_TASK_ID}`;
+  const downloadUrl = `${videoUrl}&download=1`;
+  for (const downloadLocked of [true, false]) {
+    const result = await pollVideoGenerationTask({ taskId: LOCAL_TASK_ID, fetchImpl: async () => Response.json({
+      success: true, task: { id: LOCAL_TASK_ID, status: 'succeeded', resultUrl: videoUrl, downloadUrl, bonusVideo: true, downloadLocked },
+    }) });
+    assert.deepEqual(result, { taskId: LOCAL_TASK_ID, status: 'succeeded', videoUrl, downloadUrl, bonusVideo: true, downloadLocked });
+  }
+});
+
+test('local bonus preview accepts only the same-origin media endpoint over loopback HTTP', async context => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { location: { origin: 'http://localhost:5173' } } });
+  context.after(() => { if (previous) Object.defineProperty(globalThis, 'window', previous); else delete globalThis.window; });
+  const { pollVideoGenerationTask } = await import('../app/video-generation.mjs');
+  const resultUrl = `http://localhost:5173/api/creations/media?id=${LOCAL_TASK_ID}`;
+  const poll = url => pollVideoGenerationTask({ taskId: LOCAL_TASK_ID, fetchImpl: async () => Response.json({
+    success: true, task: { id: LOCAL_TASK_ID, status: 'succeeded', resultUrl: url, bonusVideo: true, downloadLocked: true },
+  }) });
+  assert.equal((await poll(resultUrl)).videoUrl, resultUrl);
+  for (const unsafe of [resultUrl.replace(':5173', ':5174'), resultUrl.replace('/api/creations/media', '/raw.mp4'),
+    resultUrl.replace(LOCAL_TASK_ID, '00000000-0000-4000-8000-000000000000'), 'http://provider.test/raw.mp4']) {
+    await assert.rejects(poll(unsafe), error => error.code === 'INVALID_VIDEO_RESULT');
+  }
+});
+
 test('homepage and workspace use the same append limit and whole-batch reference validation', async () => {
   const { validateVideoReferenceFiles } = await import('../app/video-generation.mjs');
   assert.equal(typeof validateVideoReferenceFiles,'function');

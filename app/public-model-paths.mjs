@@ -1,9 +1,10 @@
 // Public page aliases only. Generation IDs, media URLs and storage keys stay stable.
 const aliases = Object.freeze({
-  '/app/video/minimax-h3': '/app/video/seedance-2-5',
+  '/app/video/minimax-h3': '/app/video/seedance-2-0',
+  '/app/video/seedance-2-5': '/app/video/seedance-2-0',
   '/app/image/gpt-image-2': '/app/image/gpt-image-2-5',
-  '/minimax-h3-ai-video-generator': '/app/video/seedance-2-5',
-  '/minimax-h3-ai-video-generator.html': '/app/video/seedance-2-5',
+  '/minimax-h3-ai-video-generator': '/app/video/seedance-2-0',
+  '/minimax-h3-ai-video-generator.html': '/app/video/seedance-2-0',
   '/gpt-image-2': '/app/image/gpt-image-2-5',
   '/gpt-image-2.html': '/app/image/gpt-image-2-5',
 });

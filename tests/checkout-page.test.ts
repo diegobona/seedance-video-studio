@@ -33,17 +33,17 @@ test('checkout renders a direct purchase button in every card without a selectio
  assert.equal(cards.length,3);
  for(const [index,[id,credits,price]] of [['starter','7,000','9.99'],['creator','16,000','19.99'],['studio','45,000','49.99']].entries()) {
   assert.match(cards[index][0],new RegExp(`data-pack-id="${id}"`));
-  assert.match(cards[index][1],new RegExp(`<button[^>]*class="credit-tier-buy"[^>]*aria-label="[^"]*${credits} [^"]*US\\$${price}"[^>]*>${prefix?'购买积分':'Buy credits'}</button>`));
-  assert.match(cards[index][1],/768P/);
+  assert.match(cards[index][1],new RegExp(`<button[^>]*class="credit-tier-buy"[^>]*aria-label="[^"]*${credits} [^"]*US\\$${price}"[^>]*>${prefix?'购买':'Get'} ${id[0].toUpperCase()+id.slice(1)}</button>`));
+  assert.match(cards[index][1],/720P/);
  }
  assert.equal((html.match(/class="credit-tier-buy"/g)||[]).length,3);
  assert.doesNotMatch(html,/type="radio"|name="credit-pack"|checked=""|checkout-purchase|<fieldset/);
  assert.equal((html.match(/class="credit-pack-terms-summary"/g)||[]).length,1);
  assert.doesNotMatch(cards[0][1],/credit-tier-tag/);
- assert.match(cards[1][1],prefix?/推荐/:/Recommended/);
+ assert.match(cards[1][1],prefix?/最受欢迎/:/MOST POPULAR/);
  assert.doesNotMatch(cards[2][1],/credit-tier-tag/);
  assert.doesNotMatch(html,/bonus credits included|含额外赠送/);
- assert.doesNotMatch(cards.map(card=>card[1]).join(''),/credit-tier-savings|4S-15S|data-promo-countdown|50% OFF|<del|per second/);
+ assert.doesNotMatch(cards.map(card=>card[1]).join(''),/credit-tier-savings|4S-15S|data-promo-countdown|per second/);
  assert.doesNotMatch(html,/US\$0\.01(?!\d)|<h1>Starter/);
  }
 });

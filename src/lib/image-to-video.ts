@@ -59,15 +59,15 @@ export async function transferGeneratedImage(request: Request, {
   if (!(await limiter.limit({ key: `animate-image:${userId}` })).success) return fail(429, 'Please wait a minute and try again.')
   const source = await bucket.get(`references/sources/${id}`)
   if (!source || source.size > 8192 || ![userId, ...additionalOwnerIds].includes(source.customMetadata?.userId ?? '') || !(Number(source.customMetadata?.expiresAt) > now)) {
-    return fail(404, 'This image is unavailable. Save it and upload it in H3 instead.')
+    return fail(404, 'This image is unavailable. Save it and upload it in the video workspace instead.')
   }
   const sourceUrl = await source.text()
   if (!safeSource(sourceUrl)) return fail(400, 'Invalid image source.')
   let image: Response
   try {
     image = await fetchImpl(sourceUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) })
-  } catch { return fail(502, 'Could not retrieve this image. Please try again or save and upload it in H3.') }
-  if (!image.ok || !image.body) return fail(502, 'The image link expired. Save and upload the image in H3 instead.')
+  } catch { return fail(502, 'Could not retrieve this image. Please try again or save and upload it in the video workspace.') }
+  if (!image.ok || !image.body) return fail(502, 'The image link expired. Save and upload the image in the video workspace instead.')
   let destinationUserId: string | undefined
   try { destinationUserId = getDestinationUserId ? await getDestinationUserId() : userId }
   catch (error) { await image.body.cancel(); throw error }

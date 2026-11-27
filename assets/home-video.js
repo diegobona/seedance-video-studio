@@ -1,8 +1,9 @@
 Object.freeze({
-	"/app/video/minimax-h3": "/app/video/seedance-2-5",
+	"/app/video/minimax-h3": "/app/video/seedance-2-0",
+	"/app/video/seedance-2-5": "/app/video/seedance-2-0",
 	"/app/image/gpt-image-2": "/app/image/gpt-image-2-5",
-	"/minimax-h3-ai-video-generator": "/app/video/seedance-2-5",
-	"/minimax-h3-ai-video-generator.html": "/app/video/seedance-2-5",
+	"/minimax-h3-ai-video-generator": "/app/video/seedance-2-0",
+	"/minimax-h3-ai-video-generator.html": "/app/video/seedance-2-0",
 	"/gpt-image-2": "/app/image/gpt-image-2-5",
 	"/gpt-image-2.html": "/app/image/gpt-image-2-5"
 }), Object.freeze({
@@ -17,37 +18,57 @@ function e(e = "/") {
 //#endregion
 //#region app/video-resolution-label.mjs
 function t(e) {
-	return String(e).replace(/\b768p\b/gi, "768P");
+	return String(e).replace(/\b768p\b/gi, "720P");
 }
 //#endregion
 //#region app/model-display-names.mjs
-function n(e) {
-	return String(e).replace(/\bMiniMax\s+H3(?:\s+Max\s+Turbo)?\b/gi, "Seedance 2.5").replace(/\bGPT[\s-]*Image\s*2(?![.\d])/gi, "GPT Image 2.5");
-}
-function r(e) {
-	return n(e).replace(/\bH3\b/g, "Seedance 2.5").replace(/\bG2\b(?!\.)/g, "G2.5");
+function n(e, { preserveModelNames: t = !1 } = {}) {
+	let n = String(e).replace(/\bMiniMax[\s-]+H3(?:[\s-]+Max[\s-]+Turbo)?\b/gi, "Video generator").replace(/\b(Seedance)\s*2\.5(?!\d|\.\d)/gi, (e, t) => `${t} 2.0`).replace(/\bS2\.5(?!\d|\.\d)/gi, (e) => e.replace("2.5", "2.0"));
+	return t ? n : n.replace(/\bGPT[\s-]*Image\s*2(?![.\d])/gi, "GPT Image 2.5").replace(/\bH3\b/g, "Video generator").replace(/\bG2\b(?!\.)/g, "G2.5");
 }
 //#endregion
 //#region app/i18n.mjs
-var i = Object.freeze({
+var r = Object.freeze({
+	"Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.": "今日全站 50 个免费视频试用名额当前已满。请稍后重试，或使用购买积分。此次未扣除赠送积分。",
+	"Bonus credits: 5s · 720P. Purchased credits: Seedance 2.0.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。",
+	"Saving your reference image for Seedance 2.0…": "正在为 Seedance 2.0 保存参考图片…",
+	"Seedance 2.0 supports only one reference image. Remove the current image before adding another.": "Seedance 2.0 只能上传一张参考图，请先移除当前图片再添加。",
+	"Seedance 2.0 supports up to 9 reference images.": "Seedance 2.0 最多支持 9 张参考图。",
+	"This image is unavailable. Save it and upload it in Seedance 2.0 instead.": "图片不可用，请保存后在 Seedance 2.0 中上传。",
+	"Could not retrieve this image. Please try again or save and upload it in Seedance 2.0.": "无法获取图片，请重试或保存后在 Seedance 2.0 中上传。",
+	"The image link expired. Save and upload the image in Seedance 2.0 instead.": "图片链接已过期，请保存后在 Seedance 2.0 中上传。",
+	"Could not transfer this image. Save it, then upload it as a reference in Seedance 2.0.": "无法传入这张图片，请保存后在 Seedance 2.0 中上传为参考图片。",
+	"This image link is unavailable. Save and upload the image in Seedance 2.0 instead.": "图片链接不可用，请保存图片后在 Seedance 2.0 中上传。",
+	"This image is unavailable. Save it and upload it in the video workspace instead.": "图片不可用，请保存后在视频工作区中上传。",
+	"Could not retrieve this image. Please try again or save and upload it in the video workspace.": "无法获取图片，请重试或保存后在视频工作区中上传。",
+	"The image link expired. Save and upload the image in the video workspace instead.": "图片链接已过期，请保存后在视频工作区中上传。",
+	"Video generator": "视频生成器",
+	"Welcome video credits are unavailable for this request. Refresh your balance or use purchased credits.": "赠送积分暂不可用于本次生成。请刷新余额或使用购买积分。",
+	"Welcome video credits support one 5-second video at 720P.": "赠送积分可用于一条 5 秒 720P 视频。",
+	"Bonus credits expire 7 days after signup": "赠送积分在注册后 7 天过期",
+	"Bonus credits can only be used for 720P videos.": "赠送积分仅可用于 720P 视频。",
+	"Bonus credits cover one 5-second 720P video.": "赠送积分可生成一条 5 秒 720P 视频。",
+	"Video bonus credits (720P only)": "视频赠送积分（仅限 720P）",
+	"Bonus credits: 5s · 720P. Purchased credits: Seedance 2.5.": "赠送积分：5 秒 · 720P。购买积分：Seedance 2.0。",
 	"Generate image · {cost} credits": "生成图片 · {cost} 积分",
 	"50 credits": "50 积分",
 	"10 credits": "10 积分",
 	"Generate video · 50 credits": "生成视频 · 50 积分",
-	"Videos start at 40 credits · 768P": "视频生成 40 积分起 · 768P",
+	"Videos start at 40 credits · 720P": "视频生成 40 积分起 · 720P",
 	"— credits remaining": "剩余 — 积分",
 	"Buy credits · {missing} more needed": "购买积分 · 还差 {missing} 积分",
 	"This video needs {cost} credits. Balance: {remaining}. Add {missing} credits to continue.": "本次视频需 {cost} 积分，当前余额 {remaining} 积分，还差 {missing} 积分。",
 	"Balance: {bonus} video bonus · {paid} purchased credits": "余额：{bonus} 视频赠送积分 · {paid} 购买积分",
 	"Next generation: {bonus} video bonus + {paid} purchased credits.": "本次扣除：{bonus} 视频赠送积分 + {paid} 购买积分。",
-	"Your existing video trial is available. 5s per video · 768P.": "已有视频试用额度仍可使用，每条 5 秒 · 768P。",
-	"Sign in with Google · 30 bonus credits": "Google 登录 · 赠送 30 积分",
-	"New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。",
+	"Your existing video trial is available. 5s per video · 720P.": "已有视频试用额度仍可使用，每条 5 秒 · 720P。",
+	"Sign in · 50 bonus credits": "登录 · 赠送 50 积分",
+	"New users get 50 video bonus credits once.": "新用户一次性获赠 50 个视频积分。",
+	"Get more credits": "获取更多积分",
 	"Try images for free. No sign-up or login required.": "无需注册和登录，即可免费试用生图。",
 	"Guests get a one-time free image trial.": "游客可获得一次性免费生图体验。",
-	"Sign in with Google to get 30 video bonus credits once. Videos start at 40 credits at 768P. Combine your bonus with purchased credits to generate.": "Google 新用户登录后一次性获赠 30 个视频积分。768P 视频生成 40 积分起，赠送积分可与购买积分合并使用。",
+	"Sign up to get 50 video bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.": "新用户注册后获赠 50 个视频积分，可生成一条 5 秒 720P 视频。赠送积分在注册后 7 天过期。",
 	"Do I need to sign in to generate videos?": "生成视频需要登录吗？",
-	"Yes. Video generation requires Google sign-in. Eligible new users receive 30 video bonus credits once; videos start at 40 credits, so purchase credits to generate. Failed generations refund the reserved credits.": "需要。视频生成须先 Google 登录。符合条件的新用户一次性获赠 30 个视频积分；视频生成 40 积分起，需购买积分后生成。生成失败会退还预扣积分。",
+	"Yes. Sign in to generate videos. Eligible new users receive 50 bonus credits for one 5-second 720P video, valid for 7 days after signup. Purchased credits are required for other durations and 1080P.": "需要。登录后即可生成视频。符合条件的新用户获赠 50 积分，可在注册后 7 天内生成一条 5 秒 720P 视频。其他时长和 1080P 使用购买积分。",
 	"Security check": "安全验证",
 	"Loading security check…": "正在加载安全验证…",
 	"You will continue automatically after verification.": "验证通过后将自动继续",
@@ -102,7 +123,7 @@ var i = Object.freeze({
 	"Daily credits reset at 00:00 Asia/Shanghai ({time} local time) and do not accumulate. Purchased credits never expire.": "每日积分在北京时间 00:00（当地时间 {time}）重置，不累积。购买积分永久有效。",
 	"10 credits per image": "每张图片 10 积分",
 	"The trial costs 10 credits per image. Review the total for your selected image count and sign in to generate.": "每张图片消耗 10 积分。请先查看所选图片数量对应的总积分。",
-	"TRIAL · 768P": "试用 · 768P",
+	"TRIAL · 720P": "试用 · 720P",
 	"1–9 images · PNG, JPEG or WebP · max 10 MB each": "1–9 张图 · PNG、JPEG 或 WebP · 每张最大 10 MB",
 	"Describe the role of each reference image, then describe the motion and camera movement.": "说明每张参考图的用途，再描述主体动作和镜头运动。",
 	"Your homepage draft is ready.": "已接续首页草稿，可继续编辑。",
@@ -155,7 +176,7 @@ var i = Object.freeze({
 	"Video generated · {seconds} free seconds remaining.": "视频已生成 · 还剩 {seconds} 秒免费额度。",
 	"Your free video seconds are used up. Sign up for 5 free credits every day.": "游客免费视频额度已用完，注册后每天获得 5 积分。",
 	"Not enough free video seconds for this duration. Choose 5 seconds or sign up to keep creating.": "剩余免费秒数不足，请选择 5 秒或注册后继续创作。",
-	"Guest videos support 5 seconds per generation at 768p.": "游客视频每次固定生成 5 秒，固定 768p。",
+	"Guest videos support 5 seconds per generation at 768p.": "游客视频每次固定生成 5 秒，固定 720P。",
 	"This network has already claimed the guest video trial. Sign up to keep creating.": "当前网络已领取过游客体验额度，请注册后继续创作。",
 	"This device or network has already claimed the guest video trial. Sign up to keep creating.": "当前设备或网络已领取过游客视频额度，请注册后继续创作。",
 	"This device or network has already claimed the guest image trial. Sign up to keep creating.": "当前设备或网络已领取过游客图片额度，请注册后继续创作。",
@@ -229,7 +250,7 @@ var i = Object.freeze({
 	"Animate this image ↗": "让这张图片动起来 ↗",
 	"Animate this image {number}": "让图片 {number} 动起来",
 	"Preparing image…": "正在准备图片…",
-	"Saving your reference image for Seedance 2.5…": "正在为 Seedance 2.5 保存参考图片…",
+	"Saving your reference image for Seedance 2.5…": "正在为 Seedance 2.0 保存参考图片…",
 	"GENERATED IMAGES": "生成的图像",
 	"Provider image links may expire. Open or download each result when it is ready.": "服务商提供的图像链接可能会失效。结果就绪后，请及时打开或下载。",
 	"Generated video": "生成的视频",
@@ -263,8 +284,8 @@ var i = Object.freeze({
 	"Could not load the image. Please upload it again.": "无法加载图片，请重新上传。",
 	"Prompt structure added.": "已添加提示词结构。",
 	"Example prompt loaded. Click again for another.": "已载入示例提示词，再次点击可切换示例。",
-	"Seedance 2.5 supports only one reference image. Remove the current image before adding another.": "Seedance 2.5 只能上传一张参考图，请先移除当前图片再添加。",
-	"Seedance 2.5 supports up to 9 reference images.": "Seedance 2.5 最多支持 9 张参考图。",
+	"Seedance 2.5 supports only one reference image. Remove the current image before adding another.": "Seedance 2.0 只能上传一张参考图，请先移除当前图片再添加。",
+	"Seedance 2.5 supports up to 9 reference images.": "Seedance 2.0 最多支持 9 张参考图。",
 	"Choose 1 to 9 valid reference images.": "请选择 1 至 9 张有效的参考图。",
 	"Choose one valid reference image.": "请选择一张有效的参考图。",
 	"Reference image ready.": "参考图已就绪。",
@@ -295,7 +316,7 @@ var i = Object.freeze({
 	"Log in to check video generation.": "请登录后查看视频进度。",
 	"Log in to upload reference images.": "请登录后上传参考图片。",
 	"Log in to animate this image.": "请登录后让这张图片动起来。",
-	"Free trial video generation supports 768p only.": "免费试用的视频分辨率仅支持 768p。",
+	"Free trial video generation supports 768p only.": "免费试用的视频分辨率仅支持 720P。",
 	"Generation limit reached. Please wait a minute and try again.": "已达到生成频率限制，请等待一分钟后重试。",
 	"Please wait a minute and try again.": "请等待一分钟后重试。",
 	"Reference uploads are temporarily unavailable.": "参考图上传暂时不可用，请稍后重试。",
@@ -308,9 +329,9 @@ var i = Object.freeze({
 	"A reference image expired or is unavailable. Please upload it again.": "参考图片已过期或不可用，请重新上传。",
 	"A reference image expired or is unavailable. Please remove it and upload it again.": "参考图片已过期或不可用，请移除后重新上传。",
 	"Image transfer is temporarily unavailable.": "图片传入暂时不可用，请稍后重试。",
-	"This image is unavailable. Save it and upload it in Seedance 2.5 instead.": "图片不可用，请保存后在 Seedance 2.5 中上传。",
-	"Could not retrieve this image. Please try again or save and upload it in Seedance 2.5.": "无法获取图片，请重试或保存后在 Seedance 2.5 中上传。",
-	"The image link expired. Save and upload the image in Seedance 2.5 instead.": "图片链接已过期，请保存后在 Seedance 2.5 中上传。",
+	"This image is unavailable. Save it and upload it in Seedance 2.5 instead.": "图片不可用，请保存后在 Seedance 2.0 中上传。",
+	"Could not retrieve this image. Please try again or save and upload it in Seedance 2.5.": "无法获取图片，请重试或保存后在 Seedance 2.0 中上传。",
+	"The image link expired. Save and upload the image in Seedance 2.5 instead.": "图片链接已过期，请保存后在 Seedance 2.0 中上传。",
 	"Image service returned an invalid image URL.": "图片服务返回了无效图片链接。",
 	"Image service returned invalid image data.": "图片服务返回了无效图片数据。",
 	"Video polling was aborted.": "已停止检查视频生成进度。",
@@ -329,8 +350,8 @@ var i = Object.freeze({
 	"Video service returned an invalid task status.": "视频服务返回了无效任务状态。",
 	"Choose PNG, JPEG or WebP images, up to 10 MB each.": "请选择 PNG、JPEG 或 WebP 图片，每张不超过 10 MB。",
 	"Reference upload returned an invalid response.": "参考图上传返回了无效响应，请重试。",
-	"Could not transfer this image. Save it, then upload it as a reference in Seedance 2.5.": "无法传入这张图片，请保存后在 Seedance 2.5 中上传为参考图片。",
-	"This image link is unavailable. Save and upload the image in Seedance 2.5 instead.": "图片链接不可用，请保存图片后在 Seedance 2.5 中上传。",
+	"Could not transfer this image. Save it, then upload it as a reference in Seedance 2.5.": "无法传入这张图片，请保存后在 Seedance 2.0 中上传为参考图片。",
+	"This image link is unavailable. Save and upload the image in Seedance 2.5 instead.": "图片链接不可用，请保存图片后在 Seedance 2.0 中上传。",
 	"The reference must be a PNG, JPEG or WebP image up to 10 MB.": "参考图须为 PNG、JPEG 或 WebP 图片，大小不超过 10 MB。",
 	"Image transfer failed. Please try again.": "图片传入失败，请重试。",
 	"Invalid reference image link. Please choose an image again.": "参考图片链接无效，请重新选择图片。",
@@ -469,14 +490,15 @@ var i = Object.freeze({
 	Cantering: "慢速奔跑",
 	"Rest hind hoof": "后蹄放松"
 });
-function a() {
+function i() {
 	return e(globalThis.window?.location?.pathname || globalThis.location?.pathname || "/");
 }
-function o(e, n = {}, o = a()) {
-	let s = String(e ?? "");
-	return r(t((o === "zh" && Object.hasOwn(i, s) ? i[s] : s).replace(/\{([a-zA-Z][\w]*)\}/g, (e, t) => Object.hasOwn(n, t) ? String(n[t]) : e)));
+function a(e, a = {}, o = i(), s = {}) {
+	let c = String(e ?? "");
+	return n(t((o === "zh" && Object.hasOwn(r, c) ? r[c] : c).replace(/\{([a-zA-Z][\w]*)\}/g, (e, t) => Object.hasOwn(a, t) ? String(a[t]) : e)), s);
 }
-var s = Object.freeze({
+var o = Object.freeze({
+	VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED: "Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.",
 	FREE_BUDGET_EXCEEDED: "Free generation is temporarily limited by a safety budget. This attempt was not charged; your remaining allowance is unchanged.",
 	NETWORK_FREE_BUDGET_EXCEEDED: "The free trial is temporarily unavailable on this network. Log in and buy credits to continue.",
 	AUTH_REQUIRED: "Please log in to continue.",
@@ -491,53 +513,53 @@ var s = Object.freeze({
 	SERVICE_UNAVAILABLE: "The generation service is temporarily unavailable. Please try again later.",
 	IMAGE_SERVICE_UNAVAILABLE: "The generation service is temporarily unavailable. Please try again later.",
 	VIDEO_SERVICE_UNAVAILABLE: "The generation service is temporarily unavailable. Please try again later."
-}), c = Object.freeze({
+}), s = Object.freeze({
 	"Please log in to continue.": "请登录后继续。",
 	"Insufficient credits. Please check your balance.": "积分不足，请查看余额。",
 	"Too many requests. Please try again later.": "请求过于频繁，请稍后重试。",
 	"This video task could not be found.": "找不到此视频任务。",
 	"The generation service is temporarily unavailable. Please try again later.": "生成服务暂时不可用，请稍后重试。"
 });
-function l(e, n = "", l = "Image generation failed.", u = a()) {
+function c(e, c = "", l = "Image generation failed.", u = i()) {
 	let d = String(e || l);
-	if (n === "FREE_BUDGET_EXCEEDED") return o(s[n], {}, u);
-	if (u !== "zh") return r(t(d));
-	if (Object.hasOwn(i, d)) return o(d, {}, u);
-	let f = s[n];
-	return f ? c[f] || o(f, {}, u) : /[\u3400-\u9fff]/u.test(d) ? r(t(d)) : o(l, {}, u);
+	if (c === "VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED" || c === "FREE_BUDGET_EXCEEDED") return a(o[c], {}, u);
+	if (u !== "zh") return n(t(d));
+	if (Object.hasOwn(r, d)) return a(d, {}, u);
+	let f = o[c];
+	return f ? s[f] || a(f, {}, u) : /[\u3400-\u9fff]/u.test(d) ? n(t(d)) : a(l, {}, u);
 }
 //#endregion
 //#region app/guest-video-input.mjs
-function u(e, t) {
+function l(e, t) {
 	return !Number.isInteger(t) || t < 0 ? !1 : e === void 0 ? t <= 1 : e === "text" ? t === 0 : e === "reference" ? t >= 1 && t <= 5 : e === "frames" && t >= 1 && t <= 2;
 }
 //#endregion
 //#region app/paid-video-input.mjs
-function d(e, t) {
+function u(e, t) {
 	return e === "text" ? t === 0 : e === "reference" ? t >= 1 && t <= 9 : e === "frames" && t >= 1 && t <= 2;
 }
 //#endregion
 //#region app/reference-mentions.mjs
-var f = () => /(?<![a-zA-Z0-9_])@(?:Image\s*|图片\s*|图\s*)(\d+)(?!\d)|<Picture\s*(\d+)>/giu;
-function p(e, t) {
-	return String(e || "").replace(f(), (e, n, r) => {
+var d = () => /(?<![a-zA-Z0-9_])@(?:Image\s*|图片\s*|图\s*)(\d+)(?!\d)|<Picture\s*(\d+)>/giu;
+function f(e, t) {
+	return String(e || "").replace(d(), (e, n, r) => {
 		let i = Number(n || r);
 		if (i < 1 || i > t) throw Error("A referenced image is missing. Check the image numbers in your prompt.");
 		return `<Picture ${i}>`;
 	});
 }
-function m(e, t) {
+function p(e, t) {
 	let n = t + 1;
-	return [...e.matchAll(f())].some((e) => Number(e[1] || e[2]) === n) ? null : e.replace(f(), (e, t, r) => Number(t || r) > n ? e.replace(/\d+/, String(Number(t || r) - 1)) : e);
+	return [...e.matchAll(d())].some((e) => Number(e[1] || e[2]) === n) ? null : e.replace(d(), (e, t, r) => Number(t || r) > n ? e.replace(/\d+/, String(Number(t || r) - 1)) : e);
 }
-function h(e, t) {
+function m(e, t) {
 	let n = e.slice(0, t).match(/(?<![a-zA-Z0-9_])@((?:I(?:m(?:a(?:g(?:e)?)?)?)?|图(?:片)?)?\s*\d*)$/iu);
 	return n ? {
 		start: t - n[0].length,
 		query: n[1].trim()
 	} : null;
 }
-function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
+function h(e, { zh: t = !1, onError: n = () => {} } = {}) {
 	let r = (e, n) => t ? n : e, i = document.createElement("small");
 	i.className = "reference-mention-hint", i.textContent = r("Type @ to reference an image.", "输入 @ 选择参考图。");
 	let a = document.createElement("div");
@@ -552,13 +574,13 @@ function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
 		"aria-expanded",
 		"aria-activedescendant"
 	].map((t) => [t, e.getAttribute(t)]));
-	function p() {
+	function h() {
 		a.hidden = !0, e.setAttribute("aria-expanded", "false"), e.removeAttribute("aria-activedescendant");
 	}
 	function g(t) {
 		if (!l || !u[t]) return;
 		let n = u[t].number;
-		e.setRangeText(`@Image ${n} `, l.start, e.selectionStart, "end"), p(), e.focus({ preventScroll: !0 }), e.dispatchEvent(new Event("input", { bubbles: !0 }));
+		e.setRangeText(`@Image ${n} `, l.start, e.selectionStart, "end"), h(), e.focus({ preventScroll: !0 }), e.dispatchEvent(new Event("input", { bubbles: !0 }));
 	}
 	function _() {
 		[...a.children].forEach((e, t) => e.setAttribute("aria-selected", String(t === c)));
@@ -566,12 +588,12 @@ function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
 		t && e.setAttribute("aria-activedescendant", t.id);
 	}
 	function v() {
-		if (!s || e.disabled || document.activeElement !== e || e.selectionStart !== e.selectionEnd || (clearTimeout(d), l = h(e.value, e.selectionStart), !l)) return p();
+		if (!s || e.disabled || document.activeElement !== e || e.selectionStart !== e.selectionEnd || (clearTimeout(d), l = m(e.value, e.selectionStart), !l)) return h();
 		let t = l.query.match(/\d+/)?.[0];
 		if (u = o.map((e, t) => ({
 			...e,
 			number: t + 1
-		})).filter((e) => !t || String(e.number).startsWith(t)), !u.length) return p();
+		})).filter((e) => !t || String(e.number).startsWith(t)), !u.length) return h();
 		c = 0, a.replaceChildren(), u.forEach((e, t) => {
 			let n = document.createElement("button");
 			n.type = "button", n.id = `${a.id}-${t}`, n.setAttribute("role", "option");
@@ -580,10 +602,10 @@ function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
 		}), a.hidden = !1, e.setAttribute("aria-expanded", "true"), _();
 	}
 	function y(e) {
-		e.isComposing || a.hidden || (["ArrowDown", "ArrowUp"].includes(e.key) ? (e.preventDefault(), c = (c + (e.key === "ArrowDown" ? 1 : u.length - 1)) % u.length, _(), a.children[c]?.scrollIntoView({ block: "nearest" })) : e.key === "Enter" ? (e.preventDefault(), g(c)) : e.key === "Escape" && (e.preventDefault(), p()));
+		e.isComposing || a.hidden || (["ArrowDown", "ArrowUp"].includes(e.key) ? (e.preventDefault(), c = (c + (e.key === "ArrowDown" ? 1 : u.length - 1)) % u.length, _(), a.children[c]?.scrollIntoView({ block: "nearest" })) : e.key === "Enter" ? (e.preventDefault(), g(c)) : e.key === "Escape" && (e.preventDefault(), h()));
 	}
 	let b = () => {
-		d = setTimeout(p, 120);
+		d = setTimeout(h, 120);
 	};
 	for (let t of [
 		"input",
@@ -594,14 +616,14 @@ function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
 		update(t) {
 			if (o = t.references, s = t.enabled, i.hidden = !s, s) e.setAttribute("role", "combobox"), e.setAttribute("aria-autocomplete", "list"), e.setAttribute("aria-controls", a.id);
 			else {
-				p();
+				h();
 				for (let [t, n] of f) n === null ? e.removeAttribute(t) : e.setAttribute(t, n);
 			}
 			v();
 		},
 		beforeRemove(t) {
 			if (!s) return !0;
-			let i = m(e.value, t);
+			let i = p(e.value, t);
 			return i === null ? (n(r(`Remove the reference to Image ${t + 1} from your prompt first.`, `请先删除提示词中对参考图 ${t + 1} 的引用，再移除图片。`)), !1) : (e.value = i, e.dispatchEvent(new Event("input", { bubbles: !0 })), !0);
 		},
 		destroy() {
@@ -618,7 +640,7 @@ function g(e, { zh: t = !1, onError: n = () => {} } = {}) {
 }
 //#endregion
 //#region app/video-reference-frame.mjs
-var _ = Object.freeze({
+var g = Object.freeze({
 	"16:9": {
 		width: 1344,
 		height: 768
@@ -632,14 +654,14 @@ var _ = Object.freeze({
 		height: 768
 	}
 });
-function v(e) {
-	if (typeof e != "string" || !Object.hasOwn(_, e)) throw RangeError(o("Choose a supported video aspect ratio."));
-	return { ..._[e] };
+function _(e) {
+	if (typeof e != "string" || !Object.hasOwn(g, e)) throw RangeError(a("Choose a supported video aspect ratio."));
+	return { ...g[e] };
 }
-function y(e, t, n) {
-	let { width: r, height: i } = v(n);
-	if (![e, t].every((e) => Number.isFinite(e) && e > 0)) throw RangeError(o("Could not prepare the reference image. Please choose it again."));
-	let a = Math.min(r / e, i / t), s = e * a, c = t * a;
+function v(e, t, n) {
+	let { width: r, height: i } = _(n);
+	if (![e, t].every((e) => Number.isFinite(e) && e > 0)) throw RangeError(a("Could not prepare the reference image. Please choose it again."));
+	let o = Math.min(r / e, i / t), s = e * o, c = t * o;
 	return {
 		width: r,
 		height: i,
@@ -649,10 +671,10 @@ function y(e, t, n) {
 		drawHeight: c
 	};
 }
-function b(e) {
-	if (e?.aborted) throw e.reason instanceof Error ? e.reason : new DOMException(o("Video polling was aborted."), "AbortError");
+function y(e) {
+	if (e?.aborted) throw e.reason instanceof Error ? e.reason : new DOMException(a("Video polling was aborted."), "AbortError");
 }
-async function x(e) {
+async function b(e) {
 	if (typeof globalThis.createImageBitmap == "function") {
 		let t = await globalThis.createImageBitmap(e, { imageOrientation: "from-image" });
 		return {
@@ -677,24 +699,24 @@ async function x(e) {
 		throw URL.revokeObjectURL(t), e;
 	}
 }
-async function S(e, { aspectRatio: t = "16:9", signal: n, decodeImage: r = x, createCanvas: i = () => document.createElement("canvas") } = {}) {
-	b(n), v(t);
-	let a, s;
+async function x(e, { aspectRatio: t = "16:9", signal: n, decodeImage: r = b, createCanvas: i = () => document.createElement("canvas") } = {}) {
+	y(n), _(t);
+	let o, s;
 	try {
-		a = await r(e), b(n);
-		let o = y(a.width, a.height, t);
-		s = i(), s.width = o.width, s.height = o.height;
+		o = await r(e), y(n);
+		let a = v(o.width, o.height, t);
+		s = i(), s.width = a.width, s.height = a.height;
 		let c = s.getContext("2d", { alpha: !1 });
 		if (!c) throw Error("Canvas unavailable");
-		c.fillStyle = "#000000", c.fillRect(0, 0, o.width, o.height), c.imageSmoothingEnabled = !0, c.imageSmoothingQuality = "high", c.drawImage(a.image, o.drawX, o.drawY, o.drawWidth, o.drawHeight);
+		c.fillStyle = "#000000", c.fillRect(0, 0, a.width, a.height), c.imageSmoothingEnabled = !0, c.imageSmoothingQuality = "high", c.drawImage(o.image, a.drawX, a.drawY, a.drawWidth, a.drawHeight);
 		let l = await new Promise((e) => s.toBlob(e, "image/png"));
-		if (b(n), !l || l.type !== "image/png" || !l.size || l.size > 10485760) throw Error("Image encoding failed");
+		if (y(n), !l || l.type !== "image/png" || !l.size || l.size > 10485760) throw Error("Image encoding failed");
 		return l;
 	} catch (e) {
-		throw e?.name === "AbortError" ? e : Error(o("Could not prepare the reference image. Please choose it again."));
+		throw e?.name === "AbortError" ? e : Error(a("Could not prepare the reference image. Please choose it again."));
 	} finally {
 		try {
-			a?.close?.();
+			o?.close?.();
 		} finally {
 			s && (s.width = 0, s.height = 0);
 		}
@@ -702,7 +724,7 @@ async function S(e, { aspectRatio: t = "16:9", signal: n, decodeImage: r = x, cr
 }
 //#endregion
 //#region assets/guest-device.mjs
-var C = "x-seedance-device", w = [
+var S = "x-seedance-device", C = [
 	"Arial",
 	"Arial Black",
 	"Calibri",
@@ -724,11 +746,11 @@ var C = "x-seedance-device", w = [
 	"Ubuntu",
 	"Verdana"
 ];
-function T(e) {
+function w(e) {
 	let t = String(e || "").toLowerCase().trim();
 	return /swiftshader|llvmpipe|software|microsoft basic|unknown/.test(t) ? "" : (t.startsWith("angle (") && (t = t.slice(7).split(",")[1]?.trim() || ""), t = t.replace(/^angle metal renderer:\s*/, ""), t = t.replace(/\(0x[0-9a-f]+\)/g, "").replace(/\b(?:direct3d|opengl|metal|vulkan).*$/, "").replace(/\/pcie.*$/, "").replace(/\((?:r|tm)\)/g, "").replace(/[^a-z0-9]+/g, " ").trim(), t.length >= 7 && /\d|radeon|intel.*(?:uhd|iris|hd graphics)/.test(t) ? t : "");
 }
-function ee(e = globalThis) {
+function T(e = globalThis) {
 	let t;
 	try {
 		if (!e.document?.createElement || !e.screen || !e.navigator) return null;
@@ -741,7 +763,7 @@ function ee(e = globalThis) {
 			"monospace",
 			"sans-serif",
 			"serif"
-		], o = (e) => (i.font = `72px ${e}`, i.measureText("mmmmmmmmmmlliWW0123456789").width), s = a.map(o), c = w.filter((e) => a.some((t, n) => o(`"${e}",${t}`) !== s[n])), l = e.navigator.userAgent || "";
+		], o = (e) => (i.font = `72px ${e}`, i.measureText("mmmmmmmmmmlliWW0123456789").width), s = a.map(o), c = C.filter((e) => a.some((t, n) => o(`"${e}",${t}`) !== s[n])), l = e.navigator.userAgent || "";
 		return {
 			platform: /android/i.test(l) ? "android" : /iphone|ipad|ipod/i.test(l) ? "ios" : /windows/i.test(l) ? "windows" : /mac/i.test(l) ? "mac" : /linux|cros/i.test(l) ? "linux" : "",
 			renderer: r,
@@ -762,10 +784,10 @@ function ee(e = globalThis) {
 		} catch {}
 	}
 }
-async function E(e, t = globalThis.crypto) {
+async function ee(e, t = globalThis.crypto) {
 	try {
 		if (!e || !t?.subtle) return null;
-		let n = T(e.renderer), [r, i, a] = e.screen || [], o = [...new Set(e.fonts || [])].sort();
+		let n = w(e.renderer), [r, i, a] = e.screen || [], o = [...new Set(e.fonts || [])].sort();
 		if (!n || ![
 			"windows",
 			"mac",
@@ -793,101 +815,101 @@ async function E(e, t = globalThis.crypto) {
 		return null;
 	}
 }
-var D;
-async function te() {
+var te;
+async function ne() {
 	if (!globalThis.document) return {};
-	D ??= E(ee());
-	let e = await D;
-	return e ? { [C]: e } : {};
+	te ??= ee(T());
+	let e = await te;
+	return e ? { [S]: e } : {};
 }
 //#endregion
 //#region app/guest-video-verification-ui.mjs
-var O = "seedance-verification-styles", ne = Object.freeze({
+var E = "seedance-verification-styles", D = Object.freeze({
 	shield: "<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 4.5-3.2 8-8 10-4.8-2-8-5.5-8-10V6l8-3Z\"/><path d=\"m8.5 11.5 2.4 2.4 4.6-4.8\"/></svg>",
 	check: "<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m5 12 4.5 4.5L19 7\"/></svg>",
 	close: "<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m7 7 10 10M17 7 7 17\"/></svg>",
 	arrow: "<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-5-5 5 5-5 5\"/></svg>"
 });
-function k() {
-	if (document.getElementById(O)) return;
+function O() {
+	if (document.getElementById(E)) return;
 	let e = document.createElement("style");
-	e.id = O, e.textContent = "\n    .sv-card,.sv-card *{box-sizing:border-box}\n    .sv-card{position:relative;color:#edf3f4;background:linear-gradient(145deg,#192227,#12191e 68%);border:1px solid #314147;border-radius:24px;padding:28px;font:400 15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;box-shadow:0 28px 90px #0005;isolation:isolate}\n    .sv-card::before{content:\"\";position:absolute;top:-1px;left:28px;right:28px;height:1px;background:linear-gradient(90deg,transparent,#78ded477,transparent);pointer-events:none}\n    dialog.sv-card{width:400px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);margin:auto;overflow:auto}\n    dialog.sv-card::backdrop{background:#05090db8;backdrop-filter:blur(8px)}\n    .sv-heading{display:flex;align-items:center;gap:13px;margin:0 30px 20px 0}\n    .sv-mark{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:46px;color:#81e3d9;background:linear-gradient(150deg,#78ded41e,#78ded405);border-radius:13px}\n    .sv-mark svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n    .sv-eyebrow{color:#89a5ac;font-size:10px;line-height:1.4;font-weight:650;letter-spacing:.15em;margin:0 0 3px}\n    .sv-card .sv-title{font:650 22px/1.3 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#f1f6f7;letter-spacing:-.02em;margin:0}\n    .sv-card .sv-description{color:#aabcc2;font-size:14px;line-height:1.7;margin:0 0 20px}\n    .sv-close{position:absolute;right:17px;top:17px;display:grid;place-items:center;width:32px;height:32px;padding:6px;background:none;border:0;border-radius:8px;color:#81979f;cursor:pointer}\n    .sv-close:hover{color:#eef6f6;background:#ffffff0a}\n    .sv-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}\n    .sv-widget{display:flex;justify-content:center;align-items:center;min-height:68px;max-width:100%;margin:2px 0 18px}\n    .sv-widget-loading{display:flex;align-items:center;gap:9px;color:#91a7ae;font-size:13px}\n    .sv-spinner{width:14px;height:14px;border:1.5px solid #78ded42e;border-top-color:#78ded4;border-radius:50%;animation:sv-spin .8s linear infinite;flex:none}\n    .sv-foot{display:flex;align-items:center;gap:7px;color:#7e969e;font-size:12px;line-height:1.6;margin:0}\n    .sv-foot svg{width:15px;height:15px;flex:none;stroke:#6ca59f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n    .sv-actions{display:flex;justify-content:flex-end;align-items:center;margin:20px 0 -7px;padding-top:14px;border-top:1px solid #ffffff0a}\n    .sv-cancel{padding:7px 0 7px 14px;color:#a1b4ba;background:transparent;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4}\n    .sv-cancel:hover{color:#f2f8f8}\n    .sv-card button:focus-visible,.sv-card a:focus-visible,.sv-page a:focus-visible{outline:2px solid #78ded4;outline-offset:4px}\n    .sv-page{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 36%,#203d4138,transparent 58%),#0c1115;color:#edf3f4;font:400 14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;display:grid;grid-template-rows:auto 1fr auto}\n    .sv-page-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 36px}\n    .sv-brand{display:flex;align-items:center;gap:10px;color:#edf3f4;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.02em}\n    .sv-brand img{width:27px;height:27px;object-fit:contain}\n    .sv-back{color:#91a7ae;text-decoration:none;font-size:12px;white-space:nowrap}\n    .sv-back:hover{color:#81e3d9}\n    .sv-page-main{display:grid;place-items:center;padding:32px 20px 72px}\n    .sv-page-main>.sv-card{width:100%;max-width:424px;padding:30px}\n    .sv-page-main>.sv-card .sv-heading{margin-bottom:24px}\n    .sv-primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;min-height:48px;border:1px solid #ffffff0d;border-radius:12px;background:#315bd4;color:#fff;text-decoration:none;font:600 15px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px #244bb325;transition:background .16s,transform .16s}\n    .sv-primary:hover{background:#3d69e8;transform:translateY(-1px)}\n    .sv-primary:disabled{opacity:.65;cursor:wait;transform:none}\n    .sv-primary svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n    .sv-note{color:#81989f;font-size:12px;line-height:1.7;margin:17px 0 0;text-align:center}\n    .sv-result{margin:0 0 22px}\n    .sv-result-row{display:flex;align-items:center;gap:9px;color:#c4d8d8;font-size:13px;padding:7px 0}\n    .sv-result-row svg{width:17px;height:17px;flex:none;stroke:#81e3d9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n    .sv-trial-note{font-size:13px;line-height:1.7;color:#d6bf93;margin:0 0 22px;padding-top:14px;border-top:1px solid #ffffff0a}\n    .sv-page-footer{text-align:center;color:#536d76;font-size:11px;padding:0 20px 22px;letter-spacing:.04em}\n    .sv-card [hidden]{display:none!important}\n    @keyframes sv-spin{to{transform:rotate(360deg)}}\n    @media(max-width:480px){.sv-page-header{padding:20px}.sv-page-main{padding:20px 16px 54px}.sv-page-main>.sv-card{padding:25px 22px;border-radius:21px}dialog.sv-card{padding:24px 20px;border-radius:21px}}\n    @media(prefers-reduced-motion:reduce){.sv-spinner{animation:none}.sv-primary{transition:none}}\n  ", document.head.append(e);
+	e.id = E, e.textContent = "\n    .sv-card,.sv-card *{box-sizing:border-box}\n    .sv-card{position:relative;color:#edf3f4;background:linear-gradient(145deg,#192227,#12191e 68%);border:1px solid #314147;border-radius:24px;padding:28px;font:400 15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;box-shadow:0 28px 90px #0005;isolation:isolate}\n    .sv-card::before{content:\"\";position:absolute;top:-1px;left:28px;right:28px;height:1px;background:linear-gradient(90deg,transparent,#78ded477,transparent);pointer-events:none}\n    dialog.sv-card{width:400px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);margin:auto;overflow:auto}\n    dialog.sv-card::backdrop{background:#05090db8;backdrop-filter:blur(8px)}\n    .sv-heading{display:flex;align-items:center;gap:13px;margin:0 30px 20px 0}\n    .sv-mark{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:46px;color:#81e3d9;background:linear-gradient(150deg,#78ded41e,#78ded405);border-radius:13px}\n    .sv-mark svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n    .sv-eyebrow{color:#89a5ac;font-size:10px;line-height:1.4;font-weight:650;letter-spacing:.15em;margin:0 0 3px}\n    .sv-card .sv-title{font:650 22px/1.3 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#f1f6f7;letter-spacing:-.02em;margin:0}\n    .sv-card .sv-description{color:#aabcc2;font-size:14px;line-height:1.7;margin:0 0 20px}\n    .sv-close{position:absolute;right:17px;top:17px;display:grid;place-items:center;width:32px;height:32px;padding:6px;background:none;border:0;border-radius:8px;color:#81979f;cursor:pointer}\n    .sv-close:hover{color:#eef6f6;background:#ffffff0a}\n    .sv-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}\n    .sv-widget{display:flex;justify-content:center;align-items:center;min-height:68px;max-width:100%;margin:2px 0 18px}\n    .sv-widget-loading{display:flex;align-items:center;gap:9px;color:#91a7ae;font-size:13px}\n    .sv-spinner{width:14px;height:14px;border:1.5px solid #78ded42e;border-top-color:#78ded4;border-radius:50%;animation:sv-spin .8s linear infinite;flex:none}\n    .sv-foot{display:flex;align-items:center;gap:7px;color:#7e969e;font-size:12px;line-height:1.6;margin:0}\n    .sv-foot svg{width:15px;height:15px;flex:none;stroke:#6ca59f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n    .sv-actions{display:flex;justify-content:flex-end;align-items:center;margin:20px 0 -7px;padding-top:14px;border-top:1px solid #ffffff0a}\n    .sv-cancel{padding:7px 0 7px 14px;color:#a1b4ba;background:transparent;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4}\n    .sv-cancel:hover{color:#f2f8f8}\n    .sv-card button:focus-visible,.sv-card a:focus-visible,.sv-page a:focus-visible{outline:2px solid #78ded4;outline-offset:4px}\n    .sv-page{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 36%,#203d4138,transparent 58%),#0c1115;color:#edf3f4;font:400 14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;display:grid;grid-template-rows:auto 1fr auto}\n    .sv-page-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 36px}\n    .sv-brand{display:flex;align-items:center;gap:10px;color:#edf3f4;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.02em}\n    .sv-brand img{width:27px;height:27px;object-fit:contain}\n    .sv-back{color:#91a7ae;text-decoration:none;font-size:12px;white-space:nowrap}\n    .sv-back:hover{color:#81e3d9}\n    .sv-page-main{display:grid;place-items:center;padding:32px 20px 72px}\n    .sv-page-main>.sv-card{width:100%;max-width:424px;padding:30px}\n    .sv-page-main>.sv-card .sv-heading{margin-bottom:24px}\n    .sv-primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;min-height:48px;border:1px solid #ffffff0d;border-radius:12px;background:#315bd4;color:#fff;text-decoration:none;font:600 15px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px #244bb325;transition:background .16s,transform .16s}\n    .sv-primary:hover{background:#3d69e8;transform:translateY(-1px)}\n    .sv-primary:disabled{opacity:.65;cursor:wait;transform:none}\n    .sv-primary svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n    .sv-note{color:#81989f;font-size:12px;line-height:1.7;margin:17px 0 0;text-align:center}\n    .sv-result{margin:0 0 22px}\n    .sv-result-row{display:flex;align-items:center;gap:9px;color:#c4d8d8;font-size:13px;padding:7px 0}\n    .sv-result-row svg{width:17px;height:17px;flex:none;stroke:#81e3d9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n    .sv-trial-note{font-size:13px;line-height:1.7;color:#d6bf93;margin:0 0 22px;padding-top:14px;border-top:1px solid #ffffff0a}\n    .sv-page-footer{text-align:center;color:#536d76;font-size:11px;padding:0 20px 22px;letter-spacing:.04em}\n    .sv-card [hidden]{display:none!important}\n    @keyframes sv-spin{to{transform:rotate(360deg)}}\n    @media(max-width:480px){.sv-page-header{padding:20px}.sv-page-main{padding:20px 16px 54px}.sv-page-main>.sv-card{padding:25px 22px;border-radius:21px}dialog.sv-card{padding:24px 20px;border-radius:21px}}\n    @media(prefers-reduced-motion:reduce){.sv-spinner{animation:none}.sv-primary{transition:none}}\n  ", document.head.append(e);
 }
 //#endregion
 //#region app/guest-video-verification.mjs
-var A, j = !1;
-function M() {
-	return globalThis.turnstile?.render ? Promise.resolve(globalThis.turnstile) : A || (A = new Promise((e, t) => {
-		let n = document.createElement("script"), r = setTimeout(() => i(Error(o("Verification could not load. Please try again."))), 15e3);
+var k, A = !1;
+function re() {
+	return globalThis.turnstile?.render ? Promise.resolve(globalThis.turnstile) : k || (k = new Promise((e, t) => {
+		let n = document.createElement("script"), r = setTimeout(() => i(Error(a("Verification could not load. Please try again."))), 15e3);
 		function i(i) {
-			clearTimeout(r), n.onload = n.onerror = null, i ? (n.remove(), A = void 0, t(i)) : e(globalThis.turnstile);
+			clearTimeout(r), n.onload = n.onerror = null, i ? (n.remove(), k = void 0, t(i)) : e(globalThis.turnstile);
 		}
-		n.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit", n.async = !0, n.onload = () => globalThis.turnstile?.render ? i() : i(Error(o("Verification could not load. Please try again."))), n.onerror = () => i(Error(o("Verification could not load. Please try again."))), document.head.append(n);
-	}), A);
+		n.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit", n.async = !0, n.onload = () => globalThis.turnstile?.render ? i() : i(Error(a("Verification could not load. Please try again."))), n.onerror = () => i(Error(a("Verification could not load. Please try again."))), document.head.append(n);
+	}), k);
 }
-async function re() {
+async function ie() {
 	try {
-		return await M(), !0;
+		return await re(), !0;
 	} catch {
 		return !1;
 	}
 }
-async function N({ siteKey: e, action: t, signal: n }) {
-	if (n?.throwIfAborted(), j) throw Error(o("Please complete the security check to continue."));
+async function ae({ siteKey: e, action: t, signal: n }) {
+	if (n?.throwIfAborted(), A) throw Error(a("Please complete the security check to continue."));
 	if (!e || ![
 		"guest_video_generate",
 		"guest_video_reference",
 		"guest_image_generate"
-	].includes(t)) throw Error(o("Verification failed. Please try again."));
-	j = !0, k();
+	].includes(t)) throw Error(a("Verification failed. Please try again."));
+	A = !0, O();
 	let r = document.activeElement, i = document.createElement("dialog");
-	i.className = "sv-card", i.setAttribute("aria-label", o("Security check"));
-	let a = document.createElement("div");
-	a.className = "sv-heading";
+	i.className = "sv-card", i.setAttribute("aria-label", a("Security check"));
+	let o = document.createElement("div");
+	o.className = "sv-heading";
 	let s = document.createElement("span");
-	s.className = "sv-mark", s.innerHTML = ne.shield;
+	s.className = "sv-mark", s.innerHTML = D.shield;
 	let c = document.createElement("div"), l = document.createElement("p");
 	l.className = "sv-eyebrow", l.textContent = "SEEDANCE";
 	let u = document.createElement("h2");
-	u.className = "sv-title", u.textContent = o("Security check"), c.append(l, u), a.append(s, c);
+	u.className = "sv-title", u.textContent = a("Security check"), c.append(l, u), o.append(s, c);
 	let d = document.createElement("p");
-	d.className = "sv-description", d.id = "sv-verification-description", d.textContent = o("Please complete the security check to continue."), i.setAttribute("aria-describedby", d.id);
+	d.className = "sv-description", d.id = "sv-verification-description", d.textContent = a("Please complete the security check to continue."), i.setAttribute("aria-describedby", d.id);
 	let f = document.createElement("button");
-	f.type = "button", f.className = "sv-close", f.setAttribute("aria-label", o("Cancel")), f.innerHTML = ne.close;
+	f.type = "button", f.className = "sv-close", f.setAttribute("aria-label", a("Cancel")), f.innerHTML = D.close;
 	let p = document.createElement("div");
 	p.className = "sv-widget";
 	let m = document.createElement("span");
 	m.className = "sv-widget-loading", m.setAttribute("role", "status");
 	let h = document.createElement("span");
-	h.className = "sv-spinner", h.setAttribute("aria-hidden", "true"), m.append(h, o("Loading security check…")), p.append(m);
+	h.className = "sv-spinner", h.setAttribute("aria-hidden", "true"), m.append(h, a("Loading security check…")), p.append(m);
 	let g = document.createElement("p");
-	g.className = "sv-foot", g.innerHTML = ne.check, g.append(o("You will continue automatically after verification."));
+	g.className = "sv-foot", g.innerHTML = D.check, g.append(a("You will continue automatically after verification."));
 	let _ = document.createElement("div");
 	_.className = "sv-actions";
 	let v = document.createElement("button");
-	v.type = "button", v.className = "sv-cancel", v.textContent = o("Back to creating"), _.append(v), i.append(f, a, d, p, g, _), document.body.append(i), i.showModal();
+	v.type = "button", v.className = "sv-cancel", v.textContent = a("Back to creating"), _.append(v), i.append(f, o, d, p, g, _), document.body.append(i), i.showModal();
 	let y, b, x, S;
 	try {
-		return await new Promise((r, a) => {
+		return await new Promise((r, o) => {
 			let s = !1, c = (e, t) => {
-				s || (s = !0, e ? a(e) : r(t));
-			}, l = () => c(Object.assign(Error(o("Verification cancelled. Please try again.")), { code: "GUEST_VERIFICATION_CANCELLED" }));
+				s || (s = !0, e ? o(e) : r(t));
+			}, l = () => c(Object.assign(Error(a("Verification cancelled. Please try again.")), { code: "GUEST_VERIFICATION_CANCELLED" }));
 			if (S = () => c(n.reason || new DOMException("Aborted", "AbortError")), n?.addEventListener("abort", S, { once: !0 }), n?.aborted) {
 				S();
 				return;
 			}
 			v.onclick = l, f.onclick = l, i.addEventListener("cancel", (e) => {
 				e.preventDefault(), l();
-			}), x = setTimeout(() => c(Error(o("Verification timed out. Please try again."))), 12e4), M().then((n) => {
+			}), x = setTimeout(() => c(Error(a("Verification timed out. Please try again."))), 12e4), re().then((n) => {
 				s || (y = n, m.remove(), b = y.render(p, {
 					sitekey: e,
 					action: t,
 					theme: "dark",
 					size: matchMedia("(max-width: 365px)").matches ? "compact" : "flexible",
 					callback: (e) => c(null, e),
-					"error-callback": () => (c(Error(o("Verification failed. Please try again."))), !0),
-					"expired-callback": () => c(Error(o("Verification timed out. Please try again."))),
-					"timeout-callback": () => c(Error(o("Verification timed out. Please try again.")))
+					"error-callback": () => (c(Error(a("Verification failed. Please try again."))), !0),
+					"expired-callback": () => c(Error(a("Verification timed out. Please try again."))),
+					"timeout-callback": () => c(Error(a("Verification timed out. Please try again.")))
 				}));
 			}).catch((e) => c(e));
 		});
@@ -895,10 +917,10 @@ async function N({ siteKey: e, action: t, signal: n }) {
 		if (clearTimeout(x), S && n?.removeEventListener("abort", S), b !== void 0) try {
 			y.remove(b);
 		} catch {}
-		i.close(), i.remove(), j = !1, r?.isConnected && r.focus();
+		i.close(), i.remove(), A = !1, r?.isConnected && r.focus();
 	}
 }
-async function P(e, t, n = fetch, r = N, i = () => {}) {
+async function oe(e, t, n = fetch, r = ae, i = () => {}) {
 	let a = await n(e, t);
 	if (a.status !== 403) return a;
 	let o = await a.clone().json().catch(() => null);
@@ -917,12 +939,12 @@ async function P(e, t, n = fetch, r = N, i = () => {}) {
 }
 //#endregion
 //#region app/video-generation.mjs
-var F = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, ie = /* @__PURE__ */ new Set([
+var se = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, ce = /* @__PURE__ */ new Set([
 	"succeeded",
 	"failed",
 	"expired",
 	"submission_unknown"
-]), I = /* @__PURE__ */ new Set([
+]), j = /* @__PURE__ */ new Set([
 	408,
 	425,
 	429,
@@ -931,24 +953,24 @@ var F = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12
 	503,
 	504
 ]);
-function L(e, t = {}) {
-	return Object.assign(Error(o(e)), t);
+function M(e, t = {}) {
+	return Object.assign(Error(a(e)), t);
 }
-function ae(e, { existingCount: t = 0, maxBytes: n = 10485760 } = {}) {
-	if (!Array.isArray(e) || e.length + t > 9) throw L(o("Seedance 2.5 supports up to 9 reference images."));
+function le(e, { existingCount: t = 0, maxBytes: n = 10485760 } = {}) {
+	if (!Array.isArray(e) || e.length + t > 9) throw M(a("Seedance 2.5 supports up to 9 reference images."));
 	if (e.some((e) => ![
 		"image/png",
 		"image/jpeg",
 		"image/webp"
-	].includes(e?.type) || !e.size || e.size > n)) throw L(`Choose PNG, JPEG or WebP images, up to ${n / 1024 / 1024} MB each.`);
+	].includes(e?.type) || !e.size || e.size > n)) throw M(`Choose PNG, JPEG or WebP images, up to ${n / 1024 / 1024} MB each.`);
 }
-function R() {
-	return new DOMException(o("Video polling was aborted."), "AbortError");
+function N() {
+	return new DOMException(a("Video polling was aborted."), "AbortError");
 }
-function z(e) {
-	if (e?.aborted) throw e.reason instanceof Error ? e.reason : R();
+function P(e) {
+	if (e?.aborted) throw e.reason instanceof Error ? e.reason : N();
 }
-function oe(e) {
+function ue(e) {
 	let t = Number(e.headers.get("x-seedance-credit-cost")), n = Number(e.headers.get("x-seedance-credit-remaining")), r = e.headers.get("x-seedance-credit-scope");
 	return Number.isSafeInteger(t) && t > 0 && Number.isSafeInteger(n) && n >= 0 ? {
 		cost: t,
@@ -956,47 +978,51 @@ function oe(e) {
 		...r === "guest-video" || r === "account" ? { context: r } : {}
 	} : null;
 }
-async function se(e) {
+async function de(e) {
 	try {
 		return await e.json();
 	} catch {
-		throw L(o("Video service returned an invalid response."), {
+		throw M(a("Video service returned an invalid response."), {
 			status: e.status,
 			code: "INVALID_VIDEO_RESPONSE",
 			terminal: !1
 		});
 	}
 }
-function B(e) {
+function F(e) {
 	let t = String(e || "");
-	if (!F.test(t)) throw L(o("Video service returned an invalid task."), {
+	if (!se.test(t)) throw M(a("Video service returned an invalid task."), {
 		code: "INVALID_VIDEO_TASK",
 		terminal: !1
 	});
 	return t;
 }
-function V(e, t) {
-	let n = B(e?.task?.id);
-	if (t && n !== t) throw L(o("Video service returned an invalid task."), {
+function I(e, t) {
+	let n = F(e?.task?.id);
+	if (t && n !== t) throw M(a("Video service returned an invalid task."), {
 		code: "INVALID_VIDEO_TASK",
 		terminal: !1
 	});
 	return n;
 }
-function ce(e) {
+function L(e, t) {
 	try {
-		let t = new URL(String(e || ""));
-		if (t.protocol !== "https:" || t.username || t.password) throw Error("unsafe");
-		return t.href;
+		let n = new URL(String(e || "")), r = n.protocol === "http:" && [
+			"localhost",
+			"127.0.0.1",
+			"[::1]"
+		].includes(n.hostname) && n.origin === globalThis.window?.location?.origin && n.pathname === "/api/creations/media" && n.searchParams.get("id") === t;
+		if (n.protocol !== "https:" && !r || n.username || n.password) throw Error("unsafe");
+		return n.href;
 	} catch {
-		throw L(o("Video service returned an invalid video URL."), {
+		throw M(a("Video service returned an invalid video URL."), {
 			code: "INVALID_VIDEO_RESULT",
 			terminal: !0,
 			taskStatus: "succeeded"
 		});
 	}
 }
-function le(e, { nowImpl: t, maxRetryAfterMs: n }) {
+function R(e, { nowImpl: t, maxRetryAfterMs: n }) {
 	let r = e.headers.get("retry-after")?.trim();
 	if (!r) return null;
 	let i;
@@ -1007,45 +1033,45 @@ function le(e, { nowImpl: t, maxRetryAfterMs: n }) {
 	}
 	return Number.isSafeInteger(i) && i >= 0 && i <= n ? i : null;
 }
-function ue(e, { signal: t } = {}) {
-	return z(t), new Promise((n, r) => {
+function fe(e, { signal: t } = {}) {
+	return P(t), new Promise((n, r) => {
 		let i = setTimeout(a, e);
 		function a() {
 			t?.removeEventListener("abort", o), n();
 		}
 		function o() {
-			clearTimeout(i), t?.removeEventListener("abort", o), r(t.reason instanceof Error ? t.reason : R());
+			clearTimeout(i), t?.removeEventListener("abort", o), r(t.reason instanceof Error ? t.reason : N());
 		}
 		t?.addEventListener("abort", o, { once: !0 });
 	});
 }
-function H(e, t, n) {
+function pe(e, t, n) {
 	let r = typeof t?.task?.status == "string" ? t.task.status : void 0;
-	return L(l(t?.message, t?.code, "Video generation failed."), {
+	return M(c(t?.message, t?.code, "Video generation failed."), {
 		status: e.status,
 		code: String(t?.code || "VIDEO_GENERATION_FAILED"),
 		...n ? { credits: n } : {},
 		...r ? { taskStatus: r } : {},
-		terminal: ie.has(r)
+		terminal: ce.has(r)
 	});
 }
-async function de({ taskId: e, fetchImpl: t = globalThis.fetch, waitImpl: n = ue, nowImpl: r = Date.now, maxDurationMs: i = 6e5, initialDelayMs: a = 1e3, maxDelayMs: s = 8e3, maxRetryAfterMs: c = 3e4, signal: l, onStatus: u = () => {}, initialCredits: d = null } = {}) {
-	let f = B(e), p = r(), m = Math.max(0, Math.min(Number(a) || 1e3, Number(s) || 8e3)), h = Math.max(m, Number(s) || 8e3), g = Math.max(1, Number(i) || 6e5), _ = d;
+async function me({ taskId: e, fetchImpl: t = globalThis.fetch, waitImpl: n = fe, nowImpl: r = Date.now, maxDurationMs: i = 6e5, initialDelayMs: o = 1e3, maxDelayMs: s = 8e3, maxRetryAfterMs: c = 3e4, signal: l, onStatus: u = () => {}, initialCredits: d = null } = {}) {
+	let f = F(e), p = r(), m = Math.max(0, Math.min(Number(o) || 1e3, Number(s) || 8e3)), h = Math.max(m, Number(s) || 8e3), g = Math.max(1, Number(i) || 6e5), _ = d;
 	async function v(e, t) {
-		let i = r() - p, a = g - i;
-		if (a <= 0) throw L(o("Video generation is still running. Return later to resume checking it."), {
+		let i = r() - p, o = g - i;
+		if (o <= 0) throw M(a("Video generation is still running. Return later to resume checking it."), {
 			code: "VIDEO_CLIENT_TIMEOUT",
 			terminal: !1,
 			taskId: f
 		});
-		let s = t ? le(e, {
+		let s = t ? R(e, {
 			nowImpl: r,
 			maxRetryAfterMs: c
 		}) ?? m : m;
-		await n(Math.min(s, a), { signal: l }), z(l), m = Math.min(h, Math.max(1, m * 2));
+		await n(Math.min(s, o), { signal: l }), P(l), m = Math.min(h, Math.max(1, m * 2));
 	}
 	for (;;) {
-		if (z(l), r() - p >= g) throw L(o("Video generation is still running. Return later to resume checking it."), {
+		if (P(l), r() - p >= g) throw M(a("Video generation is still running. Return later to resume checking it."), {
 			code: "VIDEO_CLIENT_TIMEOUT",
 			terminal: !1,
 			taskId: f
@@ -1059,18 +1085,18 @@ async function de({ taskId: e, fetchImpl: t = globalThis.fetch, waitImpl: n = ue
 				signal: l
 			});
 		} catch {
-			z(l), u({
+			P(l), u({
 				status: "retrying",
 				taskId: f,
 				credits: _
 			}), await v(new Response(null), !1);
 			continue;
 		}
-		let n = oe(e);
+		let n = ue(e);
 		n && (_ = n);
-		let i = await se(e), a = I.has(e.status);
+		let i = await de(e), o = j.has(e.status);
 		if (!e.ok || !i?.success) {
-			if (a && !i?.task) {
+			if (o && !i?.task) {
 				u({
 					status: "retrying",
 					taskId: f,
@@ -1078,23 +1104,26 @@ async function de({ taskId: e, fetchImpl: t = globalThis.fetch, waitImpl: n = ue
 				}), await v(e, !0);
 				continue;
 			}
-			throw i?.task?.id && V(i, f), H(e, i, n);
+			throw i?.task?.id && I(i, f), pe(e, i, n);
 		}
-		V(i, f);
+		I(i, f);
 		let s = String(i.task.status || "");
 		if (s === "succeeded") return {
 			taskId: f,
 			status: s,
-			videoUrl: ce(i.task.resultUrl),
+			videoUrl: L(i.task.resultUrl, f),
+			...typeof i.task.bonusVideo == "boolean" ? { bonusVideo: i.task.bonusVideo } : {},
+			...typeof i.task.downloadLocked == "boolean" ? { downloadLocked: i.task.downloadLocked } : {},
+			...i.task.downloadUrl ? { downloadUrl: L(i.task.downloadUrl, f) } : {},
 			..._ ? { credits: _ } : {}
 		};
-		if (ie.has(s)) throw L(o("Video generation failed. Your credits were refunded."), {
+		if (ce.has(s)) throw M(a("Video generation failed. Your credits were refunded."), {
 			code: s === "expired" ? "VIDEO_TASK_EXPIRED" : "VIDEO_GENERATION_FAILED",
 			taskStatus: s,
 			terminal: !0,
 			..._ ? { credits: _ } : {}
 		});
-		if (s !== "queued" && s !== "running" && s !== "submitting") throw L(o("Video service returned an invalid task status."), {
+		if (s !== "queued" && s !== "running" && s !== "submitting") throw M(a("Video service returned an invalid task status."), {
 			code: "INVALID_VIDEO_RESPONSE",
 			terminal: !1
 		});
@@ -1108,85 +1137,85 @@ async function de({ taskId: e, fetchImpl: t = globalThis.fetch, waitImpl: n = ue
 		}), await v(e, c);
 	}
 }
-async function fe({ prompt: e, paidOnly: t = !1, guest: n = !0, optimizePrompt: r, inputMode: i, onPromptOptimization: a = () => {}, duration: s = 5, resolution: c = "768p", aspectRatio: l = "16:9", referenceFiles: f = [], prepareReferenceImpl: m = S, onUpload: h = () => {}, fetchImpl: g = globalThis.fetch, signal: _, onTask: v = () => {}, onStatus: y = () => {}, ...b } = {}) {
-	z(_);
-	let x = [], C = [], w = (n ? 10 : 5) * 1024 * 1024;
-	if (ae(f, { maxBytes: w }), i !== void 0 && !(n ? u : d)(i, f.length)) throw L("Choose up to 5 reference images, or a first frame with an optional last frame.");
-	let T = i === "reference" ? p(e, f.length) : e, ee = n ? T : T.replace(/<Picture (\d+)>/g, "Image $1");
-	for (let [e, t] of f.entries()) {
+async function he({ prompt: e, paidOnly: t = !1, creditSource: n, guest: r = !0, optimizePrompt: i, inputMode: o, onPromptOptimization: s = () => {}, duration: c = 5, resolution: d = "768p", aspectRatio: p = "16:9", referenceFiles: m = [], prepareReferenceImpl: h = x, onUpload: g = () => {}, fetchImpl: _ = globalThis.fetch, signal: v, onTask: y = () => {}, onStatus: b = () => {}, ...S } = {}) {
+	P(v);
+	let C = [], w = [], T = (r ? 10 : 5) * 1024 * 1024;
+	if (le(m, { maxBytes: T }), o !== void 0 && !(r ? l : u)(o, m.length)) throw M("Choose up to 5 reference images, or a first frame with an optional last frame.");
+	let ee = o === "reference" ? f(e, m.length) : e, te = r ? ee : ee.replace(/<Picture (\d+)>/g, "Image $1");
+	for (let [e, t] of m.entries()) {
 		if (![
 			"image/png",
 			"image/jpeg",
 			"image/webp"
-		].includes(t.type) || !t.size || t.size > 10485760) throw L(o("Choose PNG, JPEG or WebP images, up to 10 MB each."));
-		h({
+		].includes(t.type) || !t.size || t.size > 10485760) throw M(a("Choose PNG, JPEG or WebP images, up to 10 MB each."));
+		g({
 			index: e + 1,
-			total: f.length
+			total: m.length
 		});
-		let n = await m(t, {
-			aspectRatio: l,
-			signal: _
+		let n = await h(t, {
+			aspectRatio: p,
+			signal: v
 		});
-		if (z(_), n.size > w) throw L(`Prepared image exceeds ${w / 1024 / 1024} MB. Please use a smaller image.`);
-		if (i !== void 0 || f.length === 1) {
-			C.push(n);
+		if (P(v), n.size > T) throw M(`Prepared image exceeds ${T / 1024 / 1024} MB. Please use a smaller image.`);
+		if (o !== void 0 || m.length === 1) {
+			w.push(n);
 			continue;
 		}
-		let r = await P("/api/videos/references", {
+		let r = await oe("/api/videos/references", {
 			method: "POST",
 			credentials: "same-origin",
 			headers: {
-				...await te(),
+				...await ne(),
 				"content-type": n.type,
 				accept: "application/json"
 			},
 			body: n,
-			signal: _
-		}, g, void 0, (e) => y({ status: e })), a = await se(r);
-		if (!r.ok || !a?.success) throw H(r, a);
-		if (!F.test(a.id)) throw L(o("Reference upload returned an invalid response."));
-		x.push(a.id);
+			signal: v
+		}, _, void 0, (e) => b({ status: e })), i = await de(r);
+		if (!r.ok || !i?.success) throw pe(r, i);
+		if (!se.test(i.id)) throw M(a("Reference upload returned an invalid response."));
+		C.push(i.id);
 	}
 	let E = JSON.stringify({
-		prompt: String(ee || "").trim(),
-		duration: Number(s),
-		resolution: c,
-		aspectRatio: String(l || "16:9"),
-		...typeof r == "boolean" ? { optimizePrompt: r } : {},
-		...i === void 0 ? {} : { inputMode: i },
-		...x.length ? { referenceImageIds: x } : {}
+		prompt: String(te || "").trim(),
+		duration: Number(c),
+		resolution: d,
+		aspectRatio: String(p || "16:9"),
+		...typeof i == "boolean" ? { optimizePrompt: i } : {},
+		...o === void 0 ? {} : { inputMode: o },
+		...C.length ? { referenceImageIds: C } : {}
 	}), D = E;
-	C.length && (D = new FormData(), D.append("payload", E), C.forEach((e, t) => D.append("reference", e, `reference-${t + 1}`)));
-	let O = await P("/api/videos/generate", {
+	w.length && (D = new FormData(), D.append("payload", E), w.forEach((e, t) => D.append("reference", e, `reference-${t + 1}`)));
+	let O = await oe("/api/videos/generate", {
 		method: "POST",
 		credentials: "same-origin",
 		headers: {
-			...await te(),
+			...await ne(),
 			accept: "application/json",
-			"x-seedance-credit-source": t ? "paid" : n ? "trial" : "video",
-			...C.length ? {} : { "content-type": "application/json" }
+			"x-seedance-credit-source": t ? "paid" : r ? "trial" : n === "bonus" ? "bonus" : "video",
+			...w.length ? {} : { "content-type": "application/json" }
 		},
 		body: D,
-		signal: _
-	}, g, void 0, (e) => y({ status: e })), ne = oe(O), k = await se(O);
-	if (!O.ok || !k?.success) throw H(O, k, ne);
-	let A = V(k), j = O.headers.get("x-seedance-prompt-optimization");
-	return a(j, j === "optimized" && k.promptOptimization?.status === "optimized" && typeof k.promptOptimization.prompt == "string" && k.promptOptimization.prompt.length <= 6e3 ? k.promptOptimization.prompt : void 0), v(A), y({
-		status: String(k.task.status || "queued"),
-		taskId: A,
-		credits: ne
-	}), de({
-		...b,
-		taskId: A,
-		fetchImpl: g,
-		signal: _,
-		onStatus: y,
-		initialCredits: ne
+		signal: v
+	}, _, void 0, (e) => b({ status: e })), k = ue(O), A = await de(O);
+	if (!O.ok || !A?.success) throw pe(O, A, k);
+	let re = I(A), ie = O.headers.get("x-seedance-prompt-optimization");
+	return s(ie, ie === "optimized" && A.promptOptimization?.status === "optimized" && typeof A.promptOptimization.prompt == "string" && A.promptOptimization.prompt.length <= 6e3 ? A.promptOptimization.prompt : void 0), y(re), b({
+		status: String(A.task.status || "queued"),
+		taskId: re,
+		credits: k
+	}), me({
+		...S,
+		taskId: re,
+		fetchImpl: _,
+		signal: v,
+		onStatus: b,
+		initialCredits: k
 	});
 }
 //#endregion
 //#region app/video-frame-inputs.mjs
-function pe({ before: e, zh: t = !1, onChange: n = () => {}, onError: r = () => {} }) {
+function ge({ before: e, zh: t = !1, onChange: n = () => {}, onError: r = () => {} }) {
 	let i = (e, n) => t ? n : e;
 	if (!document.getElementById("guest-video-frame-style")) {
 		let e = document.createElement("style");
@@ -1234,7 +1263,7 @@ function pe({ before: e, zh: t = !1, onChange: n = () => {}, onError: r = () => 
 	function h(e, t) {
 		if (c) return !1;
 		try {
-			t && ae([t], { maxBytes: u });
+			t && le([t], { maxBytes: u });
 		} catch (e) {
 			return r(e.message), !1;
 		}
@@ -1268,7 +1297,7 @@ function pe({ before: e, zh: t = !1, onChange: n = () => {}, onError: r = () => 
 }
 //#endregion
 //#region app/seedance-video-examples.mjs
-var me = [
+var z = [
 	{
 		id: "front-row-confidence",
 		title: ["Front-row confidence", "前排焦点"],
@@ -1364,18 +1393,110 @@ var me = [
 		sourceUrl: "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
 		originalUrl: "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4ms8egv8p.mp4"
 	}
-];
+], B = "seedance:h3:handoff", _e = "seedance:minimax-h3:active-task", V = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+async function H(e, t, n) {
+	let r = await new Promise((e, t) => {
+		let n = indexedDB.open("seedance-studio-handoff", 1);
+		n.onupgradeneeded = () => n.result.createObjectStore("references"), n.onsuccess = () => e(n.result), n.onerror = () => t(n.error), n.onblocked = () => t(/* @__PURE__ */ Error("Reference transfer is busy. Please try again."));
+	});
+	try {
+		return await new Promise((i, a) => {
+			let o = r.transaction("references", e === "get" ? "readonly" : "readwrite"), s = o.objectStore("references"), c = e === "get" ? s.get(t) : e === "put" ? s.put(n, t) : s.delete(t);
+			o.oncomplete = () => i(c.result), o.onerror = o.onabort = () => a(o.error || /* @__PURE__ */ Error("Reference transfer failed."));
+		});
+	} finally {
+		r.close();
+	}
+}
+async function ve(e, { storage: t = sessionStorage, putFile: n = (e, t) => H("put", e, t), deleteFile: r = (e) => H("delete", e) } = {}) {
+	let i;
+	try {
+		i = JSON.parse(t.getItem(B) || "null");
+	} catch {}
+	let a = e.files === void 0 ? e.file ? [e.file] : [] : e.files;
+	le(a);
+	let o = a.map(() => crypto.randomUUID()), s = [];
+	try {
+		for (let [e, t] of a.entries()) s.push(o[e]), await n(o[e], t);
+	} catch (e) {
+		throw await Promise.allSettled(s.map((e) => r(e))), e;
+	}
+	let c = o[0] ?? null, l = {
+		...typeof e.optimizePrompt == "boolean" ? { optimizePrompt: e.optimizePrompt } : {},
+		createdAt: Date.now(),
+		prompt: String(e.prompt || "").slice(0, 2500),
+		duration: Number.isInteger(Number(e.duration)) && Number(e.duration) >= 4 && Number(e.duration) <= 15 ? Number(e.duration) : 5,
+		resolution: e.resolution === "1080p" ? "1080p" : "768p",
+		aspectRatio: [
+			"16:9",
+			"9:16",
+			"1:1"
+		].includes(e.aspectRatio) ? e.aspectRatio : "16:9",
+		mode: ["reference", "frames"].includes(e.mode) ? e.mode : "text",
+		referenceKey: c,
+		referenceKeys: o,
+		taskId: V.test(e.taskId || "") ? e.taskId : ""
+	};
+	try {
+		t.setItem(B, JSON.stringify(l));
+	} catch (e) {
+		throw await Promise.allSettled(o.map((e) => r(e))), e;
+	}
+	let u = new Set([...Array.isArray(i?.referenceKeys) ? i.referenceKeys : [], i?.referenceKey].filter((e) => V.test(e || "")));
+	return await Promise.allSettled([...u].map((e) => r(e))), l;
+}
+async function ye({ storage: e = sessionStorage, consume: t = !0, maxAgeMs: n = 36e5, getFile: r = (e) => H("get", e), deleteFile: i = (e) => H("delete", e) } = {}) {
+	let a;
+	try {
+		a = JSON.parse(e.getItem(B) || "null");
+	} catch {
+		return e.removeItem(B), null;
+	}
+	let o = Array.isArray(a?.referenceKeys) ? a.referenceKeys : a?.referenceKey ? [a.referenceKey] : [];
+	if (!a || !Number.isFinite(a.createdAt) || Date.now() - a.createdAt > Math.min(864e5, Math.max(0, n)) || ![
+		"16:9",
+		"9:16",
+		"1:1"
+	].includes(a.aspectRatio) || !(Number.isInteger(a.duration) && a.duration >= 4 && a.duration <= 15) || typeof a.prompt != "string" || a.prompt.length > 2500 || a.resolution !== void 0 && !["768p", "1080p"].includes(a.resolution) || a.taskId && !V.test(a.taskId) || a.referenceKeys !== void 0 && !Array.isArray(a.referenceKeys) || o.length > 9 || new Set(o).size !== o.length || o.some((e) => !V.test(e))) return e.removeItem(B), null;
+	let s = [];
+	for (let [e, t] of o.entries()) {
+		let n = await r(t);
+		if (!(n instanceof Blob) || ![
+			"image/png",
+			"image/jpeg",
+			"image/webp"
+		].includes(n.type) || !n.size || n.size > 10485760) throw Error("The reference image could not be restored. Please choose it again.");
+		n instanceof File || (n = new File([n], `reference-image-${e + 1}`, { type: n.type })), s.push(n);
+	}
+	return t && (e.removeItem(B), await Promise.allSettled(o.map((e) => i(e)))), {
+		...a,
+		resolution: a.resolution ?? "768p",
+		files: s,
+		file: s[0] ?? null
+	};
+}
 function U(e) {
 	let t = Number(e);
 	if (!Number.isSafeInteger(t) || t < 0 || !Number.isSafeInteger(t * 10)) throw RangeError("Invalid credit amount.");
 	return t * 10;
 }
-function he(e, t = "en-US") {
+function be(e, t = "en-US") {
 	return U(e).toLocaleString(t);
 }
 //#endregion
 //#region assets/credit-packs.mjs
-var ge = Object.freeze([
+var W = Object.freeze([
+	Object.freeze({
+		id: "smart",
+		name: "Smart Pack",
+		amount: 499,
+		originalAmount: 998,
+		credits: 300,
+		bonusCredits: 0,
+		videoCount: 60,
+		popular: !1,
+		bestValue: !1
+	}),
 	Object.freeze({
 		id: "starter",
 		name: "Starter",
@@ -1409,7 +1530,7 @@ var ge = Object.freeze([
 		popular: !1,
 		bestValue: !0
 	})
-]), _e = "creator";
+]), G = "creator";
 Object.freeze([
 	{
 		amount: 499,
@@ -1440,7 +1561,16 @@ Object.freeze([
 		credits: 3650
 	}
 ].map((e) => Object.freeze(e)));
-function ve(e) {
+function K(e = G) {
+	let t = W.find((t) => t.id === e) ?? W.find((e) => e.id === "creator");
+	if (!t) throw Error("Default credit pack is missing.");
+	return t;
+}
+function xe(e) {
+	let t = K("starter"), n = U(e.credits) - e.amount / t.amount * U(t.credits);
+	return Math.max(0, Math.round(n / 1e3) * 1e3);
+}
+function Se(e) {
 	return {
 		price: (e.amount / 100).toFixed(2),
 		originalPrice: (e.originalAmount / 100).toFixed(2),
@@ -1453,123 +1583,164 @@ function ve(e) {
 	};
 }
 //#endregion
-//#region app/studio-handoff.mjs
-var W = "seedance:h3:handoff", ye = "seedance:minimax-h3:active-task", G = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-async function be(e, t, n) {
-	let r = await new Promise((e, t) => {
-		let n = indexedDB.open("seedance-studio-handoff", 1);
-		n.onupgradeneeded = () => n.result.createObjectStore("references"), n.onsuccess = () => e(n.result), n.onerror = () => t(n.error), n.onblocked = () => t(/* @__PURE__ */ Error("Reference transfer is busy. Please try again."));
-	});
-	try {
-		return await new Promise((i, a) => {
-			let o = r.transaction("references", e === "get" ? "readonly" : "readwrite"), s = o.objectStore("references"), c = e === "get" ? s.get(t) : e === "put" ? s.put(n, t) : s.delete(t);
-			o.oncomplete = () => i(c.result), o.onerror = o.onabort = () => a(o.error || /* @__PURE__ */ Error("Reference transfer failed."));
-		});
-	} finally {
-		r.close();
-	}
-}
-async function xe(e, { storage: t = sessionStorage, putFile: n = (e, t) => be("put", e, t), deleteFile: r = (e) => be("delete", e) } = {}) {
-	let i;
-	try {
-		i = JSON.parse(t.getItem(W) || "null");
-	} catch {}
-	let a = e.files === void 0 ? e.file ? [e.file] : [] : e.files;
-	ae(a);
-	let o = a.map(() => crypto.randomUUID()), s = [];
-	try {
-		for (let [e, t] of a.entries()) s.push(o[e]), await n(o[e], t);
-	} catch (e) {
-		throw await Promise.allSettled(s.map((e) => r(e))), e;
-	}
-	let c = o[0] ?? null, l = {
-		...typeof e.optimizePrompt == "boolean" ? { optimizePrompt: e.optimizePrompt } : {},
-		createdAt: Date.now(),
-		prompt: String(e.prompt || "").slice(0, 2500),
-		duration: Number.isInteger(Number(e.duration)) && Number(e.duration) >= 4 && Number(e.duration) <= 15 ? Number(e.duration) : 5,
-		resolution: e.resolution === "1080p" ? "1080p" : "768p",
-		aspectRatio: [
-			"16:9",
-			"9:16",
-			"1:1"
-		].includes(e.aspectRatio) ? e.aspectRatio : "16:9",
-		mode: ["reference", "frames"].includes(e.mode) ? e.mode : "text",
-		referenceKey: c,
-		referenceKeys: o,
-		taskId: G.test(e.taskId || "") ? e.taskId : ""
-	};
-	try {
-		t.setItem(W, JSON.stringify(l));
-	} catch (e) {
-		throw await Promise.allSettled(o.map((e) => r(e))), e;
-	}
-	let u = new Set([...Array.isArray(i?.referenceKeys) ? i.referenceKeys : [], i?.referenceKey].filter((e) => G.test(e || "")));
-	return await Promise.allSettled([...u].map((e) => r(e))), l;
-}
-async function Se({ storage: e = sessionStorage, consume: t = !0, maxAgeMs: n = 36e5, getFile: r = (e) => be("get", e), deleteFile: i = (e) => be("delete", e) } = {}) {
-	let a;
-	try {
-		a = JSON.parse(e.getItem(W) || "null");
-	} catch {
-		return e.removeItem(W), null;
-	}
-	let o = Array.isArray(a?.referenceKeys) ? a.referenceKeys : a?.referenceKey ? [a.referenceKey] : [];
-	if (!a || !Number.isFinite(a.createdAt) || Date.now() - a.createdAt > Math.min(864e5, Math.max(0, n)) || ![
-		"16:9",
-		"9:16",
-		"1:1"
-	].includes(a.aspectRatio) || !(Number.isInteger(a.duration) && a.duration >= 4 && a.duration <= 15) || typeof a.prompt != "string" || a.prompt.length > 2500 || a.resolution !== void 0 && !["768p", "1080p"].includes(a.resolution) || a.taskId && !G.test(a.taskId) || a.referenceKeys !== void 0 && !Array.isArray(a.referenceKeys) || o.length > 9 || new Set(o).size !== o.length || o.some((e) => !G.test(e))) return e.removeItem(W), null;
-	let s = [];
-	for (let [e, t] of o.entries()) {
-		let n = await r(t);
-		if (!(n instanceof Blob) || ![
-			"image/png",
-			"image/jpeg",
-			"image/webp"
-		].includes(n.type) || !n.size || n.size > 10485760) throw Error("The reference image could not be restored. Please choose it again.");
-		n instanceof File || (n = new File([n], `reference-image-${e + 1}`, { type: n.type })), s.push(n);
-	}
-	return t && (e.removeItem(W), await Promise.allSettled(o.map((e) => i(e)))), {
-		...a,
-		resolution: a.resolution ?? "768p",
-		files: s,
-		file: s[0] ?? null
-	};
-}
-//#endregion
 //#region assets/credit-pack-cards.mjs
 function Ce(e, t = "en") {
-	let n = he(e.credits), r = ve(e).price;
+	let n = be(e.credits), r = Se(e).price;
 	return t === "zh" ? {
-		label: "购买积分",
-		ariaLabel: `购买积分 — ${e.name}：${n} 积分 · US$${r}`
+		label: `购买 ${e.name}`,
+		ariaLabel: `购买 ${e.name}：${n} 积分 · US$${r}`
 	} : {
-		label: "Buy credits",
-		ariaLabel: `Buy credits — ${e.name}: ${n} credits · US$${r}`
+		label: `Get ${e.name}`,
+		ariaLabel: `Get ${e.name}: ${n} credits · US$${r}`
 	};
 }
-function we(e, t = "en", { purchaseButton: n = !1, detailsOnly: r = !1 } = {}) {
-	let i = (e, n) => t === "zh" ? n : e, a = ve(e), o = ge.indexOf(e), s = `<div class="credit-tier-heading"><h2>${e.name}</h2>${e.id === "creator" ? `<span class="credit-tier-tag">${i("Recommended", "推荐")}</span>` : ""}</div>
- <div class="credit-tier-pricing"><strong><span class="credit-tier-currency">US$</span>${a.price}</strong><span>${i("One-time purchase", "一次性购买")}</span></div>
- <p class="credit-tier-credits"><strong>${he(e.credits)}</strong><span>${i("credits", "积分")}</span></p>
- <p class="credit-tier-output">${i(`About ${e.videoCount} videos at 5s · 768P`, `约 ${e.videoCount} 条 5 秒视频 · 768P`)}</p>`;
-	if (r) return s;
-	let c = Ce(e, t), l = n ? `<button type="button" class="credit-tier-buy" data-credit-pack-buy data-pack-id="${e.id}" aria-label="${c.ariaLabel}">${c.label}</button>` : `<a class="credit-tier-buy" href="${t === "zh" ? "/zh" : ""}/checkout?pack=${e.id}&amp;purchase=1" data-credit-pack-buy data-pack-id="${e.id}" aria-label="${c.ariaLabel}" target="_blank" rel="noopener noreferrer">${c.label}</a>`;
-	return `<article class="credit-tier credit-tier-${o}" data-credit-pack-card data-pack-id="${e.id}">${s}${l}</article>`;
+function we(e, t = "en") {
+	let n = t === "zh", r = Se(e).videoSeconds.toLocaleString("en-US");
+	return `<ul class="credit-tier-features">${(n ? [
+		`${r} 秒视频（720P）`,
+		"4–15 秒视频",
+		"720P 与 1080P",
+		"可商用",
+		"积分永久有效"
+	] : [
+		`${r} seconds at 720P`,
+		"4s–15s videos",
+		"720P & 1080P",
+		"Commercial use",
+		"Never expire"
+	]).map((e) => `<li><span aria-hidden="true">✓</span>${e}</li>`).join("")}</ul>`;
 }
-function Te(e, t = "en", n = {}) {
-	return we(e, t, n);
+function Te(e, t = "en", { purchaseButton: n = !1, detailsOnly: r = !1, showFeatures: i = !0 } = {}) {
+	let a = (e, n) => t === "zh" ? n : e, o = Se(e), s = W.indexOf(e), c = e.originalAmount > e.amount, l = xe(e), u = l ? `<small class="credit-tier-bonus" title="${a("Approximate extra credits compared with Starter at the same spend. Included in the total.", "按相同金额与 Starter 比较，额外积分取约数，已包含在总积分中。")}"><svg class="credit-tier-bonus-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></svg><span>${a(`Includes ≈ ${l.toLocaleString("en-US")} bonus`, `内含约 ${l.toLocaleString("en-US")} 赠送积分`)}</span></small>` : "", d = `<div class="credit-tier-badges">${c ? "<span class=\"credit-tier-sale\">50% OFF</span>" : ""}${e.id === "creator" ? `<span class="credit-tier-tag">★ ${a("MOST POPULAR", "最受欢迎")}</span>` : ""}</div>
+ <div class="credit-tier-heading"><h2>${e.name}</h2></div>
+ <div class="credit-tier-pricing">${c ? `<del title="${a("Reference price", "参考价")}">$${o.originalPrice}</del>` : ""}<strong><span class="credit-tier-currency">$</span>${o.price}</strong></div>
+ <p class="credit-tier-credits"><span class="credit-tier-total"><strong>${be(e.credits)}</strong><span>${a("credits", "积分")}</span></span>${u}</p>
+ <p class="credit-tier-output">${a(`≈ ${e.videoCount} × 5s videos · 720P`, `≈ ${e.videoCount} 条 × 5 秒视频 · 720P`)}</p>`;
+	if (r) return d;
+	let f = Ce(e, t), p = n ? `<button type="button" class="credit-tier-buy" data-credit-pack-buy data-pack-id="${e.id}" aria-label="${f.ariaLabel}">${f.label}</button>` : `<a class="credit-tier-buy" href="${t === "zh" ? "/zh" : ""}/checkout?pack=${e.id}&amp;purchase=1" data-credit-pack-buy data-pack-id="${e.id}" aria-label="${f.ariaLabel}" target="_blank" rel="noopener noreferrer">${f.label}</a>`;
+	return `<article class="credit-tier credit-tier-${s}" data-credit-pack-card data-pack-id="${e.id}">${d}${p}${i ? we(e, t) : ""}</article>`;
 }
-function Ee(e = "en") {
-	return e === "zh" ? "视频数量按 5 秒、768P 估算。积分消耗随时长和分辨率变化，生成前会显示具体费用。" : "Video estimates use 5-second videos at 768P. Credit usage varies by duration and resolution and is shown before generation.";
+function Ee(e, t = "en", n = {}) {
+	return Te(e, t, n);
 }
-function K(e = "en") {
-	return e === "zh" ? "永久有效。无需订阅。一次性购买。" : "Never expires. No subscription. One-time purchase.";
+function De(e = "en") {
+	return e === "zh" ? "一次性付款。购买积分永久有效。无需订阅。" : "One-time payment. Purchased credits never expire. No subscription.";
+}
+//#endregion
+//#region assets/credit-pack-offer.mjs
+var Oe = 6048e5, ke = Date.UTC(2026, 10, 20);
+function Ae(e) {
+	return ke + (Math.floor((e - ke) / Oe) + 1) * Oe;
+}
+function je(e, t = Ae(e)) {
+	let n = Number.isFinite(e) && Number.isFinite(t), r = n ? Math.max(0, Math.ceil((t - e) / 1e3)) : 0, i = (e) => String(e).padStart(2, "0");
+	return {
+		active: n && e < t,
+		days: i(Math.floor(r / 86400)),
+		hours: i(Math.floor(r % 86400 / 3600)),
+		minutes: i(Math.floor(r % 3600 / 60)),
+		seconds: i(r % 60)
+	};
+}
+function Me(e, { fetchImpl: t = globalThis.fetch, monotonicNow: n = () => globalThis.performance.now(), eventTarget: r = globalThis.window, documentTarget: i = globalThis.document, setIntervalImpl: a = globalThis.setInterval, clearIntervalImpl: o = globalThis.clearInterval, setTimeoutImpl: s = globalThis.setTimeout, clearTimeoutImpl: c = globalThis.clearTimeout, timeoutMs: l = 5e3 } = {}) {
+	let u = !1, d = !1, f = !1, p, m = null, h = -Infinity, g, _ = () => ({
+		...je(NaN),
+		synced: !1,
+		endsAt: null
+	}), v = () => {
+		p !== void 0 && o(p), p = void 0;
+	}, y = () => {
+		if (u || !m) return;
+		h = Math.max(h, m.serverNow + Math.max(0, n() - m.elapsed));
+		let t = Ae(h);
+		e({
+			...je(h, t),
+			synced: !0,
+			endsAt: t
+		});
+	}, b = async () => {
+		if (u || d) return;
+		d = !0, y(), v(), m = null, e(_());
+		let r = new AbortController(), i;
+		try {
+			let e = n();
+			if (!Number.isFinite(e)) throw Error("Monotonic clock unavailable");
+			let o = new Promise((e, t) => {
+				g = () => {
+					r.abort(), t(/* @__PURE__ */ Error("Promotion request cancelled"));
+				}, i = s(g, l);
+			}), c = (async () => {
+				let e = await t("/api/credit-promotion", {
+					cache: "no-store",
+					signal: r.signal
+				});
+				if (!e.ok) throw Error("Promotion time unavailable");
+				return e.json();
+			})(), d = await Promise.race([c, o]);
+			if (u || f) return;
+			if (!d || !Number.isFinite(d.serverNow) || d.serverNow < 0 || d.endsAt !== Ae(d.serverNow) || d.active !== !0) throw Error("Invalid promotion time");
+			let _ = n();
+			if (!Number.isFinite(_)) throw Error("Monotonic clock unavailable");
+			m = {
+				serverNow: Math.max(h, d.serverNow + Math.max(0, _ - e)),
+				elapsed: _
+			}, y(), u || (p = a(y, 1e3));
+		} catch {
+			u || e(_());
+		} finally {
+			i !== void 0 && c(i), g = void 0, d = !1, f && !u && (f = !1, x());
+		}
+	}, x = () => {
+		if (!u) {
+			if (d) {
+				f = !0, g?.();
+				return;
+			}
+			b().catch(() => {});
+		}
+	}, S = () => {
+		i?.visibilityState === "visible" && x();
+	};
+	return r?.addEventListener("pageshow", x), r?.addEventListener("focus", x), i?.addEventListener("visibilitychange", S), x(), () => {
+		u || (u = !0, v(), g?.(), r?.removeEventListener("pageshow", x), r?.removeEventListener("focus", x), i?.removeEventListener("visibilitychange", S));
+	};
+}
+var Ne = /* @__PURE__ */ new WeakMap();
+function Pe(e, t) {
+	let n = [...e.querySelectorAll(t)];
+	return e.matches?.(t) && n.unshift(e), n;
+}
+function Fe(e, t = {}) {
+	Ne.get(e)?.();
+	let n = Pe(e, "[data-credit-sale]");
+	if (!n.length) return () => {};
+	let r = Me((e) => {
+		let t = e.synced && e.active;
+		n.forEach((n) => {
+			n.querySelectorAll("[data-promo-clock]").forEach((e) => {
+				e.hidden = !t;
+			});
+			let r = n.dataset.locale === "zh" ? `${e.days}天 ${e.hours}时 ${e.minutes}分 ${e.seconds}秒` : `${e.days}d ${e.hours}h ${e.minutes}m ${e.seconds}s`;
+			n.querySelectorAll("[data-promo-countdown]").forEach((e) => {
+				e.textContent = t ? r : "";
+			});
+		});
+	}, t), i = () => {
+		r(), Ne.get(e) === i && Ne.delete(e);
+	};
+	return Ne.set(e, i), i;
+}
+function Ie(e = "en") {
+	let t = e === "zh", n = t ? "五折" : "50% OFF", r = t ? "距每周五北京时间 08:00 重置计时" : "Timer resets Fridays at 00:00 UTC";
+	return `<div class="credit-sale" data-credit-sale data-locale="${t ? "zh" : "en"}">
+    <strong>${n}</strong>
+    <span class="credit-sale-clock" data-promo-clock hidden><span role="timer" aria-label="${r}" title="${r}" data-promo-countdown></span></span>
+  </div>`;
 }
 //#endregion
 //#region assets/credit-pack-picker.mjs
-var De = /* @__PURE__ */ new WeakMap(), q = /* @__PURE__ */ new WeakMap();
-function J(e) {
+var Le = /* @__PURE__ */ new WeakMap(), q = /* @__PURE__ */ new WeakMap();
+function Re(e) {
 	if (q.has(e)) return q.get(e);
 	let t = Promise.all([
 		"credit-pack-cards",
@@ -1587,70 +1758,74 @@ function J(e) {
 			}, c = () => {
 				o(), r.remove(), a(Object.assign(/* @__PURE__ */ Error("Credit pack styles did not load."), { code: "PACKS_UNAVAILABLE" }));
 			}, l = setTimeout(c, 15e3);
-			r.addEventListener("load", s), r.addEventListener("error", c), n || (r.rel = "stylesheet", r.href = `/assets/${t}.css?v=20261113-simple`, r.dataset.creditStyle = t, e.head.append(r));
+			r.addEventListener("load", s), r.addEventListener("error", c), n || (r.rel = "stylesheet", r.href = `/assets/${t}.css?v=20261123-smart-pack`, r.dataset.creditStyle = t, e.head.append(r));
 		});
 	}));
 	return q.set(e, t), t.catch(() => {
 		q.get(e) === t && q.delete(e);
 	}), t;
 }
-typeof document < "u" && J(document).catch(() => {});
-function Oe(e, t, n) {
+typeof document < "u" && Re(document).catch(() => {});
+function J(e, t, n) {
 	if (!Number.isSafeInteger(e) || !Number.isSafeInteger(t) || e < 0 || t < 0 || e <= t) return null;
 	try {
-		let r = he(e - t, n === "zh" ? "zh-CN" : "en-US");
+		let r = be(e - t, n === "zh" ? "zh-CN" : "en-US");
 		return n === "zh" ? `还需至少 ${r} 积分。` : `You need at least ${r} more credits.`;
 	} catch {
 		return null;
 	}
 }
-function ke({ locale: e = "en", eventTarget: t = window, onPurchase: n, errorMessage: r, requiredCredits: i, availableCredits: a }) {
+function ze({ locale: e = "en", eventTarget: t = window, onPurchase: n, errorMessage: r, requiredCredits: i, availableCredits: a }) {
 	let o = t.document;
-	if (De.has(o)) return De.get(o);
-	let s = (t, n) => e === "zh" ? n : t, c = Oe(i, a, e), l = J(o), u = o.activeElement, d = o.createElement("dialog");
+	if (Le.has(o)) return Le.get(o);
+	let s = (t, n) => e === "zh" ? n : t, c = J(i, a, e), l = Re(o), u = o.activeElement, d = o.createElement("dialog");
 	d.className = "credit-picker", d.setAttribute("aria-labelledby", "credit-picker-title"), d.innerHTML = `<button type="button" class="credit-picker-close" aria-label="${s("Close", "关闭")}">×</button>
     <header>${c ? `<h2 id="credit-picker-title" class="credit-picker-shortfall">${c}</h2><p class="credit-picker-pack-label">${s("Credit packs", "积分包")}</p>` : `<h2 id="credit-picker-title">${s("Credit packs", "积分包")}</h2>`}
-      <p class="credit-pack-terms-summary">${K(e)}</p></header>
+      <p class="credit-pack-terms-summary">${De(e)}</p></header>
+    ${Ie(e)}
     <div class="credit-picker-options" role="group" aria-label="${s("Credit packs", "积分包")}">
-      ${ge.map((t) => Te(t, e, { purchaseButton: !0 })).join("")}</div>
-    <p class="credit-picker-note">${Ee(e)}</p>
+      ${W.map((t) => Ee(t, e, {
+		purchaseButton: !0,
+		showFeatures: !1
+	})).join("")}</div>
+    <p class="credit-picker-comparison"><a href="${e === "zh" ? "/zh" : ""}/pricing">${s("See full comparison", "查看完整对比")} <span aria-hidden="true">→</span></a></p>
     <p class="credit-picker-error" role="alert" hidden></p>`, o.body.append(d);
-	let f = [...d.querySelectorAll("button[data-credit-pack-buy]")], p = d.querySelector(".credit-picker-error"), m = !1, h = !1, g, _, v, y = new Promise((e, t) => {
-		g = e, _ = t;
+	let f = Fe(d), p = [...d.querySelectorAll("button[data-credit-pack-buy]")], m = d.querySelector(".credit-picker-error"), h = !1, g = !1, _, v, y, b = new Promise((e, t) => {
+		_ = e, v = t;
 	});
-	De.set(o, y);
-	let b = (e, t = null) => {
-		h || (h = !0, d.open && d.close(), d.remove(), De.delete(o), v !== void 0 && (o.documentElement.style.overflow = v), u?.focus?.(), t ? _(t) : g(e));
+	Le.set(o, b);
+	let x = (e, t = null) => {
+		g || (g = !0, f(), d.open && d.close(), d.remove(), Le.delete(o), y !== void 0 && (o.documentElement.style.overflow = y), u?.focus?.(), t ? v(t) : _(e));
 	};
-	return d.querySelector(".credit-picker-close").addEventListener("click", () => b(!1)), d.addEventListener("cancel", (e) => {
-		e.preventDefault(), b(!1);
+	return d.querySelector(".credit-picker-close").addEventListener("click", () => x(!1)), d.addEventListener("cancel", (e) => {
+		e.preventDefault(), x(!1);
 	}), d.addEventListener("click", (e) => {
 		if (e.target === d) {
 			let t = d.getBoundingClientRect();
-			(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && b(!1);
+			(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && x(!1);
 		}
-	}), f.forEach((t) => t.addEventListener("click", async () => {
-		if (m) return;
-		m = !0, p.hidden = !0;
+	}), p.forEach((t) => t.addEventListener("click", async () => {
+		if (h) return;
+		h = !0, m.hidden = !0;
 		let i = t.textContent;
-		f.forEach((e) => {
+		p.forEach((e) => {
 			e.disabled = !0;
 		}), t.textContent = s("Opening checkout…", "正在打开付款…");
 		try {
-			await n(t.dataset.packId), b(!0);
+			await n(t.dataset.packId), x(!0);
 		} catch (n) {
-			if (h) return;
-			p.textContent = r(n, e), p.hidden = !1, m = !1, f.forEach((e) => {
+			if (g) return;
+			m.textContent = r(n, e), m.hidden = !1, h = !1, p.forEach((e) => {
 				e.disabled = !1;
 			}), t.textContent = i;
 		}
 	})), l.then(() => {
-		h || (v = o.documentElement.style.overflow, o.documentElement.style.overflow = "hidden", d.showModal(), f[0]?.focus());
-	}).catch((e) => b(!1, e)), y;
+		g || (y = o.documentElement.style.overflow, o.documentElement.style.overflow = "hidden", d.showModal(), p[0]?.focus());
+	}).catch((e) => x(!1, e)), b;
 }
 //#endregion
 //#region assets/credit-return.mjs
-var Y = "https://checkout-return.invalid", Ae = /* @__PURE__ */ new Set([
+var Y = "https://checkout-return.invalid", Be = /* @__PURE__ */ new Set([
 	"checkout",
 	"session_id",
 	"return_to",
@@ -1674,41 +1849,41 @@ var Y = "https://checkout-return.invalid", Ae = /* @__PURE__ */ new Set([
 	"redirectto",
 	"callbackurl"
 ]);
-function X(e) {
+function Ve(e) {
 	if (typeof e != "string" || e.length > 2048 || !e.startsWith("/") || e.startsWith("//") || /[\\\u0000-\u0020\u007f]/.test(e)) return null;
 	let t = e.split(/[?#]/, 1)[0];
 	if (/%(?:2f|5c|2e|25|0[0-9a-f]|1[0-9a-f]|7f)/i.test(t)) return null;
 	try {
 		let n = decodeURIComponent(t), r = new URL(e, Y);
 		if (r.origin !== Y || r.pathname !== t || /^\/(?:zh\/)?(?:api|admin|assets|app-assets|_serverFn|_build|\.well-known)(?:\/|$)/i.test(n) || /\.(?:m?js|css|json|xml|txt|png|jpe?g|webp|svg|ico|mp4|webm|woff2?)$/i.test(n)) return null;
-		for (let e of [...r.searchParams.keys()]) Ae.has(e.toLowerCase()) && r.searchParams.delete(e);
-		return [...new URLSearchParams(r.hash.slice(1)).keys()].some((e) => Ae.has(e.toLowerCase())) && (r.hash = ""), r.pathname + r.search + r.hash;
+		for (let e of [...r.searchParams.keys()]) Be.has(e.toLowerCase()) && r.searchParams.delete(e);
+		return [...new URLSearchParams(r.hash.slice(1)).keys()].some((e) => Be.has(e.toLowerCase())) && (r.hash = ""), r.pathname + r.search + r.hash;
 	} catch {
 		return null;
 	}
 }
-function Z(e = globalThis.location) {
-	return !e || typeof e.pathname != "string" ? null : X(e.pathname + (e.search || "") + (e.hash || ""));
+function He(e = globalThis.location) {
+	return !e || typeof e.pathname != "string" ? null : Ve(e.pathname + (e.search || "") + (e.hash || ""));
 }
 //#endregion
 //#region assets/credit-checkout.mjs
-var je = "seedance_credit_checkout_v1", Me = 6e5;
-function Q(e, t = "en") {
+var Ue = "seedance_credit_checkout_v1", We = 6e5;
+function Ge(e, t = "en") {
 	let n = t === "zh";
 	return e?.code === "PACKS_UNAVAILABLE" ? n ? "套餐暂时无法加载，请重试。" : "Could not load credit packs. Please try again." : e?.code === "BILLING_HOLD" ? n ? "此账户的购买权限暂时受限，请联系支持。" : "This account is temporarily restricted from purchasing. Please contact support." : e?.code === "BILLING_UNAVAILABLE" ? n ? "付款服务暂时不可用，请稍后重试。" : "The payment service is temporarily unavailable. Please try again later." : e?.code === "POPUP_BLOCKED" ? n ? "浏览器拦截了付款窗口，请允许本站打开新窗口后重试。" : "Your browser blocked the checkout window. Allow pop-ups for this site and try again." : n ? "无法打开付款页面，请重试。" : "Could not open checkout. Please try again.";
 }
-function Ne(e = "en", t = Z(), n = null, r = !1) {
-	let i = X(t), a = new URLSearchParams();
+function Ke(e = "en", t = He(), n = null, r = !1) {
+	let i = Ve(t), a = new URLSearchParams();
 	return i && a.set("return_to", i), n && a.set("pack", n), r && a.set("purchase", "1"), `${e === "zh" ? "/zh" : ""}/checkout${a.size ? "?" + a : ""}`;
 }
-function Pe({ locale: e = "en", eventTarget: t = window, requestCheckout: n = Le, returnTo: r = Z(t.location), requiredCredits: i, availableCredits: a } = {}) {
-	return ke({
+function qe({ locale: e = "en", eventTarget: t = window, requestCheckout: n = Ye, returnTo: r = He(t.location), requiredCredits: i, availableCredits: a } = {}) {
+	return ze({
 		locale: e,
 		eventTarget: t,
 		requiredCredits: i,
 		availableCredits: a,
-		errorMessage: Q,
-		onPurchase: (i) => Fe({
+		errorMessage: Ge,
+		onPurchase: (i) => Je({
 			locale: e,
 			eventTarget: t,
 			requestCheckout: n,
@@ -1717,12 +1892,12 @@ function Pe({ locale: e = "en", eventTarget: t = window, requestCheckout: n = Le
 		})
 	});
 }
-async function Fe({ locale: e = "en", eventTarget: t = window, requestCheckout: n = Le, returnTo: r = Z(t.location), packId: i = _e } = {}) {
+async function Je({ locale: e = "en", eventTarget: t = window, requestCheckout: n = Ye, returnTo: r = He(t.location), packId: i = G } = {}) {
 	let a = t.open(`/assets/checkout-loading?lang=${e === "zh" ? "zh" : "en"}`, "_blank");
-	if (!a) throw new Ie("POPUP_BLOCKED");
+	if (!a) throw new X("POPUP_BLOCKED");
 	a.opener = null;
 	try {
-		let t = X(r), o = await n({
+		let t = Ve(r), o = await n({
 			locale: e,
 			packId: i,
 			...t ? { returnTo: t } : {}
@@ -1731,19 +1906,19 @@ async function Fe({ locale: e = "en", eventTarget: t = window, requestCheckout: 
 	} catch (t) {
 		if (a.closed) return;
 		if (t?.code === "AUTH_REQUIRED") {
-			a.location.replace(Ne(e, r, i, !0));
+			a.location.replace(Ke(e, r, i, !0));
 			return;
 		}
 		throw a.close(), t;
 	}
 }
-var Ie = class extends Error {
+var X = class extends Error {
 	constructor(e = "CHECKOUT_FAILED") {
 		super("Could not open checkout."), this.code = e;
 	}
 };
-async function Le({ locale: e = "en", returnTo: t = Z(), fetchImpl: n = fetch, packId: r = _e } = {}) {
-	let i = X(t), a = await n(`/api/billing/checkout?${new URLSearchParams({
+async function Ye({ locale: e = "en", returnTo: t = He(), fetchImpl: n = fetch, packId: r = G } = {}) {
+	let i = Ve(t), a = await n(`/api/billing/checkout?${new URLSearchParams({
 		locale: e === "zh" ? "zh" : "en",
 		...i ? { returnTo: i } : {}
 	})}`, {
@@ -1753,7 +1928,7 @@ async function Le({ locale: e = "en", returnTo: t = Z(), fetchImpl: n = fetch, p
 		body: JSON.stringify({ packId: r }),
 		signal: AbortSignal.timeout(35e3)
 	}), o = await a.json().catch(() => ({}));
-	if (!a.ok) throw new Ie([
+	if (!a.ok) throw new X([
 		"AUTH_REQUIRED",
 		"BILLING_HOLD",
 		"BILLING_UNAVAILABLE"
@@ -1762,51 +1937,61 @@ async function Le({ locale: e = "en", returnTo: t = Z(), fetchImpl: n = fetch, p
 	try {
 		s = new URL(o.url);
 	} catch {
-		throw new Ie();
+		throw new X();
 	}
-	if (s.protocol !== "https:" || s.hostname !== "checkout.stripe.com" || s.username || s.password) throw new Ie();
+	if (s.protocol !== "https:" || s.hostname !== "checkout.stripe.com" || s.username || s.password) throw new X();
 	return s.href;
 }
-function Re(e) {
+function Z(e) {
 	try {
 		return e ?? globalThis.sessionStorage;
 	} catch {
 		return null;
 	}
 }
-function ze({ storage: e = null, path: t = "", now: n = Date.now() } = {}) {
+function Xe({ storage: e = null, path: t = "", now: n = Date.now() } = {}) {
 	try {
-		Re(e)?.setItem(je, JSON.stringify({
+		Z(e)?.setItem(Ue, JSON.stringify({
 			path: t,
 			at: n
 		}));
 	} catch {}
 }
-function $(e = null) {
+function Q(e = null) {
 	try {
-		Re(e)?.removeItem(je);
+		Z(e)?.removeItem(Ue);
 	} catch {}
 }
-function Be({ storage: e = null, path: t = "", now: n = Date.now() } = {}) {
+function Ze({ storage: e = null, path: t = "", now: n = Date.now() } = {}) {
 	try {
-		let r = JSON.parse(Re(e)?.getItem(je) || "null");
-		return !r || !Number.isSafeInteger(r.at) || n < r.at || n - r.at > Me ? ($(e), !1) : r.path === t;
+		let r = JSON.parse(Z(e)?.getItem(Ue) || "null");
+		return !r || !Number.isSafeInteger(r.at) || n < r.at || n - r.at > We ? (Q(e), !1) : r.path === t;
 	} catch {
-		return $(e), !1;
+		return Q(e), !1;
 	}
 }
-function Ve(e, t, n = []) {
+//#endregion
+//#region app/daily-credits.mjs
+var Qe = 864e5, $ = 288e5;
+function $e(e, t = Date.now()) {
+	let n = e?.bonusExpiresAt;
+	return Number.isSafeInteger(n) && n > t && e?.bonusRemaining > 0 ? Math.min(2147483647, n - t + 1e3) : null;
+}
+function et(e, t, n = []) {
 	if (e === "cancelled") return "cancelled";
 	if (e !== "success") return null;
 	let r = t && n.find((e) => e.sessionId === t);
 	return r?.status === "paid" ? "paid" : r?.status === "reversed" ? "reversed" : "pending";
 }
+function tt(e = Date.now()) {
+	return Qe - (e + $) % Qe + 1e3;
+}
 //#endregion
 //#region app/home-purchase.mjs
-function He({ guest: e, remaining: t, duration: n, freeBudgetBlocked: r = !1, paidRemaining: i = 0 }) {
+function nt({ guest: e, remaining: t, duration: n, freeBudgetBlocked: r = !1, paidRemaining: i = 0 }) {
 	return e ? t !== null && t < 5 ? "auth" : "generate" : r ? i >= Number(n) ? "paid-generate" : "buy" : t !== null && t < Number(n) ? "buy" : "generate";
 }
-function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r = async () => {}, requestCheckout: i = Le, openAuth: a = async () => !1, navigate: o = () => {}, openPurchase: s = null, onBusy: c = () => {}, onMessage: l = () => {}, onAuthenticated: u = () => {}, callbackURL: d = "" } = {}) {
+function rt({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r = async () => {}, requestCheckout: i = Ye, openAuth: a = async () => !1, navigate: o = () => {}, openPurchase: s = null, onBusy: c = () => {}, onMessage: l = () => {}, onAuthenticated: u = () => {}, callbackURL: d = "" } = {}) {
 	let f = !1, p = !1, m = 0, h = (e) => {
 		f = e, c(e);
 	};
@@ -1814,7 +1999,7 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 		if (f || p) return;
 		p = !0;
 		let o = m;
-		$(n), i && ze({
+		Q(n), i && Xe({
 			storage: n,
 			path: t
 		});
@@ -1825,9 +2010,9 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 				beforeRedirect: r
 			});
 			if (o !== m) return;
-			$(n), t && (u(), p = !1, i && await _());
+			Q(n), t && (u(), p = !1, i && await _());
 		} catch {
-			$(n), l("auth-error");
+			Q(n), l("auth-error");
 		} finally {
 			p = !1;
 		}
@@ -1835,7 +2020,7 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 	async function _(a = {}) {
 		if (f || p) return;
 		if (s) {
-			$(n), h(!0), l("");
+			Q(n), h(!0), l("");
 			try {
 				await s(a);
 			} catch (e) {
@@ -1846,7 +2031,7 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 			return;
 		}
 		let c = m;
-		h(!0), l(""), $(n);
+		h(!0), l(""), Q(n);
 		let u = "draft";
 		try {
 			if (await r(), c !== m) return;
@@ -1866,7 +2051,7 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 		}
 	}
 	function v() {
-		m++, p = !1, h(!1), $(n);
+		m++, p = !1, h(!1), Q(n);
 	}
 	return {
 		buy: _,
@@ -1874,15 +2059,15 @@ function Ue({ locale: e = "en", path: t = "/", storage: n = null, saveDraft: r =
 		reset: v
 	};
 }
-function We({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch } = {}) {
+function it({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch } = {}) {
 	let r = t.documentElement.lang.startsWith("zh") ? "zh" : "en", i = r === "zh" ? "/zh/" : "/", a = (e, t) => r === "zh" ? t : e, o = (e) => {
 		let n = {
 			"draft-error": a("Could not save your draft. Please try again before leaving this page.", "无法保存草稿，请重试后再离开页面。"),
 			"checkout-error": a("Could not open checkout. Please try again.", "无法打开付款页面，请重试。"),
 			"auth-error": a("Could not open sign in. Please try again.", "无法打开登录窗口，请重试。"),
-			hold: Q({ code: "BILLING_HOLD" }, r),
-			unavailable: Q({ code: "BILLING_UNAVAILABLE" }, r),
-			popup: Q({ code: "POPUP_BLOCKED" }, r),
+			hold: Ge({ code: "BILLING_HOLD" }, r),
+			unavailable: Ge({ code: "BILLING_UNAVAILABLE" }, r),
+			popup: Ge({ code: "POPUP_BLOCKED" }, r),
 			pending: a("Waiting for payment confirmation. Your draft is saved.", "正在等待支付确认，你的草稿已保留。"),
 			cancelled: a("Checkout cancelled. Your draft is still here.", "已取消付款，草稿已保留。"),
 			reversed: a("This payment was reversed. Please check your billing history.", "此笔付款已撤销，请查看账单记录。"),
@@ -1902,21 +2087,21 @@ function We({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch }
 		try {
 			e.sessionStorage.removeItem(d);
 		} catch {}
-	}, p = Ue({
+	}, p = rt({
 		locale: r,
 		path: i,
 		saveDraft: s,
 		callbackURL: c.href,
-		openPurchase: (t) => Pe({
+		openPurchase: (t) => qe({
 			...t,
 			locale: r,
 			eventTarget: e,
-			requestCheckout: (e) => Le({
+			requestCheckout: (e) => Ye({
 				...e,
 				fetchImpl: n
 			})
 		}),
-		requestCheckout: (e) => Le({
+		requestCheckout: (e) => Ye({
 			...e,
 			fetchImpl: n
 		}),
@@ -1980,7 +2165,7 @@ function We({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch }
 					if (!r.ok) throw Error("history");
 					let i = await r.json();
 					if (t !== _) return;
-					let a = Ve("success", S, Array.isArray(i.orders) ? i.orders : []);
+					let a = et("success", S, Array.isArray(i.orders) ? i.orders : []);
 					if (a === "paid" || a === "reversed") {
 						o(a), a === "paid" && e.dispatchEvent(new Event("seedance:payment-verified"));
 						return;
@@ -2001,7 +2186,7 @@ function We({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch }
 		e.persisted && (p.reset(), t.querySelector(".auth-dialog-close")?.click(), u(), x === "success" && C());
 	};
 	if (e.addEventListener("pageshow", T), b.get("auth_cancelled") === "1") {
-		$(), f();
+		Q(), f();
 		let t = new URL(e.location.href);
 		for (let e of [
 			"auth_cancelled",
@@ -2016,31 +2201,31 @@ function We({ eventTarget: e = window, doc: t = document, fetchImpl: n = fetch }
 		try {
 			t = JSON.parse(e.sessionStorage.getItem(d) || "null");
 		} catch {}
-		let r = t?.token === b.get("auth_nonce") && t?.path === i && Number.isSafeInteger(t?.at) && Date.now() >= t.at && Date.now() - t.at <= 6e5 && Be({ path: i });
-		$(), f();
+		let r = t?.token === b.get("auth_nonce") && t?.path === i && Number.isSafeInteger(t?.at) && Date.now() >= t.at && Date.now() - t.at <= 6e5 && Ze({ path: i });
+		Q(), f();
 		let a = new URL(e.location.href);
 		a.searchParams.delete("auth_return"), a.searchParams.delete("auth_nonce"), e.history.replaceState(e.history.state, "", a.href), n("/api/auth/get-session", {
 			credentials: "same-origin",
 			cache: "no-store"
 		}).then((e) => e.ok ? e.json() : null).then((e) => {
 			u(), r && e?.user?.id && p.buy();
-		}).catch(() => $());
-	} else $(), f();
+		}).catch(() => Q());
+	} else Q(), f();
 	return () => {
 		p.reset(), _++, clearTimeout(v), y?.abort(), t.removeEventListener("click", m), e.removeEventListener("seedance:home-buy", h), e.removeEventListener("seedance:home-auth", g), e.removeEventListener("pageshow", T), e.removeEventListener("seedance:auth-changed", w), e.removeEventListener("seedance:account-changed", w);
 	};
 }
 //#endregion
 //#region app/prompt-optimization-policy.mjs
-var Ge = 80, Ke = 150, qe = /[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}]/u, Je = /[\p{L}\p{N}]/u, Ye = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu;
-function Xe(e, t) {
+var at = 80, ot = 150, st = /[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}]/u, ct = /[\p{L}\p{N}]/u, lt = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu;
+function ut(e, t) {
 	if (typeof t == "boolean") return t;
 	let n = 0;
-	return (Array.from(String(e ?? "").normalize("NFC"), (e) => qe.test(e) && Je.test(e) ? (n += 1, " ") : e).join("").match(Ye) ?? []).length * Ke + n * Ge < 12e3;
+	return (Array.from(String(e ?? "").normalize("NFC"), (e) => st.test(e) && ct.test(e) ? (n += 1, " ") : e).join("").match(lt) ?? []).length * ot + n * at < 12e3;
 }
 //#endregion
 //#region app/prompt-optimization.mjs
-function Ze(e, { zh: t = !1 } = {}) {
+function dt(e, { zh: t = !1 } = {}) {
 	let n = e.ownerDocument;
 	e.nextElementSibling?.matches("[data-prompt-optimization]") && e.nextElementSibling.remove();
 	let r = n.createElement("div");
@@ -2051,7 +2236,7 @@ function Ze(e, { zh: t = !1 } = {}) {
 	a.type = "checkbox", a.checked = !0, a.style.cssText = "width:16px;height:16px;margin:0;padding:0;accent-color:#78dcd3;", i.append(a, n.createTextNode(t ? "提示词优化" : "Optimize prompt"));
 	let o = n.createElement("small");
 	o.dataset.promptOptimizationHint = "", o.textContent = t ? "较长提示词默认保留原文，可手动开启优化。" : "Longer prompts use your original text by default. You can turn optimization on.", o.style.cssText = "display:none;margin-top:6px;font-size:12px;line-height:1.5;color:#a4b6c4;";
-	let s, c = !0, l = () => c ? Xe(e.value, s) : s !== !1;
+	let s, c = !0, l = () => c ? ut(e.value, s) : s !== !1;
 	function u() {
 		a.checked = l(), o.hidden = typeof s == "boolean" || a.checked, o.style.display = o.hidden ? "none" : "block";
 	}
@@ -2093,8 +2278,8 @@ function Ze(e, { zh: t = !1 } = {}) {
 		set choice(e) {
 			s = typeof e == "boolean" ? e : void 0, u();
 		},
-		update({ guest: e, busy: t, visible: n = !0 }) {
-			c = e, u(), r.hidden = !n, a.disabled = t, !t && y && b();
+		update({ guest: e, bonus: t = !1, busy: n, visible: i = !0 }) {
+			c = e || t, u(), r.hidden = !i, a.disabled = n, !n && y && b();
 		},
 		start({ pending: e = !0 } = {}) {
 			b(), e && !r.hidden && l() && (y = !0, d.hidden = !1, d.style.display = "block", d.textContent = t ? "正在准备生成，优化完成后可在此查看提示词。" : "Preparing your video. The optimized prompt will appear here when ready.", c || (d.textContent = t ? "提示词优化已开启，正在准备视频。" : "Prompt optimization enabled. Preparing your video."));
@@ -2113,7 +2298,7 @@ function Ze(e, { zh: t = !1 } = {}) {
 }
 //#endregion
 //#region app/guest-video.mjs
-function Qe(e, t, n) {
+function ft(e, t, n) {
 	let r = t ? [5] : Array.from({ length: 12 }, (e, t) => t + 4);
 	if ([...e.options].map((e) => Number(e.value)).join() === r.join()) return;
 	let i = e.value;
@@ -2124,22 +2309,22 @@ function Qe(e, t, n) {
 }
 //#endregion
 //#region app/video-example-prompt.mjs
-function $e(e, t = 5, n = "en") {
+function pt(e, t = 5, n = "en") {
 	let r = Number(t) <= 5 && typeof e.trialPrompt == "string", i = r ? e.trialPrompt : e.prompt, a = r ? e.trialPromptZh : e.promptZh;
 	return n === "zh" && typeof a == "string" ? a : i;
 }
-function et(e, t, n = "en") {
-	let r = me.find((t) => t.trialPrompt && [
+function mt(e, t, n = "en") {
+	let r = z.find((t) => t.trialPrompt && [
 		t.prompt,
 		t.promptZh,
 		t.trialPrompt,
 		t.trialPromptZh
 	].some((t) => typeof t == "string" && t === e));
-	return r ? $e(r, t, n) : e;
+	return r ? pt(r, t, n) : e;
 }
 //#endregion
 //#region app/video-completion-notification.mjs
-function tt({ host: e, before: t = null, zh: n = !1, documentImpl: r = e.ownerDocument, windowImpl: i = r.defaultView, NotificationImpl: a = i?.Notification }) {
+function ht({ host: e, before: t = null, zh: n = !1, documentImpl: r = e.ownerDocument, windowImpl: i = r.defaultView, NotificationImpl: a = i?.Notification }) {
 	let o = r.createElement("div");
 	o.className = "video-completion-reminder", o.hidden = !0;
 	let s = r.createElement("span");
@@ -2195,8 +2380,8 @@ function tt({ host: e, before: t = null, zh: n = !1, documentImpl: r = e.ownerDo
 		}
 	};
 }
-var nt = "seedance:video:wait-start";
-function rt({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElapsed: i = () => {}, documentImpl: a = e.ownerDocument, storage: o, now: s = Date.now, setIntervalImpl: c = setInterval, clearIntervalImpl: l = clearInterval }) {
+var gt = "seedance:video:wait-start";
+function _t({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElapsed: i = () => {}, documentImpl: a = e.ownerDocument, storage: o, now: s = Date.now, setIntervalImpl: c = setInterval, clearIntervalImpl: l = clearInterval }) {
 	try {
 		o ??= globalThis.sessionStorage;
 	} catch {}
@@ -2210,7 +2395,7 @@ function rt({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElaps
 	p.textContent = r ? "可以切换到其他标签页，允许浏览器通知后，完成时会自动提醒您。" : "You can use another tab. Once browser notifications are allowed, we’ll automatically notify you when your video is ready.";
 	let m = a.createElement("small");
 	m.textContent = r ? "请保持此页面打开，视频也会保存到“我的作品”。" : "Keep this page open. Your video will also be saved to My creations.", u.append(d, f, p, m), t ? e.insertBefore(u, t) : e.append(u);
-	let h = tt({
+	let h = ht({
 		host: e,
 		before: t,
 		zh: r,
@@ -2232,7 +2417,7 @@ function rt({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElaps
 	function T({ clearSaved: e = !1, completed: t = !1, onReadyClick: s } = {}) {
 		if (g !== null && l(g), g = null, u.hidden = !0, h.setActive(!1), t && n() && h.complete(v, s), i(null), e) try {
 			let e = JSON.parse(o?.getItem("seedance:video:wait-start") || "null");
-			v && e?.taskId === v && o?.removeItem(nt);
+			v && e?.taskId === v && o?.removeItem(gt);
 		} catch {}
 		t && n() && a.visibilityState === "hidden" && (b = a.title, x = (r ? "✓ 视频已生成 — " : "✓ Video ready — ") + b, a.title = x);
 	}
@@ -2251,7 +2436,7 @@ function rt({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElaps
 		bindTask(e) {
 			v = e;
 			try {
-				o?.setItem(nt, JSON.stringify({
+				o?.setItem(gt, JSON.stringify({
 					taskId: v,
 					startedAt: _
 				}));
@@ -2268,7 +2453,7 @@ function rt({ host: e, before: t = null, isAuthenticated: n, zh: r = !1, onElaps
 }
 //#endregion
 //#region app/video-progress.mjs
-function it(e) {
+function vt(e) {
 	let t = e.ownerDocument, n = t.createElement("div");
 	n.dataset.videoProgress = "", n.hidden = !0, n.style.cssText = "width:80%;max-width:520px;margin:16px auto;color:#83dfd9;font:600 14px/1.5 sans-serif;text-align:center;";
 	let r = t.createElement("span"), i = t.createElement("progress");
@@ -2291,13 +2476,13 @@ function it(e) {
 }
 //#endregion
 //#region app/generation-preview.mjs
-function at(e, t, n = !1) {
+function yt(e, t, n = !1) {
 	let r = Math.max(0, Math.floor((t - e) / 1e3)), i = r - (n && r >= 121 ? 60 : 0);
 	return `${Math.floor(i / 60)}:${String(i % 60).padStart(2, "0")}`;
 }
 //#endregion
 //#region app/video-form-feedback.mjs
-function ot(e, t, { zh: n = !1 } = {}) {
+function bt(e, t, { zh: n = !1 } = {}) {
 	let r = e.getAttribute("aria-describedby");
 	t && e.setAttribute("aria-describedby", [r, t.id].filter(Boolean).join(" "));
 	function i() {
@@ -2318,24 +2503,24 @@ function ot(e, t, { zh: n = !1 } = {}) {
 	};
 }
 //#endregion
-//#region app/video-credit-pricing.mjs
-var st = Object.freeze({
+//#region assets/video-credit-pricing.mjs
+var xt = Object.freeze({
 	numerator: 1,
 	denominator: 1
-}), ct = Object.freeze({
-	numerator: 5,
-	denominator: 3
-}), lt = Object.freeze({
-	"768p": st,
-	"1080p": ct
-}), ut = Object.freeze({
-	"seedance-2-5": lt,
-	"minimax-h3": lt,
-	vgenv_v3_base_standard_768p: Object.freeze({ "768p": st }),
-	vgenv_v3_base_standard_768p_2x: Object.freeze({ "1080p": ct })
+}), St = Object.freeze({
+	numerator: 8,
+	denominator: 5
+}), Ct = Object.freeze({
+	"768p": xt,
+	"1080p": St
+}), wt = Object.freeze({
+	"seedance-2-5": Ct,
+	"minimax-h3": Ct,
+	vgenv_v3_base_standard_768p: Object.freeze({ "768p": xt }),
+	vgenv_v3_base_standard_768p_2x: Object.freeze({ "1080p": St })
 });
-function dt({ duration: e, resolution: t = "768p", model: n = "seedance-2-5" }) {
-	let r = Object.hasOwn(ut, n) ? ut[n] : void 0, i = r && Object.hasOwn(r, t) ? r[t] : void 0;
+function Tt({ duration: e, resolution: t = "768p", model: n = "seedance-2-5" }) {
+	let r = Object.hasOwn(wt, n) ? wt[n] : void 0, i = r && Object.hasOwn(r, t) ? r[t] : void 0;
 	return i && Number.isInteger(e) && e >= 4 && e <= 15 ? Math.ceil(e * i.numerator / i.denominator) : null;
 }
 new Map([
@@ -2372,353 +2557,577 @@ new Map([
 	}])
 ]);
 //#endregion
-//#region app/home-video.mjs
-var ft = me.slice(0, 3);
-function pt(e = document.querySelector("[data-home-video]"), { fetchImpl: t = fetch, requestImpl: n = fe, pollImpl: r = de } = {}) {
-	if (!e) return () => {};
-	let i = document.documentElement.lang.startsWith("zh"), a = (e, t) => i ? t : e, o = (t) => e.querySelector(`[data-home-${t}]`), s = o("form"), c = o("prompt"), l = o("duration"), u = o("ratio"), d = o("resolution"), f = ot(c, o("prompt-error"), { zh: i }), p = it(o("pending")), m = Ze(c, { zh: i }), h = g(c, {
-		zh: i,
-		onError: (e) => q(e, !0)
-	}), _ = o("file"), y = o("reference"), b = o("reference-grid") || Object.assign(document.createElement("div"), { className: "home-reference-grid" });
-	b.parentNode || (b.dataset.homeReferenceGrid = "", y.append(b));
-	let x = e.querySelector("[data-home-mode=\"reference\"]"), S = x.textContent, C = x.cloneNode(!1);
-	C.dataset.homeMode = "frames", C.textContent = a("First & last frame", "首尾帧"), C.hidden = !0, x.after(C);
-	let w = pe({
-		before: y,
-		zh: i,
-		onChange: () => {
-			F = !0, Z();
-		},
-		onError: (e) => q(e, !0)
-	});
-	_.multiple = !0, o("thumb")?.remove(), o("remove")?.remove();
-	let T = o("generate"), ee = o("status"), E = o("player"), D = o("pending"), O = o("result"), ne = o("examples"), k = [...o("model").options].find((e) => e.value === "minimax-h3") || o("model").options[0];
-	k.textContent;
-	let A = o("choose").querySelector("small");
-	A?.textContent;
-	let j = [], M = "text", N = !1, P = !1, F = !1, ie = "", I = !1, L = null, R = "", z = !1, oe = null, se = 0, B = !1, V = !1, ce = 0, le = 0, ue = !1, H = !1, me = 0, he, _e, W = "", G = 5, be = Promise.resolve(), Ce = !1, we = e.querySelector(".home-live-dot"), Te = rt({
-		host: o("preview"),
-		before: o("example-pagination") || O,
-		isAuthenticated: () => V,
-		zh: i,
-		onElapsed: (e) => {
-			we && (we.hidden = e === null, we.textContent = e === null ? "" : a("Waiting ", "已等待 ") + at(0, e, !0), we.style.fontVariantNumeric = "tabular-nums");
-		}
-	}), Ee = [], K = (e, t, n) => {
-		e?.addEventListener(t, n), Ee.push(() => e?.removeEventListener(t, n));
-	}, De = () => {
-		I && V && re();
+//#region assets/bonus-credit-notice.mjs
+var Et = 864e5;
+function Dt(e, t = "en", n = Date.now()) {
+	let r = e?.bonusExpiresAt - n;
+	if (!(e?.authenticated === !0 && Number.isSafeInteger(e.bonusRemaining) && e.bonusRemaining > 0 && Number.isSafeInteger(e.bonusRemaining * 10) && Number.isSafeInteger(e.bonusExpiresAt) && r > 0)) return null;
+	let i = Math.ceil(r / Et), a = U(e.bonusRemaining);
+	return {
+		text: t.startsWith("zh") ? `还有 ${a} 赠送积分 · ${i} 天后过期` : `${a} bonus credits left · Expires in ${i} ${i === 1 ? "day" : "days"}`,
+		nextUpdateIn: Math.max(1, r - (i - 1) * Et)
 	};
-	K(s, "focusin", De), K(s, "pointerdown", De);
-	function q(e, t = !1) {
-		ee.textContent = e, ee.classList.toggle("is-error", t);
+}
+function Ot({ anchor: e, id: t, className: n = "credit-bonus-notice", locale: r = "en", nowImpl: i = Date.now, setTimeoutImpl: a = globalThis.setTimeout, clearTimeoutImpl: o = globalThis.clearTimeout } = {}) {
+	let s = null, c = null, l = null, u = !1;
+	function d() {
+		l !== null && o(l), l = null;
+		let f = u ? null : Dt(s, r, i());
+		if (!f || !e?.parentNode) {
+			c?.remove(), c = null;
+			return;
+		}
+		c || (c = e.ownerDocument.createElement("p"), c.className = n, t && (c.id = t), e.after(c)), c.textContent = f.text, l = a(d, f.nextUpdateIn), l?.unref?.();
 	}
-	let J = () => dt({
-		duration: Number(l.value),
-		resolution: d.value
-	}) ?? 5, Oe = () => I || ue ? ce : L, ke = () => V ? I && L !== null && L < 5 ? "buy" : He({
-		guest: I,
-		remaining: L,
-		duration: J(),
-		freeBudgetBlocked: ue,
-		paidRemaining: ce
-	}) : "auth", Y = () => I ? G : 9, Ae = () => a("This trial supports 1 reference image. Remove extra images to continue.", "本次试用支持 1 张参考图，请移除多余图片后继续。"), X = () => I && Y() === 5 ? a("Use up to 5 reference images.", "最多上传 5 张参考图。") : Y() === 1 ? Ae() : a("Seedance 2.5 supports up to 9 reference images.", "Seedance 2.5 最多支持 9 张参考图。");
-	function Z() {
-		C.hidden = I && G !== 5, x.textContent = !I || G === 5 ? a("Multi-image reference", "多图参考") : S, w.update({
+	return {
+		update(e) {
+			u || (s = e ? {
+				authenticated: e.authenticated,
+				bonusRemaining: e.bonusRemaining,
+				bonusExpiresAt: e.bonusExpiresAt
+			} : null, d());
+		},
+		destroy() {
+			u = !0, s = null, d();
+		}
+	};
+}
+//#endregion
+//#region assets/video-download.mjs
+var kt = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function At(e, t, n) {
+	try {
+		let r = n.location.origin, i = new URL(e, r);
+		return i.origin === r && !i.username && !i.password && i.pathname === "/api/creations/media" && i.searchParams.get("id") === t && i.searchParams.get("download") === "1" ? i.href : null;
+	} catch {
+		return null;
+	}
+}
+function jt(e, { taskId: t, downloadUrl: n, downloadLocked: r, bonusVideo: i = !1, player: a, locale: o = "en", eventTarget: s = window, fetchImpl: c = globalThis.fetch, openPurchase: l = qe, onState: u = (e) => {}, updateLabel: d = !0 } = {}) {
+	if (!e) return () => {};
+	let f = o === "zh", p = i === !0 || r === !0, m = a?.getAttribute("controlslist") || "", h = !1, g = !1, _, v = {
+		bonusVideo: p,
+		downloadLocked: p && r !== !1,
+		downloadUrl: p ? At(n, t, s) : n || e.href
+	};
+	p && !v.downloadUrl && (v.downloadLocked = !0);
+	let y = () => {
+		h || u({
+			...v,
+			downloadUrl: v.downloadLocked ? null : v.downloadUrl
+		});
+	};
+	function b(t) {
+		if (h) return;
+		v = t;
+		let n = v.downloadLocked;
+		if (e.href = n ? `${f ? "/zh" : ""}/checkout` : v.downloadUrl, d && (e.textContent = n ? f ? "解锁下载" : "Unlock download" : f ? "下载" : "Download"), n ? (e.setAttribute("aria-haspopup", "dialog"), e.removeAttribute("target"), e.removeAttribute("download")) : e.removeAttribute("aria-haspopup"), a) {
+			let e = new Set(m.split(/\s+/).filter((e) => e && e !== "nodownload"));
+			n && e.add("nodownload"), e.size ? a.setAttribute("controlslist", [...e].join(" ")) : a.removeAttribute("controlslist");
+		}
+		g || y();
+	}
+	async function x() {
+		if (!p || h) return v;
+		if (_) return _;
+		_ = (async () => {
+			try {
+				if (!kt.test(String(t || ""))) throw Error("Invalid video");
+				let e = await c(`/api/creations?id=${encodeURIComponent(t)}`, {
+					method: "GET",
+					credentials: "same-origin",
+					cache: "no-store",
+					headers: { accept: "application/json" }
+				});
+				if (!e.ok) throw Error("Video access could not be checked");
+				let { item: n } = await e.json(), r = At(n?.downloadUrl, t, s), i = n?.downloadLocked === !1 && !!r;
+				b({
+					bonusVideo: !0,
+					downloadLocked: !i,
+					downloadUrl: i ? r : null,
+					...n?.mediaUrl ? { mediaUrl: n.mediaUrl } : {}
+				});
+			} catch {
+				b({
+					bonusVideo: !0,
+					downloadLocked: !0,
+					downloadUrl: null
+				});
+			}
+			return v;
+		})();
+		try {
+			return await _;
+		} finally {
+			_ = null;
+		}
+	}
+	async function S(t) {
+		if (v.downloadLocked && (t.preventDefault(), !(g || h))) {
+			g = !0, e.setAttribute("aria-busy", "true");
+			try {
+				let e = await x();
+				if (h) return;
+				!e.downloadLocked && e.downloadUrl ? s.location.assign(e.downloadUrl) : (y(), await l({
+					locale: o,
+					eventTarget: s
+				}));
+			} catch {
+				h || (e.title = f ? "无法打开积分套餐，请重试。" : "Could not open credit packs. Please try again.");
+			} finally {
+				g = !1, h || (e.removeAttribute("aria-busy"), y());
+			}
+		}
+	}
+	let C = () => {
+		x();
+	}, w = (e) => {
+		v.downloadLocked && e.preventDefault();
+	};
+	return b(v), e.addEventListener("click", S), a?.addEventListener("contextmenu", w), p && (s.addEventListener("focus", C), s.addEventListener("seedance:payment-verified", C)), () => {
+		h = !0, e.removeEventListener("click", S), a?.removeEventListener("contextmenu", w), s.removeEventListener("focus", C), s.removeEventListener("seedance:payment-verified", C);
+	};
+}
+//#endregion
+//#region app/home-video.mjs
+var Mt = z.slice(0, 3);
+function Nt(e = document.querySelector("[data-home-video]"), { fetchImpl: t = fetch, requestImpl: n = he, pollImpl: r = me, openPurchase: i = qe } = {}) {
+	if (!e) return () => {};
+	let a = document.documentElement.lang.startsWith("zh"), o = (e, t) => a ? t : e, s = (t) => e.querySelector(`[data-home-${t}]`), c = s("form"), l = s("prompt"), u = s("duration"), d = s("ratio"), f = s("resolution"), p = bt(l, s("prompt-error"), { zh: a }), m = vt(s("pending")), g = dt(l, { zh: a }), v = h(l, {
+		zh: a,
+		onError: (e) => Y(e, !0)
+	}), y = s("file"), b = s("reference"), x = s("reference-grid") || Object.assign(document.createElement("div"), { className: "home-reference-grid" });
+	x.parentNode || (x.dataset.homeReferenceGrid = "", b.append(x));
+	let S = e.querySelector("[data-home-mode=\"reference\"]"), C = S.textContent, w = S.cloneNode(!1);
+	w.dataset.homeMode = "frames", w.textContent = o("First & last frame", "首尾帧"), w.hidden = !0, S.after(w);
+	let T = ge({
+		before: b,
+		zh: a,
+		onChange: () => {
+			ue = !0, $();
+		},
+		onError: (e) => Y(e, !0)
+	});
+	y.multiple = !0, s("thumb")?.remove(), s("remove")?.remove();
+	let ee = s("generate"), te = s("status"), E = s("player"), D = e.querySelector("#home-credit-summary"), O = document.createElement("a");
+	O.className = "home-credit-more", O.href = o("/checkout", "/zh/checkout"), O.dataset.homeBuy = "", O.setAttribute("aria-haspopup", "dialog"), O.textContent = o("Get more credits", "获取更多积分"), D?.append(O);
+	let k = document.createElement("button");
+	k.type = "button", k.className = "home-credit-more", k.setAttribute("data-home-use-purchased-credits", ""), k.hidden = !0, D?.append(k);
+	let A = Ot({
+		anchor: D,
+		className: "home-credit-bonus-note",
+		locale: a ? "zh" : "en"
+	}), re = s("pending"), ae = s("result"), oe = s("examples"), se = [...s("model").options].find((e) => e.value === "minimax-h3") || s("model").options[0];
+	se.textContent;
+	let ce = s("choose").querySelector("small");
+	ce?.textContent;
+	let j = [], M = "text", N = !1, P = !1, ue = !1, de = "", F = !1, I = null, L = "", R = !1, fe = null, pe = 0, z = !1, B = !1, V = null, H = 0, be = 0, W = !1, G = null, K = !1, xe = 0, Se, Ce, we, Te = !1, Ee = 5, De = Promise.resolve(), Oe = !1, ke = () => {}, Ae = !1, je = !1, Me = null, Ne = 0, Pe = !1, Fe = "", Ie = [
+		1e3,
+		3e3,
+		6e3
+	], Le = e.querySelector(".home-live-dot"), q = _t({
+		host: s("preview"),
+		before: s("example-pagination") || ae,
+		isAuthenticated: () => B,
+		zh: a,
+		onElapsed: (e) => {
+			Le && (Le.hidden = e === null, Le.textContent = e === null ? "" : o("Waiting ", "已等待 ") + yt(0, e, !0), Le.style.fontVariantNumeric = "tabular-nums");
+		}
+	}), Re = [], J = (e, t, n) => {
+		e?.addEventListener(t, n), Re.push(() => e?.removeEventListener(t, n));
+	}, ze = () => {
+		F && B && ie();
+	};
+	J(c, "focusin", ze), J(c, "pointerdown", ze);
+	function Y(e, t = !1) {
+		te.textContent = e, te.classList.toggle("is-error", t);
+	}
+	function Be() {
+		clearTimeout(Me), Me = null, Pe = !1;
+	}
+	function Ve(e) {
+		try {
+			let t = new URL(e.videoUrl);
+			return e.bonusVideo === !0 && t.origin === window.location.origin && t.pathname === "/api/creations/media" && t.searchParams.get("id") === e.taskId && !t.searchParams.has("download") ? t.href : "";
+		} catch {
+			return "";
+		}
+	}
+	function He() {
+		E.muted = !0, E.load(), E.play().catch(() => {});
+	}
+	function Ue() {
+		if (Ae) {
+			Pe ? Y(o("Video is still loading. Retrying playback…", "视频仍在加载，正在重试播放…")) : Y(o("Playback could not load. Open My creations to try again.", "视频暂时无法播放，请前往「我的作品」重试。"), !0);
+			return;
+		}
+		Y(je ? o("Your video is ready. Buy any credit pack to unlock downloads.", "视频已生成。购买任意积分包即可解锁下载。") : o("Your video is ready. Download it or continue in the workspace.", "视频已生成，可下载或进入工作台继续创作。"));
+	}
+	J(E, "error", () => {
+		R && !P && (Fe && E.src === Fe && Me === null && Ne < Ie.length && (Me = setTimeout(() => {
+			Me = null, !P && R && E.src === Fe && He();
+		}, Ie[Ne++])), Pe = Me !== null, Ae = !0, Ue());
+	});
+	let We = () => {
+		R && !P && Ae && (Be(), Ae = !1, Ue());
+	};
+	J(E, "loadeddata", We), J(E, "playing", We);
+	let Ge = () => Math.floor((Date.now() + 288e5) / 864e5);
+	function Ke() {
+		G !== null && G !== Ge() && (W = !1, Te = !1, G = null, clearTimeout(Ce));
+	}
+	function Je() {
+		clearTimeout(Ce), !F && (W || Te) && (Ce = setTimeout(() => {
+			Ke(), $(), ot();
+		}, Math.max(1, tt() - 1e3)), Ce?.unref?.());
+	}
+	let X = () => Tt({
+		duration: Number(u.value),
+		resolution: f.value
+	}) ?? 5, Ye = () => !F && (f.value !== "768p" || Number(u.value) !== 5 || be < 5), Z = () => F || W || Ye() ? H : I, Xe = () => (Ke(), B ? F && I !== null && I < 5 ? "buy" : nt({
+		guest: F,
+		remaining: Ye() ? H : I,
+		duration: X(),
+		freeBudgetBlocked: W,
+		paidRemaining: H
+	}) : "auth"), Q = () => F ? Ee : B && !W && !Ye() ? 5 : 9, Ze = () => o("This trial supports 1 reference image. Remove extra images to continue.", "本次试用支持 1 张参考图，请移除多余图片后继续。"), Qe = () => Q() === 5 ? o("Use up to 5 reference images.", "最多上传 5 张参考图。") : Q() === 1 ? Ze() : o("Seedance 2.0 supports up to 9 reference images.", "Seedance 2.0 最多支持 9 张参考图。");
+	function $() {
+		Ke(), w.hidden = F && Ee !== 5, S.textContent = !F || Ee === 5 ? o("Multi-image reference", "多图参考") : C, T.update({
 			visible: M === "frames",
-			maxBytes: (I ? 10 : 5) * 1024 * 1024,
-			disabled: N || B || H
-		}), o("example-source") && (o("example-source").hidden = N || B || z), o("example-pagination") && (o("example-pagination").hidden = N || B || z), Qe(l, I, (e) => a(`${e} seconds`, `${e} 秒`)), o("duration-hint") && (o("duration-hint").hidden = !I);
-		for (let e of l.options) e.disabled = I && Number(e.value) !== 5;
-		I && !N && !B && (l.value = "5"), I && !N && !B && (d.value = "768p"), d.disabled = I || N || B || H;
-		for (let e of d.options) e.disabled = I && e.value !== "768p";
-		!N && !B && (c.value = et(c.value, l.value, i ? "zh" : "en")), m.update({
-			guest: I,
-			busy: N || B || H
-		}), h.update({
-			enabled: (!I || G === 5) && M === "reference" && !N && !B && !H,
+			maxBytes: (F ? 10 : 5) * 1024 * 1024,
+			disabled: N || z || K
+		}), s("example-source") && (s("example-source").hidden = N || z || R), s("example-pagination") && (s("example-pagination").hidden = N || z || R), ft(u, F, (e) => o(`${e} seconds`, `${e} 秒`)), s("duration-hint") && (s("duration-hint").hidden = !F);
+		for (let e of u.options) e.disabled = F && Number(e.value) !== 5;
+		F && !N && !z && (u.value = "5"), F && !N && !z && (f.value = "768p"), f.disabled = F || N || z || K;
+		for (let e of f.options) e.disabled = F && e.value !== "768p";
+		!N && !z && (l.value = mt(l.value, u.value, a ? "zh" : "en")), g.update({
+			guest: F,
+			bonus: B && !F && !W && !Ye(),
+			busy: N || z || K
+		}), v.update({
+			enabled: (!F || Ee === 5) && M === "reference" && !N && !z && !K,
 			references: j
 		});
-		let t = ke(), n = M === "reference" && j.length > Y();
-		T.disabled = N || B || H, T.setAttribute("aria-busy", String(N || B || H)), T.textContent = H ? a("Opening checkout…", "正在打开付款…") : N || B ? ie || a("Generating…", "正在生成…") : t === "auth" ? a(`Generate | ${U(J())} Credits`, `生成 | ${U(J())} 积分`) : a("Generate", "生成"), o("exhausted").hidden = !0;
-		let r = o("account-notice");
-		r && (r.hidden = !0, r.textContent = a(`This video needs ${U(J())} credits. Balance: ${U(L ?? 0)}. Add ${U(Math.max(0, J() - (L ?? 0)))} credits to continue.`, `本次视频需 ${U(J())} 积分，当前余额 ${U(L ?? 0)} 积分，还差 ${U(Math.max(0, J() - (L ?? 0)))} 积分。`)), l.disabled = u.disabled = c.disabled = _.disabled = o("model").disabled = N || B || H, e.querySelectorAll("[data-home-mode]").forEach((e) => {
-			e.disabled = N || B || H, e.setAttribute("aria-pressed", String(e.dataset.homeMode === M));
-		}), o("choose").disabled = N || B || H || j.length >= Y(), _.multiple = Y() > 1, k.textContent = I ? W || "MiniMax H3" : "Seedance 2.5", b.querySelectorAll("button").forEach((e) => {
-			e.disabled = N || B || H;
-		}), y.hidden = M !== "reference";
-		let s = [...u.options].find((e) => e.value === "1:1");
-		s && (s.disabled = !1);
-		let f = v(u.value);
-		b.querySelectorAll("img").forEach((e) => {
-			e.style.aspectRatio = `${f.width} / ${f.height}`;
-		}), o("reference-count") && (o("reference-count").textContent = `${j.length} / ${Y()}`), o("filename").textContent = Y() === 1 ? a("Choose or paste one image", "选择或粘贴一张参考图") : j.length ? a("Add more images", "继续添加参考图") : a("Choose or paste images", "选择或粘贴参考图"), A && (A.textContent = Y() === 1 ? a("1 first-frame image · PNG / JPEG / WebP · 10 MB", "1 张首帧参考图 · PNG / JPEG / WebP · 最大 10 MB") : I ? a("1–5 images · PNG / JPEG / WebP · 10 MB each", "1–5 张参考图 · PNG / JPEG / WebP · 每张最大 10 MB") : a("1–9 images · PNG / JPEG / WebP · 5 MB each", "1–9 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB")), n && !N && !B ? q(X(), !0) : [Ae(), X()].includes(ee.textContent) && q(a("Reference images ready.", "参考图已就绪。"));
+		let t = Xe(), n = M === "reference" && j.length > Q();
+		ee.disabled = N || z || K, ee.setAttribute("aria-busy", String(N || z || K)), k.hidden = !Te || !B || F || Ye() || H < X(), k.disabled = N || z || K, k.textContent = o(`Use purchased credits · ${U(X())} credits`, `使用购买积分 · ${U(X())} 积分`), ee.textContent = K ? o("Opening checkout…", "正在打开付款…") : N || z ? de || o("Generating…", "正在生成…") : t === "auth" ? o(`Generate | ${U(X())} Credits`, `生成 | ${U(X())} 积分`) : t === "paid-generate" ? o(`Use purchased credits · ${U(X())} credits`, `使用购买积分 · ${U(X())} 积分`) : o("Generate", "生成"), s("exhausted").hidden = !0;
+		let r = s("account-notice");
+		r && (r.hidden = !0, r.textContent = o(`This video needs ${U(X())} credits. Balance: ${U(Z() ?? 0)}. Add ${U(Math.max(0, X() - (Z() ?? 0)))} credits to continue.`, `本次视频需 ${U(X())} 积分，当前余额 ${U(Z() ?? 0)} 积分，还差 ${U(Math.max(0, X() - (Z() ?? 0)))} 积分。`)), u.disabled = d.disabled = l.disabled = y.disabled = s("model").disabled = N || z || K, e.querySelectorAll("[data-home-mode]").forEach((e) => {
+			e.disabled = N || z || K, e.setAttribute("aria-pressed", String(e.dataset.homeMode === M));
+		}), s("choose").disabled = N || z || K || j.length >= Q(), y.multiple = Q() > 1, se.textContent = "Seedance 2.0", x.querySelectorAll("button").forEach((e) => {
+			e.disabled = N || z || K;
+		}), b.hidden = M !== "reference";
+		let i = [...d.options].find((e) => e.value === "1:1");
+		i && (i.disabled = !1);
+		let c = _(d.value);
+		x.querySelectorAll("img").forEach((e) => {
+			e.style.aspectRatio = `${c.width} / ${c.height}`;
+		}), s("reference-count") && (s("reference-count").textContent = `${j.length} / ${Q()}`), s("filename").textContent = Q() === 1 ? o("Choose or paste one image", "选择或粘贴一张参考图") : j.length ? o("Add more images", "继续添加参考图") : o("Choose or paste images", "选择或粘贴参考图"), ce && (ce.textContent = Q() === 1 ? o("1 first-frame image · PNG / JPEG / WebP · 10 MB", "1 张首帧参考图 · PNG / JPEG / WebP · 最大 10 MB") : F ? o("1–5 images · PNG / JPEG / WebP · 10 MB each", "1–5 张参考图 · PNG / JPEG / WebP · 每张最大 10 MB") : Q() === 5 ? o("1–5 images · PNG / JPEG / WebP · 5 MB each", "1–5 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB") : o("1–9 images · PNG / JPEG / WebP · 5 MB each", "1–9 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB")), n && !N && !z ? Y(Qe(), !0) : [Ze(), Qe()].includes(te.textContent) && Y(o("Reference images ready.", "参考图已就绪。"));
 		let p = (e, t, n, r = "") => {
 			let i = document.createElement("strong");
 			i.textContent = n, e.replaceChildren(t, i, r);
 		};
-		V ? I ? o("balance").textContent = L === null ? a("Available — seconds", "可用 — 秒") : a(`${L} free seconds remaining`, `实际剩余 ${L} 秒免费额度`) : p(o("balance"), a("Available ", "可用 "), Oe() === null ? "—" : String(U(Oe())), a("", " 积分")) : o("balance").textContent = a("Balance shown after sign-in", "登录后显示余额");
-		let g = I ? L : Oe();
-		o("balance").classList.toggle("is-insufficient", V && g !== null && g < J() && !N && !B), V && I ? o("cost").textContent = a(`This video: ${l.value}s free`, `本次免费 ${l.value} 秒`) : p(o("cost"), a("Cost ", "本次消耗 "), String(U(J())), a(" credits", " 积分")), o("balance").title = !I && V ? a(`Balance: ${U(le)} video bonus · ${U(ce)} purchased credits`, `余额：${U(le)} 视频赠送积分 · ${U(ce)} 购买积分`) : "";
+		B ? F ? s("balance").textContent = I === null ? o("Available — seconds", "可用 — 秒") : o(`${I} free seconds remaining`, `实际剩余 ${I} 秒免费额度`) : p(s("balance"), o("Available ", "可用 "), Z() === null ? "—" : String(U(Z())), o("", " 积分")) : s("balance").textContent = o("Balance shown after sign-in", "登录后显示余额");
+		let m = F ? I : Z();
+		s("balance").classList.toggle("is-insufficient", B && m !== null && m < X() && !N && !z), B && F ? s("cost").textContent = o(`This video: ${u.value}s free`, `本次免费 ${u.value} 秒`) : p(s("cost"), o("Cost ", "本次消耗 "), String(U(X())), o(" credits", " 积分")), s("balance").title = !F && B ? o(`Balance: ${U(be)} video bonus · ${U(H)} purchased credits`, `余额：${U(be)} 视频赠送积分 · ${U(H)} 购买积分`) : "";
 	}
-	function je(e) {
-		e && (L = e.remaining, e.context && (I = e.context === "guest-video"), (e.context === "account" || e.context === "guest-video") && window.dispatchEvent(new CustomEvent("seedance:credits-updated", { detail: e })), Z());
+	function et(e) {
+		e && (I = e.remaining, Number.isSafeInteger(e.paidRemaining) && (H = e.paidRemaining), Number.isSafeInteger(e.bonusRemaining) && (be = e.bonusRemaining), it(e), at(e), e.context && (F = e.context === "guest-video"), (e.context === "account" || e.context === "guest-video") && window.dispatchEvent(new CustomEvent("seedance:credits-updated", { detail: e })), $());
 	}
-	async function Me() {
-		let n = ++me;
-		he?.abort();
+	function rt() {
+		V = null, A.update(null);
+	}
+	function it(e) {
+		if (e.authenticated === !1 || e.guest === !0 || e.context?.startsWith("guest")) {
+			rt();
+			return;
+		}
+		if (!V) {
+			A.update(null);
+			return;
+		}
+		if (!Number.isSafeInteger(e.bonusRemaining)) {
+			A.update(null);
+			return;
+		}
+		V = {
+			...V,
+			bonusRemaining: e.bonusRemaining,
+			...Object.hasOwn(e, "bonusExpiresAt") ? { bonusExpiresAt: e.bonusExpiresAt } : {}
+		}, A.update(V);
+	}
+	function at(e) {
+		clearTimeout(we);
+		let t = $e(e);
+		t !== null && (we = setTimeout(() => {
+			ot();
+		}, t), we?.unref?.());
+	}
+	async function ot() {
+		let n = ++xe;
+		Se?.abort();
 		let r = new AbortController();
-		he = r;
+		Se = r;
 		try {
 			let i = await t("/api/credits/balance?guest_video=1", {
-				headers: await te(),
+				headers: await ne(),
 				credentials: "same-origin",
 				cache: "no-store",
 				signal: r.signal
 			}), a = await i.json();
-			if (!P && n === me && i.ok && Number.isSafeInteger(a.credits?.remaining)) {
-				I = a.credits.guest === !0, L = a.credits.remaining, V = a.credits.authenticated === !0, W = I && typeof a.credits.videoModelName == "string" ? a.credits.videoModelName : "", G = I ? a.credits.maxReferences === 1 ? 1 : 5 : 9, I && a.credits.videoResolutionLabel, ce = a.credits.paidRemaining || 0, le = a.credits.bonusRemaining || 0, Z(), clearTimeout(_e);
-				let t = document.querySelector(".home-intro-copy");
-				if (t) {
-					t.dataset.trialState = V ? "account" : "guest";
-					let n = t.querySelector(".home-trial-offer");
-					n && (n.hidden = V);
-					let r = t.querySelector("[data-home-account-offer]");
-					r && (r.querySelector("[data-home-pack-price]").textContent = `US$${ve(ge[0]).price}`, r.hidden = !V);
-					let i = t.querySelector(".home-member-offer");
-					i && (i.hidden = !0);
-					let a = e.querySelector(".home-network-limit");
-					a && (a.hidden = !0);
-				}
-			}
-		} catch {}
+			if (!P && n === xe && i.ok && Number.isSafeInteger(a.credits?.remaining)) {
+				F = a.credits.guest === !0, I = a.credits.remaining, B = a.credits.authenticated === !0, V = {
+					authenticated: B && !F,
+					bonusRemaining: a.credits.bonusRemaining,
+					bonusExpiresAt: a.credits.bonusExpiresAt
+				}, A.update(V), Ee = F ? a.credits.maxReferences === 1 ? 1 : 5 : 9, F && a.credits.videoResolutionLabel, H = a.credits.paidRemaining || 0, be = a.credits.bonusRemaining || 0, at(a.credits), $(), Je();
+				let t = e.querySelector(".home-network-limit");
+				t && (t.hidden = !0);
+			} else !P && n === xe && rt();
+		} catch {
+			!P && n === xe && rt();
+		}
 	}
-	function Q(t, n = !1) {
-		if (N || B || H) return;
-		se = t;
-		let r = ft[t];
-		if (z || (E.src = r.src, E.poster = r.poster, E.muted = !0, E.loop = !1, o("example-title").textContent = r.title[+!!i], E.play().catch(() => {})), o("example-count").textContent = `${String(t + 1).padStart(2, "0")} / ${String(ft.length).padStart(2, "0")}`, e.querySelectorAll("[data-home-example-dot]").forEach((e) => {
+	function st(t, n = !1) {
+		if (N || z || K) return;
+		pe = t;
+		let r = Mt[t];
+		if (R || (E.src = r.src, E.poster = r.poster, E.muted = !0, E.loop = !1, s("example-title").textContent = r.title[+!!a], E.play().catch(() => {})), s("example-count").textContent = `${String(t + 1).padStart(2, "0")} / ${String(Mt.length).padStart(2, "0")}`, e.querySelectorAll("[data-home-example-dot]").forEach((e) => {
 			e.setAttribute("aria-pressed", String(Number(e.dataset.homeExampleDot) === t));
 		}), n) {
-			F = !0;
+			ue = !0;
 			let t = String(r.durationSeconds || 5);
-			l.value = Array.from(l.options).some((e) => e.value === t && !e.disabled) ? t : "5", c.value = $e(r, l.value, i ? "zh" : "en"), f.clear(), u.value = "16:9", M = "text", Z(), c.focus(), e.scrollIntoView({
+			u.value = Array.from(u.options).some((e) => e.value === t && !e.disabled) ? t : "5", l.value = pt(r, u.value, a ? "zh" : "en"), p.clear(), d.value = "16:9", M = "text", $(), l.focus(), e.scrollIntoView({
 				behavior: "smooth",
 				block: "start"
 			});
 		}
 	}
-	function Ne() {
-		b.replaceChildren();
+	function ct() {
+		x.replaceChildren();
 		for (let [e, t] of j.entries()) {
 			let n = Object.assign(document.createElement("div"), { className: "home-reference-item" }), r = Object.assign(document.createElement("img"), {
 				src: t.url,
-				alt: a(`Image ${e + 1}: ${t.file.name}`, `参考图 ${e + 1}：${t.file.name}`)
-			}), i = Object.assign(document.createElement("span"), { textContent: a(`Image ${e + 1}`, `参考图 ${e + 1}`) }), o = Object.assign(document.createElement("button"), {
+				alt: o(`Image ${e + 1}: ${t.file.name}`, `参考图 ${e + 1}：${t.file.name}`)
+			}), i = Object.assign(document.createElement("span"), { textContent: o(`Image ${e + 1}`, `参考图 ${e + 1}`) }), a = Object.assign(document.createElement("button"), {
 				type: "button",
 				textContent: "×"
 			});
-			o.dataset.homeRemoveReference = String(e), o.setAttribute("aria-label", a(`Remove reference image ${e + 1}`, `移除参考图 ${e + 1}`)), n.append(r, i, o), b.append(n);
+			a.dataset.homeRemoveReference = String(e), a.setAttribute("aria-label", o(`Remove reference image ${e + 1}`, `移除参考图 ${e + 1}`)), n.append(r, i, a), x.append(n);
 		}
 	}
-	function Pe(e, { restoring: t = !1 } = {}) {
-		if (N || B || H && !t || !e.length) return !1;
-		if (e.length + j.length > Y()) return q(X(), !0), !1;
+	function lt(e, { restoring: t = !1 } = {}) {
+		if (N || z || K && !t || !e.length) return !1;
+		if (e.length + j.length > Q()) return Y(Qe(), !0), !1;
 		try {
-			ae(e, {
+			le(e, {
 				existingCount: j.length,
-				maxBytes: (I ? 10 : 5) * 1024 * 1024
+				maxBytes: (F ? 10 : 5) * 1024 * 1024
 			});
 		} catch (e) {
-			return q(e.message, !0), !1;
+			return Y(e.message, !0), !1;
 		}
 		return j.push(...e.map((e) => ({
 			file: e,
 			url: URL.createObjectURL(e)
-		}))), t || (F = !0), q(a("Reference images ready.", "参考图已就绪。")), Ne(), Z(), !0;
+		}))), t || (ue = !0), Y(o("Reference images ready.", "参考图已就绪。")), ct(), $(), !0;
 	}
-	let Fe = () => ({
-		prompt: c.value,
-		duration: Number(l.value),
-		resolution: d.value,
-		aspectRatio: u.value,
+	let ut = () => ({
+		prompt: l.value,
+		duration: Number(u.value),
+		resolution: f.value,
+		aspectRatio: d.value,
 		mode: M,
-		optimizePrompt: m.choice,
-		files: M === "frames" ? w.files : j.map((e) => e.file),
-		taskId: R
+		optimizePrompt: g.choice,
+		files: M === "frames" ? T.files : j.map((e) => e.file),
+		taskId: L
 	});
-	K(window, "seedance:home-before-leave", (e) => {
-		e.detail.promises.push(be.then(() => {
-			if (N && !R) throw Error("Wait for the current submission");
-			if (Ce && !F) throw Error("Restore the references before leaving");
-			return xe(Fe());
+	J(window, "seedance:home-before-leave", (e) => {
+		e.detail.promises.push(De.then(() => {
+			if (N && !L) throw Error("Wait for the current submission");
+			if (Oe && !ue) throw Error("Restore the references before leaving");
+			return ve(ut());
 		}));
-	}), K(window, "seedance:home-purchase-state", (e) => {
-		H = e.detail.busy, Z();
-	}), K(window, "seedance:auth-changed", () => {
-		ue = !1, L = null, Me();
-	}), K(window, "seedance:account-changed", () => {
-		ue = !1, L = null, Me();
-	}), K(window, "seedance:payment-verified", () => {
-		Me();
-	}), K(window, "focus", () => {
-		Me();
+	}), J(window, "seedance:home-purchase-state", (e) => {
+		K = e.detail.busy, $();
+	}), J(window, "seedance:auth-changed", () => {
+		rt(), W = !1, Te = !1, G = null, clearTimeout(Ce), I = null, ot();
+	}), J(window, "seedance:account-changed", () => {
+		rt(), W = !1, Te = !1, G = null, clearTimeout(Ce), I = null, ot();
+	}), J(window, "seedance:payment-verified", () => {
+		ot();
+	}), J(window, "focus", () => {
+		ot();
 	});
-	async function Ie(e) {
-		e.preventDefault(), await Le(e.currentTarget.href);
+	async function ht(e) {
+		e.preventDefault(), await gt(e.currentTarget.href);
 	}
-	async function Le(e) {
+	async function gt(e) {
 		try {
-			await xe(Fe()), oe?.abort(), window.location.assign(e);
+			await ve(ut()), fe?.abort(), window.location.assign(e);
 		} catch {
-			q(a("Could not transfer the draft. Please try again.", "草稿暂时无法转入工作台，请重试。"), !0);
+			Y(o("Could not transfer the draft. Please try again.", "草稿暂时无法转入工作台，请重试。"), !0);
 		}
 	}
-	document.querySelectorAll("[data-video-workbench]").forEach((e) => K(e, "click", Ie));
-	async function Re(e = "", i = !1) {
+	document.querySelectorAll("[data-video-workbench]").forEach((e) => J(e, "click", ht));
+	async function xt(e = "", c = !1) {
 		if (N || P) return;
-		let s = Fe();
-		ie = a(e ? "Checking generation progress…" : "Preparing your video…", e ? "正在查看生成进度…" : "正在准备生成…"), p.reset({ visible: !0 }), m.start({ pending: !e }), e && (B = !0), N = !0, z = !1, oe = new AbortController(), Te.start(e), D.hidden = !1, O.hidden = !0, ne.hidden = !0, E.hidden = !0, E.pause(), o("example-title").textContent = a("Your video", "你的视频"), q(a(e ? "Checking your video…" : "Preparing your video…", e ? "正在查看生成进度…" : "正在准备生成…")), Z(), matchMedia("(max-width: 760px)").matches && o("preview").scrollIntoView({
+		ke(), ke = () => {}, Be(), Ne = 0, Fe = "", Ae = !1;
+		let l = ut(), u = c || !F && (l.resolution !== "768p" || l.duration !== 5 || be < 5);
+		de = o(e ? "Checking generation progress…" : "Preparing your video…", e ? "正在查看生成进度…" : "正在准备生成…"), m.reset({ visible: !0 }), g.start({ pending: !e }), e && (z = !0), N = !0, R = !1, fe = new AbortController(), q.start(e), re.hidden = !1, ae.hidden = !0, oe.hidden = !0, E.hidden = !0, E.pause(), s("example-title").textContent = o("Your video", "你的视频"), Y(o(e ? "Checking your video…" : "Preparing your video…", e ? "正在查看生成进度…" : "正在准备生成…")), $(), matchMedia("(max-width: 760px)").matches && s("preview").scrollIntoView({
 			behavior: "smooth",
 			block: "start"
 		});
 		try {
-			e || await xe(s).catch(() => {});
+			e || await ve(l).catch(() => {});
 			let c = {
 				fetchImpl: t,
-				signal: oe.signal,
+				signal: fe.signal,
 				onStatus(e) {
 					if (P) return;
-					je(e.credits), p.update(e.progress);
-					let t = e.status === "verifying" ? a("Verifying security…", "正在安全验证…") : e.status === "submitting" ? a("Submitting your request…", "正在提交生成请求…") : e.status === "queued" ? a("Queued for generation…", "已排队，等待生成…") : e.status === "running" ? a("Generating your video…", "正在生成视频…") : a("Checking generation progress…", "正在查看生成进度…");
-					ie = t, Z(), o("pending-text").textContent = t, q(t);
+					et(e.credits), m.update(e.progress);
+					let t = e.status === "verifying" ? o("Verifying security…", "正在安全验证…") : e.status === "submitting" ? o("Submitting your request…", "正在提交生成请求…") : e.status === "queued" ? o("Queued for generation…", "已排队，等待生成…") : e.status === "running" ? o("Generating your video…", "正在生成视频…") : o("Checking generation progress…", "正在查看生成进度…");
+					de = t, $(), s("pending-text").textContent = t, Y(t);
 				}
-			}, l = e ? await r({
+			}, d = e ? await r({
 				...c,
 				taskId: e
 			}) : await n({
 				...c,
-				guest: I,
-				optimizePrompt: s.optimizePrompt,
-				inputMode: !I || G === 5 ? s.mode : void 0,
-				onPromptOptimization: (e, t) => m.result(e, t),
-				prompt: s.prompt,
-				duration: s.duration,
-				resolution: s.resolution,
-				aspectRatio: s.aspectRatio,
-				referenceFiles: s.mode === "text" ? [] : s.files,
-				paidOnly: i,
+				guest: F,
+				optimizePrompt: l.optimizePrompt,
+				inputMode: !F || Ee === 5 ? l.mode : void 0,
+				onPromptOptimization: (e, t) => g.result(e, t),
+				prompt: l.prompt,
+				duration: l.duration,
+				resolution: l.resolution,
+				aspectRatio: l.aspectRatio,
+				referenceFiles: l.mode === "text" ? [] : l.files,
+				paidOnly: u,
+				creditSource: !F && !u ? "bonus" : void 0,
 				onTask(e) {
-					R = e, B = !0, Te.bindTask(e);
-					let t = D.querySelector("[data-creation-recovery]") || document.createElement("a");
-					t.dataset.creationRecovery = "", t.hidden = !V, t.href = a("/creations", "/zh/creations"), t.textContent = a("You can return later · My creations ↗", "可稍后回来查看 · 我的作品 ↗"), D.append(t);
+					L = e, z = !0, q.bindTask(e);
+					let t = re.querySelector("[data-creation-recovery]") || document.createElement("a");
+					t.dataset.creationRecovery = "", t.hidden = !B, t.href = o("/creations", "/zh/creations"), t.textContent = o("You can return later · My creations ↗", "可稍后回来查看 · 我的作品 ↗"), re.append(t);
 					try {
-						sessionStorage.setItem(ye, e), sessionStorage.setItem("seedance:video:active-model", "minimax-h3");
+						sessionStorage.setItem(_e, e), sessionStorage.setItem("seedance:video:active-model", "minimax-h3");
 					} catch {}
 				}
 			});
 			if (P) return;
-			je(l.credits), z = !0, B = !1, Te.stop({
+			et(d.credits), R = !0, z = !1, q.stop({
 				clearSaved: !0,
 				completed: !0,
-				onReadyClick: () => o("preview").scrollIntoView({
+				onReadyClick: () => s("preview").scrollIntoView({
 					behavior: "smooth",
 					block: "center"
 				})
-			}), E.src = l.videoUrl, E.muted = !1, E.loop = !1, E.hidden = !1, D.hidden = !0, O.hidden = !1, o("download").href = l.videoUrl, o("example-title").textContent = a("Your video", "你的视频"), sessionStorage.removeItem(ye), sessionStorage.removeItem("seedance:video:active-model"), q(a("Your video is ready. Download it or continue in the workspace.", "视频已生成，可下载或进入工作台继续创作。"));
+			}), E.removeAttribute("poster"), E.src = d.videoUrl, E.muted = !0, E.loop = !1, E.hidden = !1, E.controls = !0, E.playsInline = !0, Fe = Ve(d), re.hidden = !0, ae.hidden = !1, ke(), ke = jt(s("download"), {
+				...d,
+				downloadUrl: d.downloadUrl || d.videoUrl,
+				player: E,
+				locale: a ? "zh" : "en",
+				fetchImpl: t,
+				openPurchase: i,
+				onState: ({ downloadLocked: e }) => {
+					je = e, Ue();
+				}
+			}), He(), s("example-title").textContent = o("Your video", "你的视频"), sessionStorage.removeItem(_e), sessionStorage.removeItem("seedance:video:active-model");
 		} catch (e) {
 			if (P || e.name === "AbortError") return;
-			je(e.credits), Te.stop({ clearSaved: !(!e.terminal && e.status !== 404 && e.code !== "INVALID_VIDEO_TASK" && R) }), ["FREE_BUDGET_EXCEEDED", "NETWORK_FREE_BUDGET_EXCEEDED"].includes(e.code) && (ue = !0), e.code === "AUTH_REQUIRED" && window.dispatchEvent(new CustomEvent("seedance:home-auth", { detail: { mode: "login" } })), (e.terminal || e.status === 404 || e.code === "INVALID_VIDEO_TASK") && (sessionStorage.removeItem(ye), R = "", B = !1), D.hidden = !0, R ? (o("resume").hidden = !1, q(a("Your task is saved. Continue checking or open the workspace.", "任务已保存，可继续查看进度或进入工作台。"))) : (ne.hidden = !1, E.hidden = !1, Q(se), q(e.message || a("Please try again.", "请重试。"), !0));
+			et(e.credits), q.stop({ clearSaved: !(!e.terminal && e.status !== 404 && e.code !== "INVALID_VIDEO_TASK" && L) }), e.code === "VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED" ? (Te = !0, G = Ge(), Je()) : ["FREE_BUDGET_EXCEEDED", "NETWORK_FREE_BUDGET_EXCEEDED"].includes(e.code) && (W = !0, G = Ge(), Je()), e.code === "AUTH_REQUIRED" && window.dispatchEvent(new CustomEvent("seedance:home-auth", { detail: { mode: "login" } })), (e.terminal || e.status === 404 || e.code === "INVALID_VIDEO_TASK") && (sessionStorage.removeItem(_e), L = "", z = !1), re.hidden = !0, L ? (s("resume").hidden = !1, Y(o("Your task is saved. Continue checking or open the workspace.", "任务已保存，可继续查看进度或进入工作台。"))) : (oe.hidden = !1, E.hidden = !1, st(pe), Y(e.message || o("Please try again.", "请重试。"), !0));
 		} finally {
-			N = !1, ie = "", !z && !R && Q(se), Z(), P || Me();
+			N = !1, de = "", !R && !L && st(pe), $(), P || ot();
 		}
 	}
-	K(s, "submit", (e) => {
-		if (e.preventDefault(), T.disabled) return;
-		let t = ke();
-		if (t === "auth") {
+	function St(e, t = !1) {
+		if (e.preventDefault(), ee.disabled) return;
+		let n = t && B ? H >= X() ? "paid-generate" : "buy" : Xe();
+		if (n === "auth") {
 			window.dispatchEvent(new CustomEvent("seedance:home-auth", { detail: { mode: "register" } }));
 			return;
 		}
-		if (M === "frames" && w.files.length > 1 && d.value === "1080p") {
-			q(a("1080P enhanced output supports a first frame only. Remove the last frame or choose 768P.", "1080P 增强输出仅支持首帧。请移除尾帧或选择 768P。"), !0), d.focus();
+		if (M === "frames" && T.files.length > 1 && f.value === "1080p") {
+			Y(o("1080P enhanced output supports a first frame only. Remove the last frame or choose 720P.", "1080P 增强输出仅支持首帧。请移除尾帧或选择 720P。"), !0), f.focus();
 			return;
 		}
-		if (t === "buy") {
+		if (n === "buy") {
 			window.dispatchEvent(new CustomEvent("seedance:home-buy", { detail: {
-				requiredCredits: J(),
-				availableCredits: Oe()
+				requiredCredits: X(),
+				availableCredits: Z()
 			} }));
 			return;
 		}
-		if (f.validate()) {
-			if (M === "reference" && (!j.length || j.length > Y())) {
-				q(j.length ? X() : a("Please add a reference image.", "请先添加参考图片。"), !0), (j.length ? b.querySelector("button") : o("choose"))?.focus();
+		if (p.validate()) {
+			if (M === "reference" && (!j.length || j.length > Q())) {
+				Y(j.length ? Qe() : o("Please add a reference image.", "请先添加参考图片。"), !0), (j.length ? x.querySelector("button") : s("choose"))?.focus();
 				return;
 			}
-			if (M === "frames" && !w.valid) {
-				q(a("Please add a first-frame image.", "请先添加首帧图片。"), !0), w.root.querySelector("[data-frame-choose=\"first\"]").focus();
+			if (M === "frames" && !T.valid) {
+				Y(o("Please add a first-frame image.", "请先添加首帧图片。"), !0), T.root.querySelector("[data-frame-choose=\"first\"]").focus();
 				return;
 			}
-			Te.prepareNotifications(), R = "", Re("", t === "paid-generate");
+			q.prepareNotifications(), L = "", xt("", n === "paid-generate");
 		}
+	}
+	J(c, "submit", (e) => St(e)), J(k, "click", (e) => {
+		!k.hidden && !k.disabled && St(e, !0);
 	});
-	let ze = () => {
-		F = !0, Z();
+	let Ct = () => {
+		ue = !0, $();
 	};
-	K(c, "input", ze), K(l, "change", ze), K(u, "change", ze), K(d, "change", ze), K(_, "change", () => {
-		Pe([..._.files || []]), _.value = "";
-	}), K(o("choose"), "click", () => _.click()), K(b, "click", (e) => {
+	J(l, "input", Ct), J(u, "change", Ct), J(d, "change", Ct), J(f, "change", Ct), J(y, "change", () => {
+		lt([...y.files || []]), y.value = "";
+	}), J(s("choose"), "click", () => y.click()), J(x, "click", (e) => {
 		let t = e.target.closest("[data-home-remove-reference]");
-		if (!t || N || B || H) return;
+		if (!t || N || z || K) return;
 		let n = Number(t.dataset.homeRemoveReference);
-		Number.isInteger(n) && j[n] && h.beforeRemove(n) && (URL.revokeObjectURL(j[n].url), j.splice(n, 1), F = !0, Ne(), Z());
-	}), K(o("resume"), "click", () => {
-		Te.prepareNotifications(), o("resume").hidden = !0, Re(R);
-	}), e.querySelectorAll("[data-home-mode]").forEach((e) => K(e, "click", () => {
-		M = e.dataset.homeMode, ze();
-	})), K(E, "ended", () => {
-		!N && !B && !z && !P && Q((se + 1) % ft.length);
-	}), K(o("try"), "click", () => Q(se, !0)), e.querySelectorAll("[data-home-example-dot]").forEach((e) => {
-		K(e, "click", () => {
-			z || Q(Number(e.dataset.homeExampleDot));
+		Number.isInteger(n) && j[n] && v.beforeRemove(n) && (URL.revokeObjectURL(j[n].url), j.splice(n, 1), ue = !0, ct(), $());
+	}), J(s("resume"), "click", () => {
+		q.prepareNotifications(), s("resume").hidden = !0, xt(L);
+	}), e.querySelectorAll("[data-home-mode]").forEach((e) => J(e, "click", () => {
+		M = e.dataset.homeMode, Ct();
+	})), J(E, "ended", () => {
+		!N && !z && !R && !P && st((pe + 1) % Mt.length);
+	}), J(s("try"), "click", () => st(pe, !0)), e.querySelectorAll("[data-home-example-dot]").forEach((e) => {
+		J(e, "click", () => {
+			R || st(Number(e.dataset.homeExampleDot));
 		});
-	}), document.querySelectorAll("[data-home-focus]").forEach((t) => K(t, "click", (t) => {
+	}), document.querySelectorAll("[data-home-focus]").forEach((t) => J(t, "click", (t) => {
 		t.preventDefault(), e.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
-		}), !N && !B && c.focus({ preventScroll: !0 });
-	})), K(e, "paste", (e) => {
-		if (M === "text" || N || B || H) return;
+		}), !N && !z && l.focus({ preventScroll: !0 });
+	})), J(e, "paste", (e) => {
+		if (M === "text" || N || z || K) return;
 		let t = [...e.clipboardData?.files || []].filter((e) => e.type.startsWith("image/"));
-		t.length && (M === "frames" ? w.paste(t) : Pe(t)) && e.preventDefault();
+		t.length && (M === "frames" ? T.paste(t) : lt(t)) && e.preventDefault();
 	});
-	let $ = Se({
+	let wt = ye({
 		consume: !1,
 		maxAgeMs: 864e5
 	}).then((e) => {
-		if (!e || P || F) return;
-		c.value = e.prompt, l.value = String(e.duration), d.value = e.resolution, u.value = e.aspectRatio, M = e.mode, m.choice = e.optimizePrompt;
+		if (!e || P || ue) return;
+		l.value = e.prompt, u.value = String(e.duration), f.value = e.resolution, d.value = e.aspectRatio, M = e.mode, g.choice = e.optimizePrompt;
 		let t = e.files ?? (e.file ? [e.file] : []);
-		M === "frames" ? w.setFiles(t) : t.length && !Pe(t, { restoring: !0 }) && (Ce = !0), Z();
+		M === "frames" ? T.setFiles(t) : t.length && !lt(t, { restoring: !0 }) && (Oe = !0), $();
 	}).catch(() => {
-		Ce = !0, q(a("Could not restore your draft. Please reselect your reference images.", "无法恢复草稿，请重新选择参考图。"), !0);
+		Oe = !0, Y(o("Could not restore your draft. Please reselect your reference images.", "无法恢复草稿，请重新选择参考图。"), !0);
 	});
-	be = $, Q(0), Z(), Me(), $.then(() => {
-		let e = sessionStorage.getItem(ye);
-		e && !P && (R = e, Re(e));
+	De = wt, st(0), $(), ot(), wt.then(() => {
+		let e = sessionStorage.getItem(_e);
+		e && !P && (L = e, xt(e));
 	});
-	let Be = () => {
-		h.destroy(), f.destroy(), w.destroy(), C.remove(), x.textContent = S, m.destroy(), P = !0, oe?.abort(), Te.destroy(), me++, he?.abort(), clearTimeout(_e), j.forEach((e) => URL.revokeObjectURL(e.url)), Ee.forEach((e) => e());
+	let Et = () => {
+		Be(), ke(), O.remove(), k.remove(), A.destroy(), v.destroy(), p.destroy(), T.destroy(), w.remove(), S.textContent = C, g.destroy(), P = !0, fe?.abort(), q.destroy(), xe++, Se?.abort(), clearTimeout(Ce), clearTimeout(we), j.forEach((e) => URL.revokeObjectURL(e.url)), Re.forEach((e) => e());
 	};
-	return K(window, "pagehide", Be), Be;
+	return J(window, "pagehide", Et), Et;
 }
 if (typeof document < "u") {
-	We();
-	let e = pt();
+	it();
+	let e = Nt();
 	window.addEventListener("pageshow", (t) => {
-		t.persisted && (e(), e = pt());
+		t.persisted && (e(), e = Nt());
 	});
 }
 //#endregion
-export { ft as HOME_VIDEO_EXAMPLES, pt as initializeHomeVideo };
+export { Mt as HOME_VIDEO_EXAMPLES, Nt as initializeHomeVideo };

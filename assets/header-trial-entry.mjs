@@ -22,6 +22,7 @@ export function initializeHeaderTrialEntry(element, { fetchImpl = fetch, eventTa
       delete element.dataset.homeBuy;
       element.removeAttribute('target');
       element.removeAttribute('rel');
+      element.removeAttribute('aria-haspopup');
     } else {
       delete element.dataset.homeBuy;
       if (!cleanupPurchase) cleanupPurchase = bindCreditPurchaseLink(element, { locale: zh ? 'zh' : 'en', eventTarget, requestCheckout: options => requestCreditCheckout({ ...options, fetchImpl }) });

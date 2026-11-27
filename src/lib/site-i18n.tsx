@@ -19,17 +19,17 @@ export function localizedPath(href: string, locale: SiteLocale): string {
   return resolvePath(href, locale)
 }
 
-export function translate(locale: SiteLocale, text: string): string {
-  if (locale === 'en') return modelDisplayNames(videoResolutionLabel(text))
+export function translate(locale: SiteLocale, text: string, displayOptions: { preserveModelNames?: boolean } = {}): string {
+  if (locale === 'en') return modelDisplayNames(videoResolutionLabel(text), displayOptions)
   const normalized = text.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
   const value = dictionary[normalized] ?? lowercaseDictionary[normalized.toLowerCase()]
   if (value === undefined) {
     for (const suffix of [' Watch the original video and read the exact prompt used to create it.', ' See the original image and the exact GPT Image 2 prompt used to create it.']) {
-      if (text.endsWith(suffix)) return translate(locale, text.slice(0, -suffix.length)) + translate(locale, suffix.trim())
+      if (text.endsWith(suffix)) return translate(locale, text.slice(0, -suffix.length), displayOptions) + translate(locale, suffix.trim(), displayOptions)
     }
-    return modelDisplayNames(videoResolutionLabel(text))
+    return modelDisplayNames(videoResolutionLabel(text), displayOptions)
   }
-  return modelDisplayNames(videoResolutionLabel((text.startsWith(' ') ? ' ' : '') + value + (text.endsWith(' ') ? ' ' : '')))
+  return modelDisplayNames(videoResolutionLabel((text.startsWith(' ') ? ' ' : '') + value + (text.endsWith(' ') ? ' ' : '')), displayOptions)
 }
 
 // Translate editorial content while preserving generation prompts and machine values.
@@ -49,7 +49,7 @@ export function useSiteI18n() {
   const locale = localeFromPath(pathname)
   return {
     locale,
-    t: (text: string) => translate(locale, text),
+    t: (text: string, displayOptions: { preserveModelNames?: boolean } = {}) => translate(locale, text, displayOptions),
     path: (href: string) => localizedPath(href, locale),
     content: <T,>(value: T) => localizedContent(value, locale),
   }

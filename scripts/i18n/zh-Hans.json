@@ -23,8 +23,8 @@
       "translation": "生成失败不扣积分"
     },
     {
-      "source": "New Google users get 30 video bonus credits once.",
-      "translation": "Google 新用户一次性获赠 30 个视频积分"
+      "source": "New users get 50 video bonus credits once.",
+      "translation": "新用户一次性获赠 50 个视频积分"
     },
     {
       "source": "Free video trial",
@@ -43,8 +43,8 @@
       "translation": "免注册、免登录。"
     },
     {
-      "source": "30 video bonus credits for new Google users",
-      "translation": "Google 新用户赠送 30 个视频积分"
+      "source": "50 video bonus credits for new users",
+      "translation": "新用户赠送 50 个视频积分"
     },
     {
       "source": "Credits never expire. No subscription.",
@@ -52,7 +52,7 @@
     },
     {
       "source": "Seedance 3.0 isn’t available yet. Start creating with Seedance 2.5 while you wait.",
-      "translation": "Seedance 3.0 暂未开放，可以先用 Seedance 2.5 开始创作。"
+      "translation": "Seedance 3.0 暂未开放，可以先用 Seedance 2.0 开始创作。"
     },
     {
       "source": "View pricing →",
@@ -63,8 +63,8 @@
       "translation": "领取视频赠送积分 ↗"
     },
     {
-      "source": "New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.",
-      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
+      "source": "New users receive 50 bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.",
+      "translation": "Google 新用户一次性获赠 50 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "A 10-second video ≈ US$0.10",
@@ -76,19 +76,19 @@
     },
     {
       "source": "Seedance 2.5 pricing and video bonus credits",
-      "translation": "Seedance 2.5 价格与视频赠送积分"
+      "translation": "Seedance 2.0 价格与视频赠送积分"
     },
     {
       "source": "Create with Seedance 2.5",
-      "translation": "使用 Seedance 2.5 创作"
+      "translation": "使用 Seedance 2.0 创作"
     },
     {
       "source": "Seedance 2.5 video bonus credits",
-      "translation": "Seedance 2.5 视频赠送积分"
+      "translation": "Seedance 2.0 视频赠送积分"
     },
     {
-      "source": "New Google users get 30 video bonus credits once. Videos start at 40 credits; purchase credits to generate.",
-      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
+      "source": "New users receive 50 bonus credits for one 5-second 720P video. Bonus credits expire 7 days after signup.",
+      "translation": "Google 新用户一次性获赠 50 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "Start free trial ↗",
@@ -100,7 +100,7 @@
     },
     {
       "source": "30 VIDEO BONUS CREDITS",
-      "translation": "一次性 30 个视频赠送积分"
+      "translation": "一次性 50 个视频赠送积分"
     },
     {
       "source": "No sign-up or login required",
@@ -128,7 +128,7 @@
     },
     {
       "source": "MiniMax H3",
-      "translation": "MiniMax H3"
+      "translation": "视频模型"
     },
     {
       "source": "GPT Image 2",
@@ -276,11 +276,11 @@
     },
     {
       "source": "MiniMax H3 vs Seedance 3",
-      "translation": "MiniMax H3 与 Seedance 3 对比"
+      "translation": "视频模型 与 Seedance 3 对比"
     },
     {
       "source": "MiniMax H3 Video Generator",
-      "translation": "MiniMax H3 视频生成器"
+      "translation": "视频模型 视频生成器"
     },
     {
       "source": "GPT Image 2 Generator",
@@ -288,7 +288,7 @@
     },
     {
       "source": "MiniMax H3 Prompt Library",
-      "translation": "MiniMax H3 提示词库"
+      "translation": "视频模型 提示词库"
     },
     {
       "source": "GPT Image 2 Prompt Library",
@@ -452,7 +452,7 @@
     },
     {
       "source": "Seedance 2.5",
-      "translation": "Seedance 2.5"
+      "translation": "Seedance 2.0"
     },
     {
       "source": "Kling 3.0",
@@ -832,7 +832,7 @@
     },
     {
       "source": "Seedance 2.5 vs MiniMax H3 vs Kling 3.0: Which AI Video Model Is Best in 2026?",
-      "translation": "Seedance 2.5、MiniMax H3 与 Kling 3.0：2026 年哪个 AI 视频模型更适合你？"
+      "translation": "Seedance 2.0、视频模型 与 Kling 3.0：2026 年哪个 AI 视频模型更适合你？"
     },
     {
       "source": "How to Control Character Poses in Seedance with 3D Pose References",
@@ -864,7 +864,7 @@
     },
     {
       "source": "Seedance 2.5 Image-to-Video Guide: Prompts, Settings & Examples",
-      "translation": "Seedance 2.5 图生视频指南：提示词、设置与示例"
+      "translation": "Seedance 2.0 图生视频指南：提示词、设置与示例"
     },
     {
       "source": "A practical workflow for reference images, motion prompts, camera direction, timing, editing, and troubleshooting.",
@@ -1312,23 +1312,23 @@
     },
     {
       "source": "MiniMax H3 AI Video Generator | Features, Prompts & Examples",
-      "translation": "MiniMax H3 AI 视频生成器 | 功能、提示词与示例"
+      "translation": "视频模型 AI 视频生成器 | 功能、提示词与示例"
     },
     {
       "source": "Create MiniMax H3 videos from text or reference images. Explore original prompts and examples, and choose your output settings in the video workspace.",
-      "translation": "用文字或参考图创作 MiniMax H3 视频。探索原始提示词和示例，并在视频工作区选择输出设置。"
+      "translation": "用文字或参考图创作 视频模型 视频。探索原始提示词和示例，并在视频工作区选择输出设置。"
     },
     {
       "source": "MiniMax H3 AI Video Generator",
-      "translation": "MiniMax H3 AI 视频生成器"
+      "translation": "视频模型 AI 视频生成器"
     },
     {
       "source": "A practical guide to MiniMax H3 capabilities, prompts, and creative workflows.",
-      "translation": "MiniMax H3 能力、提示词与创意流程的实用指南。"
+      "translation": "视频模型 能力、提示词与创意流程的实用指南。"
     },
     {
       "source": "Guide to MiniMax H3 features, prompts and creative workflows.",
-      "translation": "MiniMax H3 功能、提示词与创意流程指南。"
+      "translation": "视频模型 功能、提示词与创意流程指南。"
     },
     {
       "source": "SEEDANCE 3.0 Editorial",
@@ -1348,7 +1348,7 @@
     },
     {
       "source": "A practical guide to MiniMax H3 multimodal video generation—text, image, video, and audio context, native stereo sound, reference control, and an output workflow built for fast creative iteration.",
-      "translation": "MiniMax H3 多模态视频生成的实用指南：文字、图像、视频与音频上下文，原生立体声、参考控制，以及便于快速创作迭代的输出流程。"
+      "translation": "视频模型 多模态视频生成的实用指南：文字、图像、视频与音频上下文，原生立体声、参考控制，以及便于快速创作迭代的输出流程。"
     },
     {
       "source": "See prompt examples",
@@ -1400,7 +1400,7 @@
     },
     {
       "source": "MiniMax H3 can interpret mixed text, image, video, and audio references and generate video with native stereo sound. Official materials position it for advertising, branding, e-commerce, product design, gaming, and other production workflows where instruction following and visual consistency matter.",
-      "translation": "MiniMax H3 能理解混合的文字、图像、视频和音频参考，并生成带原生立体声的视频。官方资料将其用于广告、品牌、电商、产品设计、游戏等重视指令遵循与视觉一致性的制作流程。"
+      "translation": "视频模型 能理解混合的文字、图像、视频和音频参考，并生成带原生立体声的视频。官方资料将其用于广告、品牌、电商、产品设计、游戏等重视指令遵循与视觉一致性的制作流程。"
     },
     {
       "source": "The model supports outputs from 4 to 15 seconds across common landscape, square, and vertical aspect ratios. Its context-aware regeneration stage can produce higher-resolution 2K results while revisiting the original creative context instead of relying only on conventional super-resolution.",
@@ -1408,7 +1408,7 @@
     },
     {
       "source": "Read the official MiniMax H3 announcement",
-      "translation": "阅读 MiniMax H3 官方公告"
+      "translation": "阅读 视频模型 官方公告"
     },
     {
       "source": "Core capabilities",
@@ -1416,7 +1416,7 @@
     },
     {
       "source": "Where MiniMax H3 fits best.",
-      "translation": "MiniMax H3 适合的场景。"
+      "translation": "视频模型 适合的场景。"
     },
     {
       "source": "Reference",
@@ -1456,7 +1456,7 @@
     },
     {
       "source": "MiniMax H3 prompts",
-      "translation": "MiniMax H3 提示词"
+      "translation": "视频模型 提示词"
     },
     {
       "source": "Prompt structure that travels well",
@@ -1484,7 +1484,7 @@
     },
     {
       "source": "MiniMax H3 vs SEEDANCE 3.0",
-      "translation": "MiniMax H3 与 SEEDANCE 3.0 对比"
+      "translation": "视频模型 与 SEEDANCE 3.0 对比"
     },
     {
       "source": "Compare a released multimodal model with an upcoming model whose final public specifications are not yet confirmed.",
@@ -1508,15 +1508,15 @@
     },
     {
       "source": "Explore the MiniMax H3 studio layout.",
-      "translation": "探索 MiniMax H3 工作室布局。"
+      "translation": "探索 视频模型 工作室布局。"
     },
     {
       "source": "MiniMax H3 vs Seedance 3 | AI Video Model Comparison",
-      "translation": "MiniMax H3 与 Seedance 3 | AI 视频模型对比"
+      "translation": "视频模型 与 Seedance 3 | AI 视频模型对比"
     },
     {
       "source": "Compare MiniMax H3 vs Seedance 3 by release status, confirmed capabilities, multimodal inputs, audio, resolution, duration, and the creative workflows each may support.",
-      "translation": "从发布状态、已确认能力、多模态输入、音频、分辨率、时长和可支持的创作流程，对比 MiniMax H3 与 Seedance 3。"
+      "translation": "从发布状态、已确认能力、多模态输入、音频、分辨率、时长和可支持的创作流程，对比 视频模型 与 Seedance 3。"
     },
     {
       "source": "A fact-first comparison between a released multimodal video model and the upcoming SEEDANCE 3.0.",
@@ -1524,7 +1524,7 @@
     },
     {
       "source": "Fact-first comparison of MiniMax H3 and the upcoming SEEDANCE 3.0.",
-      "translation": "MiniMax H3 与即将推出的 SEEDANCE 3.0：以事实为依据的对比。"
+      "translation": "视频模型 与即将推出的 SEEDANCE 3.0：以事实为依据的对比。"
     },
     {
       "source": "Comparisons",
@@ -1548,7 +1548,7 @@
     },
     {
       "source": "MiniMax H3 has published capabilities and official access. SEEDANCE 3.0 remains a release-tracking topic on this site, so direct quality claims would be premature.",
-      "translation": "MiniMax H3 已公布能力并提供官方使用入口。本站目前将 SEEDANCE 3.0 作为发布追踪主题，因此直接宣称其画质表现还为时过早。"
+      "translation": "视频模型 已公布能力并提供官方使用入口。本站目前将 SEEDANCE 3.0 作为发布追踪主题，因此直接宣称其画质表现还为时过早。"
     },
     {
       "source": "Area",
@@ -1616,7 +1616,7 @@
     },
     {
       "source": "MiniMax H3 today",
-      "translation": "当前的 MiniMax H3"
+      "translation": "当前的 视频模型"
     },
     {
       "source": "A concrete multimodal option.",
@@ -1624,7 +1624,7 @@
     },
     {
       "source": "MiniMax H3 is the model to research when your workflow already depends on mixed visual and audio references, native sound, vertical or landscape formats, and a clearly documented duration range.",
-      "translation": "如果你的流程已经需要混合视觉与音频参考、原生声音、竖屏或横屏格式，以及有明确文档的时长范围，MiniMax H3 值得研究。"
+      "translation": "如果你的流程已经需要混合视觉与音频参考、原生声音、竖屏或横屏格式，以及有明确文档的时长范围，视频模型 值得研究。"
     },
     {
       "source": "Its published specifications make it possible to write grounded guides, prompt examples, and production planning content today.",
@@ -1632,7 +1632,7 @@
     },
     {
       "source": "Open the MiniMax H3 Video Generator",
-      "translation": "打开 MiniMax H3 视频生成器"
+      "translation": "打开 视频模型 视频生成器"
     },
     {
       "source": "SEEDANCE 3.0 next",
@@ -1648,7 +1648,7 @@
     },
     {
       "source": "When verifiable information becomes available, the comparison will be updated with the same fields used for MiniMax H3 so creators can make a useful like-for-like decision.",
-      "translation": "可核实信息公布后，本页会按 MiniMax H3 的相同维度更新，方便创作者进行有用的同类比较。"
+      "translation": "可核实信息公布后，本页会按 视频模型 的相同维度更新，方便创作者进行有用的同类比较。"
     },
     {
       "source": "Explore available tools and model guides",
@@ -1656,7 +1656,7 @@
     },
     {
       "source": "Explore original MiniMax H3 results.",
-      "translation": "探索 MiniMax H3 原创结果。"
+      "translation": "探索 视频模型 原创结果。"
     },
     {
       "source": "Watch",
@@ -1676,11 +1676,11 @@
     },
     {
       "source": "Open MiniMax H3 Video Generator",
-      "translation": "打开 MiniMax H3 视频生成器"
+      "translation": "打开 视频模型 视频生成器"
     },
     {
       "source": "MiniMax H3 guide",
-      "translation": "MiniMax H3 指南"
+      "translation": "视频模型 指南"
     },
     {
       "source": "Nano Banana 2 Lite Image Generator | Fast AI Image Guide",
@@ -2516,7 +2516,7 @@
     },
     {
       "source": "Model: MiniMax H3",
-      "translation": "模型：MiniMax H3"
+      "translation": "模型：视频模型"
     },
     {
       "source": "Try it",
@@ -2696,7 +2696,7 @@
     },
     {
       "source": "Open MiniMax H3 video generator",
-      "translation": "打开 MiniMax H3 视频生成器"
+      "translation": "打开 视频模型 视频生成器"
     },
     {
       "source": "Prompt guide",
@@ -2860,7 +2860,7 @@
     },
     {
       "source": "MiniMax H3 video",
-      "translation": "MiniMax H3 视频"
+      "translation": "视频模型 视频"
     },
     {
       "source": "GPT Image 2 image",
@@ -4084,7 +4084,7 @@
     },
     {
       "source": ". Both are original MiniMax H3 examples with their actual prompts, rather than finished ad campaigns.",
-      "translation": "。两者都是附有实际提示词的 MiniMax H3 原创案例，并非完成的广告活动。"
+      "translation": "。两者都是附有实际提示词的 视频模型 原创案例，并非完成的广告活动。"
     },
     {
       "source": "Find more ideas in the",
@@ -4192,7 +4192,7 @@
     },
     {
       "source": "Seedance 2.5 vs MiniMax H3 vs Kling 3.0: Which AI Video Model Is Best in 2026? | SEEDANCE Blog",
-      "translation": "Seedance 2.5、MiniMax H3 与 Kling 3.0：2026 年哪个 AI 视频模型更适合你？ | SEEDANCE 博客"
+      "translation": "Seedance 2.0、视频模型 与 Kling 3.0：2026 年哪个 AI 视频模型更适合你？ | SEEDANCE 博客"
     },
     {
       "source": "AI VIDEO MODEL COMPARISON ·",
@@ -4204,11 +4204,11 @@
     },
     {
       "source": "H3 leads the current image-to-video Arena and has the lowest published API price here. Seedance 2.5 gives you 30-second generation, a much larger reference pack and timestamp editing. Kling 3.0 is built around storyboards, dialogue and multi-shot scenes.",
-      "translation": "H3 在本文采用的图生视频 Arena 排名中领先，并拥有此处最低的公开 API 价格。Seedance 2.5 提供 30 秒生成、更大的参考素材组和时间戳编辑。Kling 3.0 侧重分镜、对白与多镜头场景。"
+      "translation": "H3 在本文采用的图生视频 Arena 排名中领先，并拥有此处最低的公开 API 价格。Seedance 2.0 提供 30 秒生成、更大的参考素材组和时间戳编辑。Kling 3.0 侧重分镜、对白与多镜头场景。"
     },
     {
       "source": "Comparison overview of Seedance 2.5, MiniMax H3 and Kling 3.0 workflows, benchmarks and API costs",
-      "translation": "Seedance 2.5、MiniMax H3 与 Kling 3.0 的流程、基准测试及 API 成本对比概览"
+      "translation": "Seedance 2.0、视频模型 与 Kling 3.0 的流程、基准测试及 API 成本对比概览"
     },
     {
       "source": "Quick comparison",
@@ -4272,15 +4272,15 @@
     },
     {
       "source": "Arena.ai’s Sep 2 image-to-video snapshot puts H3 at 1497 ±6 (#1), Seedance 2.5 at 1478 ±10 (#4), and Kling v3 Pro at 1356 ±6 (#18).",
-      "translation": "Arena.ai 9 月 2 日图生视频快照中，H3 为 1497 ±6（第 1），Seedance 2.5 为 1478 ±10（第 4），Kling v3 Pro 为 1356 ±6（第 18）。"
+      "translation": "Arena.ai 9 月 2 日图生视频快照中，H3 为 1497 ±6（第 1），Seedance 2.0 为 1478 ±10（第 4），Kling v3 Pro 为 1356 ±6（第 18）。"
     },
     {
       "source": "Image-to-video preference score comparison for MiniMax H3, Seedance 2.5 and Kling v3 Pro",
-      "translation": "MiniMax H3、Seedance 2.5 与 Kling v3 Pro 图生视频偏好分数对比"
+      "translation": "视频模型、Seedance 2.0 与 Kling v3 Pro 图生视频偏好分数对比"
     },
     {
       "source": "The other tasks are closer. On Sep 4 text-to-video, Seedance 2.5 scored 1482 ±12 (#6) and H3 1462 ±10 (#8). On the Aug 26 video-editing snapshot, Seedance 2.5 was #2 at 1410 ±26, H3 #3 at 1392 ±19, and Kling O3 Pro #8 at 1255 ±11.",
-      "translation": "其他任务差距更小。9 月 4 日文生视频中，Seedance 2.5 为 1482 ±12（第 6），H3 为 1462 ±10（第 8）。8 月 26 日视频编辑快照中，Seedance 2.5 为 1410 ±26（第 2），H3 为 1392 ±19（第 3），Kling O3 Pro 为 1255 ±11（第 8）。"
+      "translation": "其他任务差距更小。9 月 4 日文生视频中，Seedance 2.0 为 1482 ±12（第 6），H3 为 1462 ±10（第 8）。8 月 26 日视频编辑快照中，Seedance 2.0 为 1410 ±26（第 2），H3 为 1392 ±19（第 3），Kling O3 Pro 为 1255 ±11（第 8）。"
     },
     {
       "source": "Price: H3 is the cheapest",
@@ -4288,15 +4288,15 @@
     },
     {
       "source": "For a 10-second clip at roughly the same resolution, the published first-party API math is simple: H3 is about $0.80, Kling 3.0 is $1.26 with native audio, and Seedance 2.5 is about $2.31.",
-      "translation": "以近似分辨率生成 10 秒片段，按第一方公开 API 费率计算：H3 约 $0.80，带原生音频的 Kling 3.0 为 $1.26，Seedance 2.5 约 $2.31。"
+      "translation": "以近似分辨率生成 10 秒片段，按第一方公开 API 费率计算：H3 约 $0.80，带原生音频的 Kling 3.0 为 $1.26，Seedance 2.0 约 $2.31。"
     },
     {
       "source": "API cost per output second comparison for MiniMax H3, Kling 3.0 and Seedance 2.5",
-      "translation": "MiniMax H3、Kling 3.0 与 Seedance 2.5 每输出秒 API 成本对比"
+      "translation": "视频模型、Kling 3.0 与 Seedance 2.0 每输出秒 API 成本对比"
     },
     {
       "source": "MiniMax H3: $0.08/s at 768p; $0.13/s at 2K.",
-      "translation": "MiniMax H3：768p 为 $0.08/秒；2K 为 $0.13/秒。"
+      "translation": "视频模型：768p 为 $0.08/秒；2K 为 $0.13/秒。"
     },
     {
       "source": "Kling 3.0: $0.126/s at 720p with native audio; $0.084/s without audio.",
@@ -4304,7 +4304,7 @@
     },
     {
       "source": "Seedance 2.5: about $0.231/s on BytePlus ModelArk, assuming 1280×720 output at the model’s fixed 24 fps, using the official $10.70/M-token rate.",
-      "translation": "Seedance 2.5：按 1280×720 和模型固定 24 fps，以及官方 $10.70/百万 token 费率估算，BytePlus ModelArk 约为 $0.231/秒。"
+      "translation": "Seedance 2.0：按 1280×720 和模型固定 24 fps，以及官方 $10.70/百万 token 费率估算，BytePlus ModelArk 约为 $0.231/秒。"
     },
     {
       "source": "Do not mix BytePlus price routes.",
@@ -4312,11 +4312,11 @@
     },
     {
       "source": "The managed LAS operator lists Seedance 2.5 at about $0.462/s for 720p with no input video. ModelArk direct inference is cheaper. The table above uses ModelArk.",
-      "translation": "托管 LAS 算子列出的 Seedance 2.5 720p 无视频输入费用约为 $0.462/秒。ModelArk 直接推理更便宜，上表采用的是 ModelArk。"
+      "translation": "托管 LAS 算子列出的 Seedance 2.0 720p 无视频输入费用约为 $0.462/秒。ModelArk 直接推理更便宜，上表采用的是 ModelArk。"
     },
     {
       "source": "Seedance 2.5: pay more for control",
-      "translation": "Seedance 2.5：为更强控制付费"
+      "translation": "Seedance 2.0：为更强控制付费"
     },
     {
       "source": "Up to 30 seconds in one generation, plus two extensions.",
@@ -4352,7 +4352,7 @@
     },
     {
       "source": "MiniMax H3: the best value here",
-      "translation": "MiniMax H3：本次对比中的高性价比选择"
+      "translation": "视频模型：本次对比中的高性价比选择"
     },
     {
       "source": "#1 on the current I2V Arena snapshot.",
@@ -4412,7 +4412,7 @@
     },
     {
       "source": "its current public I2V score trails H3 and Seedance 2.5.",
-      "translation": "本文采用的公开图生视频分数落后于 H3 和 Seedance 2.5。"
+      "translation": "本文采用的公开图生视频分数落后于 H3 和 Seedance 2.0。"
     },
     {
       "source": "Which one should you choose?",
@@ -4460,7 +4460,7 @@
     },
     {
       "source": "If one model has to be the default: H3 for value and I2V; Seedance 2.5 for production control. Kling 3.0 is the specialist pick for storyboard-driven scenes.",
-      "translation": "如果必须选一个默认模型：重视性价比和图生视频选 H3；重视制作控制选 Seedance 2.5。Kling 3.0 适合由分镜驱动的专门场景。"
+      "translation": "如果必须选一个默认模型：重视性价比和图生视频选 H3；重视制作控制选 Seedance 2.0。Kling 3.0 适合由分镜驱动的专门场景。"
     },
     {
       "source": "Sources",
@@ -4468,11 +4468,11 @@
     },
     {
       "source": "ByteDance Seed — Seedance 2.5 launch",
-      "translation": "ByteDance Seed — Seedance 2.5 发布"
+      "translation": "ByteDance Seed — Seedance 2.0 发布"
     },
     {
       "source": "BytePlus ModelArk — Seedance 2.5 pricing",
-      "translation": "BytePlus ModelArk — Seedance 2.5 价格"
+      "translation": "BytePlus ModelArk — Seedance 2.0 价格"
     },
     {
       "source": "BytePlus — Seedance billing formula / LAS pricing",
@@ -5060,31 +5060,31 @@
     },
     {
       "source": "Learn Seedance 2.5 image-to-video with practical prompts, reference controls, recommended settings, editing tips, examples, and troubleshooting advice.",
-      "translation": "通过实用提示词、参考控制、推荐设置、编辑技巧、示例和问题排查，学习 Seedance 2.5 图生视频。"
+      "translation": "通过实用提示词、参考控制、推荐设置、编辑技巧、示例和问题排查，学习 Seedance 2.0 图生视频。"
     },
     {
       "source": "Seedance 2.5 image to video,Seedance 2.5 prompts,Seedance 2.5 settings,Seedance image to video guide",
-      "translation": "Seedance 2.5 图生视频,Seedance 2.5 提示词,Seedance 2.5 设置,Seedance 图生视频指南"
+      "translation": "Seedance 2.0 图生视频,Seedance 2.0 提示词,Seedance 2.0 设置,Seedance 图生视频指南"
     },
     {
       "source": "Seedance 2.5 Image-to-Video Guide",
-      "translation": "Seedance 2.5 图生视频指南"
+      "translation": "Seedance 2.0 图生视频指南"
     },
     {
       "source": "A practical workflow for turning reference images into controlled Seedance 2.5 videos.",
-      "translation": "将参考图转换为可控 Seedance 2.5 视频的实用流程。"
+      "translation": "将参考图转换为可控 Seedance 2.0 视频的实用流程。"
     },
     {
       "source": "Prompts, settings, reference controls, examples, and fixes for Seedance 2.5 image-to-video workflows.",
-      "translation": "Seedance 2.5 图生视频流程的提示词、设置、参考控制、示例与修正方法。"
+      "translation": "Seedance 2.0 图生视频流程的提示词、设置、参考控制、示例与修正方法。"
     },
     {
       "source": "A practical Seedance 2.5 image-to-video workflow covering prompts, references, settings, editing, examples, and troubleshooting.",
-      "translation": "实用 Seedance 2.5 图生视频流程，涵盖提示词、参考、设置、编辑、示例和问题排查。"
+      "translation": "实用 Seedance 2.0 图生视频流程，涵盖提示词、参考、设置、编辑、示例和问题排查。"
     },
     {
       "source": "Can Seedance 2.5 turn one image into a video?",
-      "translation": "Seedance 2.5 能把一张图片变成视频吗？"
+      "translation": "Seedance 2.0 能把一张图片变成视频吗？"
     },
     {
       "source": "Yes. Use the image as the visual anchor, then prompt the desired subject motion, camera path, environment response, duration, and consistency constraints.",
@@ -5092,15 +5092,15 @@
     },
     {
       "source": "How long can a Seedance 2.5 video be?",
-      "translation": "Seedance 2.5 视频最长多久？"
+      "translation": "Seedance 2.0 视频最长多久？"
     },
     {
       "source": "The official Seedance 2.5 page lists up to 30 seconds in a single generation, with extension support. Short drafts remain the fastest way to validate a new idea.",
-      "translation": "Seedance 2.5 官方页面列出单次生成最多 30 秒，并支持延长。短草稿仍是验证新想法最快的方式。"
+      "translation": "Seedance 2.0 官方页面列出单次生成最多 30 秒，并支持延长。短草稿仍是验证新想法最快的方式。"
     },
     {
       "source": "What is the best Seedance 2.5 prompt structure?",
-      "translation": "Seedance 2.5 的提示词应如何组织？"
+      "translation": "Seedance 2.0 的提示词应如何组织？"
     },
     {
       "source": "Use: subject anchor, action, camera movement, timing, environment response, visual style, audio direction, and consistency constraints.",
@@ -5116,7 +5116,7 @@
     },
     {
       "source": "Seedance 2.5 Image-to-Video",
-      "translation": "Seedance 2.5 图生视频"
+      "translation": "Seedance 2.0 图生视频"
     },
     {
       "source": "Updated September 12, 2026",
@@ -5128,7 +5128,7 @@
     },
     {
       "source": "Seedance 2.5 key capabilities",
-      "translation": "Seedance 2.5 关键能力"
+      "translation": "Seedance 2.0 关键能力"
     },
     {
       "source": "Maximum single generation",
@@ -5168,19 +5168,19 @@
     },
     {
       "source": "Seedance 2.5 is built for longer, more controllable video creation",
-      "translation": "Seedance 2.5 面向更长、更可控的视频创作"
+      "translation": "Seedance 2.0 面向更长、更可控的视频创作"
     },
     {
       "source": "ByteDance says Seedance 2.5 can generate up to 30 seconds in one pass, accept up to 30 images, 10 videos, and 10 audio clips as references, and apply timestamp-level editing. Those capabilities make reference planning and time-based prompting more important than they were in shorter workflows.",
-      "translation": "字节跳动表示，Seedance 2.5 单次可生成最多 30 秒视频，接受最多 30 张图片、10 段视频和 10 段音频作为参考，并支持时间戳级编辑。这让参考规划和按时间编写提示词，比短片段流程中更加重要。"
+      "translation": "字节跳动表示，Seedance 2.0 单次可生成最多 30 秒视频，接受最多 30 张图片、10 段视频和 10 段音频作为参考，并支持时间戳级编辑。这让参考规划和按时间编写提示词，比短片段流程中更加重要。"
     },
     {
       "source": "Read the Seedance 2.5 launch announcement",
-      "translation": "阅读 Seedance 2.5 发布公告"
+      "translation": "阅读 Seedance 2.0 发布公告"
     },
     {
       "source": "How to use Seedance 2.5 for image-to-video",
-      "translation": "如何用 Seedance 2.5 进行图生视频"
+      "translation": "如何用 Seedance 2.0 进行图生视频"
     },
     {
       "source": "1. Choose a production-ready reference image",
@@ -5248,7 +5248,7 @@
     },
     {
       "source": "Seedance 2.5 prompt formula",
-      "translation": "Seedance 2.5 提示词公式"
+      "translation": "Seedance 2.0 提示词公式"
     },
     {
       "source": "A reliable image-to-video prompt can be assembled in this order:",
@@ -5356,7 +5356,7 @@
     },
     {
       "source": "Seedance 2.5's official documentation describes stronger control over image, video, audio, motion, creative, clay-render, and editing references. The practical advantage is not the maximum number of files—it is the ability to tell the model exactly which property to borrow from each file.",
-      "translation": "Seedance 2.5 官方文档介绍了对图像、视频、音频、动作、创意、泥模与编辑参考的更强控制。实际优势不在文件数量上限，而在于能准确告诉模型应从每份文件借用哪项属性。"
+      "translation": "Seedance 2.0 官方文档介绍了对图像、视频、音频、动作、创意、泥模与编辑参考的更强控制。实际优势不在文件数量上限，而在于能准确告诉模型应从每份文件借用哪项属性。"
     },
     {
       "source": "Timestamp editing and extensions",
@@ -5412,7 +5412,7 @@
     },
     {
       "source": "Seedance 2.0 vs Seedance 2.5",
-      "translation": "Seedance 2.0 与 Seedance 2.5"
+      "translation": "Seedance 工作流对比"
     },
     {
       "source": "Workflow area",
@@ -5420,11 +5420,11 @@
     },
     {
       "source": "Seedance 2.0 approach",
-      "translation": "Seedance 2.0 方式"
+      "translation": "短片段流程"
     },
     {
       "source": "Seedance 2.5 approach",
-      "translation": "Seedance 2.5 方式"
+      "translation": "多参考素材流程"
     },
     {
       "source": "Clip planning",
@@ -5500,7 +5500,7 @@
     },
     {
       "source": "Seedance 2.5 image-to-video checklist",
-      "translation": "Seedance 2.5 图生视频检查清单"
+      "translation": "Seedance 2.0 图生视频检查清单"
     },
     {
       "source": "The reference image is sharp and matches the intended framing.",
@@ -5576,11 +5576,11 @@
     },
     {
       "source": "Introducing Seedance 2.5 — ByteDance Seed",
-      "translation": "Introducing Seedance 2.5 — ByteDance Seed 发布介绍"
+      "translation": "Introducing Seedance 2.0 — ByteDance Seed 发布介绍"
     },
     {
       "source": "Seedance 2.5 model page — ByteDance Seed",
-      "translation": "Seedance 2.5 模型页面 — ByteDance Seed"
+      "translation": "Seedance 2.0 模型页面 — ByteDance Seed"
     },
     {
       "source": "More Seedance prompt techniques",
@@ -5816,7 +5816,7 @@
     },
     {
       "source": ". These original MiniMax H3 videos include the exact prompts used for generation.",
-      "translation": "。这些 MiniMax H3 原创视频包含生成时使用的准确提示词。"
+      "translation": "。这些 视频模型 原创视频包含生成时使用的准确提示词。"
     },
     {
       "source": ", or try your own shot description in the",
@@ -7436,7 +7436,7 @@
     },
     {
       "source": "MiniMax H3 video generator",
-      "translation": "MiniMax H3 视频生成器"
+      "translation": "视频模型 视频生成器"
     },
     {
       "source": ": create a video from your idea or prepared references.",
@@ -7467,8 +7467,8 @@
       "translation": "提供相关工作流程资料。"
     },
     {
-      "source": "Seedance 3.0 vs 2.5: what can be compared?",
-      "translation": "Seedance 3.0 与 2.5：目前能比较什么？"
+      "source": "Seedance 3.0 vs 2.0: what can be compared?",
+      "translation": "Seedance 3.0 与 2.0：目前能比较什么？"
     },
     {
       "source": "The",
@@ -7527,8 +7527,8 @@
       "translation": "画质与速度"
     },
     {
-      "source": "Use the official 2.5 examples as a starting point for evaluation.",
-      "translation": "可从官方 2.5 案例开始评估。"
+      "source": "Use the official 2.0 examples as a starting point for evaluation.",
+      "translation": "可从官方 2.0 案例开始评估。"
     },
     {
       "source": "No verified 3.0 benchmark supports a quality or speed claim.",
@@ -7636,11 +7636,11 @@
     },
     {
       "source": "Create videos with MiniMax H3, generate or edit images with GPT Image 2, and build editable 3D references in Pose Studio. Explore the Seedance guides for prompting and workflow ideas.",
-      "translation": "用 MiniMax H3制作视频，用 GPT Image 2生成或编辑图像，并在 姿势工作室中构建可编辑的 3D 参考。浏览 Seedance 指南 获取提示词与工作流程灵感。"
+      "translation": "用 视频模型制作视频，用 GPT Image 2生成或编辑图像，并在 姿势工作室中构建可编辑的 3D 参考。浏览 Seedance 指南 获取提示词与工作流程灵感。"
     },
     {
       "source": "Browse the creative showcase for video ideas and editable scenes. For original works with the exact generation prompts, visit the MiniMax H3 Prompt Library or GPT Image 2 Prompt Library.",
-      "translation": "浏览 创意作品展示 ，获取视频灵感和可编辑场景。想查看原作及其实际生成提示词，可以前往 MiniMax H3 提示词库 或 GPT Image 2 提示词库."
+      "translation": "浏览 创意作品展示 ，获取视频灵感和可编辑场景。想查看原作及其实际生成提示词，可以前往 视频模型 提示词库 或 GPT Image 2 提示词库."
     },
     {
       "source": "Arrange your characters and props, apply a pose preset, then adjust the joints and camera. Capture the scene and send it to the image workspace with a description of the subjects, setting and style. See the pose reference examples for finished results.",
@@ -7804,7 +7804,7 @@
     },
     {
       "source": "H3 leads the image-to-video Arena snapshot used here and has the lowest published API price in this comparison. Seedance 2.5 supports 30-second generation, a much larger set of references and timestamp editing. Kling 3.0 focuses on storyboards, dialogue and multi-shot scenes.",
-      "translation": "在本文采用的图生视频 Arena 排名快照中，H3 领先，公开 API 价格也是三者中最低的。Seedance 2.5 支持 30 秒生成、更多参考素材和时间戳编辑。Kling 3.0 则侧重分镜、对白和多镜头场景。"
+      "translation": "在本文采用的图生视频 Arena 排名快照中，H3 领先，公开 API 价格也是三者中最低的。Seedance 2.0 支持 30 秒生成、更多参考素材和时间戳编辑。Kling 3.0 则侧重分镜、对白和多镜头场景。"
     },
     {
       "source": "published first-party API rates at 720p/768p. Seedance is a 720p estimate based on BytePlus ModelArk token billing without video input (assuming 1280×720 at 24 fps). H3 is 768p; Kling is 720p with native audio. These are the closest public rates for comparison, though the output specifications differ.",
@@ -7812,7 +7812,7 @@
     },
     {
       "source": "At roughly comparable resolutions, a 10-second clip costs about $0.80 with H3, $1.26 with Kling 3.0 and native audio, or $2.31 with Seedance 2.5, based on published first-party API rates.",
-      "translation": "按第一方公开 API 费率，在近似分辨率下生成 10 秒片段，H3 约为 $0.80，带原生音频的 Kling 3.0 为 $1.26，Seedance 2.5 约为 $2.31。"
+      "translation": "按第一方公开 API 费率，在近似分辨率下生成 10 秒片段，H3 约为 $0.80，带原生音频的 Kling 3.0 为 $1.26，Seedance 2.0 约为 $2.31。"
     },
     {
       "source": "BytePlus has different billing routes.",
@@ -7832,11 +7832,11 @@
     },
     {
       "source": "its public I2V score in this comparison is below H3 and Seedance 2.5.",
-      "translation": "本文采用的公开图生视频分数低于 H3 和 Seedance 2.5。"
+      "translation": "本文采用的公开图生视频分数低于 H3 和 Seedance 2.0。"
     },
     {
       "source": "For a default model, choose H3 for value and I2V, or Seedance 2.5 for production control. Kling 3.0 is a more specialized choice for scenes planned around a storyboard.",
-      "translation": "如果要选一个常用模型，重视性价比和图生视频可以选 H3，重视制作控制可以选 Seedance 2.5。按分镜制作场景时，Kling 3.0 更有针对性。"
+      "translation": "如果要选一个常用模型，重视性价比和图生视频可以选 H3，重视制作控制可以选 Seedance 2.0。按分镜制作场景时，Kling 3.0 更有针对性。"
     },
     {
       "source": "If you are adding AI video features to your app in 2026, Seedance is an API to consider. Its documentation on Volcengine Ark covers API keys, authentication, file uploads, task creation and lookup, with separate pricing pages and official developer tutorials.",
@@ -7944,11 +7944,11 @@
     },
     {
       "source": "Seedance 2.5 supports longer clips and more control",
-      "translation": "Seedance 2.5 支持更长片段和更多控制方式"
+      "translation": "Seedance 2.0 支持更长片段和更多控制方式"
     },
     {
       "source": "ByteDance says Seedance 2.5 can generate up to 30 seconds in one pass, use up to 30 images, 10 videos and 10 audio clips as references, and edit at specific timestamps. Longer clips and more references call for closer planning of which assets to use and when each action happens.",
-      "translation": "字节跳动表示，Seedance 2.5 单次可生成最多 30 秒视频，使用最多 30 张图片、10 段视频和 10 段音频作为参考，并支持时间戳级编辑。片段更长、参考更多，也就需要更仔细地安排素材用途和每个动作发生的时间。"
+      "translation": "字节跳动表示，Seedance 2.0 单次可生成最多 30 秒视频，使用最多 30 张图片、10 段视频和 10 段音频作为参考，并支持时间戳级编辑。片段更长、参考更多，也就需要更仔细地安排素材用途和每个动作发生的时间。"
     },
     {
       "source": "1. Choose a clear reference image",
@@ -8000,7 +8000,7 @@
     },
     {
       "source": "Seedance 2.5’s official documentation describes stronger control over image, video, audio, motion, creative, clay-render and editing references. This lets you specify which property the model should take from each file, which matters more in practice than filling every available reference slot.",
-      "translation": "Seedance 2.5 官方文档介绍了对图像、视频、音频、动作、创意、泥模和编辑参考的更强控制。你可以说明模型应从每份文件中采用哪项属性。在实际使用中，把用途写清楚比填满所有参考位置更有意义。"
+      "translation": "Seedance 2.0 官方文档介绍了对图像、视频、音频、动作、创意、泥模和编辑参考的更强控制。你可以说明模型应从每份文件中采用哪项属性。在实际使用中，把用途写清楚比填满所有参考位置更有意义。"
     },
     {
       "source": "For a longer clip, sketch out the shot schedule before writing the full prompt. Give each time interval one action and one camera instruction. If one section fails, ask for a change to that time range while keeping the rest. When extending a clip, restate the character, environment, visual style, motion direction and sound that need to continue.",
@@ -8048,7 +8048,7 @@
     },
     {
       "source": ". Both are original MiniMax H3 videos, with the exact prompts used to generate them.",
-      "translation": "中。这两部 MiniMax H3 原创视频都附有生成时使用的原始提示词。"
+      "translation": "中。这两部 视频模型 原创视频都附有生成时使用的原始提示词。"
     },
     {
       "source": ". Adjust the camera ideas in this guide to suit the controls that tool provides.",
@@ -8128,7 +8128,7 @@
     },
     {
       "source": "MiniMax H3 is a released multimodal video model. This page compares its published capabilities with what we can verify about SEEDANCE 3.0, which stays marked Coming Soon until official public specifications are confirmed.",
-      "translation": "MiniMax H3 是已发布的多模态视频模型。本页根据已公布的信息，把它与 SEEDANCE 3.0 对照。在官方公开规格得到核实前，本站仍将后者标记为“即将推出”。"
+      "translation": "视频模型 是已发布的多模态视频模型。本页根据已公布的信息，把它与 SEEDANCE 3.0 对照。在官方公开规格得到核实前，本站仍将后者标记为“即将推出”。"
     },
     {
       "source": "Use an available model, or follow release updates",
@@ -8136,7 +8136,7 @@
     },
     {
       "source": "MiniMax H3 has published capabilities and an official access route. This site is still tracking the release of SEEDANCE 3.0, so there is not enough confirmed information to compare their video quality.",
-      "translation": "MiniMax H3 已公布能力，也有官方使用入口。本站仍在追踪 SEEDANCE 3.0 的发布消息，目前还没有足够的已确认信息来比较两者的画质。"
+      "translation": "视频模型 已公布能力，也有官方使用入口。本站仍在追踪 SEEDANCE 3.0 的发布消息，目前还没有足够的已确认信息来比较两者的画质。"
     },
     {
       "source": "Published multimodal capabilities",
@@ -8144,7 +8144,7 @@
     },
     {
       "source": "MiniMax H3 is worth considering if you need a mix of visual and audio references, native sound, vertical or landscape formats, and a documented duration range.",
-      "translation": "如果你需要混合使用视觉和音频参考、生成原生声音、采用竖屏或横屏格式，并希望时长范围有明确文档可查，可以了解一下 MiniMax H3。"
+      "translation": "如果你需要混合使用视觉和音频参考、生成原生声音、采用竖屏或横屏格式，并希望时长范围有明确文档可查，可以了解一下 视频模型。"
     },
     {
       "source": "Its published specifications provide a basis for writing guides and prompt examples, and for planning production.",
@@ -8160,11 +8160,11 @@
     },
     {
       "source": "Once verifiable information is available, we will update the comparison using the same fields as MiniMax H3. That will give creators a clearer basis for choosing between them.",
-      "translation": "有可核实的信息后，本页会按 MiniMax H3 的相同维度补充对比，方便创作者据此选择。"
+      "translation": "有可核实的信息后，本页会按 视频模型 的相同维度补充对比，方便创作者据此选择。"
     },
     {
       "source": "See original MiniMax H3 videos",
-      "translation": "看看 MiniMax H3 原创视频"
+      "translation": "看看 视频模型 原创视频"
     },
     {
       "source": "The official API reference has separate sections for file operations, video task creation and task queries.",
@@ -8356,11 +8356,11 @@
     },
     {
       "source": "Seedance 2.5 vs MiniMax H3 vs Kling 3.0",
-      "translation": "Seedance 2.5、MiniMax H3 与 Kling 3.0 对比"
+      "translation": "Seedance 2.0、视频模型 与 Kling 3.0 对比"
     },
     {
       "source": "Compare Seedance 2.5, MiniMax H3 and Kling 3.0 across references, editing, shot planning and costs. Use this guide to frame your own tests and check sources.",
-      "translation": "对比 Seedance 2.5、MiniMax H3 与 Kling 3.0，围绕参考素材、编辑控制、镜头规划、生成成本和实际创作需求梳理选择思路。阅读页面中的对照内容与来源，先定义自己的任务，再判断哪些指标值得测试；模型表现和平台价格可能变化，参数、费用、开放范围与接入条件请核对原始文档，避免把单次结果当作普遍结论。"
+      "translation": "对比 Seedance 2.0、视频模型 与 Kling 3.0，围绕参考素材、编辑控制、镜头规划、生成成本和实际创作需求梳理选择思路。阅读页面中的对照内容与来源，先定义自己的任务，再判断哪些指标值得测试；模型表现和平台价格可能变化，参数、费用、开放范围与接入条件请核对原始文档，避免把单次结果当作普遍结论。"
     },
     {
       "source": "Seedance 3D Pose References: Character Pose Guide",
@@ -8412,7 +8412,7 @@
     },
     {
       "source": "Plan Seedance 2.5 image-to-video projects with reference images, motion prompts, camera direction and review steps. Explore examples and troubleshooting tips.",
-      "translation": "学习规划 Seedance 2.5 图生视频项目，从准备参考图片、描述主体动作与相机运动，到安排画面变化、检查素材冲突和评估生成结果，逐步整理创作流程。页面提供提示词结构、场景示例、设置核对思路与问题排查方法，方便按自己的题材调整；实际可用的输入类型、生成设置、编辑操作及使用费用，仍需以所选平台当时的官方文档为准。"
+      "translation": "学习规划 Seedance 2.0 图生视频项目，从准备参考图片、描述主体动作与相机运动，到安排画面变化、检查素材冲突和评估生成结果，逐步整理创作流程。页面提供提示词结构、场景示例、设置核对思路与问题排查方法，方便按自己的题材调整；实际可用的输入类型、生成设置、编辑操作及使用费用，仍需以所选平台当时的官方文档为准。"
     },
     {
       "source": "Seedance Prompt Examples: Scenes & Camera Moves",
@@ -8780,7 +8780,7 @@
     },
     {
       "source": "Seedance 2.5 image-to-video guide",
-      "translation": "Seedance 2.5 图生视频指南"
+      "translation": "Seedance 2.0 图生视频指南"
     },
     {
       "source": "Prepare a reference image and plan the action for a video shot.",
@@ -8788,7 +8788,7 @@
     },
     {
       "source": "Seedance 2.5, MiniMax H3 and Kling 3.0 comparison",
-      "translation": "Seedance 2.5、MiniMax H3 与 Kling 3.0 对比"
+      "translation": "Seedance 2.0、视频模型 与 Kling 3.0 对比"
     },
     {
       "source": "Compare the documented workflows and check each original source.",
@@ -8844,7 +8844,7 @@
     },
     {
       "source": "Compare MiniMax H3 and Seedance 3.0 using official sources, release status and workflow guides. Check confirmed details before choosing a video tool.",
-      "translation": "对照 MiniMax H3 与 Seedance 3.0，了解发布状态、参考素材、视频工作流和费用方面需要核对的问题。Seedance 3.0 的信息以发布跟踪页链接的官方来源为依据，不根据模型名称或页面预览推测功能与规格。你还可以浏览现有模型的使用指南、工作流对比和积分说明，在选择服务前核对可用能力及使用条件。"
+      "translation": "对照 视频模型 与 Seedance 3.0，了解发布状态、参考素材、视频工作流和费用方面需要核对的问题。Seedance 3.0 的信息以发布跟踪页链接的官方来源为依据，不根据模型名称或页面预览推测功能与规格。你还可以浏览现有模型的使用指南、工作流对比和积分说明，在选择服务前核对可用能力及使用条件。"
     },
     {
       "source": "Last updated reflects the latest completed official-source check or editorial update, whichever is newer.",
@@ -8939,8 +8939,8 @@
       "translation": "客服邮箱"
     },
     {
-      "source": "zw83716@gmail.com",
-      "translation": "zw83716@gmail.com"
+      "source": "support@seedance3-pro.com",
+      "translation": "support@seedance3-pro.com"
     },
     {
       "source": "Close email window",
@@ -8948,11 +8948,11 @@
     },
     {
       "source": "See what Seedance 2.5 can create",
-      "translation": "看看 Seedance 2.5 的生成效果"
+      "translation": "看看 Seedance 2.0 的生成效果"
     },
     {
       "source": "Cinematic scene — Seedance 2.5",
-      "translation": "电影场景 — Seedance 2.5"
+      "translation": "电影场景 — Seedance 2.0"
     },
     {
       "source": "Cinematic scene",
@@ -8964,7 +8964,7 @@
     },
     {
       "source": "Clockwork worlds — Seedance 2.5",
-      "translation": "机械幻想之旅 — Seedance 2.5"
+      "translation": "机械幻想之旅 — Seedance 2.0"
     },
     {
       "source": "Clockwork worlds",
@@ -8996,11 +8996,11 @@
     },
     {
       "source": "Read the Seedance 2.5 announcement",
-      "translation": "阅读 Seedance 2.5 发布公告"
+      "translation": "阅读 Seedance 2.0 发布公告"
     },
     {
-      "source": "Seedance 3.0 isn’t available yet. Start creating with 2.5 today.",
-      "translation": "Seedance 3.0 暂未开放，先用 2.5 开始创作。"
+      "source": "Seedance 3.0 isn’t available yet. Start creating with Seedance 2.0 today.",
+      "translation": "Seedance 3.0 暂未开放，先用 Seedance 2.0 开始创作。"
     },
     {
       "source": "AFTER YOUR TRIAL",
@@ -9179,8 +9179,8 @@
       "translation": "每积分单价为该积分包价格除以其包含的积分数量。退款按该积分包的实付价格计算，金额不会超过你的实付金额。"
     },
     {
-      "source": "10 credits = 1 second of 768p video. Video totals assume all credits are used for video, across multiple generations. All prices are in USD.",
-      "translation": "10 积分 = 1 秒 768p 视频。以上为全部积分用于视频时的累计生成额度。所有价格均为美元。"
+      "source": "10 credits = 1 second of 720P video. Video totals assume all credits are used for video, across multiple generations. All prices are in USD.",
+      "translation": "10 积分 = 1 秒 720P 视频。以上为全部积分用于视频时的累计生成额度。所有价格均为美元。"
     },
     {
       "source": "Launch offer: 50% off all credit packs. Ends Nov 20, 2026, 11:59 PM UTC.",
@@ -9192,7 +9192,7 @@
     },
     {
       "source": "Free: 10 seconds at 1080p, no login = 2 videos. Starter gives you 70× that.",
-      "translation": "Google 新用户一次性获赠 30 个视频积分。视频生成 40 积分起，需购买积分后生成。"
+      "translation": "Google 新用户一次性获赠 50 个视频积分。视频生成 40 积分起，需购买积分后生成。"
     },
     {
       "source": "Never expires. No subscription. One-time purchase.",
@@ -9255,8 +9255,8 @@
       "translation": "75.0 分钟"
     },
     {
-      "source": "Credit packs from US$9.99 (7,000 credits). 10 credits = 1 second of 768p video. Credits never expire, no subscription.",
-      "translation": "积分包 US$9.99 起（7,000 积分）。10 积分 = 1 秒 768p 视频。积分永久有效，无需订阅。"
+      "source": "Credit packs from US$9.99 (7,000 credits). 10 credits = 1 second of 720P video. Credits never expire, no subscription.",
+      "translation": "积分包 US$9.99 起（7,000 积分）。10 积分 = 1 秒 720P 视频。积分永久有效，无需订阅。"
     },
     {
       "source": "Starter",
@@ -9361,6 +9361,14 @@
     {
       "source": "Video references",
       "translation": "视频参考"
+    },
+    {
+      "source": "Seedance 3.0 vs 2.5: what can be compared?",
+      "translation": "Seedance 3.0 与 2.5：目前能比较什么？"
+    },
+    {
+      "source": "Use the official 2.5 examples as a starting point for evaluation.",
+      "translation": "可从官方 2.5 案例开始评估。"
     }
   ]
 }

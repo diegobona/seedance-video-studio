@@ -8,6 +8,10 @@ export const Route=createFileRoute('/api/creations')({server:{handlers:{
     try {
       const {db,owners,guest}=await creationAccess(request,env)
       const url=new URL(request.url)
+      if(url.searchParams.has('id')) {
+        const row=await findCreation(db,owners,url.searchParams.get('id')??'')
+        return row ? json({item:publicCreation(row)}) : json({error:'Not found'},404)
+      }
       const result=await listCreations(db,owners,url.searchParams.get('kind')??'all',url.searchParams.get('cursor')??'')
       return json({items:result.items.map(row=>publicCreation(row)),nextCursor:result.nextCursor,guest})
     } catch(error){return json({error:'Could not load creations.'},error instanceof TypeError?400:503)}

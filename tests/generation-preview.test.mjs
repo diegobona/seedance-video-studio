@@ -15,6 +15,48 @@ function visibleState(elements) {
   return ['preview-idle', 'preview-pending', 'result-card', 'preview-error'].filter(id => !elements[id].hidden);
 }
 
+test('legacy model names are neutral in result labels, history and completion notices without changing task IDs', async () => {
+  const { controller, elements, resultItem } = await setup();
+  controller.selectModel('image-a');
+  const taskId = 'yir:minimax-h3:metaso:text-to-video';
+  const legacy = controller.begin({ modelId: taskId, kind: 'image', modelName: 'MiniMax H3 Max Turbo' });
+  assert.equal(legacy.modelId, taskId);
+  controller.succeed(legacy, { items: [resultItem().item] });
+  assert.match(elements['view-generation-result'].textContent, /Video generator/);
+  assert.doesNotMatch(elements['view-generation-result'].textContent, /MiniMax/i);
+  controller.selectModel(taskId);
+  assert.equal(elements['result-model-label'].textContent, 'Video generator');
+  const next = controller.begin({ modelId: taskId, kind: 'image', modelName: taskId });
+  controller.succeed(next, { items: [resultItem().item] });
+  assert.equal(elements['result-model-label'].textContent, 'Video generator');
+  assert.equal(elements['generation-history-list'].querySelector('.preview-history-heading').textContent, 'Video generator');
+  assert.doesNotMatch(elements['generation-history-list'].textContent, /MiniMax|yir:/i);
+  for (const savedName of ['minimax-h3', 'minimax_h3_lightx2v_no_pic']) {
+    const restored = controller.begin({ modelId: taskId, kind: 'image', modelName: savedName });
+    controller.succeed(restored, { items: [resultItem().item] });
+    assert.equal(elements['result-model-label'].textContent, 'Video generator');
+    assert.equal(controller.getState(taskId).job.modelName, savedName, 'only the rendered label changes');
+    assert.doesNotMatch(elements['generation-history-list'].textContent, /MiniMax|yir:/i);
+  }
+  assert.equal(controller.getState(taskId).modelId, taskId);
+  controller.destroy();
+});
+
+test('saved paid model labels display Seedance 2.0 while model IDs and saved labels stay unchanged', async () => {
+  const { controller, elements, resultItem } = await setup();
+  const modelId='seedance-2-5';
+  controller.selectModel(modelId);
+  for(const [savedName,expected] of [['Seedance 2.5','Seedance 2.0'],['S2.5','S2.0'],['vgenv_v3_base_standard_768p','Seedance 2.0']]){
+    const handle=controller.begin({modelId,kind:'image',modelName:savedName});
+    controller.succeed(handle,{items:[resultItem().item]});
+    assert.equal(elements['result-model-label'].textContent,expected);
+    assert.equal(controller.getState(modelId).modelId,modelId);
+    assert.equal(controller.getState(modelId).job.modelName,savedName);
+    assert.doesNotMatch(elements['generation-history-list'].textContent,/Seedance 2\.5|S2\.5/);
+  }
+  controller.destroy();
+});
+
 test('video progress is visible inside the preview from start and updates within the same stage', async () => {
   const { controller, elements } = await setup();
   controller.selectModel('video');

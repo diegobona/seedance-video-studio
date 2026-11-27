@@ -1,17 +1,15 @@
-import { CREDIT_PACKS, creditPackValue } from '../assets/credit-packs.mjs';
 import { localizedPath } from './site-locale.mjs';
 
-export const SITE_PROMO_VERSION = '20261113-credit-packs';
+export const SITE_PROMO_VERSION = '20261113-bonus-50';
 
 export function renderSitePromo(locale = 'en') {
   const zh = locale === 'zh';
-  const price = creditPackValue(CREDIT_PACKS[0]).price;
   const slides = zh ? [
-    ['新用户赠送 30 积分', '', '查看视频'],
-    ['积分包', `US$${price} 起`, '查看价格'],
+    ['新用户赠送 50 积分', '', '查看视频'],
+    ['AI 视频', '≈ US$0.01/秒', '查看价格'],
   ] : [
-    ['30 bonus credits for new users', '', 'Explore videos'],
-    ['Credit packs', `From US$${price}`, 'View pricing'],
+    ['50 bonus credits for new users', '', 'Explore videos'],
+    ['AI video', '≈ US$0.01/second', 'View pricing'],
   ];
   return `<aside class="site-promo" aria-label="${zh ? '视频创作优惠' : 'Video creation offers'}" aria-roledescription="${zh ? '轮播' : 'carousel'}" data-site-promo>
   <div class="site-promo-inner">
@@ -19,7 +17,7 @@ export function renderSitePromo(locale = 'en') {
     <div class="site-promo-track" aria-live="off">${slides.map(([lead, detail, action], index) => `
       <div class="site-promo-slide" data-promo-slide="${index}" role="group" aria-label="${index + 1} / 2"${index ? ' hidden' : ''}>
         <p class="site-promo-copy"><strong>${lead}</strong>${detail ? `<span> — ${detail}</span>` : ''}</p>
-        <a class="site-promo-action" href="${localizedPath(index ? '/pricing' : '/app/video/seedance-2-5', locale)}">${action}<span aria-hidden="true">↗</span></a>
+        <a class="site-promo-action" href="${localizedPath(index ? '/pricing' : '/app/video/seedance-2-0', locale)}">${action}<span aria-hidden="true">↗</span></a>
       </div>`).join('')}
     </div>
     <div class="site-promo-dots" role="group" aria-label="${zh ? '选择横幅' : 'Choose an offer'}">${slides.map((_, index) => `<button type="button" data-promo-dot="${index}" aria-label="${zh ? `显示第 ${index + 1} 条` : `Show offer ${index + 1}`}" aria-pressed="${index === 0}"><span></span></button>`).join('')}</div>

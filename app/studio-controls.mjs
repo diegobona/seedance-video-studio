@@ -2,7 +2,7 @@ import { REGISTERED_FREE_CREDITS_ENABLED } from './credit-policy.mjs'
 import { t, currentLocale } from './i18n.mjs';
 import { guestDeviceHeaders } from '../assets/guest-device.mjs';
 import { DEFAULT_IMAGE_MODEL, getImageModel, imageSizeForAspectRatio } from './image-models.mjs';
-import { millisecondsUntilCreditReset, creditDebitPreview } from './daily-credits.mjs';
+import { millisecondsUntilCreditReset, millisecondsUntilBonusExpiry, creditDebitPreview } from './daily-credits.mjs';
 import { videoCreditCost } from './video-credit-pricing.mjs';
 import { toDisplayCredits } from './credit-units.mjs';
 export const IMAGE_EXAMPLE_PROMPTS = [
@@ -155,6 +155,7 @@ export function createCreditSummaryController({
   debitElement,
   splitBalanceElement,
   purchaseNoticeElement,
+  bonusNoticeController,
   getPaidOnly = () => false,
   getVideoCredits = () => false,
   getVideoLayout = getVideoCredits,
@@ -185,8 +186,10 @@ export function createCreditSummaryController({
 
   function scheduleDailyReset() {
     if (dailyResetTimer !== null) clearTimeoutImpl(dailyResetTimer);
-    if (!REGISTERED_FREE_CREDITS_ENABLED) return;
-    dailyResetTimer = setTimeoutImpl(() => { void loadBalance(); }, millisecondsUntilCreditReset(nowImpl()));
+    const bonusDelay = millisecondsUntilBonusExpiry(creditBreakdown, nowImpl());
+    const delays = [REGISTERED_FREE_CREDITS_ENABLED ? millisecondsUntilCreditReset(nowImpl()) : null, bonusDelay].filter(value => value !== null);
+    if (!delays.length) return;
+    dailyResetTimer = setTimeoutImpl(() => { void loadBalance(); }, Math.min(...delays));
     dailyResetTimer?.unref?.();
   }
 
@@ -201,7 +204,8 @@ export function createCreditSummaryController({
     // the cost only after that adjustment, using the real balance for limits.
     const videoCredits = getVideoCredits();
     const videoLayout = getVideoLayout();
-    const spendableBalance = videoCredits && getPaidOnly() && Number.isSafeInteger(creditBreakdown?.paidRemaining) ? creditBreakdown.paidRemaining : balance;
+    bonusNoticeController?.update(videoLayout ? creditBreakdown : null);
+    const spendableBalance = videoCredits && getPaidOnly() ? normalizeCreditBalance(creditBreakdown?.paidRemaining) : balance;
     prepareControls(spendableBalance);
     const base = typeof getCost === "function"
       ? creditSummaryForCost(spendableBalance, getCost())
@@ -352,6 +356,7 @@ export function createCreditSummaryController({
       destroyed = true;
       invalidateLoad();
       if (dailyResetTimer !== null) clearTimeoutImpl(dailyResetTimer);
+      bonusNoticeController?.destroy();
       quantityControl.removeEventListener("change", handleCostChanged);
       additionalCostControls.forEach((control) => control.removeEventListener("change", handleCostChanged));
       eventTarget.removeEventListener("seedance:credits-updated", handleCreditsUpdated);

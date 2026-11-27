@@ -29,7 +29,7 @@ test('guest provider metadata preserves site display labels and restricts the re
   if (ui.state.credits.guest) assert.deepEqual(ui.element('video-duration').options.map(option => option.value), ['5']);
   assert.equal(ui.element('video-reference-count').textContent, '0 / 1');
   assert.equal(ui.element('video-reference-input').multiple, false);
-  assert.equal(ui.element('video-resolution').options[0].textContent, '1080P');
+  assert.equal(ui.element('video-resolution').options[0].textContent, '720P');
   ui.referenceMode(); ui.input('studio-prompt', 'A cloud moves');
   ui.references([image('first.png'), image('second.png')]);
   assert.equal(ui.element('video-reference-count').textContent, '0 / 1');
@@ -74,7 +74,7 @@ test('paid users recover their original model and nine-reference controls after 
 test('Chinese guest controls use the display labels and localize duration and single-image warning', async context => {
   const ui = setup(context, trial, 'zh'); await flush();
   assert.equal(ui.element('model-name').textContent, 'Seedance 2.5');
-  assert.equal(ui.element('video-resolution').options[0].textContent, '1080P');
+  assert.equal(ui.element('video-resolution').options[0].textContent, '720P');
   assert.equal(ui.element('video-duration').options[0].textContent, '5 秒');
   ui.referenceMode(); ui.references([image('一.png'), image('二.png')]);
   assert.match(ui.element('generation-status').textContent, /支持 1 张参考图/);

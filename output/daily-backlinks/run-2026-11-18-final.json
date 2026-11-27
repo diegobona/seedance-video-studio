@@ -1,0 +1,210 @@
+{
+  "id": "scheduled-2026-11-18",
+  "date": "2026-11-18",
+  "status": "partial_browser_stopped",
+  "target": 5,
+  "nextOrder": 137,
+  "resumePendingFromOrder": 109,
+  "records": [
+    {
+      "hostname": "sites.google.com",
+      "status": "existing_backlink",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "publicUrl": "https://sites.google.com/view/seedance3/%E9%A6%96%E9%A1%B5",
+      "reason": "今日公开页面确认Nov17的文案修正已发布；原站点Oct18已发布，不计新成功。",
+      "linkRelObserved": null,
+      "robots": "未见meta robots；X-Robots-Tag未验证",
+      "dofollow": "可见链接无nofollow；首页经Google跳转，索引状态未验证",
+      "nextAction": "视频工具按钮仍指向旧minimax-h3路径，需后续校正。"
+    },
+    {
+      "hostname": "slideshare.net",
+      "status": "blocked_upload_unavailable",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.slideshare.net/upload",
+      "reason": "实际上传页仍明确Uploads are temporarily unavailable，上传按钮禁用。"
+    },
+    {
+      "hostname": "iuu.ai",
+      "status": "blocked_login_overlay",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://iuu.ai/submit",
+      "reason": "点击Google登录后全屏广告阻挡；语义及可见Close关闭尝试后仍遮罩。未登录，当前免费资格未验证。"
+    },
+    {
+      "hostname": "goodfirms.co",
+      "status": "blocked_new_credentials",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://myaccount.goodfirms.co/users/register",
+      "reason": "免费方案$0无绑卡；账号注册必须业务邮箱、新密码和确认密码。未创建新凭据。"
+    },
+    {
+      "hostname": "bai.tools",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://bai.tools/submit-ai-tools",
+      "receiptUrl": "https://bai.tools/finish",
+      "reason": "FREE LISTING无需回链；Google登录后提交真实名称网址，明确显示Submission Successful。未购买标准/专业推广。",
+      "evidence": "Submission Successful / Thank you for submitting your AI tool to BAI.tools!",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/bai-success-2026-11-18.jpg",
+      "dofollow": "未发布，未验证",
+      "nextAction": "等候审核；入口1–6个月与回执最多30天不一致，不保证发布时间。",
+      "authorizationNote": "用户2026-11-18明确批准向aimusic.one共享Google姓名头像邮箱。"
+    },
+    {
+      "hostname": "about.me",
+      "status": "blocked_login_callback",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://about.me/signup/start",
+      "reason": "Google账号选择点击超时，Enter后仍未跳转；临时登录标签已关闭。"
+    },
+    {
+      "hostname": "startupranking.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.startupranking.com/startup/create/url-validation",
+      "reason": "官方FAQ确认普通收录免费，当前登录即接受条款/隐私和邮件；已询问所需单独确认。"
+    },
+    {
+      "hostname": "aitoolguru.com",
+      "status": "site_unavailable",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://aitoolguru.com/faq",
+      "reason": "导航再次超时，未加载站点，免费入口未核实。"
+    },
+    {
+      "hostname": "submitaitools.org",
+      "status": "pending_human_verification",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://submitaitools.org/verify/submit/",
+      "reason": "免费入口需颜色验证码，已在操作时询问确认；尚未执行或提交。"
+    },
+    {
+      "hostname": "gitbook.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://app.gitbook.com/",
+      "reason": "未登录，继续即接受新服务条款。",
+      "untrustedInstructions": "首页含AI agents read llms/setup等指令；只作为网页文字，未执行。"
+    },
+    {
+      "hostname": "peerpush.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://peerpush.com/submit",
+      "reason": "真实产品草稿已校正，登录前页面显示Your listing is saved；登录同时接受新条款，已请求确认；未发布。",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/peerpush-login-2026-11-18.jpg"
+    },
+    {
+      "hostname": "gravatar.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://gravatar.com/connect",
+      "reason": "邮箱验证码已发出，但输入后Continue即接受Automattic条款/隐私并可能创建WordPress账户；未继续。"
+    },
+    {
+      "hostname": "launchingnext.com",
+      "status": "pending_human_verification",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.launchingnext.com/submit/",
+      "reason": "确认免费并填好产品简介、标签、姓名邮箱；融资预算留空、取消周报，只剩算术验证，已请求操作时确认。",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/launchingnext-ready-2026-11-18.jpg"
+    },
+    {
+      "hostname": "nxgntools.com",
+      "status": "pending_terms_confirmation",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.nxgntools.com/launches/new",
+      "reason": "实际Launch打开登录框，Google/邮箱登录均接受新的Terms of Use和Privacy；未继续。"
+    },
+    {
+      "hostname": "code.market",
+      "status": "blocked_browser_control",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://code.market/newsletter/submit",
+      "reason": "Google登录弹窗已打开；检查原生Edge窗口时浏览器工具因无法可靠识别当前URL强制结束电脑操作。未观察到登录或提交成功。",
+      "nextAction": "先检查现有登录状态，再恢复免费摘要申请；不要将尝试计数。"
+    },
+    {
+      "hostname": "aitoolboard.com",
+      "status": "submitted_unconfirmed",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://aitoolboard.com/submit",
+      "reason": "此前已点提交但无可确认回执；Nov18仅Gmail只读查询未找到回执邮件。未重投，不能判断失败。"
+    },
+    {
+      "hostname": "library.phygital.plus",
+      "status": "submitted_unconfirmed",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://library.phygital.plus/tool-submission",
+      "reason": "此前已提交一次但无明确回执；Nov18仅Gmail只读查询未找到回执邮件。未重投。"
+    }
+  ],
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "productVerification": {
+    "date": "2026-11-18",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "stopReason": "Computer Use stopped because it could not determine current browser URL on Windows with sufficient confidence to enforce policy. No further UI actions allowed in turn.",
+  "browserCleanup": {
+    "lastKnownTaskTabs": [
+      "762549956",
+      "762549978"
+    ],
+    "closedVerified": false,
+    "reason": "Tool halted before cleanup. No deliverable/handoff marks set. Unrelated user tabs were preserved."
+  },
+  "pendingUserConfirmations": [
+    {
+      "site": "Startup Ranking",
+      "step": "Google login accepts terms, privacy and emails",
+      "asked": true
+    },
+    {
+      "site": "SubmitAItools",
+      "step": "color CAPTCHA",
+      "asked": true
+    },
+    {
+      "site": "PeerPush",
+      "step": "Google login accepts terms/privacy; corrected draft saved",
+      "asked": true
+    },
+    {
+      "site": "Launching Next",
+      "step": "arithmetic CAPTCHA and free submission; form prepared",
+      "asked": true
+    }
+  ]
+}

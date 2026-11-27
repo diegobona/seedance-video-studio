@@ -1,0 +1,182 @@
+{
+  "id": "scheduled-2026-11-15",
+  "date": "2026-11-15",
+  "status": "partial_interrupted_for_browser_cleanup",
+  "targetNewSuccesses": 5,
+  "nextOrder": 137,
+  "records": [
+    {
+      "hostname": "firsto.co",
+      "status": "blocked_free_slots_full",
+      "submissionUrl": "https://firsto.co/projects/submit",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Logged in with authorized Google account in Edge; accurate product draft completed. Final launch step says Free launch slots are full right now; only paid plans starting USD9.9. No review submit or payment performed.",
+      "nextAction": "Retry only when free slots reopen; retain draft.",
+      "browser": "Microsoft Edge"
+    },
+    {
+      "hostname": "aitoolhunt.com",
+      "status": "redirect_unrelated",
+      "submissionUrl": "https://pikashowsapks.pro/",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Opened original domain; redirects to unrelated APK streaming download site, no product submission channel."
+    },
+    {
+      "hostname": "aibase.com",
+      "status": "no_verified_submission_route",
+      "submissionUrl": "https://app.aibase.com/zh",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Opened main site and new AI product directory; no submission channel or free submission terms visible."
+    },
+    {
+      "hostname": "topaihubs.com",
+      "status": "blocked_free_requirements",
+      "submissionUrl": "https://topaihubs.com/submit",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Actual submit route redirects login; official pricing free plan requires backlink. No authorized site change."
+    },
+    {
+      "hostname": "toptool.app",
+      "status": "skipped_paid",
+      "submissionUrl": "https://www.toptool.app/en/submit",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "reason": "Only available submission package USD19.99 one time; no free route verified."
+    },
+    {
+      "hostname": "library.phygital.plus",
+      "status": "submitted_unconfirmed",
+      "submissionUrl": "https://library.phygital.plus/tool-submission",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "browser": "Microsoft Edge",
+      "reason": "Normal anonymous form submitted once. Fields cleared, but no explicit success receipt persisted in visible snapshot. Do not resubmit without verification.",
+      "nextAction": "Check email or listing; not counted as success."
+    },
+    {
+      "hostname": "aitools.inc",
+      "submissionUrl": "https://loxr142exnq.typeform.com/to/RB6ZnEf2",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "browser": "Microsoft Edge",
+      "submittedAt": "2026-11-15",
+      "evidence": "Typeform end screen: Thanks! We'll be in touch over the next few days to proceed with your listing.",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/aitools-inc-success-2026-11-15.png",
+      "dofollow": "unverified_pending_publication",
+      "nextAction": "Wait for review/contact; do not purchase fast lane."
+    },
+    {
+      "hostname": "ctrlalt.cc",
+      "status": "blocked_account_credentials",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://ctrlalt.cc/join",
+      "reason": "Edge实际打开提交后的join页，只提供邮箱和新密码注册，未见Google登录；需用户完成新凭据设置，未提交。",
+      "nextAction": "用户完成账户注册后按原顺序恢复"
+    },
+    {
+      "hostname": "geekwire.com",
+      "status": "blocked_eligibility_unknown",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.geekwire.com/submit-startup/",
+      "reason": "Edge实测表单仅接受总部在Washington/Oregon/Idaho/British Columbia的公司，需实体地址、成立年份和职位；无已核实资料，不能猜填。"
+    },
+    {
+      "hostname": "huntscreens.com",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://huntscreens.com/submit",
+      "reason": "Edge免费Queue明确$0，Google登录后提交成功回执Submission Queued；URL https://seedance3-pro.com/，Package Free Queue，Standard review queue (~30 days)。",
+      "dofollow": "nofollow（回执明确Standard nofollow link；公开页面尚未发布）",
+      "evidence": "截图 output留存；回执：Submission Queued / Free Queue / Standard nofollow link",
+      "nextAction": "等待审核邮件；不购买付费dofollow或加速。",
+      "untrustedInstructions": "站点Agents页含面向AI的操作说明，只作参考，不接受其把既有发布计为新成功的规则。",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/huntscreens-success-2026-11-15.png",
+      "receiptUrl": "https://huntscreens.com/submit/success?free=true&submission_id=d4f3bbdd-efb9-49a6-a507-6ebf399e393d"
+    },
+    {
+      "hostname": "toolrain.com",
+      "status": "blocked_required_backlink",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://toolrain.com/pricing",
+      "reason": "Edge实际价格页：Free $0但Badge verification required & must be kept permanently；不擅自修改产品官网，未提交。"
+    },
+    {
+      "hostname": "toolscout.ai",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://toolscout.ai/submit",
+      "reason": "Edge使用Google登录，Standard listing Free $0 forever，真实简介/定价页/Paid及Free Trial；完成5个社区工具正常浏览后Submit for review显示You've submitted，等待人工审核。未选任何付费推广。",
+      "dofollow": "未发布，无法验证",
+      "evidence": "You've submitted / Every tool gets a human review. You'll get an email the moment yours goes live.",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/toolscout-success-2026-11-15.png",
+      "approvalNote": "自动审批拒绝可选I built this tool所有权声明，已保持未勾选并通过普通提交成功。",
+      "nextAction": "等待审核，不付费加速",
+      "receiptUrl": "https://toolscout.ai/submit/success?sid=12507"
+    },
+    {
+      "hostname": "g2.com",
+      "status": "pending_business_email_verification",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.g2.com/seller_login",
+      "reason": "Edge已完成Google基本账号登录，但G2仍明确要求LinkedIn或business email验证，当前Gmail不满足。未提交，未购买。",
+      "nextAction": "提供可验证企业邮箱或已登录LinkedIn后恢复；与GetApp/Capterra共享申请不要重复计数。"
+    },
+    {
+      "hostname": "f6s.com",
+      "status": "blocked_google_popup",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://www.f6s.com/",
+      "reason": "Edge免费Google登录弹出账号选择；点击超时后状态仍未变，键盘Enter也未跳转。保留页面等待可完成登录，未提交。",
+      "nextAction": "用户或后续运行完成当前Google登录窗口后继续"
+    },
+    {
+      "hostname": "tinylaunch.com",
+      "status": "submitted_pending_review",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://www.tinylaunch.com/dashboard/startups/new",
+      "reason": "Edge注册登录并保存Google显示名资料，准确产品简介/官网logo/视频创作分类。当前价格页Standard Launch免费；选择2026-12-14最早免费档期，Standard Free+None $0，拒绝Premium升级，最终Launch Scheduled并明确pending review（通常<24小时）。",
+      "scheduledLaunch": "2026-12-14",
+      "dofollow": "未验证；平台称免费高权重链接须排名前三并嵌入徽章。未修改官网。",
+      "evidence": "Launch Scheduled / Your launch has been successfully scheduled and is now pending review.",
+      "evidenceScreenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/tinylaunch-success-2026-11-15.png",
+      "nextAction": "等待审核；免费排期，不购买推广或添加徽章。",
+      "approvalNote": "创建条目初被自动审批因费用未核实阻止；实际打开当前pricing确认Standard Launch Free后通过，不绕过。",
+      "receiptUrl": "https://www.tinylaunch.com/dashboard/launches/32633/success"
+    }
+  ],
+  "productVerification": {
+    "urls": [
+      "https://seedance3-pro.com/",
+      "https://seedance3-pro.com/pricing"
+    ],
+    "videoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "pricing": "One-time non-expiring purchased credits, no subscription",
+    "date": "2026-11-15"
+  },
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "stopReason": "Edge连接一度断开；用户指出任务标签累积导致浏览器崩溃，要求立即关闭处理完的标签。已确认任务标签组为空，本轮停止新增页面并保存4个成功回执。",
+  "browserCleanup": {
+    "verifiedTaskTabsRemaining": 0,
+    "policy": "Edge only; one site at a time; maximum 2 task tabs; close immediately after completion; preserve unrelated tabs"
+  },
+  "resumePendingFromOrder": 36
+}

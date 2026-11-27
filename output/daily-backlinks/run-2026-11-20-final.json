@@ -1,0 +1,78 @@
+{
+  "id": "scheduled-2026-11-20",
+  "date": "2026-11-20",
+  "status": "blocked_browser_control",
+  "target": 5,
+  "nextOrder": 137,
+  "resumePendingFromOrder": 109,
+  "records": [
+    {
+      "hostname": "code.market",
+      "status": "blocked_browser_control",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://code.market/newsletter/submit",
+      "reason": "Nov20已打开真实免费摘要表单；尝试填写公开产品网址/名称时Edge控制调用超时，恢复同标签多次报告Debugger unattached。没有点击Submit Project，没有成功回执。",
+      "nextAction": "恢复Edge控制连接后检查当前表单及登录状态，再继续免费提交；不得将本次填表尝试计数。",
+      "browserTabId": "762551945",
+      "cleanup": "调用同标签关闭接口也返回Debugger unattached；原生Edge窗口状态读取显示已最小化，未能确认关闭。未新开更多标签，未改用其他浏览器。"
+    }
+  ],
+  "trigger": "23:00 scheduled task",
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "actionApprovals": [
+    {
+      "hostname": "startupranking.com",
+      "step": "Google login, terms, privacy, site emails, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "submitaitools.org",
+      "step": "Color human verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "peerpush.com",
+      "step": "Google login, terms, privacy, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "launchingnext.com",
+      "step": "Arithmetic verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    }
+  ],
+  "productVerification": {
+    "date": "2026-11-20",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "completionReason": "Edge form input timed out; tab reads and close fail with debugger unattached; native Edge window capture reports minimized. No submission action or receipt. User browser control restoration required.",
+  "browserCleanup": {
+    "browser": "Microsoft Edge",
+    "taskTabsCreated": 1,
+    "taskTabIds": [
+      "762551945"
+    ],
+    "taskTabsRemaining": null,
+    "verified": false,
+    "cleanupBlocked": "Edge control unattached; could not verify close; no unrelated tabs altered."
+  }
+}

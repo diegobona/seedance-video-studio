@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing | SEEDANCE 3.0</title>
-  <meta name="description" content="Credit packs from US$9.99 (7,000 credits): 140 videos at 5s or 70 videos at 10s at 768P. Credits never expire, no subscription.">
+  <meta name="description" content="Credit packs from US$4.99 (3,000 credits): 60 videos at 5s or 30 videos at 10s at 720P. One-time payment. Credits never expire, no subscription.">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://seedance3-pro.com/pricing">
   <link rel="alternate" hreflang="en" href="https://seedance3-pro.com/pricing">
@@ -13,14 +13,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEEDANCE 3.0">
   <meta property="og:title" content="Pricing | SEEDANCE 3.0">
-  <meta property="og:description" content="Credit packs from US$9.99 (7,000 credits): 140 videos at 5s or 70 videos at 10s at 768P. Credits never expire, no subscription.">
+  <meta property="og:description" content="Credit packs from US$4.99 (3,000 credits): 60 videos at 5s or 30 videos at 10s at 720P. One-time payment. Credits never expire, no subscription.">
   <meta property="og:url" content="https://seedance3-pro.com/pricing">
   <meta property="og:image" content="https://seedance3-pro.com/og-cover.svg">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pricing | SEEDANCE 3.0">
-  <meta name="twitter:description" content="Credit packs from US$9.99 (7,000 credits): 140 videos at 5s or 70 videos at 10s at 768P. Credits never expire, no subscription.">
+  <meta name="twitter:description" content="Credit packs from US$4.99 (3,000 credits): 60 videos at 5s or 30 videos at 10s at 720P. One-time payment. Credits never expire, no subscription.">
   <meta name="twitter:image" content="https://seedance3-pro.com/og-cover.svg">
   <meta name="theme-color" content="#090a0c">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261028-checkout-ui">
@@ -33,14 +33,16 @@
   <script src="/assets/site-navigation.js" defer></script>
   <script type="module" src="/assets/site-account.mjs?v=20261112-credit-balance"></script>
   <link rel="stylesheet" href="/assets/site-trust.css?v=20261101-credit-packs">
-  <link rel="stylesheet" href="/assets/credit-pack-cards.css?v=20261113-simple">
+  <link rel="stylesheet" href="/assets/credit-pack-cards.css?v=20261123-smart-pack">
+  <link rel="stylesheet" href="/assets/credit-pricing.css?v=20261123-smart-pack">
+  <script type="application/ld+json" data-credit-faq>{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do credits work?","acceptedAnswer":{"@type":"Answer","text":"Seedance 2.0 costs 10 credits per second at 720P and 16 credits per second at 1080P. 1080P totals round up to the next 10 credits; see the table above for exact charges."}},{"@type":"Question","name":"Do credits expire?","acceptedAnswer":{"@type":"Answer","text":"Purchased credits never expire. The 50 signup bonus credits expire 7 days after signup."}},{"@type":"Question","name":"Is this a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. One-time payment, no auto-renew."}},{"@type":"Question","name":"Commercial use?","acceptedAnswer":{"@type":"Answer","text":"Yes, all paid packs include commercial rights."}},{"@type":"Question","name":"What resolutions?","acceptedAnswer":{"@type":"Answer","text":"720P and 1080P export."}},{"@type":"Question","name":"What if a generation fails?","acceptedAnswer":{"@type":"Answer","text":"Credits return to their original balance. The bonus expiry date stays the same."}}]}</script>
+  <script type="module" src="/assets/credit-pack-offer-ui.mjs?v=20261124-weekly"></script>
   <link data-site-typography rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link data-site-typography rel="stylesheet" href="/assets/fonts/noto-serif-sc.css?v=20261024-editorial">
   <link data-site-typography rel="stylesheet" href="/assets/site-typography.css?v=20261024-editorial">
   <link data-site-brand rel="stylesheet" href="/assets/site-brand.css?v=20261107-example-actions">
-  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-credit-packs">
-  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-credit-packs"></script>
-  <link rel="stylesheet" href="/assets/credit-pricing.css?v=20261113-simple">
+  <link rel="stylesheet" href="/assets/site-promo.css?v=20261113-bonus-50">
+  <script type="module" src="/assets/site-promo-init.mjs?v=20261113-bonus-50"></script>
 </head>
 <body class="credit-pricing-page">
 <!-- SITE_PROMO_START -->
@@ -49,11 +51,11 @@
     <svg class="site-promo-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="M20 2v4m-2-2h4"/></svg>
     <div class="site-promo-track" aria-live="off">
       <div class="site-promo-slide" data-promo-slide="0" role="group" aria-label="1 / 2">
-        <p class="site-promo-copy"><strong>30 bonus credits for new users</strong></p>
-        <a class="site-promo-action" href="/app/video/seedance-2-5">Explore videos<span aria-hidden="true">↗</span></a>
+        <p class="site-promo-copy"><strong>50 bonus credits for new users</strong></p>
+        <a class="site-promo-action" href="/app/video/seedance-2-0">Explore videos<span aria-hidden="true">↗</span></a>
       </div>
       <div class="site-promo-slide" data-promo-slide="1" role="group" aria-label="2 / 2" hidden>
-        <p class="site-promo-copy"><strong>Credit packs</strong><span> — From US$9.99</span></p>
+        <p class="site-promo-copy"><strong>AI video</strong><span> — ≈ US$0.01/second</span></p>
         <a class="site-promo-action" href="/pricing">View pricing<span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -69,7 +71,7 @@
   <header class="site-header" data-site-header>
     <div class="container inner">
       <a class="brand" href="/" aria-label="SEEDANCE 3.0 home"><img class="brand-mark" src="/assets/seedance-mark.svg?v=20261028-checkout-ui" width="40" height="40" alt=""><span>SEEDANCE 3.0</span></a>
-      <nav class="desktop-nav compact-nav" aria-label="Primary navigation"><a href="/app/video/seedance-2-5">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing" aria-current="page">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
+      <nav class="desktop-nav compact-nav" aria-label="Primary navigation"><a href="/app/video/seedance-2-0">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing" aria-current="page">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
       <div class="header-actions">
         <nav class="site-language-switch" data-site-language-switch aria-label="Site language"><a href="/zh/pricing?lang=zh" data-language="zh" lang="zh-Hans">中文</a><span aria-hidden="true">|</span><a href="/pricing?lang=en" data-language="en" lang="en" aria-current="true">EN</a></nav>
         <a class="button small" href="/#create">Try for free</a>
@@ -77,23 +79,37 @@
         <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="mobile-navigation" aria-expanded="false">☰</button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/app/video/seedance-2-5">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing" aria-current="page">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="/app/video/seedance-2-0">AI Video</a><a href="/app/image/gpt-image-2-5-1k">AI Image</a><a class="home-extra-nav" href="/pricing" aria-current="page">Pricing</a><a class="home-extra-nav" href="/seedance-3-0-release-date">Release Date</a><a class="home-extra-nav" href="/showcase">Showcase</a><a class="home-extra-nav" href="/blog">Blog</a></nav>
   </header>
   <main class="credit-pricing-main" id="main-content">
- <header class="credit-pricing-heading"><h1>Credit packs</h1><p class="credit-pack-terms-summary">Never expires. No subscription. One-time purchase.</p></header>
- <div class="credit-pricing-packs"><article class="credit-tier credit-tier-0" data-credit-pack-card data-pack-id="starter"><div class="credit-tier-heading"><h2>Starter</h2></div>
- <div class="credit-tier-pricing"><strong><span class="credit-tier-currency">US$</span>9.99</strong><span>One-time purchase</span></div>
- <p class="credit-tier-credits"><strong>7,000</strong><span>credits</span></p>
- <p class="credit-tier-output">About 140 videos at 5s · 768P</p><a class="credit-tier-buy" href="/checkout?pack=starter&amp;purchase=1" data-credit-pack-buy data-pack-id="starter" aria-label="Buy credits — Starter: 7,000 credits · US$9.99" target="_blank" rel="noopener noreferrer">Buy credits</a></article>
-<article class="credit-tier credit-tier-1" data-credit-pack-card data-pack-id="creator"><div class="credit-tier-heading"><h2>Creator</h2><span class="credit-tier-tag">Recommended</span></div>
- <div class="credit-tier-pricing"><strong><span class="credit-tier-currency">US$</span>19.99</strong><span>One-time purchase</span></div>
- <p class="credit-tier-credits"><strong>16,000</strong><span>credits</span></p>
- <p class="credit-tier-output">About 320 videos at 5s · 768P</p><a class="credit-tier-buy" href="/checkout?pack=creator&amp;purchase=1" data-credit-pack-buy data-pack-id="creator" aria-label="Buy credits — Creator: 16,000 credits · US$19.99" target="_blank" rel="noopener noreferrer">Buy credits</a></article>
-<article class="credit-tier credit-tier-2" data-credit-pack-card data-pack-id="studio"><div class="credit-tier-heading"><h2>Studio</h2></div>
- <div class="credit-tier-pricing"><strong><span class="credit-tier-currency">US$</span>49.99</strong><span>One-time purchase</span></div>
- <p class="credit-tier-credits"><strong>45,000</strong><span>credits</span></p>
- <p class="credit-tier-output">About 900 videos at 5s · 768P</p><a class="credit-tier-buy" href="/checkout?pack=studio&amp;purchase=1" data-credit-pack-buy data-pack-id="studio" aria-label="Buy credits — Studio: 45,000 credits · US$49.99" target="_blank" rel="noopener noreferrer">Buy credits</a></article></div>
- <p class="credit-pricing-footnote">Video estimates use 5-second videos at 768P. Credit usage varies by duration and resolution and is shown before generation.</p>
+ <header class="credit-pricing-heading"><h1>Credit packs</h1><p class="credit-pack-terms-summary">One-time payment. Purchased credits never expire. No subscription.</p></header>
+ <div class="credit-sale" data-credit-sale data-locale="en">
+    <strong>50% OFF</strong>
+    <span class="credit-sale-clock" data-promo-clock hidden><span role="timer" aria-label="Timer resets Fridays at 00:00 UTC" title="Timer resets Fridays at 00:00 UTC" data-promo-countdown></span></span>
+  </div>
+ <div class="credit-pricing-packs"><article class="credit-tier credit-tier-0" data-credit-pack-card data-pack-id="smart"><div class="credit-tier-badges"><span class="credit-tier-sale">50% OFF</span></div>
+ <div class="credit-tier-heading"><h2>Smart Pack</h2></div>
+ <div class="credit-tier-pricing"><del title="Reference price">$9.98</del><strong><span class="credit-tier-currency">$</span>4.99</strong></div>
+ <p class="credit-tier-credits"><span class="credit-tier-total"><strong>3,000</strong><span>credits</span></span></p>
+ <p class="credit-tier-output">≈ 60 × 5s videos · 720P</p><a class="credit-tier-buy" href="/checkout?pack=smart&amp;purchase=1" data-credit-pack-buy data-pack-id="smart" aria-label="Get Smart Pack: 3,000 credits · US$4.99" target="_blank" rel="noopener noreferrer">Get Smart Pack</a><ul class="credit-tier-features"><li><span aria-hidden="true">✓</span>300 seconds at 720P</li><li><span aria-hidden="true">✓</span>4s–15s videos</li><li><span aria-hidden="true">✓</span>720P & 1080P</li><li><span aria-hidden="true">✓</span>Commercial use</li><li><span aria-hidden="true">✓</span>Never expire</li></ul></article>
+<article class="credit-tier credit-tier-1" data-credit-pack-card data-pack-id="starter"><div class="credit-tier-badges"><span class="credit-tier-sale">50% OFF</span></div>
+ <div class="credit-tier-heading"><h2>Starter</h2></div>
+ <div class="credit-tier-pricing"><del title="Reference price">$19.98</del><strong><span class="credit-tier-currency">$</span>9.99</strong></div>
+ <p class="credit-tier-credits"><span class="credit-tier-total"><strong>7,000</strong><span>credits</span></span></p>
+ <p class="credit-tier-output">≈ 140 × 5s videos · 720P</p><a class="credit-tier-buy" href="/checkout?pack=starter&amp;purchase=1" data-credit-pack-buy data-pack-id="starter" aria-label="Get Starter: 7,000 credits · US$9.99" target="_blank" rel="noopener noreferrer">Get Starter</a><ul class="credit-tier-features"><li><span aria-hidden="true">✓</span>700 seconds at 720P</li><li><span aria-hidden="true">✓</span>4s–15s videos</li><li><span aria-hidden="true">✓</span>720P & 1080P</li><li><span aria-hidden="true">✓</span>Commercial use</li><li><span aria-hidden="true">✓</span>Never expire</li></ul></article>
+<article class="credit-tier credit-tier-2" data-credit-pack-card data-pack-id="creator"><div class="credit-tier-badges"><span class="credit-tier-sale">50% OFF</span><span class="credit-tier-tag">★ MOST POPULAR</span></div>
+ <div class="credit-tier-heading"><h2>Creator</h2></div>
+ <div class="credit-tier-pricing"><del title="Reference price">$39.98</del><strong><span class="credit-tier-currency">$</span>19.99</strong></div>
+ <p class="credit-tier-credits"><span class="credit-tier-total"><strong>16,000</strong><span>credits</span></span><small class="credit-tier-bonus" title="Approximate extra credits compared with Starter at the same spend. Included in the total."><svg class="credit-tier-bonus-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></svg><span>Includes ≈ 2,000 bonus</span></small></p>
+ <p class="credit-tier-output">≈ 320 × 5s videos · 720P</p><a class="credit-tier-buy" href="/checkout?pack=creator&amp;purchase=1" data-credit-pack-buy data-pack-id="creator" aria-label="Get Creator: 16,000 credits · US$19.99" target="_blank" rel="noopener noreferrer">Get Creator</a><ul class="credit-tier-features"><li><span aria-hidden="true">✓</span>1,600 seconds at 720P</li><li><span aria-hidden="true">✓</span>4s–15s videos</li><li><span aria-hidden="true">✓</span>720P & 1080P</li><li><span aria-hidden="true">✓</span>Commercial use</li><li><span aria-hidden="true">✓</span>Never expire</li></ul></article>
+<article class="credit-tier credit-tier-3" data-credit-pack-card data-pack-id="studio"><div class="credit-tier-badges"><span class="credit-tier-sale">50% OFF</span></div>
+ <div class="credit-tier-heading"><h2>Studio</h2></div>
+ <div class="credit-tier-pricing"><del title="Reference price">$99.98</del><strong><span class="credit-tier-currency">$</span>49.99</strong></div>
+ <p class="credit-tier-credits"><span class="credit-tier-total"><strong>45,000</strong><span>credits</span></span><small class="credit-tier-bonus" title="Approximate extra credits compared with Starter at the same spend. Included in the total."><svg class="credit-tier-bonus-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></svg><span>Includes ≈ 10,000 bonus</span></small></p>
+ <p class="credit-tier-output">≈ 900 × 5s videos · 720P</p><a class="credit-tier-buy" href="/checkout?pack=studio&amp;purchase=1" data-credit-pack-buy data-pack-id="studio" aria-label="Get Studio: 45,000 credits · US$49.99" target="_blank" rel="noopener noreferrer">Get Studio</a><ul class="credit-tier-features"><li><span aria-hidden="true">✓</span>4,500 seconds at 720P</li><li><span aria-hidden="true">✓</span>4s–15s videos</li><li><span aria-hidden="true">✓</span>720P & 1080P</li><li><span aria-hidden="true">✓</span>Commercial use</li><li><span aria-hidden="true">✓</span>Never expire</li></ul></article></div>
+ <div class="credit-pricing-details"><section class="credit-conversion"><h2>How many credits does a video cost?</h2>
+  <div class="credit-conversion-scroll"><table><caption>All values in credits</caption><thead><tr><th scope="col">Model</th><th scope="col">Credits/sec</th><th scope="col">5s</th><th scope="col">10s</th><th scope="col">15s</th></tr></thead><tbody><tr><th scope="row">Seedance 2.0 · 720P</th><td>10</td><td>50</td><td>100</td><td>150</td></tr><tr><th scope="row">Seedance 2.0 · 1080P</th><td>16</td><td>80</td><td>160</td><td>240</td></tr></tbody></table></div>
+  </section><section class="credit-pricing-faq"><h2>FAQ</h2><details><summary>How do credits work?</summary><p>Seedance 2.0 costs 10 credits per second at 720P and 16 credits per second at 1080P. 1080P totals round up to the next 10 credits; see the table above for exact charges.</p></details><details><summary>Do credits expire?</summary><p>Purchased credits never expire. The 50 signup bonus credits expire 7 days after signup.</p></details><details><summary>Is this a subscription?</summary><p>No. One-time payment, no auto-renew.</p></details><details><summary>Commercial use?</summary><p>Yes, all paid packs include commercial rights.</p></details><details><summary>What resolutions?</summary><p>720P and 1080P export.</p></details><details><summary>What if a generation fails?</summary><p>Credits return to their original balance. The bonus expiry date stays the same.</p></details></section><p class="credit-pricing-footnote">Prices in USD. One-time payment, purchased credits never expire, no auto-renew.</p></div>
  </main>
   <footer class="site-footer credit-pricing-footer">
   <!-- SITE_TRUST_START -->
@@ -104,9 +120,9 @@
     <button type="button" class="footer-contact-close" popovertarget="footer-contact" popovertargetaction="hide" aria-label="Close">×</button>
     <h2>Contact us</h2>
     <p>For help with the service or an order, email us.</p>
-    <div class="footer-contact-email"><span>zw83716@gmail.com</span><button type="button" data-copy-contact="zw83716@gmail.com" data-copied="Copied" data-copy-failed="Could not copy. Select the email address to copy it manually.">Copy email</button></div>
+    <div class="footer-contact-email"><span>support@seedance3-pro.com</span><button type="button" data-copy-contact="support@seedance3-pro.com" data-copied="Copied" data-copy-failed="Could not copy. Select the email address to copy it manually.">Copy email</button></div>
     <div class="footer-contact-status" role="status" aria-live="polite"></div>
-    <a class="footer-contact-mail" href="mailto:zw83716@gmail.com">Open email app ↗</a>
+    <a class="footer-contact-mail" href="mailto:support@seedance3-pro.com">Open email app ↗</a>
   </div>
 </div>
 <!-- SITE_TRUST_END -->

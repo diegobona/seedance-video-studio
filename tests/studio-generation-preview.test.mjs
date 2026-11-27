@@ -201,7 +201,7 @@ test('a prior image retains its exact download and animate action nodes across a
   animate.click();
   await flush();
   assert.equal(requests.calls.filter(call => call.url === `/api/images/animate?image=${animateId}` && call.method === 'POST').length, 1);
-  assert.deepEqual(navigations, [`/app/video/seedance-2-5?reference=${referenceId}&aspect_ratio=16%3A9`]);
+  assert.deepEqual(navigations, [`/app/video/seedance-2-0?reference=${referenceId}&aspect_ratio=16%3A9`]);
 });
 
 test('real video polling timeout stays pending and explicit resume only GETs the stored task', async context => {

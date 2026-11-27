@@ -3,8 +3,8 @@
 .credit-pricing-page::before{background-image:linear-gradient(#91b8d707 1px,transparent 1px),linear-gradient(90deg,#91b8d707 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(#000,transparent 85%)}
 .credit-pricing-main{display:flex;flex:1;flex-direction:column;align-items:center;gap:30px;padding:50px 32px 48px}
 .credit-pricing-heading{text-align:center;max-width:760px}
-.credit-pricing-heading h1{color:#f4f7fc;font-size:44px;font-weight:600;letter-spacing:-1.3px;line-height:1.15;margin:0}
-:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(100%,1120px);align-items:stretch}
+.credit-pricing-heading h1{color:#f4f7fc;font-size:32px;font-weight:600;letter-spacing:-.7px;line-height:1.2;margin:0}
+:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:min(100%,1120px);align-items:stretch}
 .credit-pricing-footnote{max-width:780px;margin:0;font-size:12px;line-height:1.8;color:#8fa4bb;text-align:center}
 .billing-credit-packs>.credit-pricing-footnote{margin:20px auto 0}
 .credit-pricing-footer{padding:0;border-color:#9ebddb12}
@@ -13,5 +13,31 @@
 .credit-pricing-footer .trust-footer-compact a{color:#788ba1;text-decoration:none}
 .credit-pricing-footer .trust-footer-compact a:hover{color:#78ded4;text-decoration:underline}
 @media(max-width:1200px){.credit-pricing-footer .trust-footer-compact{margin-inline:32px}}
+@media(max-width:1100px){:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){gap:16px}}
-@media(max-width:760px){.credit-pricing-main{padding:36px 20px;gap:26px}.credit-pricing-heading h1{font-size:36px}:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){grid-template-columns:1fr;width:min(100%,460px);gap:16px}.credit-pricing-footnote{text-align:left}.credit-pricing-footer .trust-footer-compact{margin-inline:20px;padding-block:24px}}
+.credit-tax-note,.credit-picker header .credit-tax-note,.credit-checkout-page>header .credit-tax-note{margin:8px 0 0;color:#8fa4bb;font-size:13px;line-height:1.6}
+.credit-sale{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;box-sizing:border-box;width:min(100%,1120px);padding:15px 20px;border:1px solid #edaa5f35;border-radius:10px;background:#edaa5f09;color:#edca9f;font-size:15px;line-height:1.5;text-align:center}
+.credit-sale[hidden],.credit-sale [hidden],.credit-pricing-footnote [hidden]{display:none!important}
+.credit-sale [data-promo-countdown]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.credit-sale>strong{font-weight:650}
+.credit-sale-mount{margin-bottom:28px}
+.credit-sale-mount>.credit-sale{margin-inline:auto}
+.credit-checkout-page>header h1,.billing-packs-heading h2{font-size:32px}
+.credit-picker>.credit-sale,.credit-checkout-page>.credit-sale,.billing-credit-packs>.credit-sale{margin:0 auto 28px}
+.credit-conversion,.credit-pricing-faq{box-sizing:border-box;width:min(100%,1120px);margin:12px auto 0}
+.credit-conversion h2,.credit-pricing-faq h2{margin:0 0 10px;color:#f4f7fc;font-size:24px;font-weight:600;line-height:1.35;letter-spacing:-.4px}
+.credit-conversion-scroll{overflow-x:auto;border:1px solid #8aabc32b;border-radius:12px;background:#111c29}
+.credit-conversion table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;color:#c7d3df;white-space:nowrap}
+.credit-conversion caption{text-align:left;padding:12px 18px;color:#8fa4bb;font-size:12px}
+.credit-conversion th,.credit-conversion td{padding:15px 18px;border-top:1px solid #8aabc31f}
+.credit-conversion thead th{font-size:12px;color:#91a6ba;font-weight:600}
+.credit-conversion tbody th{font-weight:500;color:#e0e9f3}
+.credit-pricing-faq{margin-top:28px}
+.credit-pricing-faq h2{margin-bottom:18px}
+.credit-pricing-faq details{border-bottom:1px solid #8aabc326;padding:0}
+.credit-pricing-faq summary{padding:18px 0;cursor:pointer;color:#e0e9f3;font-size:15px;font-weight:500}
+.credit-pricing-faq details p{margin:0 0 20px;max-width:840px;color:#a7bacb;font-size:14px;line-height:1.8}
+.credit-pricing-details{width:min(100%,1120px)}
+.credit-pricing-details .credit-pricing-footnote{margin:28px auto 0}
+.credit-picker .credit-pricing-details,.credit-checkout-page .credit-pricing-details,.billing-credit-packs .credit-pricing-details{margin-top:32px}
+@media(max-width:760px){.credit-pricing-main{padding:36px 20px;gap:26px}.credit-pricing-heading h1{font-size:32px}:is(.credit-pricing-page,.billing-page,.credit-picker,.credit-checkout-page) :is(.credit-pricing-packs,.credit-picker-options,.checkout-cards){grid-template-columns:1fr;width:min(100%,460px);gap:20px}.credit-pricing-footnote{text-align:left}.credit-pricing-footer .trust-footer-compact{margin-inline:20px;padding-block:24px}.credit-sale{font-size:14px}.credit-conversion th,.credit-conversion td{padding:13px 14px}}

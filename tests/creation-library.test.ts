@@ -131,7 +131,9 @@ test('access grants exactly the authenticated account, never guest cookies, devi
   const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
   for(const user of [null,{id:'alice'}]) {
     const exports={} as {creationAccess:(request:Request,env:unknown)=>Promise<{owners:string[];guest:boolean}>}
-    runInNewContext(compiled,{exports,require:(name:string)=>name==='./auth'?{createAuth:()=>({api:{getSession:async()=>user?{user}:null}})}:{createAppDatabase:()=>({}),isD1Database:()=>true}})
+    runInNewContext(compiled,{exports,require:(name:string)=>name==='./auth'?{createAuth:()=>({api:{getSession:async()=>user?{user}:null}})}
+      :name==='../db/registered-video-trials'?{createRegisteredVideoTrialStore:()=>({get:async()=>null})}
+      :{createAppDatabase:()=>({}),isD1Database:()=>true}})
     const access=await exports.creationAccess(new Request('https://test.invalid/api/creations?user=bob',{headers:{cookie:'guest=forged','x-device-id':'same','cf-connecting-ip':'1.1.1.1'}}),{})
     assert.equal(JSON.stringify(access.owners),JSON.stringify(user?['alice']:[]));assert.equal(access.guest,!user)
   }

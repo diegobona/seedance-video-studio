@@ -1,6 +1,12 @@
 /** Only expose known, actionable accounting errors; SQL/provider details stay private. */
 export function creditBudgetErrorResponse(error: unknown): Response | null {
   const code = (error as { code?: unknown } | null)?.code
+  if (code === 'VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED') {
+    return Response.json({
+      success: false, code,
+      message: "Today's 50 free video trial slots are currently full. Please try again later or use purchased credits. Your bonus credits were not charged.",
+    }, { status: 429, headers: { 'cache-control': 'no-store' } })
+  }
   if (code === 'NETWORK_FREE_BUDGET_EXCEEDED') {
     return Response.json({
       success: false, code,

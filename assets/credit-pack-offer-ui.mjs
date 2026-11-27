@@ -1,2 +1,3 @@
-import {startPromotionClock,promoSnapshot,PROMO_ENDS_AT} from './credit-pack-offer.mjs';
-startPromotionClock(document,PROMO_ENDS_AT,promoSnapshot);
+import { mountCreditSale } from './credit-pack-offer.mjs?v=20261124-weekly';
+window.__creditPromoStop?.();
+window.__creditPromoStop = mountCreditSale(document);

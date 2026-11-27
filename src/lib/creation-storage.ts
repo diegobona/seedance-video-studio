@@ -137,25 +137,34 @@ export async function creationMediaResponse(request:Request,row:CreationAsset,bu
   if(row.expires_at<=now)return new Response(null,{status:410})
   const download=new URL(request.url).searchParams.get('download')==='1'
   const headers=new Headers({'cache-control':'private, no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','vary':'Cookie'})
+  if(download && row.kind==='video' && row.download_locked) {
+    if(request.method==='HEAD')return new Response(null,{status:403,headers})
+    return Response.json({code:'VIDEO_DOWNLOAD_REQUIRES_PURCHASE',message:'Buy a credit pack to unlock downloads for your bonus videos.'},{status:403,headers})
+  }
   if(row.storage_key) {
-    const object=await bucket.get(row.storage_key,{range:request.headers})
+    const ranged=request.method==='GET' && request.headers.has('range')
+    const object=await bucket.get(row.storage_key,ranged?{range:request.headers}:undefined)
     if(!object)return new Response(null,{status:410})
     headers.set('content-type',object.httpMetadata?.contentType || row.mime_type || 'application/octet-stream')
     headers.set('accept-ranges','bytes')
     let status=200
-    if(object.range && 'offset' in object.range && typeof object.range.offset==='number') {
+    if(ranged && object.range && 'offset' in object.range && typeof object.range.offset==='number') {
       const length=object.range.length ?? object.size-object.range.offset
       headers.set('content-range',`bytes ${object.range.offset}-${object.range.offset+length-1}/${object.size}`)
       headers.set('content-length',String(length));status=206
     } else headers.set('content-length',String(object.size))
     if(download)headers.set('content-disposition',`attachment; filename="${row.kind}-${row.id}.${row.kind==='video'?'mp4':row.mime_type==='image/jpeg'?'jpg':row.mime_type==='image/webp'?'webp':'png'}"`)
+    if(request.method==='HEAD')await object.body.cancel()
     return new Response(request.method==='HEAD'?null:object.body,{status,headers})
   }
   if(!row.source_url || !safeCreationSource(row.source_url))return new Response(null,{status:410})
   // A fresh result is usable while its durable copy is queued. No client URL is accepted.
-  const upstream=await fetchImpl(row.source_url,{method:request.method,redirect:'error',signal:AbortSignal.timeout(25000),
-    headers:request.headers.has('range')?{range:request.headers.get('range')!}:{}})
-  if(!upstream.ok)return new Response(null,{status:410})
+  // Provider result URLs may be signed specifically for GET. Probe those with
+  // GET for local HEAD requests too, then cancel the upstream body after headers.
+  const head=request.method==='HEAD'
+  const upstream=await fetchImpl(row.source_url,{method:'GET',redirect:'error',signal:AbortSignal.timeout(25000),
+    headers:!head && request.headers.has('range')?{range:request.headers.get('range')!}:{}})
+  if(!upstream.ok){await upstream.body?.cancel();return new Response(null,{status:410})}
   const type=upstream.headers.get('content-type')?.split(';')[0].trim() ?? ''
   if(!['image/png','image/jpeg','image/webp','video/mp4','application/octet-stream'].includes(type)) {
     await upstream.body?.cancel();return new Response(null,{status:410})
@@ -163,5 +172,6 @@ export async function creationMediaResponse(request:Request,row:CreationAsset,bu
   headers.set('content-type',type)
   for(const key of ['content-length','content-range','accept-ranges'])if(upstream.headers.has(key))headers.set(key,upstream.headers.get(key)!)
   if(download)headers.set('content-disposition',`attachment; filename="${row.kind}-${row.id}.${row.kind==='video'?'mp4':type==='image/jpeg'?'jpg':type==='image/webp'?'webp':'png'}"`)
-  return new Response(upstream.body,{status:upstream.status,headers})
+  if(head)await upstream.body?.cancel()
+  return new Response(head?null:upstream.body,{status:upstream.status,headers})
 }

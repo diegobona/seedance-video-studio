@@ -14,7 +14,7 @@ export function SeedanceVideoPromptCards({ bottom = false }: { bottom?: boolean 
       <div className="studio-showcase-media" style={{aspectRatio:item.previewRatio}}>
         <video className="seedance-library-video" src={item.src} data-showcase-video onPlay={playShowcaseVideo} poster={item.poster} playsInline controls preload="none" aria-label={t(item.title[zh ? 1 : 0])} />
       </div>
-      <div className="seedance-library-caption"><h2>{t(item.title[zh ? 1 : 0])}</h2><a href={path('/app/video/seedance-2-5?' + new URLSearchParams({prompt:localizedPrompt(item,zh),duration:String('durationSeconds' in item && item.durationSeconds || 5),aspect_ratio:item.ratio}).toString())}>{zh ? '立即使用 ↗' : 'Use now ↗'}</a></div>
+      <div className="seedance-library-caption"><h2>{t(item.title[zh ? 1 : 0])}</h2><a href={path('/app/video/seedance-2-0?' + new URLSearchParams({prompt:localizedPrompt(item,zh),duration:String('durationSeconds' in item && item.durationSeconds || 5),aspect_ratio:item.ratio}).toString())}>{zh ? '立即使用 ↗' : 'Use now ↗'}</a></div>
       <details className="seedance-library-prompt"><summary>{'promptReconstructed' in item && item.promptReconstructed ? t('View reconstructed prompt') : zh ? '查看提示词' : 'View prompt'}</summary><p lang={zh && 'promptZh' in item && item.promptZh ? 'zh' : 'en'} style={{ whiteSpace: 'pre-line' }}>{localizedPrompt(item,zh)}</p></details>
     </article>)}
   </section>

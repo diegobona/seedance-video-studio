@@ -1,7 +1,7 @@
 import { localizedPath } from './site-locale.mjs';
 
 export const SITE_OPERATOR = 'ColdStone Technology Co., Ltd.';
-export const SUPPORT_EMAIL = 'zw83716@gmail.com';
+export const SUPPORT_EMAIL = 'support@seedance3-pro.com';
 export const POLICY_UPDATED_AT = '2026-10-21';
 
 export const TRUST_LINKS = [

@@ -43,7 +43,7 @@ export function H3VideoCaseIndex() {
         <div className="video-case-index-grid">
           {h3VideoCases.map((videoCase) => <CaseCard key={videoCase.slug} videoCase={videoCase} />)}
         </div>
-        <div className="video-case-index-next"><span>{t("Have a scene of your own?")}</span><a href={path("/app/video/seedance-2-5")}>{t("Open the Seedance 2.5 video tool ↗")}</a></div>
+        <div className="video-case-index-next"><span>{t("Have a scene of your own?")}</span><a href={path("/app/video/seedance-2-0")}>{t("Open the Seedance 2.5 video tool ↗")}</a></div>
       </div>
     </main>
   )

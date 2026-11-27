@@ -2,12 +2,11 @@ import { createVideoFrameInputs } from './video-frame-inputs.mjs';
 import { createReferenceMentions } from './reference-mentions.mjs';
 import { SEEDANCE_VIDEO_EXAMPLES } from './seedance-video-examples.mjs';
 import { REGISTERED_FREE_CREDITS_ENABLED } from './credit-policy.mjs'
-import { CREDIT_PACKS, creditPackValue } from '../assets/credit-packs.mjs';
 import { requestVideoGeneration, pollVideoGenerationTask, validateVideoReferenceFiles } from './video-generation.mjs';
 import { saveVideoHandoff, readVideoHandoff, ACTIVE_VIDEO_TASK_KEY } from './studio-handoff.mjs';
 import { videoReferenceFrameSize } from './video-reference-frame.mjs';
 import {homeGenerationAction, initializeHomePurchase} from './home-purchase.mjs';
-import {millisecondsUntilCreditReset} from './daily-credits.mjs';
+import {millisecondsUntilCreditReset, millisecondsUntilBonusExpiry} from './daily-credits.mjs';
 import { guestDeviceHeaders } from '../assets/guest-device.mjs';
 import { createPromptOptimizationControl } from './prompt-optimization.mjs';
 import { syncVideoDurationOptions } from './guest-video.mjs';
@@ -21,11 +20,15 @@ import { createVideoProgress } from './video-progress.mjs';
 import { createVideoPromptFeedback } from './video-form-feedback.mjs';
 import { videoCreditCost } from './video-credit-pricing.mjs';
 import { toDisplayCredits } from './credit-units.mjs';
+import { createBonusCreditNotice } from './bonus-credit-notice.mjs';
+import { bindVideoDownload } from '../assets/video-download.mjs';
+import { openCreditPurchase } from '../assets/credit-checkout.mjs';
 
 export const HOME_VIDEO_EXAMPLES = SEEDANCE_VIDEO_EXAMPLES.slice(0, 3);
 
 export function initializeHomeVideo(root = document.querySelector('[data-home-video]'), {
   fetchImpl = fetch, requestImpl = requestVideoGeneration, pollImpl = pollVideoGenerationTask,
+  openPurchase = openCreditPurchase,
 } = {}) {
   if (!root) return () => {};
   const zh = document.documentElement.lang.startsWith('zh');
@@ -47,6 +50,18 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
   input.multiple = true;
   el('thumb')?.remove(); el('remove')?.remove();
   const submit = el('generate'), status = el('status'), player = el('player');
+  const creditLine = root.querySelector('#home-credit-summary');
+  const moreCredits = document.createElement('a');
+  moreCredits.className = 'home-credit-more'; moreCredits.href = text('/checkout', '/zh/checkout');
+  moreCredits.dataset.homeBuy = '';
+  moreCredits.setAttribute('aria-haspopup', 'dialog');
+  moreCredits.textContent = text('Get more credits', '获取更多积分');
+  creditLine?.append(moreCredits);
+  const usePurchasedCredits = document.createElement('button');
+  usePurchasedCredits.type = 'button'; usePurchasedCredits.className = 'home-credit-more';
+  usePurchasedCredits.setAttribute('data-home-use-purchased-credits', ''); usePurchasedCredits.hidden = true;
+  creditLine?.append(usePurchasedCredits);
+  const bonusNotice = createBonusCreditNotice({ anchor: creditLine, className: 'home-credit-bonus-note', locale: zh ? 'zh' : 'en' });
   const pending = el('pending'), result = el('result'), examples = el('examples');
   const modelOption = [...el('model').options].find(option => option.value === 'minimax-h3') || el('model').options[0];
   const originalModelLabel = modelOption.textContent;
@@ -55,9 +70,15 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
   let submissionStatus = '';
   let guest = false, remaining = null, taskId = '', completed = false, controller = null, selectedExample = 0, pendingTask = false;
   let authenticated = false;
-  let paidRemaining=0, bonusRemaining=0, freeBudgetBlocked=false, purchaseBusy=false, balanceVersion=0, balanceController, dailyTimer;
-  let guestVideoModelName = '', guestMaxReferences = 5, guestVideoResolutionLabel = '';
+  let bonusNoticeCredits = null;
+  let paidRemaining=0, bonusRemaining=0, freeBudgetBlocked=false, freeBudgetBlockedDay=null, purchaseBusy=false, balanceVersion=0, balanceController, dailyTimer, bonusTimer;
+  let videoTrialDailyLimit = false;
+  let guestMaxReferences = 5, guestVideoResolutionLabel = '';
   let restoreReady=Promise.resolve(), restoreFailed=false;
+  let downloadCleanup = () => {};
+  let resultPlaybackError = false, resultDownloadLocked = false;
+  let playbackRetryTimer = null, playbackRetryCount = 0, playbackRetrying = false, retryablePlaybackUrl = '';
+  const playbackRetryDelays = [1000, 3000, 6000];
   const elapsedLabel = root.querySelector('.home-live-dot');
   const videoWaitNotice = createVideoWaitNotice({ host: el('preview'), before: el('example-pagination') || result, isAuthenticated: () => authenticated, zh,
     onElapsed: milliseconds => {
@@ -74,15 +95,76 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
   listen(form, 'focusin', warmVerification);
   listen(form, 'pointerdown', warmVerification);
   function message(value, error = false) { status.textContent = value; status.classList.toggle('is-error', error); }
+  function clearPlaybackRetry() {
+    clearTimeout(playbackRetryTimer); playbackRetryTimer = null; playbackRetrying = false;
+  }
+  function bonusPlaybackUrl(video) {
+    try {
+      const url = new URL(video.videoUrl);
+      return video.bonusVideo === true && url.origin === window.location.origin && url.pathname === '/api/creations/media'
+        && url.searchParams.get('id') === video.taskId && !url.searchParams.has('download') ? url.href : '';
+    } catch { return ''; }
+  }
+  function playResult() {
+    player.muted = true;
+    player.load();
+    // Browsers may still refuse autoplay. Keep the native play control usable.
+    void player.play().catch(() => {});
+  }
+  function resultMessage() {
+    if (resultPlaybackError) {
+      if (playbackRetrying) message(text('Video is still loading. Retrying playback…', '视频仍在加载，正在重试播放…'));
+      else message(text('Playback could not load. Open My creations to try again.', '视频暂时无法播放，请前往「我的作品」重试。'), true);
+      return;
+    }
+    message(resultDownloadLocked
+      ? text('Your video is ready. Buy any credit pack to unlock downloads.', '视频已生成。购买任意积分包即可解锁下载。')
+      : text('Your video is ready. Download it or continue in the workspace.', '视频已生成，可下载或进入工作台继续创作。'));
+  }
+  listen(player, 'error', () => {
+    if (!completed || disposed) return;
+    if (retryablePlaybackUrl && player.src === retryablePlaybackUrl && playbackRetryTimer === null
+      && playbackRetryCount < playbackRetryDelays.length) {
+      playbackRetryTimer = setTimeout(() => {
+        playbackRetryTimer = null;
+        if (disposed || !completed || player.src !== retryablePlaybackUrl) return;
+        playResult();
+      }, playbackRetryDelays[playbackRetryCount++]);
+    }
+    playbackRetrying = playbackRetryTimer !== null;
+    resultPlaybackError = true; resultMessage();
+  });
+  const playbackReady = () => {
+    if (!completed || disposed || !resultPlaybackError) return;
+    clearPlaybackRetry();
+    resultPlaybackError = false; resultMessage();
+  };
+  listen(player, 'loadeddata', playbackReady);
+  listen(player, 'playing', playbackReady);
   const trialUsedUp = () => authenticated && guest && remaining !== null && remaining < 5;
+  const shanghaiDay = () => Math.floor((Date.now() + 8 * 60 * 60 * 1000) / 86400000);
+  function resetExpiredFreeBudget() {
+    if (freeBudgetBlockedDay !== null && freeBudgetBlockedDay !== shanghaiDay()) {
+      freeBudgetBlocked = false; videoTrialDailyLimit = false; freeBudgetBlockedDay = null; clearTimeout(dailyTimer);
+    }
+  }
+  function scheduleDailyRefresh() {
+    clearTimeout(dailyTimer);
+    if (!guest && (REGISTERED_FREE_CREDITS_ENABLED || freeBudgetBlocked || videoTrialDailyLimit)) {
+      dailyTimer = setTimeout(() => { resetExpiredFreeBudget(); update(); void loadBalance(); }, Math.max(1, millisecondsUntilCreditReset() - 1000));
+      dailyTimer?.unref?.();
+    }
+  }
   const videoCost = () => videoCreditCost({ duration: Number(duration.value), resolution: resolution.value }) ?? 5;
-  const availableCredits = () => guest || freeBudgetBlocked ? paidRemaining : remaining;
-  const action = () => !authenticated ? 'auth' : guest && remaining !== null && remaining < 5 ? 'buy'
-    : homeGenerationAction({guest,remaining,duration:videoCost(),freeBudgetBlocked,paidRemaining});
-  const referenceLimit = () => guest ? guestMaxReferences : 9;
+  const paidVideoOnly = () => !guest && (resolution.value !== '768p' || Number(duration.value) !== 5 || bonusRemaining < 5);
+  const availableCredits = () => guest || freeBudgetBlocked || paidVideoOnly() ? paidRemaining : remaining;
+  const action = () => { resetExpiredFreeBudget(); return !authenticated ? 'auth' : guest && remaining !== null && remaining < 5 ? 'buy'
+    : homeGenerationAction({guest,remaining:paidVideoOnly()?paidRemaining:remaining,duration:videoCost(),freeBudgetBlocked,paidRemaining}); };
+  const referenceLimit = () => guest ? guestMaxReferences : authenticated && !freeBudgetBlocked && !paidVideoOnly() ? 5 : 9;
   const singleReferenceMessage = () => text('This trial supports 1 reference image. Remove extra images to continue.', '本次试用支持 1 张参考图，请移除多余图片后继续。');
-  const referenceLimitMessage = () => guest && referenceLimit() === 5 ? text('Use up to 5 reference images.', '最多上传 5 张参考图。') : referenceLimit() === 1 ? singleReferenceMessage() : text('Seedance 2.5 supports up to 9 reference images.', 'Seedance 2.5 最多支持 9 张参考图。');
+  const referenceLimitMessage = () => referenceLimit() === 5 ? text('Use up to 5 reference images.', '最多上传 5 张参考图。') : referenceLimit() === 1 ? singleReferenceMessage() : text('Seedance 2.0 supports up to 9 reference images.', 'Seedance 2.0 最多支持 9 张参考图。');
   function update() {
+    resetExpiredFreeBudget();
     framesTab.hidden = guest && guestMaxReferences !== 5;
     referenceTab.textContent = (!guest || guestMaxReferences === 5) ? text('Multi-image reference', '多图参考') : originalReferenceTabLabel;
     frames.update({ visible: mode === 'frames', maxBytes: (guest ? 10 : 5) * 1024 * 1024, disabled: busy || pendingTask || purchaseBusy });
@@ -97,26 +179,30 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
     resolution.disabled = guest || busy || pendingTask || purchaseBusy;
     for (const option of resolution.options) option.disabled = guest && option.value !== '768p';
     if (!busy && !pendingTask) prompt.value = adaptVideoExamplePrompt(prompt.value, duration.value, zh ? 'zh' : 'en');
-    promptOptimization.update({ guest, busy: busy || pendingTask || purchaseBusy });
+    promptOptimization.update({ guest, bonus: authenticated && !guest && !freeBudgetBlocked && !paidVideoOnly(), busy: busy || pendingTask || purchaseBusy });
     mentions.update({ enabled: (!guest || guestMaxReferences === 5) && mode === 'reference' && !busy && !pendingTask && !purchaseBusy, references });
     const next=action();
     const referencesOverLimit = mode === 'reference' && references.length > referenceLimit();
     submit.disabled = busy || pendingTask || purchaseBusy;
     submit.setAttribute('aria-busy', String(busy || pendingTask || purchaseBusy));
+    usePurchasedCredits.hidden = !videoTrialDailyLimit || !authenticated || guest || paidVideoOnly() || paidRemaining < videoCost();
+    usePurchasedCredits.disabled = busy || pendingTask || purchaseBusy;
+    usePurchasedCredits.textContent = text(`Use purchased credits · ${toDisplayCredits(videoCost())} credits`, `使用购买积分 · ${toDisplayCredits(videoCost())} 积分`);
     submit.textContent = purchaseBusy ? text('Opening checkout…','正在打开付款…')
       : busy || pendingTask ? submissionStatus || text('Generating…', '正在生成…')
       : next==='auth' ? text(`Generate | ${toDisplayCredits(videoCost())} Credits`, `生成 | ${toDisplayCredits(videoCost())} 积分`)
+      : next==='paid-generate' ? text(`Use purchased credits · ${toDisplayCredits(videoCost())} credits`, `使用购买积分 · ${toDisplayCredits(videoCost())} 积分`)
       : text('Generate', '生成');
     el('exhausted').hidden = true;
     const accountNotice=el('account-notice');
     if(accountNotice){accountNotice.hidden=true;accountNotice.textContent=REGISTERED_FREE_CREDITS_ENABLED && freeBudgetBlocked
       ? text('Today’s free allowance is used up. Wait for the daily reset, or use purchased credits.','今日免费额度已用完，可等待积分每日重置，或使用购买积分继续。')
-      : text(`This video needs ${toDisplayCredits(videoCost())} credits. Balance: ${toDisplayCredits(remaining ?? 0)}. Add ${toDisplayCredits(Math.max(0,videoCost()-(remaining??0)))} credits to continue.`, `本次视频需 ${toDisplayCredits(videoCost())} 积分，当前余额 ${toDisplayCredits(remaining ?? 0)} 积分，还差 ${toDisplayCredits(Math.max(0,videoCost()-(remaining??0)))} 积分。`);}
+      : text(`This video needs ${toDisplayCredits(videoCost())} credits. Balance: ${toDisplayCredits(availableCredits() ?? 0)}. Add ${toDisplayCredits(Math.max(0,videoCost()-(availableCredits()??0)))} credits to continue.`, `本次视频需 ${toDisplayCredits(videoCost())} 积分，当前余额 ${toDisplayCredits(availableCredits() ?? 0)} 积分，还差 ${toDisplayCredits(Math.max(0,videoCost()-(availableCredits()??0)))} 积分。`);}
     duration.disabled = ratio.disabled = prompt.disabled = input.disabled = el('model').disabled = busy || pendingTask || purchaseBusy;
     root.querySelectorAll('[data-home-mode]').forEach(button => { button.disabled = busy || pendingTask || purchaseBusy; button.setAttribute('aria-pressed', String(button.dataset.homeMode === mode)); });
     el('choose').disabled = busy || pendingTask || purchaseBusy || references.length >= referenceLimit();
     input.multiple = referenceLimit() > 1;
-    modelOption.textContent = guest ? guestVideoModelName || 'MiniMax H3' : 'Seedance 2.5';
+    modelOption.textContent = 'Seedance 2.0';
     grid.querySelectorAll('button').forEach(button => { button.disabled = busy || pendingTask || purchaseBusy; });
     reference.hidden = mode !== 'reference';
     const square = [...ratio.options].find(option => option.value === '1:1');
@@ -128,7 +214,7 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
       ? text('Choose or paste one image', '选择或粘贴一张参考图')
       : references.length ? text('Add more images', '继续添加参考图') : text('Choose or paste images', '选择或粘贴参考图');
     if (referenceHint) referenceHint.textContent = referenceLimit() === 1
-      ? text('1 first-frame image · PNG / JPEG / WebP · 10 MB', '1 张首帧参考图 · PNG / JPEG / WebP · 最大 10 MB') : guest ? text('1–5 images · PNG / JPEG / WebP · 10 MB each', '1–5 张参考图 · PNG / JPEG / WebP · 每张最大 10 MB') : text('1–9 images · PNG / JPEG / WebP · 5 MB each', '1–9 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB');
+      ? text('1 first-frame image · PNG / JPEG / WebP · 10 MB', '1 张首帧参考图 · PNG / JPEG / WebP · 最大 10 MB') : guest ? text('1–5 images · PNG / JPEG / WebP · 10 MB each', '1–5 张参考图 · PNG / JPEG / WebP · 每张最大 10 MB') : referenceLimit() === 5 ? text('1–5 images · PNG / JPEG / WebP · 5 MB each', '1–5 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB') : text('1–9 images · PNG / JPEG / WebP · 5 MB each', '1–9 张参考图 · PNG / JPEG / WebP · 每张最大 5 MB');
     if (referencesOverLimit && !busy && !pendingTask) message(referenceLimitMessage(), true);
     else if ([singleReferenceMessage(), referenceLimitMessage()].includes(status.textContent)) message(text('Reference images ready.', '参考图已就绪。'));
     const summaryValue = (node, before, value, after='') => {
@@ -147,9 +233,44 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
   function acceptCredits(credits) {
     if (!credits) return;
     remaining = credits.remaining;
+    if (Number.isSafeInteger(credits.paidRemaining)) paidRemaining = credits.paidRemaining;
+    if (Number.isSafeInteger(credits.bonusRemaining)) bonusRemaining = credits.bonusRemaining;
+    updateBonusNotice(credits);
+    scheduleBonusRefresh(credits);
     if (credits.context) guest = credits.context === 'guest-video';
     if(credits.context==='account'||credits.context==='guest-video')window.dispatchEvent(new CustomEvent('seedance:credits-updated',{detail:credits}));
     update();
+  }
+  function clearBonusNotice() {
+    bonusNoticeCredits = null;
+    bonusNotice.update(null);
+  }
+  function updateBonusNotice(credits) {
+    // Generation responses can contain only total remaining credits. Do not
+    // treat that total as a confirmed bonus balance or revive a prior account.
+    if (credits.authenticated === false || credits.guest === true || credits.context?.startsWith('guest')) {
+      clearBonusNotice();
+      return;
+    }
+    if (!bonusNoticeCredits) {
+      bonusNotice.update(null);
+      return;
+    }
+    if (!Number.isSafeInteger(credits.bonusRemaining)) {
+      bonusNotice.update(null);
+      return;
+    }
+    bonusNoticeCredits = {
+      ...bonusNoticeCredits,
+      bonusRemaining: credits.bonusRemaining,
+      ...(Object.hasOwn(credits, 'bonusExpiresAt') ? { bonusExpiresAt: credits.bonusExpiresAt } : {}),
+    };
+    bonusNotice.update(bonusNoticeCredits);
+  }
+  function scheduleBonusRefresh(credits) {
+    clearTimeout(bonusTimer);
+    const delay = millisecondsUntilBonusExpiry(credits);
+    if (delay !== null) { bonusTimer = setTimeout(() => { void loadBalance(); }, delay); bonusTimer?.unref?.(); }
   }
   async function loadBalance() {
     const version=++balanceVersion;balanceController?.abort();const controller=new AbortController();balanceController=controller;
@@ -159,23 +280,15 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
       if (!disposed && version===balanceVersion && response.ok && Number.isSafeInteger(payload.credits?.remaining)) {
         guest = payload.credits.guest === true; remaining = payload.credits.remaining;
         authenticated = payload.credits.authenticated === true;
-        guestVideoModelName = guest && typeof payload.credits.videoModelName === 'string' ? payload.credits.videoModelName : '';
+        bonusNoticeCredits = { authenticated: authenticated && !guest, bonusRemaining: payload.credits.bonusRemaining, bonusExpiresAt: payload.credits.bonusExpiresAt };
+        bonusNotice.update(bonusNoticeCredits);
         guestMaxReferences = guest ? payload.credits.maxReferences === 1 ? 1 : 5 : 9;
-        guestVideoResolutionLabel = guest && payload.credits.videoResolutionLabel === '768P' ? '768P' : '';
-        paidRemaining=payload.credits.paidRemaining||0;bonusRemaining=payload.credits.bonusRemaining||0;update();
-        clearTimeout(dailyTimer);if(REGISTERED_FREE_CREDITS_ENABLED&&!guest)dailyTimer=setTimeout(()=>{freeBudgetBlocked=false;void loadBalance();},millisecondsUntilCreditReset());
-        const intro=document.querySelector('.home-intro-copy');
-        if(intro){intro.dataset.trialState=authenticated?'account':'guest';
-          const trialOffer=intro.querySelector('.home-trial-offer');if(trialOffer)trialOffer.hidden=authenticated;
-          const purchaseOffer=intro.querySelector('[data-home-account-offer]');
-          if(purchaseOffer){
-            purchaseOffer.querySelector('[data-home-pack-price]').textContent=`US$${creditPackValue(CREDIT_PACKS[0]).price}`;
-            purchaseOffer.hidden=!authenticated;
-          }
-          const memberOffer=intro.querySelector('.home-member-offer');if(memberOffer)memberOffer.hidden=!REGISTERED_FREE_CREDITS_ENABLED||!guest;
-          const networkLimit=root.querySelector('.home-network-limit');if(networkLimit)networkLimit.hidden=!REGISTERED_FREE_CREDITS_ENABLED;}
-      }
-    } catch { /* The protected submit endpoint remains authoritative. */ }
+        guestVideoResolutionLabel = guest && payload.credits.videoResolutionLabel === '768P' ? '720P' : '';
+        paidRemaining=payload.credits.paidRemaining||0;bonusRemaining=payload.credits.bonusRemaining||0;scheduleBonusRefresh(payload.credits);update();
+        scheduleDailyRefresh();
+        const networkLimit=root.querySelector('.home-network-limit');if(networkLimit)networkLimit.hidden=!REGISTERED_FREE_CREDITS_ENABLED;
+      } else if (!disposed && version===balanceVersion) clearBonusNotice();
+    } catch { if (!disposed && version===balanceVersion) clearBonusNotice(); /* The protected submit endpoint remains authoritative. */ }
   }
   function useExample(index, fillPrompt = false) {
     if (busy || pendingTask || purchaseBusy) return;
@@ -230,8 +343,8 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
     return saveVideoHandoff(draft());
   }));});
   listen(window,'seedance:home-purchase-state',event=>{purchaseBusy=event.detail.busy;update();});
-  listen(window,'seedance:auth-changed',()=>{freeBudgetBlocked=false;remaining=null;void loadBalance();});
-  listen(window,'seedance:account-changed',()=>{freeBudgetBlocked=false;remaining=null;void loadBalance();});
+  listen(window,'seedance:auth-changed',()=>{clearBonusNotice();freeBudgetBlocked=false;videoTrialDailyLimit=false;freeBudgetBlockedDay=null;clearTimeout(dailyTimer);remaining=null;void loadBalance();});
+  listen(window,'seedance:account-changed',()=>{clearBonusNotice();freeBudgetBlocked=false;videoTrialDailyLimit=false;freeBudgetBlockedDay=null;clearTimeout(dailyTimer);remaining=null;void loadBalance();});
   listen(window,'seedance:payment-verified',()=>{void loadBalance();});
   listen(window,'focus',()=>{void loadBalance();});
   async function handoff(event) {
@@ -245,7 +358,11 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
   document.querySelectorAll('[data-video-workbench]').forEach(link => listen(link, 'click', handoff));
   async function run(resume = '', paidOnly=false) {
     if (busy || disposed) return;
+    downloadCleanup(); downloadCleanup = () => {};
+    clearPlaybackRetry(); playbackRetryCount = 0; retryablePlaybackUrl = '';
+    resultPlaybackError = false;
     const captured = draft();
+    const usePaidCredits = paidOnly || (!guest && (captured.resolution !== '768p' || captured.duration !== 5 || bonusRemaining < 5));
     submissionStatus = text(resume ? 'Checking generation progress…' : 'Preparing your video…', resume ? '正在查看生成进度…' : '正在准备生成…');
     videoProgress.reset({ visible: true });
     promptOptimization.start({ pending: !resume });
@@ -274,7 +391,7 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
         inputMode: !guest || guestMaxReferences === 5 ? captured.mode : undefined,
         onPromptOptimization: (status, text) => promptOptimization.result(status, text),
         prompt: captured.prompt, duration: captured.duration, resolution: captured.resolution, aspectRatio: captured.aspectRatio,
-        referenceFiles: captured.mode!=='text'?captured.files:[],paidOnly,
+        referenceFiles: captured.mode!=='text'?captured.files:[],paidOnly:usePaidCredits,creditSource:!guest && !usePaidCredits ? 'bonus' : undefined,
         onTask(id) {
           taskId = id; pendingTask = true;
           videoWaitNotice.bindTask(id);
@@ -290,17 +407,29 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
       if (disposed) return;
       acceptCredits(video.credits); completed = true; pendingTask = false;
       videoWaitNotice.stop({ clearSaved: true, completed: true, onReadyClick: () => el('preview').scrollIntoView({ behavior: 'smooth', block: 'center' }) });
-      player.src = video.videoUrl; player.muted = false; player.loop = false; player.hidden = false;
+      player.removeAttribute('poster');
+      player.src = video.videoUrl; player.muted = true; player.loop = false; player.hidden = false;
+      player.controls = true; player.playsInline = true;
+      retryablePlaybackUrl = bonusPlaybackUrl(video);
       pending.hidden = true; result.hidden = false;
-      el('download').href = video.videoUrl;
+      downloadCleanup();
+      downloadCleanup = bindVideoDownload(el('download'), {
+        ...video, downloadUrl: video.downloadUrl || video.videoUrl, player, locale: zh ? 'zh' : 'en', fetchImpl, openPurchase,
+        onState: ({ downloadLocked }) => { resultDownloadLocked = downloadLocked; resultMessage(); },
+      });
+      playResult();
       el('example-title').textContent = text('Your video', '你的视频');
       sessionStorage.removeItem(ACTIVE_VIDEO_TASK_KEY); sessionStorage.removeItem('seedance:video:active-model');
-      message(text('Your video is ready. Download it or continue in the workspace.', '视频已生成，可下载或进入工作台继续创作。'));
     } catch (error) {
       if (disposed || error.name === 'AbortError') return;
       acceptCredits(error.credits);
       videoWaitNotice.stop({ clearSaved: Boolean(error.terminal || error.status === 404 || error.code === 'INVALID_VIDEO_TASK' || !taskId) });
-      if(['FREE_BUDGET_EXCEEDED','NETWORK_FREE_BUDGET_EXCEEDED'].includes(error.code))freeBudgetBlocked=true;
+      if (error.code === 'VIDEO_TRIAL_DAILY_LIMIT_EXCEEDED') {
+        // Slots can reopen when another trial fails. Do not force a paid retry.
+        videoTrialDailyLimit=true;freeBudgetBlockedDay=shanghaiDay();scheduleDailyRefresh();
+      } else if(['FREE_BUDGET_EXCEEDED','NETWORK_FREE_BUDGET_EXCEEDED'].includes(error.code)) {
+        freeBudgetBlocked=true;freeBudgetBlockedDay=shanghaiDay();scheduleDailyRefresh();
+      }
       if(error.code==='AUTH_REQUIRED'){window.dispatchEvent(new CustomEvent('seedance:home-auth',{detail:{mode:'login'}}));}
       if (error.terminal || error.status === 404 || error.code === 'INVALID_VIDEO_TASK') { sessionStorage.removeItem(ACTIVE_VIDEO_TASK_KEY); taskId = ''; pendingTask = false; }
       pending.hidden = true;
@@ -308,13 +437,13 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
       else { examples.hidden = false; player.hidden = false; useExample(selectedExample); message(error.message || text('Please try again.', '请重试。'), true); }
     } finally { busy = false; submissionStatus = ''; if (!completed && !taskId) useExample(selectedExample); update(); if (!disposed) void loadBalance(); }
   }
-  listen(form, 'submit', event => {
+  function submitVideo(event, paidOnly = false) {
     event.preventDefault();
     if (submit.disabled) return;
-    const next=action();
+    const next=paidOnly && authenticated ? paidRemaining >= videoCost() ? 'paid-generate' : 'buy' : action();
     if(next==='auth'){window.dispatchEvent(new CustomEvent('seedance:home-auth',{detail:{mode:'register'}}));return;}
     if (mode === 'frames' && frames.files.length > 1 && resolution.value === '1080p') {
-      message(text('1080P enhanced output supports a first frame only. Remove the last frame or choose 768P.', '1080P 增强输出仅支持首帧。请移除尾帧或选择 768P。'), true);
+      message(text('1080P enhanced output supports a first frame only. Remove the last frame or choose 720P.', '1080P 增强输出仅支持首帧。请移除尾帧或选择 720P。'), true);
       resolution.focus(); return;
     }
     if(next==='buy'){window.dispatchEvent(new CustomEvent('seedance:home-buy',{detail:{requiredCredits:videoCost(),availableCredits:availableCredits()}}));return;}
@@ -329,7 +458,9 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
     }
     videoWaitNotice.prepareNotifications();
     taskId = ''; void run('',next==='paid-generate');
-  });
+  }
+  listen(form, 'submit', event => submitVideo(event));
+  listen(usePurchasedCredits, 'click', event => { if (!usePurchasedCredits.hidden && !usePurchasedCredits.disabled) submitVideo(event, true); });
   const edit = () => { draftEdited = true; update(); };
   listen(prompt, 'input', edit); listen(duration, 'change', edit); listen(ratio, 'change', edit); listen(resolution, 'change', edit);
   listen(input, 'change', () => { addFiles([...(input.files || [])]); input.value = ''; });
@@ -375,7 +506,7 @@ export function initializeHomeVideo(root = document.querySelector('[data-home-vi
     const active = sessionStorage.getItem(ACTIVE_VIDEO_TASK_KEY);
     if (active && !disposed) { taskId = active; void run(active); }
   });
-  const cleanup = () => { mentions.destroy(); promptFeedback.destroy(); frames.destroy(); framesTab.remove(); referenceTab.textContent = originalReferenceTabLabel; promptOptimization.destroy(); disposed = true; controller?.abort();videoWaitNotice.destroy();balanceVersion++;balanceController?.abort();clearTimeout(dailyTimer); references.forEach(item => URL.revokeObjectURL(item.url)); listeners.forEach(remove => remove()); };
+  const cleanup = () => { clearPlaybackRetry(); downloadCleanup(); moreCredits.remove(); usePurchasedCredits.remove(); bonusNotice.destroy(); mentions.destroy(); promptFeedback.destroy(); frames.destroy(); framesTab.remove(); referenceTab.textContent = originalReferenceTabLabel; promptOptimization.destroy(); disposed = true; controller?.abort();videoWaitNotice.destroy();balanceVersion++;balanceController?.abort();clearTimeout(dailyTimer);clearTimeout(bonusTimer); references.forEach(item => URL.revokeObjectURL(item.url)); listeners.forEach(remove => remove()); };
   listen(window, 'pagehide', cleanup);
   return cleanup;
 }

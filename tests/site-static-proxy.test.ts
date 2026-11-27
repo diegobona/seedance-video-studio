@@ -5,7 +5,7 @@ import { localeRedirect } from '../app/site-locale.mjs'
 
 test('www and HTML aliases redirect permanently to the same non-www clean document', () => {
   for (const [source, destination] of [
-    ['http://seedance3-pro.com/zh/app/video/seedance-2-5', 'https://seedance3-pro.com/zh/app/video/seedance-2-5'],
+    ['http://seedance3-pro.com/zh/app/video/seedance-2-0', 'https://seedance3-pro.com/zh/app/video/seedance-2-0'],
     ['http://seedance3-pro.com/blog?ref=partner', 'https://seedance3-pro.com/blog?ref=partner'],
     ['http://www.seedance3-pro.com/blog.html', 'https://seedance3-pro.com/blog'],
     ['https://www.seedance3-pro.com/', 'https://seedance3-pro.com/'],
@@ -16,7 +16,7 @@ test('www and HTML aliases redirect permanently to the same non-www clean docume
     ['https://seedance3-pro.com/zh/index.html', 'https://seedance3-pro.com/zh/'],
     ['https://seedance3-pro.com/guide-index.html', 'https://seedance3-pro.com/guide-index'],
     ['https://www.seedance3-pro.com/gpt-image-2.html', 'https://seedance3-pro.com/app/image/gpt-image-2-5'],
-    ['https://seedance3-pro.com/zh/minimax-h3-ai-video-generator.html?ref=partner', 'https://seedance3-pro.com/zh/app/video/seedance-2-5?ref=partner'],
+    ['https://seedance3-pro.com/zh/minimax-h3-ai-video-generator.html?ref=partner', 'https://seedance3-pro.com/zh/app/video/seedance-2-0?ref=partner'],
   ]) {
     for (const method of ['GET', 'HEAD']) {
       const response = canonicalSiteRedirect(new Request(source, { method }))

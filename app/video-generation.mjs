@@ -73,10 +73,13 @@ function validateTaskPayload(payload, expectedTaskId) {
   return taskId;
 }
 
-function validateVideoUrl(value) {
+function validateVideoUrl(value, taskId) {
   try {
     const url = new URL(String(value || ""));
-    if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe");
+    const localMedia = url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+      && url.origin === globalThis.window?.location?.origin && url.pathname === '/api/creations/media'
+      && url.searchParams.get('id') === taskId;
+    if ((url.protocol !== "https:" && !localMedia) || url.username || url.password) throw new Error("unsafe");
     return url.href;
   } catch {
     throw videoError(t("Video service returned an invalid video URL."), {
@@ -215,7 +218,10 @@ export async function pollVideoGenerationTask({
       return {
         taskId: localTaskId,
         status,
-        videoUrl: validateVideoUrl(payload.task.resultUrl),
+        videoUrl: validateVideoUrl(payload.task.resultUrl, localTaskId),
+        ...(typeof payload.task.bonusVideo === 'boolean' ? { bonusVideo: payload.task.bonusVideo } : {}),
+        ...(typeof payload.task.downloadLocked === 'boolean' ? { downloadLocked: payload.task.downloadLocked } : {}),
+        ...(payload.task.downloadUrl ? { downloadUrl: validateVideoUrl(payload.task.downloadUrl, localTaskId) } : {}),
         ...(latestCredits ? { credits: latestCredits } : {})
       };
     }
@@ -248,6 +254,7 @@ export async function pollVideoGenerationTask({
 export async function requestVideoGeneration({
   prompt,
   paidOnly = false,
+  creditSource,
   guest = true,
   optimizePrompt,
   inputMode,
@@ -318,7 +325,7 @@ export async function requestVideoGeneration({
     headers: {
       ...(await guestDeviceHeaders()),
       accept: "application/json",
-      'x-seedance-credit-source': paidOnly ? 'paid' : guest ? 'trial' : 'video',
+      'x-seedance-credit-source': paidOnly ? 'paid' : guest ? 'trial' : creditSource === 'bonus' ? 'bonus' : 'video',
       ...(combinedReferences.length ? {} : { "content-type": "application/json" })
     },
     body,

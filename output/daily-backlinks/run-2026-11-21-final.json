@@ -1,0 +1,135 @@
+{
+  "id": "scheduled-2026-11-21",
+  "date": "2026-11-21",
+  "status": "partial_day_ended",
+  "target": 5,
+  "nextOrder": 143,
+  "resumePendingFromOrder": 143,
+  "records": [
+    {
+      "hostname": "code.market",
+      "status": "blocked_login_callback",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://code.market/newsletter/submit",
+      "reason": "准确草稿已填写，Submit仅打开登录框。Google账号选择页点击报CDP超时，观察仍停留账号选择；临时登录页已关闭，没有成功回执。",
+      "nextAction": "用户完成code.market Google登录后再恢复；不要每日反复重试同一卡点。",
+      "draft": {
+        "name": "Seedance3 Pro",
+        "url": "https://seedance3-pro.com/",
+        "description": "Create short AI videos from text and images using Seedance 2.0 and one-time credits.",
+        "type": "AI Tool"
+      }
+    },
+    {
+      "hostname": "aidirs.org",
+      "status": "existing_backlink",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "publicUrl": "https://aidirs.org/item/seedance-30-wwwseedance3-procom",
+      "reason": "公开条目已存在，发布者chow will，Published/Updated 2026/10/02；链接指向用户域名。",
+      "dofollow": "是，3个官网链接rel为空；未见meta robots；未验证X-Robots-Tag/搜索索引。",
+      "nextAction": "不重投；条目仍含MiniMax H3/GPT Image2旧文案，可后续登录更新。"
+    },
+    {
+      "hostname": "aitoolsguide.com",
+      "status": "site_paused",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://aitoolsguide.com/",
+      "reason": "2026-11-21 实际打开主页，站方明确说明目录临时暂停，浏览、搜索和提交均不可用。",
+      "nextAction": "待站点恢复提交服务后再检查。"
+    },
+    {
+      "hostname": "issuu.com",
+      "status": "blocked_login_callback",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://issuu.com/signin",
+      "reason": "Basic方案明确免费，限5份文档/每份10页/50MB。Google账号选择点击超时，复查仍停留账号选择，临时登录页已关闭；未上传或发布。",
+      "nextAction": "用户完成Issuu登录后恢复，先检查是否已有发布。"
+    },
+    {
+      "hostname": "500px.com",
+      "status": "blocked_account_and_channel",
+      "fee": 0,
+      "countAsNewSuccess": false,
+      "submissionUrl": "https://500px.com/",
+      "reason": "实际主页为摄影作品发布社区。登录弹窗只提供邮箱/用户名+密码或PULSEpx账号，且需同意Terms/Privacy/Licensing Agreement；无已登录账号或确认的产品收录入口。",
+      "nextAction": "若有可用500px账号及适合发布的原创摄影内容再恢复；未永久剔除。"
+    },
+    {
+      "hostname": "qiita.com",
+      "status": "published",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://qiita.com/settings/profile",
+      "publicUrl": "https://qiita.com/willchow",
+      "reason": "完成邮箱验证；公开资料保存回执“公開用プロフィールが更新されました”。随后公开主页显示Seedance3 Pro准确简介和可点击的https://seedance3-pro.com/链接。",
+      "type": "公开资料外链",
+      "dofollow": "未验证；原生Edge界面确认可点击链接，rel/robots/X-Robots-Tag及索引状态尚未检查。",
+      "screenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/qiita-2026-11-21-published.png",
+      "nextAction": "不重投；后续可核查nofollow和索引。"
+    },
+    {
+      "hostname": "goodreads.com",
+      "status": "published",
+      "fee": 0,
+      "countAsNewSuccess": true,
+      "submissionUrl": "https://www.goodreads.com/user/edit",
+      "publicUrl": "https://www.goodreads.com/user/show/206589662-chow-will",
+      "reason": "资料编辑回执“The changes to your profile have been saved.”；公开主页Website字段出现https://seedance3-pro.com/及产品简介。没有发布书评、评分或导入通讯录。",
+      "type": "公开资料外链",
+      "dofollow": "未验证rel/robots/X-Robots-Tag和索引；仅确认公开主页有可点击官网链接。",
+      "screenshot": "C:/Users/zhouw/.codex/visualizations/2026/11/07/01a1b68e-d0ce-71d2-8755-0a092594e347/goodreads-2026-11-21-published.png",
+      "nextAction": "不重复提交；后续核查链接属性。"
+    }
+  ],
+  "authorization": {
+    "date": "2026-11-15",
+    "scope": "User explicitly delegates routine authorizations for free backlink submission; do not re-ask unless genuinely unknown facts, mandatory handoff, or a higher-priority tool requirement applies.",
+    "browser": "Microsoft Edge only",
+    "feeLimit": 0
+  },
+  "actionApprovals": [
+    {
+      "hostname": "startupranking.com",
+      "step": "Google login, terms, privacy, site emails, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "submitaitools.org",
+      "step": "Color human verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "peerpush.com",
+      "step": "Google login, terms, privacy, free submission",
+      "date": "2026-11-19",
+      "approved": true
+    },
+    {
+      "hostname": "launchingnext.com",
+      "step": "Arithmetic verification and free submission",
+      "date": "2026-11-19",
+      "approved": true
+    }
+  ],
+  "productVerification": {
+    "date": "2026-11-21",
+    "source": "Edge live homepage",
+    "currentVideoModel": "Seedance 2.0",
+    "seedance3Available": false,
+    "duration": "4–15 seconds",
+    "resolutions": [
+      "720P",
+      "1080P"
+    ],
+    "pricing": "One-time payment; purchased credits never expire; no subscription",
+    "starter": "7000 credits for USD9.99"
+  },
+  "trigger": "23:00 scheduled run",
+  "completedAt": "2026-11-22T00:00:36+08:00"
+}
